@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { getPrintUrl, getFileName, getExistingPdfs } from "./index.js";
+import { getPrintUrl, getFileName, getExistingPdfs } from "./download.js";
 import fs from "fs";
 import path from "path";
 

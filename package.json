@@ -4,9 +4,12 @@
   "description": "Automated recipe PDF downloader using Playwright",
   "type": "module",
   "main": "index.js",
+  "bin": {
+    "recipe-dl": "./cli.js"
+  },
   "scripts": {
-    "download": "node index.js",
-    "dev": "node index.js --test",
+    "download": "node cli.js download",
+    "dev": "node cli.js download --test",
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:run": "vitest run"
@@ -20,6 +23,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "commander": "^14.0.1",
     "playwright": "^1.40.0"
   },
   "devDependencies": {
