@@ -259,6 +259,7 @@ program
             slug: dbRecipe.slug,
             pdfPath: dbRecipe.pdf,
             group: recipe.group,
+            ingredients: dbRecipe.ingredients,
           });
         }
       }
@@ -289,7 +290,7 @@ program
 
       // Step 4: Build the book
       const outputPath = path.join(__dirname, "book.pdf");
-      const stats = await buildBook(orderedRecipes, outputPath);
+      const stats = await buildBook(orderedRecipes, outputPath, listPath);
 
       // Step 5: Print summary
       console.log("\n" + "=".repeat(60));
