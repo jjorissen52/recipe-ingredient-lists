@@ -6,7 +6,10 @@
   "main": "index.js",
   "scripts": {
     "download": "node index.js",
-    "test": "node index.js --test"
+    "dev": "node index.js --test",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:run": "vitest run"
   },
   "keywords": [
     "recipe",
@@ -18,5 +21,9 @@
   "license": "ISC",
   "dependencies": {
     "playwright": "^1.40.0"
+  },
+  "devDependencies": {
+    "@vitest/ui": "^3.2.4",
+    "vitest": "^3.2.4"
   }
 }

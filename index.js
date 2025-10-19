@@ -6,7 +6,7 @@ import { fileURLToPath } from "url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const CONFIG = {
+export const CONFIG = {
   outputDir: "./pdfs",
   pdfOptions: {
     format: "A4",
@@ -16,7 +16,7 @@ const CONFIG = {
   timeout: 30000,
 };
 
-function loadRecipes() {
+export function loadRecipes() {
   const configPath = path.join(__dirname, "recipes.txt");
   if (!fs.existsSync(configPath)) {
     console.error("Error: recipes.txt not found!");
@@ -46,14 +46,14 @@ function loadRecipes() {
   return recipes;
 }
 
-function getPrintUrl(urlString) {
+export function getPrintUrl(urlString) {
   const url = new URL(urlString);
   const slug = url.pathname.split("/").filter(Boolean).pop();
   url.pathname = `/wprm_print/${slug}`;
   return url.toString();
 }
 
-function getFileName(urlString) {
+export function getFileName(urlString) {
   const url = new URL(urlString);
   return url.pathname
     .split("/")
@@ -62,7 +62,7 @@ function getFileName(urlString) {
     .replace(/[^a-z0-9-]/gi, "_");
 }
 
-function getExistingPdfs() {
+export function getExistingPdfs() {
   if (!fs.existsSync(CONFIG.outputDir)) {
     return new Set();
   }
@@ -75,7 +75,7 @@ function getExistingPdfs() {
   return new Set(pdfFiles);
 }
 
-async function downloadRecipes(urls, testMode = false) {
+export async function downloadRecipes(urls, testMode = false) {
   if (!fs.existsSync(CONFIG.outputDir)) {
     fs.mkdirSync(CONFIG.outputDir, { recursive: true });
   }
@@ -172,20 +172,27 @@ async function downloadRecipes(urls, testMode = false) {
   console.log(`\nPDFs saved in: ${path.resolve(CONFIG.outputDir)}`);
 }
 
-console.log("Recipe PDF Downloader");
-console.log("=".repeat(60));
+export async function main() {
+  console.log("Recipe PDF Downloader");
+  console.log("=".repeat(60));
 
-const testMode = process.argv.includes("--test");
-if (testMode) {
-  console.log("Running in TEST MODE - will only process first recipe\n");
+  const testMode = process.argv.includes("--test");
+  if (testMode) {
+    console.log("Running in TEST MODE - will only process first recipe\n");
+  }
+
+  const recipes = loadRecipes();
+  if (recipes.length === 0) {
+    console.error("No recipes found in recipes.json!");
+    process.exit(1);
+  }
+
+  console.log(`Found ${recipes.length} recipe(s) to process\n`);
+
+  await downloadRecipes(recipes, testMode);
 }
 
-const recipes = loadRecipes();
-if (recipes.length === 0) {
-  console.error("No recipes found in recipes.json!");
-  process.exit(1);
+// Only run main if this file is being executed directly
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main();
 }
-
-console.log(`Found ${recipes.length} recipe(s) to process\n`);
-
-await downloadRecipes(recipes, testMode);
