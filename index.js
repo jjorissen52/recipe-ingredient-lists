@@ -62,10 +62,29 @@ function getFileName(urlString) {
     .replace(/[^a-z0-9-]/gi, "_");
 }
 
+function getExistingPdfs() {
+  if (!fs.existsSync(CONFIG.outputDir)) {
+    return new Set();
+  }
+
+  const files = fs.readdirSync(CONFIG.outputDir);
+  const pdfFiles = files
+    .filter((file) => file.endsWith(".pdf"))
+    .map((file) => file.replace(".pdf", ""));
+
+  return new Set(pdfFiles);
+}
+
 async function downloadRecipes(urls, testMode = false) {
   if (!fs.existsSync(CONFIG.outputDir)) {
     fs.mkdirSync(CONFIG.outputDir, { recursive: true });
   }
+
+  // Get existing PDFs to skip
+  const existingPdfs = getExistingPdfs();
+  console.log(
+    `Found ${existingPdfs.size} existing PDF(s) in ${CONFIG.outputDir}`,
+  );
 
   console.log("Starting browser...");
 
@@ -75,12 +94,21 @@ async function downloadRecipes(urls, testMode = false) {
 
   let successCount = 0;
   let failCount = 0;
+  let skipCount = 0;
   const failed = [];
 
   const recipesToProcess = testMode ? [urls[0]] : urls;
 
   for (const [index, url] of recipesToProcess.entries()) {
     console.log(`\n[${index + 1}/${urls.length}] Processing: ${url}`);
+
+    // Check if PDF already exists
+    const fileName = getFileName(url);
+    if (existingPdfs.has(fileName)) {
+      console.log(`  ⊘ Skipped: ${fileName}.pdf already exists`);
+      skipCount++;
+      continue;
+    }
 
     try {
       const printUrl = getPrintUrl(url);
@@ -130,6 +158,7 @@ async function downloadRecipes(urls, testMode = false) {
   console.log("=".repeat(60));
   console.log(`Total recipes: ${urls.length}`);
   console.log(`✓ Successful: ${successCount}`);
+  console.log(`⊘ Skipped: ${skipCount}`);
   console.log(`✗ Failed: ${failCount}`);
 
   if (failed.length > 0) {
