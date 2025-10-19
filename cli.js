@@ -196,4 +196,115 @@ dbCommand
     }
   });
 
+// Build command
+program
+  .command("build")
+  .description("Build a complete recipe book from downloaded PDFs")
+  .option("-f, --file <file>", "Recipe list file", "recipes.txt")
+  .action(async (options) => {
+    console.log("Recipe Book Builder");
+    console.log("=".repeat(60));
+
+    const listPath = options.file;
+    console.log(`Using recipe list: ${listPath}\n`);
+
+    try {
+      const { loadRecipes, getFileName } = await import("./download.js");
+      const { syncRecipesToDatabase } = await import("./download.js");
+      const { getRecipesByList } = await import("./db/queries.js");
+      const { buildBook } = await import("./lib/pdf-builder.js");
+
+      // Step 1: Load recipes from file
+      console.log("Loading recipes from file...");
+      const urls = loadRecipes(listPath);
+      if (urls.length === 0) {
+        console.error(`No recipes found in ${listPath}!`);
+        process.exit(1);
+      }
+      console.log(`  Found ${urls.length} recipe(s) in ${listPath}`);
+
+      // Step 2: Sync to database
+      console.log("\nSyncing recipes to database...");
+      await syncRecipesToDatabase(listPath);
+
+      // Step 3: Get recipes from database in the order they appear in the file
+      console.log("\nVerifying recipes in database...");
+      const dbRecipes = await getRecipesByList(listPath);
+
+      // Create a map for quick lookup
+      const dbRecipeMap = new Map(dbRecipes.map((r) => [r.slug, r]));
+
+      // Build ordered list based on file order
+      const orderedRecipes = [];
+      const missingPdfs = [];
+      const missingIngredients = [];
+
+      for (const url of urls) {
+        const slug = getFileName(url);
+        const recipe = dbRecipeMap.get(slug);
+
+        if (!recipe) {
+          console.warn(`  ⚠ Warning: Recipe '${slug}' not found in database`);
+          continue;
+        }
+
+        // Check for missing data
+        if (!recipe.pdf || !fs.existsSync(recipe.pdf)) {
+          missingPdfs.push(slug);
+        } else if (!recipe.ingredients) {
+          missingIngredients.push(slug);
+        } else {
+          // Recipe is complete
+          orderedRecipes.push({
+            slug: recipe.slug,
+            pdfPath: recipe.pdf,
+          });
+        }
+      }
+
+      // Show warnings
+      if (missingPdfs.length > 0) {
+        console.warn(
+          `\n⚠ Warning: ${missingPdfs.length} recipe(s) missing PDFs:`,
+        );
+        missingPdfs.forEach((slug) => console.warn(`  - ${slug}`));
+      }
+
+      if (missingIngredients.length > 0) {
+        console.warn(
+          `\n⚠ Warning: ${missingIngredients.length} recipe(s) missing ingredients:`,
+        );
+        missingIngredients.forEach((slug) => console.warn(`  - ${slug}`));
+      }
+
+      if (orderedRecipes.length === 0) {
+        console.error(
+          "\nError: No complete recipes found (all recipes need both PDF and ingredients)",
+        );
+        process.exit(1);
+      }
+
+      console.log(`\n✓ ${orderedRecipes.length} recipe(s) ready to build`);
+
+      // Step 4: Build the book
+      const outputPath = path.join(__dirname, "book.pdf");
+      const stats = await buildBook(orderedRecipes, outputPath);
+
+      // Step 5: Print summary
+      console.log("\n" + "=".repeat(60));
+      console.log("BUILD COMPLETE");
+      console.log("=".repeat(60));
+      console.log(`Recipes included: ${stats.recipeCount}`);
+      console.log(`Table of Contents: ${stats.tocPages} page(s)`);
+      console.log(`Recipe pages: ${stats.totalPages - stats.tocPages}`);
+      console.log(`Padding added: ${stats.totalPadding} page(s)`);
+      console.log(`Total pages: ${stats.totalPages}`);
+      console.log(`\nOutput: ${outputPath}`);
+    } catch (error) {
+      console.error("Error:", error.message);
+      console.error(error.stack);
+      process.exit(1);
+    }
+  });
+
 program.parse();
