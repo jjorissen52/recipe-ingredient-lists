@@ -5,6 +5,7 @@ import { fileURLToPath } from "url";
 import {
   getOrCreateRecipe,
   updatePdf,
+  updateIngredients,
   getRecipesByList,
 } from "./db/queries.js";
 
@@ -65,6 +66,61 @@ export function getFileName(urlString) {
     .filter(Boolean)
     .pop()
     .replace(/[^a-z0-9-]/gi, "_");
+}
+
+/**
+ * Extract ingredients from a recipe page
+ * Extracts all <li> elements between "Ingredients" header and "Instructions" header
+ * @param {import('playwright').Page} page - Playwright page object
+ * @returns {Promise<Array<string>>} Flat array of ingredients
+ */
+export async function extractIngredients(page) {
+  return await page.evaluate(() => {
+    const ingredients = [];
+
+    // Find the ingredients container (ends before instructions)
+    const ingredientsContainer = document.querySelector(
+      '[class*="ingredients-container"]',
+    );
+
+    if (!ingredientsContainer) {
+      return ingredients;
+    }
+
+    // Find all ingredient list items across all groups
+    const listItems = ingredientsContainer.querySelectorAll(
+      "li.wprm-recipe-ingredient",
+    );
+
+    for (const li of listItems) {
+      // Extract amount, unit, name, and notes
+      const amount =
+        li
+          .querySelector(".wprm-recipe-ingredient-amount")
+          ?.textContent.trim() || "";
+      const unit =
+        li.querySelector(".wprm-recipe-ingredient-unit")?.textContent.trim() ||
+        "";
+      const name =
+        li.querySelector(".wprm-recipe-ingredient-name")?.textContent.trim() ||
+        "";
+      const notes =
+        li.querySelector(".wprm-recipe-ingredient-notes")?.textContent.trim() ||
+        "";
+
+      // Build the ingredient string
+      let ingredient = [amount, unit, name].filter(Boolean).join(" ");
+      if (notes) {
+        ingredient += ` (${notes})`;
+      }
+
+      if (ingredient) {
+        ingredients.push(ingredient);
+      }
+    }
+
+    return ingredients;
+  });
 }
 
 /**
@@ -190,6 +246,17 @@ export async function downloadRecipes(urls, options = {}) {
 
       // Update database with PDF path
       await updatePdf(listPath, slug, filePath);
+
+      // Extract ingredients from the page
+      console.log("  → Extracting ingredients...");
+      const ingredientsList = await extractIngredients(page);
+
+      if (ingredientsList.length > 0) {
+        await updateIngredients(listPath, slug, ingredientsList);
+        console.log(`  → Extracted ${ingredientsList.length} ingredient(s)`);
+      } else {
+        console.log("  ⚠ No ingredients found");
+      }
 
       console.log(`  ✓ Saved: ${filePath}`);
       successCount++;

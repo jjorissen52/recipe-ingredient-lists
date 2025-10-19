@@ -133,8 +133,10 @@ dbCommand
         const slug = recipe.slug.padEnd(40).substring(0, 40);
         const hasPdf = recipe.pdf ? "✓" : "✗";
         const pdfStatus = hasPdf.padEnd(11);
-        const hasIngredients = recipe.ingredients ? "✓" : "✗";
-        const ingredientsStatus = hasIngredients.padEnd(14);
+        const ingredientsCount = recipe.ingredients
+          ? recipe.ingredients.length.toString()
+          : "-";
+        const ingredientsStatus = ingredientsCount.padEnd(14);
 
         console.log(
           `│ ${num} │ ${slug} │ ${pdfStatus} │ ${ingredientsStatus} │`,
