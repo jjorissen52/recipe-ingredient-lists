@@ -21,7 +21,7 @@ program
   .command("download")
   .description("Download recipes from a recipe list as PDFs")
   .option("-t, --test", "Test mode - only process first recipe")
-  .option("-l, --list <file>", "Recipe list file", "recipes.txt")
+  .option("-f, --file <file>", "Recipe list file", "recipes.txt")
   .action(async (options) => {
     console.log("Recipe PDF Downloader");
     console.log("=".repeat(60));
@@ -30,7 +30,7 @@ program
       console.log("Running in TEST MODE - will only process first recipe\n");
     }
 
-    const listPath = options.list;
+    const listPath = options.file;
     console.log(`Using recipe list: ${listPath}\n`);
 
     try {
@@ -88,30 +88,106 @@ program
     console.log(`✓ Added to recipes.txt: ${url}`);
   });
 
-// List command
-program
-  .command("list")
-  .description("List all recipes in recipes.txt")
-  .action(() => {
-    const recipesPath = path.join(__dirname, "recipes.txt");
+// Database command group
+const dbCommand = program
+  .command("db")
+  .description("Database operations for recipes");
 
-    if (!fs.existsSync(recipesPath)) {
-      console.error("Error: recipes.txt not found!");
-      process.exit(1);
-    }
+// db list subcommand
+dbCommand
+  .command("list")
+  .description("List all recipes from database (syncs from recipes.txt first)")
+  .option("-f, --file <file>", "Recipe list file", "recipes.txt")
+  .action(async (options) => {
+    const { getAllRecipes } = await import("./db/queries.js");
+    const { syncRecipesToDatabase } = await import("./download.js");
 
     try {
-      const recipes = loadRecipes();
+      // First, sync recipes from recipes.txt to database
+      console.log(`Syncing recipes from ${options.file} to database...`);
+      await syncRecipesToDatabase(options.file);
+
+      // Then fetch and display all recipes
+      const recipes = await getAllRecipes();
 
       if (recipes.length === 0) {
-        console.log("No recipes found in recipes.txt");
+        console.log("\nNo recipes found in database");
         return;
       }
 
-      console.log(`Found ${recipes.length} recipe(s):\n`);
-      recipes.forEach((url, index) => {
-        console.log(`${index + 1}. ${url}`);
+      console.log(`\nFound ${recipes.length} recipe(s) in database:\n`);
+
+      // Display as table
+      console.log(
+        "┌─────┬──────────────────────────────────────────┬─────────────┬────────────────┐",
+      );
+      console.log(
+        "│ No. │ Slug                                     │ PDF         │ Ingredients    │",
+      );
+      console.log(
+        "├─────┼──────────────────────────────────────────┼─────────────┼────────────────┤",
+      );
+
+      recipes.forEach((recipe, index) => {
+        const num = (index + 1).toString().padEnd(3);
+        const slug = recipe.slug.padEnd(40).substring(0, 40);
+        const hasPdf = recipe.pdf ? "✓" : "✗";
+        const pdfStatus = hasPdf.padEnd(11);
+        const hasIngredients = recipe.ingredients ? "✓" : "✗";
+        const ingredientsStatus = hasIngredients.padEnd(14);
+
+        console.log(
+          `│ ${num} │ ${slug} │ ${pdfStatus} │ ${ingredientsStatus} │`,
+        );
       });
+
+      console.log(
+        "└─────┴──────────────────────────────────────────┴─────────────┴────────────────┘",
+      );
+
+      // Summary stats
+      const withPdf = recipes.filter((r) => r.pdf).length;
+      const withIngredients = recipes.filter((r) => r.ingredients).length;
+      console.log(
+        `\nSummary: ${withPdf}/${recipes.length} with PDFs, ${withIngredients}/${recipes.length} with ingredients`,
+      );
+    } catch (error) {
+      console.error("Error:", error.message);
+      process.exit(1);
+    }
+  });
+
+// db remove subcommand
+dbCommand
+  .command("remove <slug>")
+  .description("Remove a recipe from the database by slug")
+  .option("-f, --file <file>", "Recipe list file", "recipes.txt")
+  .action(async (slug, options) => {
+    const { deleteRecipe, getRecipe } = await import("./db/queries.js");
+
+    try {
+      const listPath = options.file;
+
+      // Check if recipe exists
+      const recipe = await getRecipe(listPath, slug);
+      if (!recipe) {
+        console.error(
+          `Error: Recipe '${slug}' not found in database for list '${listPath}'`,
+        );
+        process.exit(1);
+      }
+
+      // Delete the recipe
+      await deleteRecipe(listPath, slug);
+      console.log(`✓ Removed recipe '${slug}' from database`);
+
+      // Show what was removed
+      if (recipe.pdf || recipe.ingredients) {
+        console.log("\nRemoved data:");
+        if (recipe.pdf) console.log(`  - PDF: ${recipe.pdf}`);
+        if (recipe.ingredients)
+          console.log(`  - Ingredients: ${recipe.ingredients.length} items`);
+      }
     } catch (error) {
       console.error("Error:", error.message);
       process.exit(1);

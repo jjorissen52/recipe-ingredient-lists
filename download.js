@@ -67,6 +67,53 @@ export function getFileName(urlString) {
     .replace(/[^a-z0-9-]/gi, "_");
 }
 
+/**
+ * Sync recipes from recipes.txt to database
+ * This treats the recipe file as the source of truth - recipes in the file are added/kept,
+ * recipes not in the file (but in the database for this list) are removed.
+ * @param {string} listPath - Path to the recipe list file
+ * @returns {Promise<{added: number, existing: number, removed: number}>} Count of added, existing, and removed recipes
+ */
+export async function syncRecipesToDatabase(listPath = "recipes.txt") {
+  const { getRecipesByList, deleteRecipe } = await import("./db/queries.js");
+
+  const urls = loadRecipes(listPath);
+
+  let addedCount = 0;
+  let existingCount = 0;
+  let removedCount = 0;
+
+  // Get slugs from the file
+  const fileSlugs = new Set(urls.map((url) => getFileName(url)));
+
+  // Add or keep recipes from the file
+  for (const url of urls) {
+    const slug = getFileName(url);
+    const { recipe, created } = await getOrCreateRecipe(listPath, slug);
+
+    if (created) {
+      addedCount++;
+    } else {
+      existingCount++;
+    }
+  }
+
+  // Remove recipes in database that are not in the file (for this list only)
+  const dbRecipes = await getRecipesByList(listPath);
+  for (const dbRecipe of dbRecipes) {
+    if (!fileSlugs.has(dbRecipe.slug)) {
+      await deleteRecipe(listPath, dbRecipe.slug);
+      removedCount++;
+    }
+  }
+
+  console.log(
+    `  Added ${addedCount} new recipe(s), ${existingCount} already in database, ${removedCount} removed`,
+  );
+
+  return { added: addedCount, existing: existingCount, removed: removedCount };
+}
+
 export async function downloadRecipes(urls, options = {}) {
   const { testMode = false, listPath = "recipes.txt" } = options;
 
@@ -101,7 +148,7 @@ export async function downloadRecipes(urls, options = {}) {
     const slug = getFileName(url);
 
     // Ensure recipe exists in database
-    await getOrCreateRecipe(listPath, slug);
+    const { recipe } = await getOrCreateRecipe(listPath, slug);
 
     // Check if PDF already downloaded according to database
     if (downloadedSlugs.has(slug)) {

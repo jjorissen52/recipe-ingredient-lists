@@ -5,7 +5,7 @@ import { eq, and } from "drizzle-orm";
  * Get or create a recipe
  * @param {string} listPath - Path to the recipe list file
  * @param {string} slug - Recipe slug
- * @returns {Promise<Object>} Recipe record
+ * @returns {Promise<{recipe: Object, created: boolean}>} Recipe record and whether it was newly created
  */
 export async function getOrCreateRecipe(listPath, slug) {
   const existing = await db
@@ -15,7 +15,7 @@ export async function getOrCreateRecipe(listPath, slug) {
     .get();
 
   if (existing) {
-    return existing;
+    return { recipe: existing, created: false };
   }
 
   const newRecipe = await db
@@ -27,7 +27,7 @@ export async function getOrCreateRecipe(listPath, slug) {
     .returning()
     .get();
 
-  return newRecipe;
+  return { recipe: newRecipe, created: true };
 }
 
 /**
