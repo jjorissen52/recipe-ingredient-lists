@@ -1,0 +1,20 @@
+# Test recipes for CSS page break modifications
+# Larger sample to test Instructions starting on new pages and title cleaning
+
+# ==================== SOUPS ====================
+https://www.veganricha.com/creamy-tortellini-soup/  # Creamy Tortellini Soup
+https://www.veganricha.com/creamy-lasagna-soup/  # Creamy Lasagna Soup
+https://www.veganricha.com/vegan-french-onion-soup/  # Vegan French Onion Soup
+
+# ==================== BAKES ====================
+https://www.veganricha.com/marry-me-tofu/  # Marry Me Tofu
+https://www.veganricha.com/tikka-masala-rice-bake/  # Tikka Masala Rice Bake
+https://www.veganricha.com/baked-mushroom-tofu-stir-fry/  # Baked Mushroom Tofu Stir Fry
+
+# ==================== CURRY ====================
+https://www.veganricha.com/restaurant-style-butter-chicken/  # Restaurant-Style Butter Chicken
+https://www.veganricha.com/vegan-butter-chicken/  # Vegan Butter Chicken
+
+# ==================== PASTA ====================
+https://www.veganricha.com/spinach-artichoke-gnocchi/  # Creamy Spinach Artichoke Gnocchi
+https://www.veganricha.com/vegan-mushroom-stroganoff/  # Easy Vegan Mushroom Stroganoff

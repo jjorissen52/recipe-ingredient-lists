@@ -241,6 +241,22 @@ export async function downloadRecipes(urls, options = {}) {
 
       const filePath = path.join(CONFIG.outputDir, `${slug}.pdf`);
 
+      // Inject CSS to force Instructions section to start on a new page
+      // Only break before the main container, not individual instruction groups
+      console.log("  → Injecting page break CSS...");
+      await page.addStyleTag({
+        content: `
+          .wprm-recipe-instructions-container {
+            page-break-before: always !important;
+            break-before: page !important;
+          }
+          .wprm-recipe-instruction-group {
+            page-break-before: avoid !important;
+            break-before: avoid !important;
+          }
+        `,
+      });
+
       console.log("  → Generating PDF...");
       await page.pdf({ path: filePath, ...CONFIG.pdfOptions });
 
