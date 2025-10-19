@@ -22,7 +22,7 @@ export const CONFIG = {
   timeout: 30000,
 };
 
-export function loadRecipes(recipePath = "recipes.txt") {
+export function loadRecipes(recipePath = "recipes.jsonl") {
   const configPath = path.join(__dirname, recipePath);
   if (!fs.existsSync(configPath)) {
     console.error(`Error: ${recipePath} not found!`);
@@ -30,26 +30,51 @@ export function loadRecipes(recipePath = "recipes.txt") {
   }
 
   const content = fs.readFileSync(configPath, "utf8");
-  const recipes = content
-    .split("\n")
-    .map((line) => {
-      line = line.trim();
 
-      // Skip lines that start with # or //
-      if (line.startsWith("#") || line.startsWith("//")) {
-        return "";
-      }
+  // Check if file is JSONL format (new format) or old text format
+  const isJsonl = recipePath.endsWith(".jsonl");
 
-      // Remove inline comments (look for # or // after whitespace)
-      let url = line
-        .split(/\s+#/)[0]
-        .split(/\s+\/\//)[0]
-        .trim();
-      return url;
-    })
-    .filter((url) => url.length > 0); // Remove empty lines
+  if (isJsonl) {
+    // Parse JSONL format - each line is a JSON object with url and group
+    const recipes = content
+      .split("\n")
+      .map((line) => line.trim())
+      .filter((line) => line.length > 0)
+      .map((line) => {
+        try {
+          return JSON.parse(line);
+        } catch (error) {
+          console.warn(`Warning: Could not parse line: ${line}`);
+          return null;
+        }
+      })
+      .filter((recipe) => recipe !== null);
 
-  return recipes;
+    return recipes;
+  } else {
+    // Parse old text format - just URLs
+    const urls = content
+      .split("\n")
+      .map((line) => {
+        line = line.trim();
+
+        // Skip lines that start with # or //
+        if (line.startsWith("#") || line.startsWith("//")) {
+          return "";
+        }
+
+        // Remove inline comments (look for # or // after whitespace)
+        let url = line
+          .split(/\s+#/)[0]
+          .split(/\s+\/\//)[0]
+          .trim();
+        return url;
+      })
+      .filter((url) => url.length > 0);
+
+    // Convert to JSONL format with default group
+    return urls.map((url) => ({ url, group: "Uncategorized" }));
+  }
 }
 
 export function getPrintUrl(urlString) {
@@ -130,22 +155,25 @@ export async function extractIngredients(page) {
  * @param {string} listPath - Path to the recipe list file
  * @returns {Promise<{added: number, existing: number, removed: number}>} Count of added, existing, and removed recipes
  */
-export async function syncRecipesToDatabase(listPath = "recipes.txt") {
+export async function syncRecipesToDatabase(listPath = "recipes.jsonl") {
   const { getRecipesByList, deleteRecipe } = await import("./db/queries.js");
 
-  const urls = loadRecipes(listPath);
+  const recipes = loadRecipes(listPath);
 
   let addedCount = 0;
   let existingCount = 0;
   let removedCount = 0;
 
   // Get slugs from the file
-  const fileSlugs = new Set(urls.map((url) => getFileName(url)));
+  const fileSlugs = new Set(recipes.map((recipe) => getFileName(recipe.url)));
 
   // Add or keep recipes from the file
-  for (const url of urls) {
-    const slug = getFileName(url);
-    const { recipe, created } = await getOrCreateRecipe(listPath, slug);
+  for (const recipe of recipes) {
+    const slug = getFileName(recipe.url);
+    const { recipe: dbRecipe, created } = await getOrCreateRecipe(
+      listPath,
+      slug,
+    );
 
     if (created) {
       addedCount++;
@@ -170,8 +198,8 @@ export async function syncRecipesToDatabase(listPath = "recipes.txt") {
   return { added: addedCount, existing: existingCount, removed: removedCount };
 }
 
-export async function downloadRecipes(urls, options = {}) {
-  const { testMode = false, listPath = "recipes.txt" } = options;
+export async function downloadRecipes(recipes, options = {}) {
+  const { testMode = false, listPath = "recipes.jsonl" } = options;
 
   if (!fs.existsSync(CONFIG.outputDir)) {
     fs.mkdirSync(CONFIG.outputDir, { recursive: true });
@@ -196,15 +224,16 @@ export async function downloadRecipes(urls, options = {}) {
   let skipCount = 0;
   const failed = [];
 
-  const recipesToProcess = testMode ? [urls[0]] : urls;
+  const recipesToProcess = testMode ? [recipes[0]] : recipes;
 
-  for (const [index, url] of recipesToProcess.entries()) {
-    console.log(`\n[${index + 1}/${urls.length}] Processing: ${url}`);
+  for (const [index, recipe] of recipesToProcess.entries()) {
+    const url = recipe.url;
+    console.log(`\n[${index + 1}/${recipes.length}] Processing: ${url}`);
 
     const slug = getFileName(url);
 
     // Ensure recipe exists in database
-    const { recipe } = await getOrCreateRecipe(listPath, slug);
+    const { recipe: dbRecipe } = await getOrCreateRecipe(listPath, slug);
 
     // Check if PDF already downloaded according to database
     if (downloadedSlugs.has(slug)) {
@@ -288,7 +317,7 @@ export async function downloadRecipes(urls, options = {}) {
   console.log("\n" + "=".repeat(60));
   console.log("SUMMARY");
   console.log("=".repeat(60));
-  console.log(`Total recipes: ${urls.length}`);
+  console.log(`Total recipes: ${recipes.length}`);
   console.log(`✓ Successful: ${successCount}`);
   console.log(`⊘ Skipped: ${skipCount}`);
   console.log(`✗ Failed: ${failCount}`);

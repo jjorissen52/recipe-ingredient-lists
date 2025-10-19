@@ -21,7 +21,7 @@ program
   .command("download")
   .description("Download recipes from a recipe list as PDFs")
   .option("-t, --test", "Test mode - only process first recipe")
-  .option("-f, --file <file>", "Recipe list file", "recipes.txt")
+  .option("-f, --file <file>", "Recipe list file", "recipes.jsonl")
   .action(async (options) => {
     console.log("Recipe PDF Downloader");
     console.log("=".repeat(60));
@@ -97,7 +97,7 @@ const dbCommand = program
 dbCommand
   .command("list")
   .description("List all recipes from database (syncs from recipes.txt first)")
-  .option("-f, --file <file>", "Recipe list file", "recipes.txt")
+  .option("-f, --file <file>", "Recipe list file", "recipes.jsonl")
   .action(async (options) => {
     const { getAllRecipes } = await import("./db/queries.js");
     const { syncRecipesToDatabase } = await import("./download.js");
@@ -163,7 +163,7 @@ dbCommand
 dbCommand
   .command("remove <slug>")
   .description("Remove a recipe from the database by slug")
-  .option("-f, --file <file>", "Recipe list file", "recipes.txt")
+  .option("-f, --file <file>", "Recipe list file", "recipes.jsonl")
   .action(async (slug, options) => {
     const { deleteRecipe, getRecipe } = await import("./db/queries.js");
 
@@ -200,7 +200,7 @@ dbCommand
 program
   .command("build")
   .description("Build a complete recipe book from downloaded PDFs")
-  .option("-f, --file <file>", "Recipe list file", "recipes.txt")
+  .option("-f, --file <file>", "Recipe list file", "recipes.jsonl")
   .action(async (options) => {
     console.log("Recipe Book Builder");
     console.log("=".repeat(60));
@@ -216,12 +216,12 @@ program
 
       // Step 1: Load recipes from file
       console.log("Loading recipes from file...");
-      const urls = loadRecipes(listPath);
-      if (urls.length === 0) {
+      const recipes = loadRecipes(listPath);
+      if (recipes.length === 0) {
         console.error(`No recipes found in ${listPath}!`);
         process.exit(1);
       }
-      console.log(`  Found ${urls.length} recipe(s) in ${listPath}`);
+      console.log(`  Found ${recipes.length} recipe(s) in ${listPath}`);
 
       // Step 2: Sync to database
       console.log("\nSyncing recipes to database...");
@@ -239,25 +239,26 @@ program
       const missingPdfs = [];
       const missingIngredients = [];
 
-      for (const url of urls) {
-        const slug = getFileName(url);
-        const recipe = dbRecipeMap.get(slug);
+      for (const recipe of recipes) {
+        const slug = getFileName(recipe.url);
+        const dbRecipe = dbRecipeMap.get(slug);
 
-        if (!recipe) {
+        if (!dbRecipe) {
           console.warn(`  ⚠ Warning: Recipe '${slug}' not found in database`);
           continue;
         }
 
         // Check for missing data
-        if (!recipe.pdf || !fs.existsSync(recipe.pdf)) {
+        if (!dbRecipe.pdf || !fs.existsSync(dbRecipe.pdf)) {
           missingPdfs.push(slug);
-        } else if (!recipe.ingredients) {
+        } else if (!dbRecipe.ingredients) {
           missingIngredients.push(slug);
         } else {
           // Recipe is complete
           orderedRecipes.push({
-            slug: recipe.slug,
-            pdfPath: recipe.pdf,
+            slug: dbRecipe.slug,
+            pdfPath: dbRecipe.pdf,
+            group: recipe.group,
           });
         }
       }
