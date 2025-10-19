@@ -16,7 +16,7 @@ export const CONFIG = {
   outputDir: "./pdfs",
   pdfOptions: {
     format: "A4",
-    margin: { top: "0.5in", right: "0.5in", bottom: "0.5in", left: "0.5in" },
+    margin: { top: "0.5in", right: "0.8in", bottom: "0.8in", left: "0.8in" },
     printBackground: true,
   },
   timeout: 30000,
@@ -187,7 +187,7 @@ export async function downloadRecipes(urls, options = {}) {
 
   console.log("Starting browser...");
 
-  const browser = await chromium.launch({ headless: false });
+  const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage();
   page.setDefaultTimeout(CONFIG.timeout);
 
