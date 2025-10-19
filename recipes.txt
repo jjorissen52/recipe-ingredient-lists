@@ -1,0 +1,6 @@
+# Recipe URLs - one per line
+# Lines starting with # or // are comments
+# You can also add comments at the end of lines
+
+https://www.veganricha.com/creamy-tortellini-soup/  # Creamy Tortellini Soup
+https://www.veganricha.com/marry-me-tofu/  // Marry Me Tofu

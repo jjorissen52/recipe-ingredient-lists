@@ -1,0 +1,22 @@
+{
+  "name": "recipe-dl",
+  "version": "1.0.0",
+  "description": "Automated recipe PDF downloader using Playwright",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "download": "node index.js",
+    "test": "node index.js --test"
+  },
+  "keywords": [
+    "recipe",
+    "pdf",
+    "automation",
+    "playwright"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "playwright": "^1.40.0"
+  }
+}
