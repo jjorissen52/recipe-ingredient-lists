@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { getPrintUrl, getFileName, getExistingPdfs } from "./download.js";
+import { getPrintUrl, getFileName } from "./download.js";
 import fs from "fs";
 import path from "path";
 
@@ -64,68 +64,5 @@ describe("getFileName", () => {
     const url = "https://www.veganricha.com/some-recipe/?ref=test";
     const result = getFileName(url);
     expect(result).toBe("some-recipe");
-  });
-});
-
-describe("getExistingPdfs", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  afterEach(() => {
-    vi.restoreAllMocks();
-  });
-
-  it("should return empty set if output directory does not exist", () => {
-    vi.spyOn(fs, "existsSync").mockReturnValue(false);
-
-    const result = getExistingPdfs();
-
-    expect(result).toBeInstanceOf(Set);
-    expect(result.size).toBe(0);
-  });
-
-  it("should return set of PDF filenames without extensions", () => {
-    vi.spyOn(fs, "existsSync").mockReturnValue(true);
-    vi.spyOn(fs, "readdirSync").mockReturnValue([
-      "recipe-1.pdf",
-      "recipe-2.pdf",
-      "not-a-pdf.txt",
-      "another-recipe.pdf",
-    ]);
-
-    const result = getExistingPdfs();
-
-    expect(result).toBeInstanceOf(Set);
-    expect(result.size).toBe(3);
-    expect(result.has("recipe-1")).toBe(true);
-    expect(result.has("recipe-2")).toBe(true);
-    expect(result.has("another-recipe")).toBe(true);
-    expect(result.has("not-a-pdf")).toBe(false);
-  });
-
-  it("should handle empty directory", () => {
-    vi.spyOn(fs, "existsSync").mockReturnValue(true);
-    vi.spyOn(fs, "readdirSync").mockReturnValue([]);
-
-    const result = getExistingPdfs();
-
-    expect(result).toBeInstanceOf(Set);
-    expect(result.size).toBe(0);
-  });
-
-  it("should only include PDF files", () => {
-    vi.spyOn(fs, "existsSync").mockReturnValue(true);
-    vi.spyOn(fs, "readdirSync").mockReturnValue([
-      "document.doc",
-      "image.png",
-      "recipe.pdf",
-      "README.md",
-    ]);
-
-    const result = getExistingPdfs();
-
-    expect(result.size).toBe(1);
-    expect(result.has("recipe")).toBe(true);
   });
 });

@@ -3,19 +3,11 @@ import {
   loadRecipes,
   getPrintUrl,
   getFileName,
-  getExistingPdfs,
   downloadRecipes,
 } from "./download.js";
 
 // Re-export everything for backward compatibility
-export {
-  CONFIG,
-  loadRecipes,
-  getPrintUrl,
-  getFileName,
-  getExistingPdfs,
-  downloadRecipes,
-};
+export { CONFIG, loadRecipes, getPrintUrl, getFileName, downloadRecipes };
 
 export async function main() {
   console.log("Recipe PDF Downloader");
@@ -26,15 +18,16 @@ export async function main() {
     console.log("Running in TEST MODE - will only process first recipe\n");
   }
 
-  const recipes = loadRecipes();
+  const listPath = "recipes.txt";
+  const recipes = loadRecipes(listPath);
   if (recipes.length === 0) {
-    console.error("No recipes found in recipes.json!");
+    console.error("No recipes found in recipes.txt!");
     process.exit(1);
   }
 
   console.log(`Found ${recipes.length} recipe(s) to process\n`);
 
-  await downloadRecipes(recipes, testMode);
+  await downloadRecipes(recipes, { testMode, listPath });
 }
 
 // Only run main if this file is being executed directly

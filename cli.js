@@ -19,8 +19,9 @@ program
 // Download command
 program
   .command("download")
-  .description("Download recipes from recipes.txt as PDFs")
+  .description("Download recipes from a recipe list as PDFs")
   .option("-t, --test", "Test mode - only process first recipe")
+  .option("-l, --list <file>", "Recipe list file", "recipes.txt")
   .action(async (options) => {
     console.log("Recipe PDF Downloader");
     console.log("=".repeat(60));
@@ -29,15 +30,21 @@ program
       console.log("Running in TEST MODE - will only process first recipe\n");
     }
 
+    const listPath = options.list;
+    console.log(`Using recipe list: ${listPath}\n`);
+
     try {
-      const recipes = loadRecipes();
+      const recipes = loadRecipes(listPath);
       if (recipes.length === 0) {
-        console.error("No recipes found in recipes.txt!");
+        console.error(`No recipes found in ${listPath}!`);
         process.exit(1);
       }
 
       console.log(`Found ${recipes.length} recipe(s) to process\n`);
-      await downloadRecipes(recipes, options.test);
+      await downloadRecipes(recipes, {
+        testMode: options.test,
+        listPath: listPath,
+      });
     } catch (error) {
       console.error("Error:", error.message);
       process.exit(1);

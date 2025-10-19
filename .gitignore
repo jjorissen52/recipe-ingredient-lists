@@ -5,6 +5,11 @@ node_modules/
 pdfs/
 *.pdf
 
+# Database
+*.db
+*.db-shm
+*.db-wal
+
 # Logs
 logs
 *.log

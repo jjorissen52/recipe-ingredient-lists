@@ -2,6 +2,11 @@ import { chromium } from "playwright";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import {
+  getOrCreateRecipe,
+  updatePdf,
+  getRecipesByList,
+} from "./db/queries.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -16,10 +21,10 @@ export const CONFIG = {
   timeout: 30000,
 };
 
-export function loadRecipes() {
-  const configPath = path.join(__dirname, "recipes.txt");
+export function loadRecipes(recipePath = "recipes.txt") {
+  const configPath = path.join(__dirname, recipePath);
   if (!fs.existsSync(configPath)) {
-    console.error("Error: recipes.txt not found!");
+    console.error(`Error: ${recipePath} not found!`);
     process.exit(1);
   }
 
@@ -62,29 +67,20 @@ export function getFileName(urlString) {
     .replace(/[^a-z0-9-]/gi, "_");
 }
 
-export function getExistingPdfs() {
-  if (!fs.existsSync(CONFIG.outputDir)) {
-    return new Set();
-  }
+export async function downloadRecipes(urls, options = {}) {
+  const { testMode = false, listPath = "recipes.txt" } = options;
 
-  const files = fs.readdirSync(CONFIG.outputDir);
-  const pdfFiles = files
-    .filter((file) => file.endsWith(".pdf"))
-    .map((file) => file.replace(".pdf", ""));
-
-  return new Set(pdfFiles);
-}
-
-export async function downloadRecipes(urls, testMode = false) {
   if (!fs.existsSync(CONFIG.outputDir)) {
     fs.mkdirSync(CONFIG.outputDir, { recursive: true });
   }
 
-  // Get existing PDFs to skip
-  const existingPdfs = getExistingPdfs();
-  console.log(
-    `Found ${existingPdfs.size} existing PDF(s) in ${CONFIG.outputDir}`,
+  // Get recipes from database to check what's already downloaded
+  const dbRecipes = await getRecipesByList(listPath);
+  const downloadedSlugs = new Set(
+    dbRecipes.filter((r) => r.pdf !== null).map((r) => r.slug),
   );
+
+  console.log(`Found ${downloadedSlugs.size} already downloaded recipe(s)`);
 
   console.log("Starting browser...");
 
@@ -102,10 +98,14 @@ export async function downloadRecipes(urls, testMode = false) {
   for (const [index, url] of recipesToProcess.entries()) {
     console.log(`\n[${index + 1}/${urls.length}] Processing: ${url}`);
 
-    // Check if PDF already exists
-    const fileName = getFileName(url);
-    if (existingPdfs.has(fileName)) {
-      console.log(`  ⊘ Skipped: ${fileName}.pdf already exists`);
+    const slug = getFileName(url);
+
+    // Ensure recipe exists in database
+    await getOrCreateRecipe(listPath, slug);
+
+    // Check if PDF already downloaded according to database
+    if (downloadedSlugs.has(slug)) {
+      console.log(`  ⊘ Skipped: ${slug} already downloaded`);
       skipCount++;
       continue;
     }
@@ -136,11 +136,13 @@ export async function downloadRecipes(urls, testMode = false) {
         await page.waitForTimeout(1500);
       }
 
-      const fileName = getFileName(url);
-      const filePath = path.join(CONFIG.outputDir, `${fileName}.pdf`);
+      const filePath = path.join(CONFIG.outputDir, `${slug}.pdf`);
 
       console.log("  → Generating PDF...");
       await page.pdf({ path: filePath, ...CONFIG.pdfOptions });
+
+      // Update database with PDF path
+      await updatePdf(listPath, slug, filePath);
 
       console.log(`  ✓ Saved: ${filePath}`);
       successCount++;

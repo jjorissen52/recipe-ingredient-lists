@@ -12,7 +12,10 @@
     "dev": "node cli.js download --test",
     "test": "vitest",
     "test:ui": "vitest --ui",
-    "test:run": "vitest run"
+    "test:run": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:studio": "drizzle-kit studio"
   },
   "keywords": [
     "recipe",
@@ -23,11 +26,14 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "better-sqlite3": "^12.4.1",
     "commander": "^14.0.1",
+    "drizzle-orm": "^0.44.6",
     "playwright": "^1.40.0"
   },
   "devDependencies": {
     "@vitest/ui": "^3.2.4",
+    "drizzle-kit": "^0.31.5",
     "vitest": "^3.2.4"
   }
 }
