@@ -289,7 +289,8 @@ program
       console.log(`\n✓ ${orderedRecipes.length} recipe(s) ready to build`);
 
       // Step 4: Build the book
-      const outputPath = path.join(__dirname, "book.pdf");
+      const listName = path.basename(listPath, path.extname(listPath));
+      const outputPath = path.join(__dirname, `${listName}.pdf`);
       const stats = await buildBook(orderedRecipes, outputPath, listPath);
 
       // Step 5: Print summary
