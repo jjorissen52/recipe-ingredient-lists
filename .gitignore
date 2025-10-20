@@ -41,3 +41,7 @@ Thumbs.db
 # Playwright
 playwright/.cache/
 test-results/
+
+# Frontend build
+frontend/dist/
+frontend/public/recipes.json

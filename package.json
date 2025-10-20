@@ -15,7 +15,11 @@
     "test:run": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "export": "node export-recipes.js",
+    "frontend:dev": "cd frontend && npm run dev",
+    "frontend:build": "npm run export && cd frontend && npm run build",
+    "frontend:deploy": "npm run export && cd frontend && npm run deploy"
   },
   "keywords": [
     "recipe",
