@@ -1,4 +1,6 @@
 <script>
+	import { base } from '$app/paths';
+
 	let { data } = $props();
 
 	// Group recipes by listName
@@ -21,7 +23,7 @@
 				{#each recipes as recipe}
 					<li>
 						<a
-							href="/{recipe.listName}/{recipe.slug}"
+							href="{base}/{recipe.listName}/{recipe.slug}"
 							class="text-blue-600 hover:underline"
 						>
 							{recipe.slug}

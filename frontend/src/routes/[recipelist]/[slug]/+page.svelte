@@ -1,4 +1,6 @@
 <script>
+	import { base } from '$app/paths';
+
 	let { data } = $props();
 	const { recipe } = data;
 
@@ -47,7 +49,7 @@
 
 <div class="min-h-screen bg-gray-50 p-8">
 	<nav class="mb-4">
-		<a href="/" class="text-blue-600 hover:underline">← Back to lists</a>
+		<a href="{base}/" class="text-blue-600 hover:underline">← Back to lists</a>
 	</nav>
 
 	<h1 class="text-3xl font-bold mb-2">{recipe.title || recipe.slug}</h1>

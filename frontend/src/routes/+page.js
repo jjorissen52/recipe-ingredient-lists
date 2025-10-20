@@ -1,7 +1,9 @@
+import { base } from '$app/paths';
+
 export const prerender = true;
 
 export async function load({ fetch }) {
-	const response = await fetch('/recipes.json');
+	const response = await fetch(`${base}/recipes.json`);
 	const recipes = await response.json();
 
 	return {
