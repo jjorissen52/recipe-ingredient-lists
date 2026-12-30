@@ -136,7 +136,7 @@ async function spread(entry, methodId, page) {
 	<div class="fit">
 		<h2>Ingredients <small><b class="step">1</b> the step it goes in &nbsp; <b class="chip tone-0">A</b> same letter, same bowl</small></h2>
 		<div class="ingredients">${ingredientList(lines, method, bowls)}</div>
-		${notes ? `<aside class="bowls"><h3>Bowls</h3>${notes}</aside>` : ''}
+		${notes ? `<aside class="bowls"><h3>Bowls and tips</h3>${notes}</aside>` : ''}
 		${swaps ? `<aside><h3>Swaps</h3>${swaps}</aside>` : ''}
 	</div>
 	<footer><span>${page}</span><span>${esc(title)}</span></footer>

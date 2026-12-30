@@ -519,7 +519,7 @@
 				},
 				{
 					"id": "bowls",
-					"label": "Oven-proof bowls or baking dish",
+					"label": "Oven-proof bowls",
 					"kind": "baking-dish",
 					"required": true,
 					"specialty": false,
