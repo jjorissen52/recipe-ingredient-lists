@@ -477,7 +477,13 @@
 				{
 					"section": "",
 					"text": "Let the pressure release naturally for 10 minutes then quick release. Open the lid and check on the onions. They should be cooked and somewhat caramelized( for more caramelization, pressure cook another 10 mins or sauté for a few mins on a skillet). Remove the pan and the trivet and empty the instant pot.",
-					"adds": []
+					"adds": [],
+					"warnings": [
+						{
+							"at": "quick release",
+							"text": "Keep your face and hands away from the valve, and turn it with a long spoon. The steam burns instantly."
+						}
+					]
 				},
 				{
 					"section": "",
@@ -569,6 +575,12 @@
 								}
 							]
 						}
+					],
+					"warnings": [
+						{
+							"at": "Broil it for 3-5 minutes",
+							"text": "Use only broiler-safe bowls. Ordinary glass and ceramic can shatter under a broiler, even if they say oven-safe."
+						}
 					]
 				},
 				{
@@ -583,8 +595,7 @@
 									"portion": "rest",
 									"said": "sliced sourdough or baguette"
 								}
-							],
-							"tip": "Broil in metal only. Glass and most ceramic can crack, so use a sheet pan."
+							]
 						},
 						{
 							"into": "tray",
@@ -608,6 +619,12 @@
 									"said": "herbs such as thyme or oregano"
 								}
 							]
+						}
+					],
+					"warnings": [
+						{
+							"at": "broil it for 3-4 minutes",
+							"text": "Use a metal sheet pan. A glass or ceramic dish can shatter under the broiler."
 						}
 					]
 				},
@@ -840,6 +857,12 @@
 								}
 							]
 						}
+					],
+					"warnings": [
+						{
+							"at": "Broil it for 3-5 minutes",
+							"text": "Use only broiler-safe bowls. Ordinary glass and ceramic can shatter under a broiler, even if they say oven-safe."
+						}
 					]
 				},
 				{
@@ -854,8 +877,7 @@
 									"portion": "rest",
 									"said": "sliced sourdough or baguette"
 								}
-							],
-							"tip": "Broil in metal only. Glass and most ceramic can crack, so use a sheet pan."
+							]
 						},
 						{
 							"into": "tray",
@@ -879,6 +901,12 @@
 									"said": "herbs such as thyme or oregano"
 								}
 							]
+						}
+					],
+					"warnings": [
+						{
+							"at": "broil it for 3-4 minutes",
+							"text": "Use a metal sheet pan. A glass or ceramic dish can shatter under the broiler."
 						}
 					]
 				}

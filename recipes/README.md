@@ -52,6 +52,10 @@ Every ingredient in `adds` has `said`: the exact words in that step that name it
 
 A mix made earlier (`from`) can have `said` too. If the ingredient list has its own line for it ("1/2 of the rara masala from above"), put that line's id in `as`. The same works on an ingredient with a second line of its own ("3 tbsp of pesto from above").
 
+### Safety warnings
+
+Anything that could hurt someone or break a dish goes in the step's `warnings`, never in a `tip` or a stand-in's note alone, because people skip those. Each has `at`, the exact words in the step it's about, and `text`, at most 25 words: what to do, then why. The site shows a sign at those words with the warning under the step. The book puts it in a footnote on the same page. Leave out the obvious, so the signs keep meaning something.
+
 ### Pots that can stand in
 
 A piece of equipment can have `standIns`: a `label`, a `kind` and a `note` on what to do differently in this dish. Sizes assume the household's 5 quart Dutch oven and 9x11 dish.

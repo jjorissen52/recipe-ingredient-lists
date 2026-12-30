@@ -271,7 +271,7 @@ test('highlighting never changes the words, at any serving size', () => {
 		const marked = markSteps(listed, getSharedBowls(listed, lines), lines, scale).flatMap((s) => s.steps);
 		const plain = scaleSteps(listed.steps, scale).flatMap((s) => s.steps);
 		assert.deepEqual(marked.map((parts) => parts.map((p) => p.text).join('')), plain, `${recipe.slug} ${listed.id} x${scale}`);
-		assert.ok(marked.flat().every((p) => p.text && (!p.named || p.text.trim())), recipe.slug);
+		assert.ok(marked.flat().every((p) => p.warning || (p.text && (!p.named || p.text.trim()))), recipe.slug);
 	}
 });
 
@@ -310,4 +310,23 @@ test('every ingredient can be found from the list', () => {
 		}
 	}
 	assert.deepEqual(nowhere, []);
+});
+
+test('every safety warning is in its step, once, in order', () => {
+	for (const v of versions) {
+		const prep = getRecipePreparations(v.recipe).find((p) => p.id === v.method.id);
+		for (const scale of [1, 2]) {
+			const lines = v.at({ scale });
+			const steps = markSteps(prep, getSharedBowls(prep, lines), lines, scale).flatMap((s) => s.steps);
+			v.method.steps.forEach((step, i) => assert.deepEqual(
+				steps[i].filter((p) => p.warning).map((p) => p.warning.text).sort(), (step.warnings ?? []).map((w) => w.text).sort(), v.name));
+			const numbers = steps.flat().filter((p) => p.warning).map((p) => p.warning.n);
+			assert.deepEqual(numbers, numbers.map((_, i) => i + 1));
+		}
+	}
+});
+
+test('safety warnings are never left as a tip people might skip', () => {
+	for (const raw of source) for (const m of raw.methods) for (const s of m.steps) for (const a of s.adds)
+		assert.ok(!/crack|shatter|glass|ceramic/i.test(a.tip ?? ''), `${raw.slug}: ${a.tip}`);
 });

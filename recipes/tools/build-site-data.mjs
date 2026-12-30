@@ -14,9 +14,9 @@ const chips = (method) => method.equipment
 
 function sections(steps) {
 	const groups = [];
-	for (const { section, text, scales } of steps) {
+	for (const { section, text, scales, warnings } of steps) {
 		if (!groups.length || groups.at(-1).title !== section) groups.push({ title: section, steps: [] });
-		groups.at(-1).steps.push(scales ? { text, scales } : text);
+		groups.at(-1).steps.push(scales || warnings ? { text, ...(scales ? { scales } : {}), ...(warnings ? { warnings } : {}) } : text);
 	}
 	return groups;
 }

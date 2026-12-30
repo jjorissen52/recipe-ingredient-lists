@@ -757,8 +757,7 @@
 									"ingredient": "water-2",
 									"said": "water"
 								}
-							],
-							"tip": "Glass or ceramic dish: warm the coconut milk, stir these in, then pour."
+							]
 						},
 						{
 							"into": "dish",
@@ -768,6 +767,12 @@
 									"said": "spinach"
 								}
 							]
+						}
+					],
+					"warnings": [
+						{
+							"at": "add in the coconut milk",
+							"text": "Glass or ceramic dish? Warm the coconut milk mixture and thaw frozen spinach first. Cold food can shatter a hot dish."
 						}
 					]
 				},

@@ -949,6 +949,12 @@
 					],
 					"scales": [
 						"a cup"
+					],
+					"warnings": [
+						{
+							"at": "Add the cooled sauce to a blender",
+							"text": "The sauce is still hot. Vent the lid and hold a towel over it, because trapped steam can blow sauce out."
+						}
 					]
 				},
 				{
@@ -1311,6 +1317,12 @@
 					],
 					"scales": [
 						"a cup"
+					],
+					"warnings": [
+						{
+							"at": "Add the cooled sauce to a blender",
+							"text": "The sauce is still hot. Vent the lid and hold a towel over it, because trapped steam can blow sauce out."
+						}
 					]
 				},
 				{
@@ -1535,6 +1547,12 @@
 								}
 							]
 						}
+					],
+					"warnings": [
+						{
+							"at": "piece of parchment paper",
+							"text": "Never preheat parchment without the tofu on top. Loose paper can hit the heater and burn."
+						}
 					]
 				},
 				{
@@ -1666,6 +1684,12 @@
 					],
 					"scales": [
 						"a cup"
+					],
+					"warnings": [
+						{
+							"at": "Add the cooled sauce to a blender",
+							"text": "The sauce is still hot. Vent the lid and hold a towel over it, because trapped steam can blow sauce out."
+						}
 					]
 				},
 				{

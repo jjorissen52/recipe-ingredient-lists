@@ -705,6 +705,12 @@
 							],
 							"tip": "Stir the peanut butter into the coconut milk before you add them."
 						}
+					],
+					"warnings": [
+						{
+							"at": "add in the coconut milk",
+							"text": "Glass or ceramic dish? Warm the coconut milk first. Cold or room-temperature liquid can shatter a hot dish."
+						}
 					]
 				},
 				{
@@ -731,6 +737,12 @@
 									"said": "water"
 								}
 							]
+						}
+					],
+					"warnings": [
+						{
+							"at": "add in the tomato, chickpeas, salt, water",
+							"text": "The dish is still hot. If it's glass or ceramic, use warm water and room-temperature cans, never cold ones."
 						}
 					]
 				},

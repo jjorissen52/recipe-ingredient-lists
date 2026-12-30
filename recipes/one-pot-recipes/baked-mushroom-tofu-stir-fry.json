@@ -609,6 +609,12 @@
 							],
 							"tip": "Whisk the cornstarch into the cold sauce just before pouring it over."
 						}
+					],
+					"warnings": [
+						{
+							"at": "Add all of the sauce ingredients",
+							"text": "Glass or ceramic dish? Let it cool until you can touch it. Cold sauce can shatter a hot dish."
+						}
 					]
 				},
 				{

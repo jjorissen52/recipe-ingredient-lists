@@ -5,6 +5,7 @@
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import FavoriteButton from '$lib/components/FavoriteButton.svelte';
 	import IngredientChoice from '$lib/components/IngredientChoice.svelte';
+	import AlertSign from '$lib/components/AlertSign.svelte';
 	import SharedBowls from '$lib/components/SharedBowls.svelte';
 	import RecipeTags from '$lib/components/RecipeTags.svelte';
 	import { formatDuration, formatListName } from '$lib/format.js';
@@ -586,7 +587,10 @@
 										class:is-found={found?.step === number && !step.some((part) => part.keys?.includes(found.key))}
 									>
 										<!-- Kept on one line so no stray spaces land in the text. -->
-										{#each step as part}{#if part.letter}<span class="mark tone-{part.tone}" class:is-found={part.keys.includes(found?.key)}>{part.text}<span class="mark__letter"><span class="visually-hidden"> bowl </span>{part.letter}</span></span>{:else if part.named}<strong class="mark mark--alone" class:is-found={part.keys.includes(found?.key)}>{part.text}</strong>{:else}{part.text}{/if}{/each}
+										{#each step as part}{#if part.warning}<span class="alert-sign"><AlertSign /><span class="visually-hidden"> Warning below. </span></span>{:else if part.letter}<span class="mark tone-{part.tone}" class:is-found={part.keys.includes(found?.key)}>{part.text}<span class="mark__letter"><span class="visually-hidden"> bowl </span>{part.letter}</span></span>{:else if part.named}<strong class="mark mark--alone" class:is-found={part.keys.includes(found?.key)}>{part.text}</strong>{:else}{part.text}{/if}{/each}
+										{#each step.filter((part) => part.warning) as { warning } (warning.n)}
+											<p class="alert"><AlertSign /> <span>{warning.text}</span></p>
+										{/each}
 									</li>
 								{/each}
 							</ol>
@@ -1245,6 +1249,26 @@
 		outline: 3px solid var(--tomato);
 		outline-offset: 2px;
 		border-radius: 3px;
+	}
+
+	.alert-sign {
+		margin-left: 3px;
+		white-space: nowrap;
+		user-select: none;
+	}
+
+	.alert {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-2);
+		margin-top: var(--space-2);
+		padding: var(--space-2) var(--space-3);
+		border: 2px solid #c4281a;
+		border-radius: 6px;
+		background: #fff1ee;
+		font-size: 0.95rem;
+		font-weight: 600;
+		line-height: 1.45;
 	}
 
 	.mark__letter {

@@ -60,6 +60,11 @@ export function validateRecipe(r) {
 			const where = `${at} step ${i + 1}`;
 			if (!s.text) add(`${where}: no text`);
 			for (const p of s.scales ?? []) if (!s.text.includes(p)) add(`${where}: scales "${p}", which is not in the text`);
+			for (const w of s.warnings ?? []) {
+				if (!w.at || findWords(s.text, w.at)[0] < 0) add(`${where}: warning at "${w.at}", which is not in the text`);
+				if (!w.text) add(`${where}: warning without any text`);
+				else if (w.text.split(/\s+/).length > 25) add(`${where}: warning is too long to read at the stove`);
+			}
 			for (const t of s.adds.flatMap((a) => a.add)) {
 				if (t.as && !r.ingredients.some((x) => x.id === t.as)) add(`${where}: "${t.as}" is not an ingredient`);
 				if (t.ingredient && t.said === undefined) add(`${where}: "${t.ingredient}" needs "said", the words that name it (or null)`);

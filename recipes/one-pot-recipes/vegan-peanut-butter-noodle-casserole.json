@@ -559,8 +559,7 @@
 							],
 							"apart": [
 								"water"
-							],
-							"tip": "Add the water hot, just as the dish comes out of the oven."
+							]
 						},
 						{
 							"into": "dish",
@@ -573,6 +572,12 @@
 					],
 					"scales": [
 						"1 cup"
+					],
+					"warnings": [
+						{
+							"at": "pour that in slowly",
+							"text": "The water must be warm. Cold water can shatter a hot glass or ceramic dish."
+						}
 					]
 				},
 				{
@@ -635,12 +640,17 @@
 									"portion": "1/2",
 									"said": "rest of the 1 cup of the water"
 								}
-							],
-							"tip": "Use warm water; the dish is still hot."
+							]
 						}
 					],
 					"scales": [
 						"1 cup"
+					],
+					"warnings": [
+						{
+							"at": "drizzle the rest of the 1 cup of the water",
+							"text": "Use warm water here too. The dish is still hot, and cold water can shatter it."
+						}
 					]
 				},
 				{

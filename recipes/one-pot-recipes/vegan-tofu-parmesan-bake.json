@@ -512,7 +512,13 @@
 				{
 					"section": "",
 					"text": "Broil for one to two minutes until the top is even more golden. Remove from oven, and let it sit for a few minutes then slice and serve. Serve with warm garlic bread or over spaghetti.",
-					"adds": []
+					"adds": [],
+					"warnings": [
+						{
+							"at": "Broil for one to two minutes",
+							"text": "Glass or ceramic dish? Skip the broiler and bake a little longer. It can shatter."
+						}
+					]
 				},
 				{
 					"section": "",

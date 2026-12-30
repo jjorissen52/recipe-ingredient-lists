@@ -317,7 +317,7 @@ export function readAmount(phrase) {
 export function scaleSteps(sections, factor) {
 	return sections.map((section) => ({
 		...section,
-		steps: section.steps.map((step) => (typeof step === 'string' ? step : scaleText(step.text, step.scales.map(readAmount), factor)))
+		steps: section.steps.map((step) => (typeof step === 'string' ? step : scaleText(step.text, (step.scales || []).map(readAmount), factor)))
 	}));
 }
 
@@ -816,12 +816,13 @@ export function getUses(line, preparation, bowls) {
 export function markSteps(preparation, bowls, lines, factor) {
 	const present = new Set(lines.map((line) => line.id));
 	let n = 0;
+	let warned = 0;
 	return preparation.steps.map((section) => ({
 		...section,
 		first: n + 1,
 		steps: section.steps.map((raw) => {
 			n += 1;
-			const { text, scales = [] } = typeof raw === 'string' ? { text: raw } : raw;
+			const { text, scales = [], warnings = [] } = typeof raw === 'string' ? { text: raw } : raw;
 			const scaled = scaleWithMap(text, scales.map(readAmount), factor);
 			const spans = new Map();
 			(preparation.moments || []).forEach(({ step, add }, moment) => {
@@ -842,14 +843,30 @@ export function markSteps(preparation, bowls, lines, factor) {
 			});
 			const parts = [];
 			let at = 0;
+			// A warning sits right after the words it's about.
+			const alerts = warnings
+				.map((w) => ({ spot: scaled.at(findWords(text, w.at)[1], true), text: w.text }))
+				.sort((a, b) => a.spot - b.spot);
+			const alertsUpTo = (spot) => {
+				while (alerts.length && alerts[0].spot <= spot) {
+					const alert = alerts.shift();
+					if (alert.spot > at) {
+						parts.push({ text: scaled.text.slice(at, alert.spot) });
+						at = alert.spot;
+					}
+					parts.push({ text: '', warning: { n: (warned += 1), text: alert.text } });
+				}
+			};
 			for (const span of [...spans.values()].sort((a, b) => a.start - b.start)) {
 				const start = scaled.at(span.start, false);
 				const end = scaled.at(span.end, true);
+				alertsUpTo(start);
 				if (start > at) parts.push({ text: scaled.text.slice(at, start) });
 				const marks = [...span.bowls];
 				parts.push({ text: scaled.text.slice(start, end), named: true, keys: span.keys, letter: marks.map((b) => b.letter).join(''), tone: marks[0]?.tone });
 				at = end;
 			}
+			alertsUpTo(scaled.text.length);
 			if (at < scaled.text.length) parts.push({ text: scaled.text.slice(at) });
 			return parts;
 		})

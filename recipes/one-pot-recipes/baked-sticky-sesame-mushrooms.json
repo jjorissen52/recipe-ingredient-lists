@@ -471,6 +471,12 @@
 								}
 							]
 						}
+					],
+					"warnings": [
+						{
+							"at": "Add all of the sauce ingredients",
+							"text": "Glass or ceramic dish? Let it cool until you can touch it. Cold sauce can shatter a hot dish."
+						}
 					]
 				},
 				{
@@ -587,7 +593,13 @@
 				{
 					"section": "",
 					"text": "Pressure cook for 17–18 minutes. Quick release after 5 minutes.",
-					"adds": []
+					"adds": [],
+					"warnings": [
+						{
+							"at": "Quick release",
+							"text": "Keep your face and hands away from the valve, and turn it with a long spoon. The steam burns instantly."
+						}
+					]
 				},
 				{
 					"section": "",

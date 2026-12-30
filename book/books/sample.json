@@ -3,9 +3,12 @@
 	"list": "one-pot-recipes",
 	"recipes": [
 		{ "slug": "kali-mirch-beans" },
-		{ "slug": "restaurant-style-butter-chicken", "notes": [
-			{ "method": "baked", "short": { "3": "Heat the oil in a large skillet over medium heat, then carry on as written." } },
-			{ "method": "air-fryer", "short": { "3": "Heat the oil in a large skillet over medium heat, then carry on as written." } }
+		{ "slug": "restaurant-style-butter-chicken", "leaveOut": [
+			" (We don't want the onions to reduce too much, because we're also using the onions as some of the volume of the sauce).",
+			" Best served with a side salad of cucumber onion tomato tossed in salt pepper and lemon juice!"
+		], "notes": [
+			{ "method": "baked", "short": { "3": "Start the oil in a large skillet." } },
+			{ "method": "air-fryer", "short": { "3": "Start the oil in a large skillet." } }
 		] },
 		{ "slug": "vegan-french-onion-soup", "also": ["stovetop"] }
 	]

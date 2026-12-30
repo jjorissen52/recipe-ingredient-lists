@@ -21,6 +21,7 @@ const esc = (text) => String(text ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp
 const dataUri = (file, type) => `data:${type};base64,${fs.readFileSync(file).toString('base64')}`;
 const asset = (file) => path.join(root, 'frontend/src/lib/assets', file);
 
+const SIGN = '<svg class="sign" viewBox="0 0 24 22"><path d="M12 1.5 23 20.5H1Z" fill="#c4281a" stroke="#c4281a" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v6M12 17.2v.1" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>';
 const chip = (use) => (use?.letter ? `<b class="chip tone-${use.tone}">${use.letter}</b>` : '');
 const mark = (use, text) => (use?.letter ? `<span class="mark tone-${use.tone}">${esc(text)}</span>` : esc(text));
 
@@ -69,6 +70,7 @@ function swapNotes(recipe, method) {
 	return out.join('');
 }
 
+const warningsAt = (method, i) => method.steps.flatMap((s) => s.steps)[i].warnings ?? [];
 const stepTexts = (method) => method.steps.flatMap((s) => s.steps).map((s) => s.text ?? s);
 
 /* A version close enough to the main one to be a note: only the steps that change.
@@ -78,7 +80,7 @@ function methodNotes(recipe, main, notes) {
 		const other = getRecipePreparations(recipe).find((p) => p.id === id);
 		const [a, b] = [stepTexts(main), stepTexts(other)];
 		if (a.length !== b.length) throw new Error(`${recipe.slug}: "${id}" has a different number of steps, so give it its own pages`);
-		const changed = b.map((text, i) => (text === a[i] ? '' : `<p><b class="step">${i + 1}</b> ${esc(short[i + 1] ?? text)}</p>`)).join('');
+		const changed = b.map((text, i) => (text === a[i] ? '' : `<p><b class="step">${i + 1}</b> ${esc(short[i + 1] ?? text)}${warningsAt(other, i).map((w) => ` ${SIGN} <strong>${esc(w.text)}</strong>`).join('')}</p>`)).join('');
 		return `<section class="instead"><h3>${esc(other.label)} instead</h3>${changed}</section>`;
 	});
 	return `<div class="others">${boxes.join('')}</div>`;
@@ -88,7 +90,7 @@ function stepList(method, bowls, lines) {
 	return markSteps(method, bowls, lines, 1).map((section) => `
 		${section.title ? `<h3>${esc(section.title)}</h3>` : ''}
 		<ol start="${section.first}">${section.steps.map((parts, i) => `<li><b class="step n">${section.first + i}</b><p>${parts.map((p) =>
-			p.letter ? `<span class="mark tone-${p.tone}">${esc(p.text)}<sup>${p.letter}</sup></span>` : p.named ? `<span class="mark alone">${esc(p.text)}</span>` : esc(p.text)).join('')}</p></li>`).join('')}</ol>`).join('');
+			p.warning ? `<span class="alert">${SIGN}<sup>${p.warning.n}</sup></span>` : p.letter ? `<span class="mark tone-${p.tone}">${esc(p.text)}<sup>${p.letter}</sup></span>` : p.named ? `<span class="mark alone">${esc(p.text)}</span>` : esc(p.text)).join('')}</p></li>`).join('')}</ol>`).join('');
 }
 
 /* A band across both pages when a recipe has more than one set of pages. */
@@ -100,8 +102,24 @@ function versionBand(methods, ids, current, page) {
 	return `<div class="band band-${at % 3}"><b>Version ${at + 1} of ${ids.length}</b><strong>${esc(label(current))}</strong><em>${others}</em></div>`;
 }
 
+/* Footnotes at the bottom of the method page, so nobody has to go looking. */
+function warningNotes(method, bowls, lines) {
+	const all = markSteps(method, bowls, lines, 1).flatMap((s) => s.steps).flat().filter((p) => p.warning);
+	if (!all.length) return '';
+	return `<div class="warnings">${all.map(({ warning }) => `<p>${SIGN}<sup>${warning.n}</sup><span>${esc(warning.text)}</span></p>`).join('')}</div>`;
+}
+
 async function spread(entry, methodId, page) {
 	const raw = JSON.parse(fs.readFileSync(path.join(root, `recipes/${entry.list ?? book.list}/${entry.slug}.json`), 'utf8'));
+	// Asides a tight page can do without. Only the printed page loses them.
+	for (const phrase of entry.leaveOut ?? []) {
+		const steps = raw.methods.flatMap((m) => m.steps).filter((s) => s.text.includes(phrase));
+		if (!steps.length) throw new Error(`${entry.slug}: nothing says "${phrase}"`);
+		for (const s of steps) {
+			s.text = s.text.replace(phrase, '').replace(/ {2,}/g, ' ').trim();
+			for (const w of s.warnings ?? []) if (!s.text.includes(w.at)) throw new Error(`${entry.slug}: leaving that out would lose a safety warning`);
+		}
+	}
 	const recipe = toSite(raw);
 	const methods = getRecipePreparations(recipe);
 	const method = methodId ? methods.find((m) => m.id === methodId) : methods[0];
@@ -149,6 +167,7 @@ async function spread(entry, methodId, page) {
 		${!methodId && entry.notes?.length ? methodNotes(recipe, method, entry.notes) : ''}
 		<div class="jot"><h3>Notes</h3></div>
 	</div>
+	${warningNotes(method, bowls, lines)}
 	<footer><span>From ${esc(new URL(recipe.url).hostname.replace('www.', ''))}</span><span>${page + 1}</span></footer>
 </article>`
 	};
@@ -174,6 +193,7 @@ const cover = `
 		<p><b class="chip tone-1">B</b> Ingredients with the same letter and color go in together, so they can share a bowl.</p>
 		<p><span class="mark tone-1">garam masala<sup>B</sup></span> In the steps, the same color shows where that bowl goes.</p>
 		<p><span class="mark alone">beans</span> Gray goes in on its own.</p>
+		<p>${SIGN}<sup>1</sup> A safety warning. The note with the same number is at the bottom of that page.</p>
 		<p>A colored band across the top means the recipe has more than one set of pages. It says which version you're on and where the others are.</p>
 	</section>
 </article>`;

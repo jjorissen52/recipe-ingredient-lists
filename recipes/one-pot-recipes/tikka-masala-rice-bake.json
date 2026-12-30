@@ -629,8 +629,7 @@
 									"ingredient": "salt-2",
 									"said": "salt"
 								}
-							],
-							"tip": "Glass or ceramic dish? Use room-temperature sauce and warm water; cold can crack it."
+							]
 						},
 						{
 							"into": "dish",
@@ -653,6 +652,12 @@
 									"said": "veggies"
 								}
 							]
+						}
+					],
+					"warnings": [
+						{
+							"at": "Add the tomato puree",
+							"text": "Glass or ceramic dish? Warm the puree and water first. Cold or room-temperature liquid can shatter a hot dish."
 						}
 					]
 				},

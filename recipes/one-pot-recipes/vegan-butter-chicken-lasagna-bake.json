@@ -568,8 +568,7 @@
 									"ingredient": "water",
 									"said": "water"
 								}
-							],
-							"tip": "Glass or ceramic dish: warm puree, coconut milk, water and salt together before pouring."
+							]
 						},
 						{
 							"into": "dish",
@@ -579,6 +578,12 @@
 									"said": "lasagna sheets"
 								}
 							]
+						}
+					],
+					"warnings": [
+						{
+							"at": "add in the tomato puree",
+							"text": "Glass or ceramic dish? Warm the puree, coconut milk and water first. Cold or room-temperature liquid can shatter a hot dish."
 						}
 					]
 				},
