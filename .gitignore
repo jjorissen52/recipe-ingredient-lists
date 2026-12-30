@@ -59,3 +59,6 @@ frontend/public/recipes.json
 
 # Built books
 book/out/
+
+# Deploy sign-in for this machine
+.mise.local.toml

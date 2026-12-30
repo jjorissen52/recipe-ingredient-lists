@@ -3,7 +3,7 @@ import { findWords } from '../../frontend/src/lib/recipe-math.js';
 
 const FRACTION = /^(\d+)\/(\d+)$/;
 const KINDS = ['air-fryer', 'baking-dish', 'baking-sheet', 'blender', 'bowl', 'cover', 'grinder', 'oven', 'pan', 'pot', 'pressure-cooker', 'serving', 'skillet', 'strainer'];
-const UNITS = [null, 'clove', 'cup', 'dash', 'fl oz', 'inch', 'oz', 'pinch', 'sheet', 'sprig', 'stalk', 'tbsp', 'tsp'];
+const UNITS = [null, 'clove', 'cup', 'dash', 'fl oz', 'inch', 'oz', 'pinch', 'sheet', 'sprig', 'stalk', 'tbsp', 'tsp', 'tube'];
 
 function checkItems(items, where, problems) {
 	if (!Array.isArray(items) || !items.length) return problems.push(`${where}: no items`);

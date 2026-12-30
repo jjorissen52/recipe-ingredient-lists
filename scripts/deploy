@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Puts the site on boiwonder: https://recipes.mtb-crew.com
+# Sends the files in this folder as they are. Never touches GitHub Pages.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+[ -f .mise.local.toml ] || { echo "No deploy sign-in yet. Run scripts/setup-deploy first."; exit 1; }
+eval "$(python3 -c '
+import shlex, tomllib
+env = tomllib.load(open(".mise.local.toml", "rb"))["env"]
+for key in ("PLATFORM_URL", "PLATFORM_TOKEN"): print(f"export {key}={shlex.quote(env[key])}")')"
+"${APP_ENGINE:-$HOME/Projects/app-engine/cli/app-engine}" --path . deploy
+curl -fsS -o /dev/null --retry 10 --retry-delay 3 --retry-all-errors https://recipes.mtb-crew.com/recipe-ingredient-lists/
+echo "Live: https://recipes.mtb-crew.com"

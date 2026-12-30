@@ -1,0 +1,9 @@
+# The recipe site on boiwonder: https://recipes.mtb-crew.com
+# GitHub Pages is separate, and only changes when master is pushed.
+name: recipes
+
+frontend:
+  target: frontend
+  port: 80
+
+database: false

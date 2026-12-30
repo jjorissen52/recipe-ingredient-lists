@@ -379,8 +379,43 @@
 		{
 			"id": "mixed-vegetables",
 			"section": "For the Pot Pie",
-			"text": "1.5 to 2 cups veggies (such as cauliflower, green beans, carrot, peas, zucchini, broccoli)",
+			"text": "2 cups veggies: carrots, squash, green beans and corn, about 1/2 cup of each (3 cups or even 4 cups in all works too)",
+			"original": "1.5 to 2 cups veggies (such as cauliflower, green beans, carrot, peas, zucchini, broccoli)",
 			"choices": [
+				[
+					{
+						"item": "carrot",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					},
+					{
+						"item": "squash",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					},
+					{
+						"item": "green beans",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					},
+					{
+						"item": "corn",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				],
 				[
 					{
 						"item": "mixed vegetables",
@@ -392,7 +427,14 @@
 					}
 				]
 			],
-			"note": "such as cauliflower, green beans, carrot, peas, zucchini, broccoli"
+			"choiceNotes": {
+				"1": "Such as cauliflower, green beans, carrot, peas, zucchini or broccoli."
+			},
+			"alsoScale": [
+				"2 cups",
+				"3 cups",
+				"4 cups"
+			]
 		},
 		{
 			"id": "chickpeas",
@@ -467,6 +509,24 @@
 				]
 			],
 			"note": "rolled out and then cut into 2.5\" circles with a biscuit cutter or cookie cutter, or use vegan biscuit dough"
+		},
+		{
+			"id": "biscuits",
+			"section": "For the Pot Pie",
+			"text": "1 tube flaky refrigerated biscuits (such as Pillsbury Grands; check the label if you need them vegan)",
+			"choices": [
+				[
+					{
+						"item": "refrigerated biscuits",
+						"buy": "flaky refrigerated biscuits",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tube"
+					}
+				]
+			]
 		},
 		{
 			"id": "maple-syrup",
@@ -729,7 +789,199 @@
 						}
 					]
 				}
-			]
+			],
+			"overrides": {
+				"biscuits": {
+					"omit": true
+				}
+			}
+		},
+		{
+			"id": "biscuits",
+			"label": "Fridge biscuits on top",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "dish",
+					"label": "8x10 baking dish",
+					"kind": "baking-dish",
+					"required": true,
+					"specialty": false,
+					"sizeInches": [
+						8,
+						10
+					],
+					"standIns": [
+						{
+							"kind": "baking-dish",
+							"label": "9x11 baking dish",
+							"note": "The layer is thinner, so use the full 2 cups of milk for enough sauce. The biscuits have more room to expand."
+						},
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "The base is about the same size as the dish. Leave the lid off once the biscuits are on. The tall sides slow browning, so they may need extra minutes."
+						}
+					]
+				},
+				{
+					"id": "blender",
+					"label": "Blender",
+					"kind": "blender",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "paper",
+					"label": "Foil",
+					"kind": "cover",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Pre-heat the oven to 375° F (190º C).",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "In a blender, add all the masala sauce ingredients. Blend well. Taste and adjust salt and spice, if needed. Do not add too much, as the spices and flavors get stronger while baking.",
+					"adds": [
+						{
+							"into": "blender",
+							"add": [
+								{
+									"ingredient": "non-dairy-milk",
+									"said": "all the masala sauce ingredients"
+								},
+								{
+									"ingredient": "flour",
+									"said": "all the masala sauce ingredients"
+								},
+								{
+									"ingredient": "cashews",
+									"said": "all the masala sauce ingredients"
+								},
+								{
+									"ingredient": "garlic",
+									"said": "all the masala sauce ingredients"
+								},
+								{
+									"ingredient": "ginger",
+									"said": "all the masala sauce ingredients"
+								},
+								{
+									"ingredient": "onion-powder",
+									"said": "all the masala sauce ingredients"
+								},
+								{
+									"ingredient": "green-chili",
+									"said": "all the masala sauce ingredients"
+								},
+								{
+									"ingredient": "garam-masala",
+									"said": "all the masala sauce ingredients"
+								},
+								{
+									"ingredient": "cinnamon",
+									"said": "all the masala sauce ingredients"
+								},
+								{
+									"ingredient": "salt",
+									"said": "all the masala sauce ingredients"
+								},
+								{
+									"ingredient": "sugar",
+									"said": "all the masala sauce ingredients"
+								},
+								{
+									"ingredient": "oil",
+									"said": "all the masala sauce ingredients"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add all of the baby greens and veggies to your baking dish (8x10 inch or similar size ceramic, glass or stoneware), then pour on the sauce, and mix well to combine. Cover the dish loosely with foil and bake for about 20 minutes.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "baby-greens",
+									"said": "baby greens"
+								},
+								{
+									"ingredient": "mixed-vegetables",
+									"said": "veggies"
+								},
+								{
+									"ingredient": "chickpeas",
+									"said": null
+								},
+								{
+									"ingredient": "salt-2",
+									"said": null
+								}
+							],
+							"straight": true
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "blender"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Remove the foil carefully. Arrange the biscuits on top with enough space for them to expand. Bake for 25 to 30 minutes, so the dough has time to cook through where it sits in the sauce. Check on the biscuits halfway. If they brown too fast, cover tightly with foil. Cool for a few minutes, add a dash of cayenne and serve.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "biscuits",
+									"said": "biscuits"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "cayenne",
+									"said": "a dash of cayenne"
+								}
+							]
+						}
+					]
+				}
+			],
+			"overrides": {
+				"puff-pastry": {
+					"omit": true
+				},
+				"maple-syrup": {
+					"omit": true
+				},
+				"non-dairy-milk-2": {
+					"omit": true
+				}
+			}
 		},
 		{
 			"id": "stovetop",
@@ -765,6 +1017,9 @@
 					"omit": true
 				},
 				"non-dairy-milk-2": {
+					"omit": true
+				},
+				"biscuits": {
 					"omit": true
 				}
 			},
@@ -925,6 +1180,17 @@
 							"unit": "tbsp"
 						}
 					]
+				},
+				{
+					"ingredient": "biscuits",
+					"text": "gluten-free refrigerated biscuits, or gluten-free biscuit dough",
+					"items": [
+						{
+							"item": "gluten-free biscuit dough",
+							"amount": null,
+							"unit": null
+						}
+					]
 				}
 			]
 		}
@@ -944,6 +1210,7 @@
 	],
 	"bigBatch": {
 		"oven": "Use two 8x10 dishes. One won’t hold the filling.",
-		"stovetop": "Use a large pot or two skillets."
+		"stovetop": "Use a large pot or two skillets.",
+		"biscuits": "Use two 8x10 dishes. One won’t hold the filling."
 	}
 }

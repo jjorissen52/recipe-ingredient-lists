@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Run once on boiwonder. Makes a platform token that can only deploy the recipes
+# app, saves it where git ignores it, then deploys. Asks for your sudo password,
+# because only root can reach the cluster.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+manage() { sudo k3s kubectl exec -n default deploy/platform-api -c platform-api -- uv run manage.py "$@"; }
+
+if [ ! -f .mise.local.toml ]; then
+	owner=$(manage shell -c 'from core.auth import User; print("OWNER=" + User.objects.filter(is_superuser=True, is_active=True).order_by("pk").first().email)' | sed -n 's/^OWNER=//p' | tr -d '\r')
+	[ -n "$owner" ] || { echo "Couldn't find the platform's admin account."; exit 1; }
+	made=$(manage create_token --owner "$owner" --name recipes-deploy --app recipes \
+		--scope deploy:trigger --scope deploys:read --scope logs:read --scope apps:read --expires-days 365)
+	# The token is the only indented line.
+	token=$(printf '%s\n' "$made" | tr -d '\r' | awk '/^  [^ ]+$/ { print $1; exit }')
+	[ -n "$token" ] || { echo "The platform didn't return a token."; exit 1; }
+	(umask 077; printf '[env]\nPLATFORM_URL = "https://platform.mtb-crew.com/api"\nPLATFORM_TOKEN = "%s"\n' "$token" > .mise.local.toml)
+	echo "Saved a token that works only for the recipes app, for one year."
+fi
+exec scripts/deploy

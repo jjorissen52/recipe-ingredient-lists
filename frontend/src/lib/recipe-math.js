@@ -22,12 +22,13 @@ const UNIT_TEXT = [
 	['sprig', 'sprigs?\\b'],
 	['stalk', 'stalks?\\b'],
 	['sheet', 'sheets?\\b'],
+	['tube', 'tubes?\\b'],
 	['inch', '(?:inch(?:es)?\\b|["”″])'],
 	['pinch', 'pinch(?:es)?\\b'],
 	['dash', 'dash(?:es)?\\b']
 ].map(([unit, source]) => ({ unit, re: new RegExp(`^${source}`, 'i') }));
 const PLURAL_UNITS = {
-	cup: 'cups', clove: 'cloves', sprig: 'sprigs', stalk: 'stalks', sheet: 'sheets',
+	cup: 'cups', clove: 'cloves', sprig: 'sprigs', stalk: 'stalks', sheet: 'sheets', tube: 'tubes',
 	inch: 'inches', pinch: 'pinches', dash: 'dashes'
 };
 
