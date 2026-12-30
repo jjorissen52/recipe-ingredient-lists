@@ -404,8 +404,8 @@
 				},
 				{
 					"id": "tray",
-					"label": "Baking dish or sheet pan for cheesy toast",
-					"kind": "baking-dish",
+					"label": "Sheet pan for cheesy toast",
+					"kind": "baking-sheet",
 					"required": false,
 					"specialty": false
 				}
@@ -481,7 +481,7 @@
 					"warnings": [
 						{
 							"at": "quick release",
-							"text": "Keep your face and hands away from the valve, and turn it with a long spoon. The steam burns instantly."
+							"text": "Watch out for the steam from the valve. It can burn you."
 						}
 					]
 				},
@@ -579,13 +579,13 @@
 					"warnings": [
 						{
 							"at": "Broil it for 3-5 minutes",
-							"text": "Use only broiler-safe bowls. Ordinary glass and ceramic can shatter under a broiler, even if they say oven-safe."
+							"text": "Check that your bowls can take a broiler. Some glass and ceramic can shatter, even if it's oven-safe."
 						}
 					]
 				},
 				{
 					"section": "",
-					"text": "To serve with cheese topped sourdough on the side, Place the sliced sourdough or baguette in a baking dish, brush some oil or melted vegan butter on it, top it with some vegan mozzarella cheese and herbs such as thyme or oregano, and then broil it for 3-4 minutes or until the mozzarella is melty and slightly browned. Then serve them on the side with the French onion soup.",
+					"text": "To serve with cheese topped sourdough on the side, Place the sliced sourdough or baguette on a sheet pan, brush some oil or melted vegan butter on it, top it with some vegan mozzarella cheese and herbs such as thyme or oregano, and then broil it for 3-4 minutes or until the mozzarella is melty and slightly browned. Then serve them on the side with the French onion soup.",
 					"adds": [
 						{
 							"into": "tray",
@@ -619,12 +619,6 @@
 									"said": "herbs such as thyme or oregano"
 								}
 							]
-						}
-					],
-					"warnings": [
-						{
-							"at": "broil it for 3-4 minutes",
-							"text": "Use a metal sheet pan. A glass or ceramic dish can shatter under the broiler."
 						}
 					]
 				},
@@ -691,8 +685,8 @@
 				},
 				{
 					"id": "tray",
-					"label": "Baking dish or sheet pan for cheesy toast",
-					"kind": "baking-dish",
+					"label": "Sheet pan for cheesy toast",
+					"kind": "baking-sheet",
 					"required": false,
 					"specialty": false
 				}
@@ -861,13 +855,13 @@
 					"warnings": [
 						{
 							"at": "Broil it for 3-5 minutes",
-							"text": "Use only broiler-safe bowls. Ordinary glass and ceramic can shatter under a broiler, even if they say oven-safe."
+							"text": "Check that your bowls can take a broiler. Some glass and ceramic can shatter, even if it's oven-safe."
 						}
 					]
 				},
 				{
 					"section": "",
-					"text": "To serve with cheese topped sourdough on the side, Place the sliced sourdough or baguette in a baking dish, brush some oil or melted vegan butter on it, top it with some vegan mozzarella cheese and herbs such as thyme or oregano, and then broil it for 3-4 minutes or until the mozzarella is melty and slightly browned. Then serve them on the side with the French onion soup.",
+					"text": "To serve with cheese topped sourdough on the side, Place the sliced sourdough or baguette on a sheet pan, brush some oil or melted vegan butter on it, top it with some vegan mozzarella cheese and herbs such as thyme or oregano, and then broil it for 3-4 minutes or until the mozzarella is melty and slightly browned. Then serve them on the side with the French onion soup.",
 					"adds": [
 						{
 							"into": "tray",
@@ -901,12 +895,6 @@
 									"said": "herbs such as thyme or oregano"
 								}
 							]
-						}
-					],
-					"warnings": [
-						{
-							"at": "broil it for 3-4 minutes",
-							"text": "Use a metal sheet pan. A glass or ceramic dish can shatter under the broiler."
 						}
 					]
 				}

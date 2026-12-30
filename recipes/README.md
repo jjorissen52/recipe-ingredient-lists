@@ -54,7 +54,7 @@ A mix made earlier (`from`) can have `said` too. If the ingredient list has its 
 
 ### Safety warnings
 
-Anything that could hurt someone or break a dish goes in the step's `warnings`, never in a `tip` or a stand-in's note alone, because people skip those. Each has `at`, the exact words in the step it's about, and `text`, at most 25 words: what to do, then why. The site shows a sign at those words with the warning under the step. The book puts it in a footnote on the same page. Leave out the obvious, so the signs keep meaning something.
+Anything that could hurt someone or break a dish goes in the step's `warnings`, never in a `tip` or a stand-in's note alone, because people skip those. Each has `at`, the exact words in the step it's about, and `text`, at most 25 words: what to do, then why. The site shows a sign at those words with the warning under the step. The book puts it in a footnote on the same page. Leave out the obvious, so the signs keep meaning something. A warning is a heads-up ("add cool liquid slowly"), and must never tell the cook to do something other than what the step says. If the step itself is wrong, change the step.
 
 ### Pots that can stand in
 

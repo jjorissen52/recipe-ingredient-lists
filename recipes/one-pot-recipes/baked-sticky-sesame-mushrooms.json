@@ -406,7 +406,13 @@
 				{
 					"section": "",
 					"text": "Remove the dish from the oven . Some of the mushrooms might get stuck in the bottom. That's fine, they will come off of the bottom when you add the sauce.",
-					"adds": []
+					"adds": [],
+					"warnings": [
+						{
+							"at": "Remove the dish from the oven",
+							"text": "Set the hot dish on a dry towel or rack. A cold or wet counter can shatter some glass dishes."
+						}
+					]
 				},
 				{
 					"section": "",
@@ -474,8 +480,8 @@
 					],
 					"warnings": [
 						{
-							"at": "Add all of the sauce ingredients",
-							"text": "Glass or ceramic dish? Let it cool until you can touch it. Cold sauce can shatter a hot dish."
+							"at": "to the baking dish",
+							"text": "Add cool liquid slowly. The dish is hot, and sudden cold can shatter some glass."
 						}
 					]
 				},
@@ -597,7 +603,7 @@
 					"warnings": [
 						{
 							"at": "Quick release",
-							"text": "Keep your face and hands away from the valve, and turn it with a long spoon. The steam burns instantly."
+							"text": "Watch out for the steam from the valve. It can burn you."
 						}
 					]
 				},

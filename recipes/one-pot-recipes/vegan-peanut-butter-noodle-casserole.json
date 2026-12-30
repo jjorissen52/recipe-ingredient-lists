@@ -575,8 +575,8 @@
 					],
 					"warnings": [
 						{
-							"at": "pour that in slowly",
-							"text": "The water must be warm. Cold water can shatter a hot glass or ceramic dish."
+							"at": "remove the baking dish from the oven",
+							"text": "Set the hot dish on a dry towel or rack, and add cool liquid slowly. Sudden cold can shatter some glass dishes."
 						}
 					]
 				},
@@ -649,7 +649,7 @@
 					"warnings": [
 						{
 							"at": "drizzle the rest of the 1 cup of the water",
-							"text": "Use warm water here too. The dish is still hot, and cold water can shatter it."
+							"text": "Go slowly here too. The dish is still hot."
 						}
 					]
 				},

@@ -527,7 +527,7 @@
 						{
 							"kind": "baking-dish",
 							"label": "9x11 baking dish",
-							"note": "All the soup fits in a shallow layer, so spread the toppings thinly. Use it only if it's marked broiler-safe; glass can shatter under a broiler."
+							"note": "All the soup fits in a shallow layer, so spread the toppings thinly. Check that it can take a broiler."
 						},
 						{
 							"kind": "pot",
@@ -694,7 +694,7 @@
 					"warnings": [
 						{
 							"at": "put it under the broiler",
-							"text": "Use only broiler-safe bowls. Ordinary glass and ceramic can shatter under a broiler, even if they say oven-safe."
+							"text": "Check that your dish or bowls can take a broiler. Some glass and ceramic can shatter, even if it's oven-safe."
 						}
 					]
 				},

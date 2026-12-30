@@ -312,7 +312,7 @@
 						{
 							"kind": "baking-dish",
 							"label": "9x11 baking dish",
-							"note": "Nearly twice the area, so build one layer. Start checking 5 minutes early. If your dish is glass or ceramic, skip the broiler and bake a little longer."
+							"note": "Nearly twice the area, so build one layer. Start checking 5 minutes early. Check that it can take the broiler at the end."
 						}
 					]
 				},
@@ -516,7 +516,7 @@
 					"warnings": [
 						{
 							"at": "Broil for one to two minutes",
-							"text": "Glass or ceramic dish? Skip the broiler and bake a little longer. It can shatter."
+							"text": "Check that your dish can take a broiler. Some glass and ceramic can shatter, even if it's oven-safe."
 						}
 					]
 				},

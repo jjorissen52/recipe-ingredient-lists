@@ -553,7 +553,13 @@
 				{
 					"section": "Make the tofu and mushrooms",
 					"text": "Spread the tofu and mushrooms evenly in the baking dish, and bake for 25 to 30 minutes, or until the tofu is crisp and the mushrooms are cooked to about al dente. Then, take the baking dish out of the oven.",
-					"adds": []
+					"adds": [],
+					"warnings": [
+						{
+							"at": "take the baking dish out of the oven",
+							"text": "Set the hot dish on a dry towel or rack. A cold or wet counter can shatter some glass dishes."
+						}
+					]
 				},
 				{
 					"section": "Make the sauce and finish the oven stir fry",
@@ -612,8 +618,8 @@
 					],
 					"warnings": [
 						{
-							"at": "Add all of the sauce ingredients",
-							"text": "Glass or ceramic dish? Let it cool until you can touch it. Cold sauce can shatter a hot dish."
+							"at": "into the middle of the baking dish",
+							"text": "Add cool liquid slowly. The dish is hot, and sudden cold can shatter some glass."
 						}
 					]
 				},

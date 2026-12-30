@@ -396,6 +396,12 @@
 								}
 							]
 						}
+					],
+					"warnings": [
+						{
+							"at": "take the baking dish out of the oven",
+							"text": "Set the hot dish on a dry towel or rack. A cold or wet counter can shatter some glass dishes."
+						}
 					]
 				},
 				{
@@ -424,7 +430,7 @@
 					"warnings": [
 						{
 							"at": "Add in miso, molasses and stock",
-							"text": "Glass or ceramic dish? Warm the stock first. Cold or room-temperature liquid can shatter a hot dish."
+							"text": "Add cool liquid slowly. The dish is hot, and sudden cold can shatter some glass."
 						}
 					]
 				},
@@ -485,7 +491,7 @@
 					"warnings": [
 						{
 							"at": "Store in the fridge",
-							"text": "Refrigerate within two hours. Rice left out can grow a toxin that reheating does not destroy."
+							"text": "Get it in the fridge within two hours. Cooked rice left out can make you sick, even reheated."
 						}
 					]
 				}

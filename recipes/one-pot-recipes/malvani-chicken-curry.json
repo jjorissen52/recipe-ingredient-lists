@@ -843,7 +843,7 @@
 					"warnings": [
 						{
 							"at": "Transfer this mixture to a blender",
-							"text": "Let it cool first, then vent the lid and hold a towel over it. Trapped steam can blow hot sauce out."
+							"text": "Careful, hot sauce can blow the lid off. Leave the lid vented and hold a towel over it."
 						}
 					]
 				},
@@ -1245,7 +1245,7 @@
 					"warnings": [
 						{
 							"at": "Transfer this mixture to a blender",
-							"text": "Let it cool first, then vent the lid and hold a towel over it. Trapped steam can blow hot sauce out."
+							"text": "Careful, hot sauce can blow the lid off. Leave the lid vented and hold a towel over it."
 						}
 					]
 				},
