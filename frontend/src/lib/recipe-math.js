@@ -261,12 +261,20 @@ function matchNumber(noun, count) {
  * (pan sizes, "1/4 inch slices", "press for 15 minutes").
  */
 export function scaleText(text, items, factor) {
-	if (near(factor, 1)) return text;
+	return scaleWithMap(text, items, factor).text;
+}
+
+/* Scales the text and says where any spot in the original ended up. */
+function scaleWithMap(text, items, factor) {
+	if (near(factor, 1)) return { text, at: (spot) => spot };
+	const swaps = [];
 	let out = '';
 	let at = 0;
 	for (const { item, index, end, gap, direct, after, word, size = '' } of findAmounts(text, items)) {
 		if (index < at) continue;
-		out += text.slice(at, index) + (word?.trim() ? word : '');
+		out += text.slice(at, index);
+		const begin = out.length;
+		if (word?.trim()) out += word;
 		const scaled = scaleItem(item, factor);
 		const canSize = direct && /^[\s-]*cans?\b/i.test(after.slice(gap + direct.length));
 		if (canSize) {
@@ -285,8 +293,16 @@ export function scaleText(text, items, factor) {
 				at = end + noun[0].length;
 			}
 		}
+		swaps.push({ from: index, to: at, begin, end: out.length });
 	}
-	return out + text.slice(at);
+	return {
+		text: out + text.slice(at),
+		at(spot, isEnd) {
+			const swap = swaps.findLast((x) => x.from < spot || (x.from === spot && isEnd === false && x.from === x.to));
+			if (!swap) return spot;
+			return spot < swap.to ? (isEnd ? swap.end : swap.begin) : spot - swap.to + swap.end;
+		}
+	};
 }
 
 /** Turn "1/4 to 1/2 cup" or "another teaspoon" into an amount. */
@@ -312,21 +328,27 @@ const MIXES_IN = new Set(['bowl', 'blender', 'grinder']);
  * Ingredients that go into the same place at the same moment, so they can share a container.
  * `direct` ones are measured straight into the bowl or blender the step uses.
  */
+/* Highlighter colors, reused in order when a recipe has more bowls than colors. */
+export const BOWL_TONES = 5;
+
 export function getSharedBowls(preparation, lines) {
 	const byId = new Map(lines.map((line) => [line.id, line]));
 	let letter = 0;
-	return (preparation.moments || []).flatMap(({ step, into, kind, add, apart = [], tip, straight }) => {
+	return (preparation.moments || []).flatMap(({ step, into, kind, add, apart = [], tip, straight }, moment) => {
 		const items = add.flatMap(({ id, portion }) => {
 			const line = byId.get(id);
 			if (!line || apart.includes(id)) return [];
 			const measured = line.items.filter((x) => x.amount && !x.can); // a can gets poured, not measured
 			const part = portion?.match(/^(\d+)\/(\d+)$/);
 			if (portion && !part) return portion === 'rest' ? measured.map((x) => ({ id, text: `the rest of the ${itemName({ ...x, amount: null })}` })) : [];
+			// The recipe's own words say how to prepare it: "1 cup finely chopped onion".
+			if (!part && line.options.length < 2 && measured.length === line.items.length) return [{ id, text: line.display }];
 			return measured.map((x) => ({ id, text: describe(part ? scaleItem(x, part[1] / part[2]) : x) }));
 		});
 		if (new Set(items.map((item) => item.id)).size < 2) return [];
 		const direct = Boolean(straight) || MIXES_IN.has(kind);
-		return [{ step, into, direct, letter: direct ? '' : String.fromCharCode(65 + letter++), items, tip: tip || '' }];
+		const n = letter++;
+		return [{ moment, step, into, direct, letter: String.fromCharCode(65 + n), tone: n % BOWL_TONES, items, tip: tip || '' }];
 	});
 }
 
@@ -774,4 +796,71 @@ export function getLooseTips(preparation, bowls) {
 	return (preparation?.moments || [])
 		.filter(({ step, tip }) => tip && !bowls.some((bowl) => bowl.step === step && bowl.tip === tip))
 		.map(({ step, tip }) => ({ step, tip }));
+}
+
+/* Where each bit of an ingredient goes: one entry, or several if it's divided. */
+export function getUses(line, preparation, bowls) {
+	const item = line.items.length === 1 && line.items[0].amount ? line.items[0] : null;
+	const uses = (preparation?.moments || []).flatMap(({ step, add }, moment) =>
+		add.filter(({ id }) => id === line.id).map(({ portion }) => {
+			const bowl = bowls.find((b) => b.moment === moment && b.items.some((x) => x.id === line.id));
+			const part = portion?.match(/^(\d+)\/(\d+)$/);
+			const text = part && item ? describe(scaleItem(item, part[1] / part[2])) : portion === 'rest' ? 'the rest' : portion || '';
+			return { step, text, letter: bowl?.letter || '', tone: bowl?.tone };
+		})
+	);
+	return uses;
+}
+
+/* Splits each step into plain text and the words that name an ingredient. */
+export function markSteps(preparation, bowls, lines, factor) {
+	const present = new Set(lines.map((line) => line.id));
+	let n = 0;
+	return preparation.steps.map((section) => ({
+		...section,
+		steps: section.steps.map((raw) => {
+			n += 1;
+			const { text, scales = [] } = typeof raw === 'string' ? { text: raw } : raw;
+			const scaled = scaleWithMap(text, scales.map(readAmount), factor);
+			const spans = new Map();
+			(preparation.moments || []).forEach(({ step, add }, moment) => {
+				if (step !== n) return;
+				const bowl = bowls.find((b) => b.moment === moment);
+				for (const { id, said } of add) {
+					if (!said || !present.has(id)) continue;
+					const mine = bowl?.items.some((item) => item.id === id) ? bowl : null;
+					for (const words of [said].flat()) {
+						const [start, end] = findWords(text, words);
+						if (start < 0) continue;
+						const span = spans.get(start) || { start, end, bowls: new Set() };
+						if (mine) span.bowls.add(mine);
+						spans.set(start, span);
+					}
+				}
+			});
+			const parts = [];
+			let at = 0;
+			for (const span of [...spans.values()].sort((a, b) => a.start - b.start)) {
+				const start = scaled.at(span.start, false);
+				const end = scaled.at(span.end, true);
+				if (start > at) parts.push({ text: scaled.text.slice(at, start) });
+				const marks = [...span.bowls];
+				parts.push({ text: scaled.text.slice(start, end), named: true, letter: marks.map((b) => b.letter).join(''), tone: marks[0]?.tone });
+				at = end;
+			}
+			if (at < scaled.text.length) parts.push({ text: scaled.text.slice(at) });
+			return parts;
+		})
+	}));
+}
+
+/* "salt#2" means the second time the step says "salt". */
+export function findWords(text, words) {
+	const [, phrase, nth] = words.match(/^(.*?)(?:#(\d+))?$/s);
+	let start = -1;
+	for (let i = 0; i < (Number(nth) || 1); i++) {
+		start = text.indexOf(phrase, start + 1);
+		if (start < 0) break;
+	}
+	return [start, start + phrase.length];
 }

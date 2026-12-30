@@ -597,40 +597,52 @@
 							"into": "blender",
 							"add": [
 								{
-									"ingredient": "non-dairy-milk"
+									"ingredient": "non-dairy-milk",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "flour"
+									"ingredient": "flour",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "cashews"
+									"ingredient": "cashews",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "ginger"
+									"ingredient": "ginger",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "onion-powder"
+									"ingredient": "onion-powder",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "green-chili"
+									"ingredient": "green-chili",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "garam-masala"
+									"ingredient": "garam-masala",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "cinnamon"
+									"ingredient": "cinnamon",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "sugar"
+									"ingredient": "sugar",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "all the masala sauce ingredients"
 								}
 							]
 						}
@@ -644,16 +656,20 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "baby-greens"
+									"ingredient": "baby-greens",
+									"said": "baby greens"
 								},
 								{
-									"ingredient": "mixed-vegetables"
+									"ingredient": "mixed-vegetables",
+									"said": "veggies"
 								},
 								{
-									"ingredient": "chickpeas"
+									"ingredient": "chickpeas",
+									"said": null
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": null
 								}
 							],
 							"straight": true
@@ -676,7 +692,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "puff-pastry"
+									"ingredient": "puff-pastry",
+									"said": "puff pastry cutouts"
 								}
 							]
 						},
@@ -684,10 +701,12 @@
 							"into": "cup",
 							"add": [
 								{
-									"ingredient": "maple-syrup"
+									"ingredient": "maple-syrup",
+									"said": "maple syrup"
 								},
 								{
-									"ingredient": "non-dairy-milk-2"
+									"ingredient": "non-dairy-milk-2",
+									"said": "non-dairy milk"
 								}
 							]
 						},
@@ -703,7 +722,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "cayenne"
+									"ingredient": "cayenne",
+									"said": "a dash of cayenne"
 								}
 							]
 						}
@@ -757,40 +777,52 @@
 							"into": "blender",
 							"add": [
 								{
-									"ingredient": "non-dairy-milk"
+									"ingredient": "non-dairy-milk",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "flour"
+									"ingredient": "flour",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "cashews"
+									"ingredient": "cashews",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "ginger"
+									"ingredient": "ginger",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "onion-powder"
+									"ingredient": "onion-powder",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "green-chili"
+									"ingredient": "green-chili",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "garam-masala"
+									"ingredient": "garam-masala",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "cinnamon"
+									"ingredient": "cinnamon",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "sugar"
+									"ingredient": "sugar",
+									"said": "all the masala sauce ingredients"
 								},
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "all the masala sauce ingredients"
 								}
 							]
 						}
@@ -812,16 +844,20 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "baby-greens"
+									"ingredient": "baby-greens",
+									"said": "greens"
 								},
 								{
-									"ingredient": "mixed-vegetables"
+									"ingredient": "mixed-vegetables",
+									"said": "veggies"
 								},
 								{
-									"ingredient": "chickpeas"
+									"ingredient": "chickpeas",
+									"said": null
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": null
 								}
 							]
 						}
@@ -835,7 +871,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cayenne"
+									"ingredient": "cayenne",
+									"said": "a dash of cayenne"
 								}
 							]
 						}

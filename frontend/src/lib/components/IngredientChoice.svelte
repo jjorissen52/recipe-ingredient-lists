@@ -1,11 +1,13 @@
 <script>
-	let { line, onSelect } = $props();
+	/* `tone` is the bowl's highlighter color, put on the option that's chosen. */
+	let { line, onSelect, tone } = $props();
+	let mark = $derived(tone === undefined ? '' : `mark tone-${tone}`);
 </script>
 
 {#if line.labels.prefix}
-	<span class="ingredient-choice__prefix">{line.labels.prefix}</span>
+	<span class="ingredient-choice__prefix {mark}">{line.labels.prefix}</span>
 {:else if !line.compact}
-	{line.display}
+	<span class={mark}>{line.display}</span>
 {/if}
 <span class="ingredient-choice" role="group" aria-label="Choose one: {line.labels.names.join(' or ')}">
 	<span class="ingredient-choice__options">
@@ -20,7 +22,7 @@
 				aria-pressed={line.selected === index}
 				onclick={() => onSelect(index)}
 			>
-				{name}
+				<span class={line.selected === index ? mark : ''}>{name}</span>
 			</button>
 		{/each}
 	</span>

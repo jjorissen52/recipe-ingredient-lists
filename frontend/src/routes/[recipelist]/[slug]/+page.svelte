@@ -15,7 +15,8 @@
 		getSharedBowls,
 		parseServingCount,
 		resolveIngredients,
-		scaleSteps
+		getUses,
+		markSteps
 	} from '$lib/recipe-math.js';
 
 	let { data } = $props();
@@ -43,10 +44,6 @@
 	let scaleFactor = $derived(
 		baseServings && Number(desiredServings) > 0 ? Number(desiredServings) / baseServings : 1
 	);
-	let sections = $derived(scaleSteps(currentPreparation.steps, scaleFactor));
-	let stepCount = $derived(
-		sections.reduce((count, section) => count + section.steps.length, 0)
-	);
 	let lines = $derived(
 		resolveIngredients(recipe, {
 			variantId: selectedVariantId,
@@ -56,14 +53,9 @@
 		})
 	);
 	let bowls = $derived(getSharedBowls(currentPreparation, lines));
+	let sections = $derived(markSteps(currentPreparation, bowls, lines, scaleFactor));
+	let stepCount = $derived(sections.reduce((count, section) => count + section.steps.length, 0));
 	let looseTips = $derived(getLooseTips(currentPreparation, bowls));
-	/* The bowl letters an ingredient belongs to; something divided can be in two. */
-	let bowlLetters = $derived.by(() => {
-		const letters = new Map();
-		for (const bowl of bowls.filter((item) => !item.direct))
-			for (const id of new Set(bowl.items.map((item) => item.id))) letters.set(id, [...(letters.get(id) || []), bowl.letter]);
-		return letters;
-	});
 	/* Pots someone could use instead, for this method. */
 	let swappable = $derived(equipmentList.filter((item) => item.standIns?.length));
 	const potKey = (item) => `${currentPreparation.id}/${item.label}`;
@@ -190,17 +182,30 @@
 </script>
 
 {#snippet ingredient(line)}
-	<li class:ingredient-line--choice={line.options.length > 1}>
-		{#if line.options.length > 1}
-			<IngredientChoice {line} onSelect={(option) => setChoice(line.id, option)} />
-		{:else}
-			{line.display}
+	{@const uses = getUses(line, currentPreparation, bowls)}
+	{@const divided = uses.length > 1 && uses.some((use) => use.letter)}
+	{@const only = !divided && uses.find((use) => use.letter)}
+	<li class:ingredient-line--choice={line.options.length > 1} class:has-letter={only}>
+		{#if only}
+			<span class="bowl-letter tone-{only.tone}"><span class="visually-hidden">Bowl </span>{only.letter}</span>
 		{/if}
-		{#if bowlLetters.has(line.id)}
-			<span class="bowl-letters">
-				<span class="visually-hidden">Bowl</span>
-				{#each bowlLetters.get(line.id) as letter}<span class="bowl-letter">{letter}</span>{/each}
-			</span>
+		{#if line.options.length > 1}
+			<IngredientChoice {line} tone={only ? only.tone : undefined} onSelect={(option) => setChoice(line.id, option)} />
+		{:else}
+			<span class={only ? `mark tone-${only.tone}` : ''}>{line.display}</span>
+		{/if}
+		{#if divided}
+			<ul class="divided">
+				{#each uses as use}
+					<li>
+						{#if use.letter}
+							<span class="bowl-letter tone-{use.tone}"><span class="visually-hidden">Bowl </span>{use.letter}</span>
+						{/if}
+						<span class={use.letter ? `mark tone-${use.tone}` : ''}>{use.text || 'some'}</span>
+						<span class="divided__step">step {use.step}</span>
+					</li>
+				{/each}
+			</ul>
 		{/if}
 	</li>
 {/snippet}
@@ -508,7 +513,10 @@
 							{/if}
 							<ol class="method">
 								{#each section.steps as step}
-									<li>{step}</li>
+									<li>
+										<!-- Kept on one line so no stray spaces land in the text. -->
+										{#each step as part}{#if part.letter}<span class="mark tone-{part.tone}">{part.text}<span class="mark__letter"><span class="visually-hidden"> bowl </span>{part.letter}</span></span>{:else if part.named}<strong class="named">{part.text}</strong>{:else}{part.text}{/if}{/each}
+									</li>
 								{/each}
 							</ol>
 						</section>
@@ -1070,23 +1078,63 @@
 		}
 	}
 
-	.bowl-letters {
-		display: inline-flex;
-		gap: 3px;
-		margin-left: var(--space-2);
-		vertical-align: middle;
+	/* Letters sit in the left margin, one column all the way down. */
+	.ingredient-list .bowl-letter {
+		position: absolute;
+		left: 0;
+		top: 0.82em;
 	}
 
-	.bowl-letter {
-		display: inline-grid;
-		place-items: center;
-		width: 18px;
-		height: 18px;
-		border-radius: 50%;
-		background: var(--green);
-		color: var(--paper-raised);
-		font-size: 0.6875rem;
+	.ingredient-list > li {
+		padding-left: 36px;
+	}
+
+	.ingredient-list > li::before {
+		left: 9px;
+	}
+
+	.ingredient-list > li.has-letter::before {
+		display: none;
+	}
+
+	.divided {
+		display: grid;
+		gap: 6px;
+		margin: var(--space-2) 0 0 -36px;
+		padding: 0;
+		list-style: none;
+	}
+
+	.ingredient-list .divided li {
+		position: relative;
+		min-height: 24px;
+		padding: 0 0 0 36px;
+		border: 0;
+		font-size: var(--text-sm);
+	}
+
+	.ingredient-list .divided li::before {
+		display: none;
+	}
+
+	.ingredient-list .divided .bowl-letter {
+		top: 0;
+	}
+
+	.divided__step {
+		margin-left: var(--space-2);
+		color: var(--ink-faint);
+	}
+
+	.named {
+		font-weight: 600;
+	}
+
+	.mark__letter {
+		user-select: none;
+		margin-left: 3px;
+		font-size: 0.7em;
 		font-weight: 700;
-		line-height: 1;
+		vertical-align: 0.25em;
 	}
 </style>

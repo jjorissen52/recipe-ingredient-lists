@@ -580,10 +580,12 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "tofu"
 								},
 								{
-									"ingredient": "eggplant"
+									"ingredient": "eggplant",
+									"said": "eggplant"
 								}
 							]
 						},
@@ -591,7 +593,8 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "ginger-garlic-paste"
+									"ingredient": "ginger-garlic-paste",
+									"said": "ginger-garlic paste"
 								}
 							]
 						},
@@ -599,13 +602,16 @@
 							"into": "bowl2",
 							"add": [
 								{
-									"ingredient": "kashmiri-chili-powder"
+									"ingredient": "kashmiri-chili-powder",
+									"said": "spices"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cornstarch"
+									"ingredient": "cornstarch",
+									"said": "cornstarch"
 								}
 							]
 						},
@@ -631,7 +637,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -661,7 +668,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil-2"
+									"ingredient": "oil-2",
+									"said": "another teaspoon of oil"
 								}
 							]
 						},
@@ -669,7 +677,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cumin-seeds"
+									"ingredient": "cumin-seeds",
+									"said": "cumin seeds"
 								}
 							]
 						},
@@ -677,13 +686,16 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "black-cardamom-pods"
+									"ingredient": "black-cardamom-pods",
+									"said": "rest of the whole spices"
 								},
 								{
-									"ingredient": "bay-leaf"
+									"ingredient": "bay-leaf",
+									"said": "rest of the whole spices"
 								},
 								{
-									"ingredient": "whole-cloves"
+									"ingredient": "whole-cloves",
+									"said": "rest of the whole spices"
 								}
 							]
 						}
@@ -700,10 +712,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "salt"
 								}
 							]
 						}
@@ -717,19 +731,24 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "almond-flour"
+									"ingredient": "almond-flour",
+									"said": "almond flour"
 								},
 								{
-									"ingredient": "shredded-coconut"
+									"ingredient": "shredded-coconut",
+									"said": "shredded coconut"
 								},
 								{
-									"ingredient": "ginger-garlic-paste-2"
+									"ingredient": "ginger-garlic-paste-2",
+									"said": "ginger-garlic paste"
 								},
 								{
-									"ingredient": "cayenne"
+									"ingredient": "cayenne",
+									"said": "cayenne"
 								},
 								{
-									"ingredient": "ground-coriander"
+									"ingredient": "ground-coriander",
+									"said": "coriander"
 								}
 							]
 						},
@@ -737,10 +756,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "tomato-paste"
+									"ingredient": "tomato-paste",
+									"said": "tomato paste"
 								},
 								{
-									"ingredient": "non-dairy-yogurt"
+									"ingredient": "non-dairy-yogurt",
+									"said": "yogurt"
 								}
 							]
 						}
@@ -754,7 +775,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "rest of the water"
 								}
 							]
 						}
@@ -782,7 +804,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": "cilantro and lime juice"
 								}
 							]
 						}

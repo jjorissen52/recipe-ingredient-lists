@@ -503,7 +503,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -511,10 +512,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								}
 							]
 						}
@@ -533,19 +536,24 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushrooms"
 								},
 								{
-									"ingredient": "green-onion"
+									"ingredient": "green-onion",
+									"said": "green onion"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "black pepper"
 								},
 								{
-									"ingredient": "red-pepper-flakes"
+									"ingredient": "red-pepper-flakes",
+									"said": "pepper flakes"
 								}
 							],
 							"apart": [
@@ -563,7 +571,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "broth"
+									"ingredient": "broth",
+									"said": "broth or white wine"
 								}
 							]
 						}
@@ -592,28 +601,36 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "broth-2"
+									"ingredient": "broth-2",
+									"said": "broth"
 								},
 								{
-									"ingredient": "nutritional-yeast"
+									"ingredient": "nutritional-yeast",
+									"said": "nutritional yeast"
 								},
 								{
-									"ingredient": "dried-thyme"
+									"ingredient": "dried-thyme",
+									"said": "thyme"
 								},
 								{
-									"ingredient": "oregano"
+									"ingredient": "oregano",
+									"said": "oregano"
 								},
 								{
-									"ingredient": "onion-powder"
+									"ingredient": "onion-powder",
+									"said": "onion powder"
 								},
 								{
-									"ingredient": "mustard"
+									"ingredient": "mustard",
+									"said": "mustard"
 								},
 								{
-									"ingredient": "ketchup"
+									"ingredient": "ketchup",
+									"said": "ketchup"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "salt"
 								}
 							]
 						}
@@ -627,7 +644,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "no-boil-lasagna-sheets"
+									"ingredient": "no-boil-lasagna-sheets",
+									"said": "broken lasagna noodles"
 								}
 							]
 						}
@@ -646,11 +664,13 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "vegan-mozzarella"
+									"ingredient": "vegan-mozzarella",
+									"said": "mozzarella"
 								},
 								{
 									"ingredient": "pesto",
-									"portion": "3 tbsp"
+									"portion": "3 tbsp",
+									"said": "3 to 4 tablespoons of pesto"
 								}
 							]
 						},
@@ -658,7 +678,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "vegan-parmesan"
+									"ingredient": "vegan-parmesan",
+									"said": "vegan parmesan"
 								}
 							]
 						},
@@ -666,11 +687,13 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "red-pepper-flakes-2"
+									"ingredient": "red-pepper-flakes-2",
+									"said": "pepper flakes"
 								},
 								{
 									"ingredient": "pesto",
-									"portion": "rest"
+									"portion": "rest",
+									"said": "remaining pesto"
 								},
 								{
 									"from": "rest"

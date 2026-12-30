@@ -511,7 +511,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "vegan-butter"
+									"ingredient": "vegan-butter",
+									"said": "butter"
 								}
 							]
 						},
@@ -519,10 +520,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								}
 							]
 						},
@@ -530,16 +533,20 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushrooms"
 								},
 								{
-									"ingredient": "red-pepper-flakes"
+									"ingredient": "red-pepper-flakes",
+									"said": "pepper flakes"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "black pepper"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								}
 							],
 							"apart": [
@@ -557,7 +564,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "white-wine"
+									"ingredient": "white-wine",
+									"said": "white wine"
 								}
 							]
 						},
@@ -580,19 +588,24 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "broth"
+									"ingredient": "broth",
+									"said": "broth"
 								},
 								{
-									"ingredient": "nutritional-yeast"
+									"ingredient": "nutritional-yeast",
+									"said": "nutritional yeast"
 								},
 								{
-									"ingredient": "dried-thyme"
+									"ingredient": "dried-thyme",
+									"said": "thyme"
 								},
 								{
-									"ingredient": "dried-parsley"
+									"ingredient": "dried-parsley",
+									"said": "parsley"
 								},
 								{
-									"ingredient": "mustard"
+									"ingredient": "mustard",
+									"said": "mustard"
 								}
 							]
 						}
@@ -606,7 +619,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "no-boil-lasagna-sheets"
+									"ingredient": "no-boil-lasagna-sheets",
+									"said": "broken lasagna noodles"
 								}
 							]
 						}
@@ -625,16 +639,20 @@
 							"into": "blender",
 							"add": [
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "tofu"
 								},
 								{
-									"ingredient": "non-dairy-milk"
+									"ingredient": "non-dairy-milk",
+									"said": "non-dairy milk"
 								},
 								{
-									"ingredient": "flour"
+									"ingredient": "flour",
+									"said": "flour"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "salt"
 								}
 							]
 						}
@@ -656,7 +674,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "vegan-mozzarella"
+									"ingredient": "vegan-mozzarella",
+									"said": "1/4 cup vegan mozzarella shred"
 								}
 							]
 						}
@@ -673,7 +692,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "vegan-parmesan"
+									"ingredient": "vegan-parmesan",
+									"said": "vegan parmesan"
 								}
 							]
 						}
@@ -690,7 +710,8 @@
 									"from": "rest"
 								},
 								{
-									"ingredient": "red-pepper-flakes-2"
+									"ingredient": "red-pepper-flakes-2",
+									"said": "some pepper flakes or fresh parsley"
 								}
 							]
 						}

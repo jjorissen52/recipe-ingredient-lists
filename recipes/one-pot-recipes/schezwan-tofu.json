@@ -512,7 +512,8 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "tofu"
 								}
 							]
 						}
@@ -526,16 +527,20 @@
 							"into": "bowl2",
 							"add": [
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "black pepper"
 								},
 								{
-									"ingredient": "kashmiri-chili-powder"
+									"ingredient": "kashmiri-chili-powder",
+									"said": "Kashmiri chili powder"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "cornstarch"
+									"ingredient": "cornstarch",
+									"said": "cornstarch"
 								}
 							]
 						},
@@ -557,7 +562,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "a teaspoon of oil"
 								}
 							]
 						},
@@ -596,7 +602,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil-2"
+									"ingredient": "oil-2",
+									"said": "another teaspoon of oil"
 								}
 							]
 						},
@@ -604,7 +611,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								}
 							]
 						}
@@ -621,16 +629,20 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "celery"
+									"ingredient": "celery",
+									"said": "celery"
 								},
 								{
-									"ingredient": "bell-pepper"
+									"ingredient": "bell-pepper",
+									"said": "bell pepper"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "a good pinch of salt"
 								}
 							],
 							"apart": [
@@ -648,19 +660,24 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "soy-sauce"
+									"ingredient": "soy-sauce",
+									"said": "all of the sauces"
 								},
 								{
-									"ingredient": "ketchup"
+									"ingredient": "ketchup",
+									"said": "all of the sauces"
 								},
 								{
-									"ingredient": "schezwan-sauce"
+									"ingredient": "schezwan-sauce",
+									"said": "all of the sauces"
 								},
 								{
-									"ingredient": "maple-syrup"
+									"ingredient": "maple-syrup",
+									"said": "all of the sauces"
 								},
 								{
-									"ingredient": "rice-vinegar"
+									"ingredient": "rice-vinegar",
+									"said": "all of the sauces"
 								}
 							]
 						}
@@ -674,10 +691,12 @@
 							"into": "bowl2",
 							"add": [
 								{
-									"ingredient": "cornstarch-2"
+									"ingredient": "cornstarch-2",
+									"said": "cornstarch"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water"
 								}
 							],
 							"tip": "Stir again just before pouring, because the cornstarch settles."
@@ -708,7 +727,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "green-onion"
+									"ingredient": "green-onion",
+									"said": "green onions, sesame seeds, and pepper flakes"
 								}
 							]
 						}

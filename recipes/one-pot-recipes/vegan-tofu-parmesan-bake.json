@@ -338,28 +338,36 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "spinach"
+									"ingredient": "spinach",
+									"said": "ingredients that are listed under filling"
 								},
 								{
-									"ingredient": "vegan-cheese-shreds"
+									"ingredient": "vegan-cheese-shreds",
+									"said": "ingredients that are listed under filling"
 								},
 								{
-									"ingredient": "italian-herbs"
+									"ingredient": "italian-herbs",
+									"said": "ingredients that are listed under filling"
 								},
 								{
-									"ingredient": "garlic-powder"
+									"ingredient": "garlic-powder",
+									"said": "ingredients that are listed under filling"
 								},
 								{
-									"ingredient": "onion-powder"
+									"ingredient": "onion-powder",
+									"said": "ingredients that are listed under filling"
 								},
 								{
-									"ingredient": "red-pepper-flakes"
+									"ingredient": "red-pepper-flakes",
+									"said": "ingredients that are listed under filling"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "ingredients that are listed under filling"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "ingredients that are listed under filling"
 								}
 							],
 							"tip": "Thaw and press the spinach before it goes in the bowl."
@@ -374,7 +382,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "olive-oil"
+									"ingredient": "olive-oil",
+									"said": "olive oil"
 								}
 							]
 						},
@@ -383,7 +392,8 @@
 							"add": [
 								{
 									"ingredient": "pasta-sauce",
-									"portion": "some"
+									"portion": "some",
+									"said": "2 to 3 tablespoons of the pasta sauce"
 								}
 							]
 						},
@@ -392,7 +402,8 @@
 							"add": [
 								{
 									"ingredient": "tofu",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "tofu slices"
 								}
 							]
 						}
@@ -410,7 +421,8 @@
 							"add": [
 								{
 									"ingredient": "pasta-sauce",
-									"portion": "some"
+									"portion": "some",
+									"said": "more pasta sauce"
 								}
 							]
 						},
@@ -428,7 +440,8 @@
 							"add": [
 								{
 									"ingredient": "tofu",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "another layer of tofu"
 								}
 							]
 						},
@@ -437,7 +450,8 @@
 							"add": [
 								{
 									"ingredient": "pasta-sauce",
-									"portion": "some"
+									"portion": "some",
+									"said": "some more pasta sauce"
 								}
 							]
 						}
@@ -461,7 +475,8 @@
 							"add": [
 								{
 									"ingredient": "pasta-sauce",
-									"portion": "rest"
+									"portion": "rest",
+									"said": "some of the leftover pasta sauce"
 								}
 							]
 						},
@@ -469,7 +484,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "breadcrumbs"
+									"ingredient": "breadcrumbs",
+									"said": "breadcrumbs"
 								}
 							]
 						},
@@ -477,7 +493,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "vegan-parmesan"
+									"ingredient": "vegan-parmesan",
+									"said": "fresh basil and pepper flakes"
 								}
 							]
 						},
@@ -485,7 +502,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "olive-oil-2"
+									"ingredient": "olive-oil-2",
+									"said": "olive oil"
 								}
 							]
 						}

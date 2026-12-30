@@ -644,37 +644,48 @@
 							"into": "grinder",
 							"add": [
 								{
-									"ingredient": "kashmiri-chili-powder"
+									"ingredient": "kashmiri-chili-powder",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "ground-coriander"
+									"ingredient": "ground-coriander",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "cumin"
+									"ingredient": "cumin",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "cinnamon"
+									"ingredient": "cinnamon",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "ground-cloves"
+									"ingredient": "ground-cloves",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "cardamom-pods"
+									"ingredient": "cardamom-pods",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "black-cardamom-pods"
+									"ingredient": "black-cardamom-pods",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "turmeric"
+									"ingredient": "turmeric",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "fennel-seeds"
+									"ingredient": "fennel-seeds",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "poppy-seeds"
+									"ingredient": "poppy-seeds",
+									"said": "all of the spice blend ingredients"
 								}
 							]
 						}
@@ -688,7 +699,8 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "tofu"
 								}
 							]
 						},
@@ -700,13 +712,16 @@
 									"portion": "1 tsp"
 								},
 								{
-									"ingredient": "garlic-powder"
+									"ingredient": "garlic-powder",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "cornstarch"
+									"ingredient": "cornstarch",
+									"said": "cornstarch"
 								}
 							]
 						},
@@ -732,7 +747,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "1 teaspoon of oil"
 								}
 							]
 						},
@@ -766,7 +782,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil-2"
+									"ingredient": "oil-2",
+									"said": "teaspoon of oil"
 								}
 							]
 						},
@@ -774,13 +791,16 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "green-chili"
+									"ingredient": "green-chili",
+									"said": "green chili"
 								},
 								{
-									"ingredient": "salt-3"
+									"ingredient": "salt-3",
+									"said": "good pinch of salt"
 								}
 							]
 						},
@@ -788,7 +808,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "shredded-coconut"
+									"ingredient": "shredded-coconut",
+									"said": "coconut"
 								}
 							]
 						}
@@ -808,7 +829,8 @@
 									"from": "skillet"
 								},
 								{
-									"ingredient": "water-2"
+									"ingredient": "water-2",
+									"said": "1/2 cup or more of water"
 								}
 							]
 						}
@@ -825,7 +847,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil-3"
+									"ingredient": "oil-3",
+									"said": "oil"
 								}
 							]
 						},
@@ -833,7 +856,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "curry-leaves"
+									"ingredient": "curry-leaves",
+									"said": "curry leaves"
 								}
 							]
 						},
@@ -841,11 +865,13 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion-2"
+									"ingredient": "onion-2",
+									"said": "onion"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "1/4 teaspoon of the salt"
 								}
 							]
 						},
@@ -862,11 +888,13 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "ginger-garlic-paste"
+									"ingredient": "ginger-garlic-paste",
+									"said": "ginger garlic paste"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "remaining salt"
 								},
 								{
 									"from": "blender"
@@ -886,7 +914,11 @@
 							"into": "blender",
 							"add": [
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": [
+										"few tablespoons of water",
+										"water#3"
+									]
 								}
 							]
 						},
@@ -917,10 +949,15 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": [
+										"non dairy cream or yogurt",
+										"cilantro"
+									]
 								},
 								{
-									"ingredient": "lemon-juice"
+									"ingredient": "lemon-juice",
+									"said": "squeeze of lemon"
 								}
 							]
 						}
@@ -1005,37 +1042,48 @@
 							"into": "grinder",
 							"add": [
 								{
-									"ingredient": "kashmiri-chili-powder"
+									"ingredient": "kashmiri-chili-powder",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "ground-coriander"
+									"ingredient": "ground-coriander",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "cumin"
+									"ingredient": "cumin",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "cinnamon"
+									"ingredient": "cinnamon",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "ground-cloves"
+									"ingredient": "ground-cloves",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "cardamom-pods"
+									"ingredient": "cardamom-pods",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "black-cardamom-pods"
+									"ingredient": "black-cardamom-pods",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "turmeric"
+									"ingredient": "turmeric",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "fennel-seeds"
+									"ingredient": "fennel-seeds",
+									"said": "all of the spice blend ingredients"
 								},
 								{
-									"ingredient": "poppy-seeds"
+									"ingredient": "poppy-seeds",
+									"said": "all of the spice blend ingredients"
 								}
 							]
 						}
@@ -1049,7 +1097,8 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "tofu"
 								}
 							]
 						},
@@ -1061,13 +1110,16 @@
 									"portion": "1 tsp"
 								},
 								{
-									"ingredient": "garlic-powder"
+									"ingredient": "garlic-powder",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "cornstarch"
+									"ingredient": "cornstarch",
+									"said": "cornstarch"
 								}
 							]
 						},
@@ -1101,7 +1153,8 @@
 							"into": "sheet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "1 teaspoon or so of oil"
 								}
 							]
 						}
@@ -1119,7 +1172,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil-2"
+									"ingredient": "oil-2",
+									"said": "teaspoon of oil"
 								}
 							]
 						},
@@ -1127,13 +1181,16 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "green-chili"
+									"ingredient": "green-chili",
+									"said": "green chili"
 								},
 								{
-									"ingredient": "salt-3"
+									"ingredient": "salt-3",
+									"said": "good pinch of salt"
 								}
 							]
 						},
@@ -1141,7 +1198,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "shredded-coconut"
+									"ingredient": "shredded-coconut",
+									"said": "coconut"
 								}
 							]
 						}
@@ -1162,7 +1220,8 @@
 									"from": "skillet"
 								},
 								{
-									"ingredient": "water-2"
+									"ingredient": "water-2",
+									"said": "1/2 cup or more of water"
 								}
 							]
 						}
@@ -1179,7 +1238,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil-3"
+									"ingredient": "oil-3",
+									"said": "oil"
 								}
 							]
 						},
@@ -1187,7 +1247,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "curry-leaves"
+									"ingredient": "curry-leaves",
+									"said": "curry leaves"
 								}
 							]
 						},
@@ -1195,11 +1256,13 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion-2"
+									"ingredient": "onion-2",
+									"said": "onion"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "1/4 teaspoon of the salt"
 								}
 							]
 						},
@@ -1216,11 +1279,13 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "ginger-garlic-paste"
+									"ingredient": "ginger-garlic-paste",
+									"said": "ginger garlic paste"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "remaining salt"
 								},
 								{
 									"from": "blender"
@@ -1240,7 +1305,11 @@
 							"into": "blender",
 							"add": [
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": [
+										"few tablespoons of water",
+										"water#3"
+									]
 								}
 							]
 						},
@@ -1271,10 +1340,15 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": [
+										"non dairy cream or yogurt",
+										"cilantro"
+									]
 								},
 								{
-									"ingredient": "lemon-juice"
+									"ingredient": "lemon-juice",
+									"said": "squeeze of lemon"
 								}
 							]
 						}

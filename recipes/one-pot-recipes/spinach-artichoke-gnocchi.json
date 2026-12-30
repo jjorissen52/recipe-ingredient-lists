@@ -484,34 +484,44 @@
 							"into": "blender",
 							"add": [
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "all the sauce ingredients"
 								},
 								{
-									"ingredient": "cashews"
+									"ingredient": "cashews",
+									"said": "all the sauce ingredients"
 								},
 								{
-									"ingredient": "onion-powder"
+									"ingredient": "onion-powder",
+									"said": "all the sauce ingredients"
 								},
 								{
-									"ingredient": "mustard-powder"
+									"ingredient": "mustard-powder",
+									"said": "all the sauce ingredients"
 								},
 								{
-									"ingredient": "nutritional-yeast"
+									"ingredient": "nutritional-yeast",
+									"said": "all the sauce ingredients"
 								},
 								{
-									"ingredient": "miso"
+									"ingredient": "miso",
+									"said": "all the sauce ingredients"
 								},
 								{
-									"ingredient": "dried-basil"
+									"ingredient": "dried-basil",
+									"said": "all the sauce ingredients"
 								},
 								{
-									"ingredient": "lemon-juice"
+									"ingredient": "lemon-juice",
+									"said": "all the sauce ingredients"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "all the sauce ingredients"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "all the sauce ingredients"
 								}
 							]
 						}
@@ -526,7 +536,8 @@
 							"add": [
 								{
 									"ingredient": "olive-oil",
-									"portion": "2/3"
+									"portion": "2/3",
+									"said": "2 teaspoons of the olive oil"
 								}
 							]
 						},
@@ -534,7 +545,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "minced garlic"
 								}
 							]
 						},
@@ -542,7 +554,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "red-pepper-flakes"
+									"ingredient": "red-pepper-flakes",
+									"said": "red pepper flakes"
 								}
 							]
 						},
@@ -550,10 +563,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "chopped onion"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "generous dash of salt"
 								}
 							]
 						}
@@ -570,11 +585,13 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "potato-gnocchi"
+									"ingredient": "potato-gnocchi",
+									"said": "gnocchi"
 								},
 								{
 									"ingredient": "olive-oil",
-									"portion": "1/3"
+									"portion": "1/3",
+									"said": "remaining olive oil"
 								}
 							]
 						},
@@ -582,7 +599,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "artichoke-hearts"
+									"ingredient": "artichoke-hearts",
+									"said": "artichokes"
 								},
 								{
 									"from": "blender"
@@ -593,7 +611,8 @@
 							"into": "blender",
 							"add": [
 								{
-									"ingredient": "water-2"
+									"ingredient": "water-2",
+									"said": "about ½ cup of water"
 								}
 							]
 						},
@@ -619,7 +638,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "spinach"
+									"ingredient": "spinach",
+									"said": "spinach"
 								}
 							]
 						}
@@ -633,11 +653,13 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "vegan-mozzarella"
+									"ingredient": "vegan-mozzarella",
+									"said": "vegan mozzarella"
 								},
 								{
 									"ingredient": "basil",
-									"portion": "some"
+									"portion": "some",
+									"said": "fresh basil"
 								}
 							]
 						},
@@ -646,7 +668,8 @@
 							"add": [
 								{
 									"ingredient": "basil",
-									"portion": "rest"
+									"portion": "rest",
+									"said": "fresh basil#2"
 								}
 							]
 						},
@@ -654,7 +677,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "red-pepper-flakes-2"
+									"ingredient": "red-pepper-flakes-2",
+									"said": "pepper flakes"
 								}
 							]
 						}

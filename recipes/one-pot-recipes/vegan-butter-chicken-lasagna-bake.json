@@ -469,7 +469,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -477,34 +478,44 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "green-chili"
+									"ingredient": "green-chili",
+									"said": "chili"
 								},
 								{
-									"ingredient": "ground-coriander"
+									"ingredient": "ground-coriander",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cumin"
+									"ingredient": "cumin",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cardamom"
+									"ingredient": "cardamom",
+									"said": "spices"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cayenne"
+									"ingredient": "cayenne",
+									"said": "spices"
 								},
 								{
-									"ingredient": "dried-fenugreek-leaves"
+									"ingredient": "dried-fenugreek-leaves",
+									"said": "spices"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "good dash of salt"
 								}
 							],
 							"apart": [
@@ -522,7 +533,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushrooms"
 								}
 							]
 						}
@@ -541,16 +553,20 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "tomato-puree"
+									"ingredient": "tomato-puree",
+									"said": "tomato puree"
 								},
 								{
-									"ingredient": "coconut-milk"
+									"ingredient": "coconut-milk",
+									"said": "coconut milk/cashew milk"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water"
 								}
 							],
 							"tip": "Glass or ceramic dish: warm puree, coconut milk, water and salt together before pouring."
@@ -559,7 +575,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "lasagna-sheets"
+									"ingredient": "lasagna-sheets",
+									"said": "lasagna sheets"
 								}
 							]
 						}
@@ -578,7 +595,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "vegan-cheese-shreds"
+									"ingredient": "vegan-cheese-shreds",
+									"said": "vegan cheese shreds"
 								}
 							]
 						},
@@ -586,7 +604,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": "cilantro"
 								}
 							]
 						}
@@ -622,7 +641,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -630,31 +650,40 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "green-chili"
+									"ingredient": "green-chili",
+									"said": "green chili"
 								},
 								{
-									"ingredient": "ground-coriander"
+									"ingredient": "ground-coriander",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cumin"
+									"ingredient": "cumin",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cardamom"
+									"ingredient": "cardamom",
+									"said": "spices"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cayenne"
+									"ingredient": "cayenne",
+									"said": "spices"
 								},
 								{
-									"ingredient": "dried-fenugreek-leaves"
+									"ingredient": "dried-fenugreek-leaves",
+									"said": "spices"
 								}
 							]
 						}
@@ -668,10 +697,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushroom"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "good pinch of salt"
 								}
 							],
 							"apart": [
@@ -688,16 +719,20 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "tomato-puree"
+									"ingredient": "tomato-puree",
+									"said": "tomato puree"
 								},
 								{
-									"ingredient": "coconut-milk"
+									"ingredient": "coconut-milk",
+									"said": "coconut milk"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								}
 							],
 							"tip": "Pour both cans straight into the skillet; measure only the water and salt."
@@ -706,7 +741,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "lasagna-sheets"
+									"ingredient": "lasagna-sheets",
+									"said": "lasagna sheets"
 								}
 							]
 						}
@@ -720,7 +756,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": null
 								}
 							]
 						}

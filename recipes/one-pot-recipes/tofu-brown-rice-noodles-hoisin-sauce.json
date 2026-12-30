@@ -469,37 +469,48 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "soy-sauce"
+									"ingredient": "soy-sauce",
+									"said": "everything under marinade"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "everything under marinade"
 								},
 								{
-									"ingredient": "sesame-oil"
+									"ingredient": "sesame-oil",
+									"said": "everything under marinade"
 								},
 								{
-									"ingredient": "rice-vinegar"
+									"ingredient": "rice-vinegar",
+									"said": "everything under marinade"
 								},
 								{
-									"ingredient": "lime-juice"
+									"ingredient": "lime-juice",
+									"said": "everything under marinade"
 								},
 								{
-									"ingredient": "peanut-butter"
+									"ingredient": "peanut-butter",
+									"said": "everything under marinade"
 								},
 								{
-									"ingredient": "maple-syrup"
+									"ingredient": "maple-syrup",
+									"said": "everything under marinade"
 								},
 								{
-									"ingredient": "sugar"
+									"ingredient": "sugar",
+									"said": "everything under marinade"
 								},
 								{
-									"ingredient": "ginger"
+									"ingredient": "ginger",
+									"said": "everything under marinade"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "everything under marinade"
 								},
 								{
-									"ingredient": "green-chili"
+									"ingredient": "green-chili",
+									"said": "everything under marinade"
 								}
 							]
 						},
@@ -507,7 +518,8 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "red-pepper-flakes"
+									"ingredient": "red-pepper-flakes",
+									"said": "everything under marinade"
 								}
 							]
 						},
@@ -515,7 +527,8 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "Tofu#2"
 								}
 							]
 						}
@@ -529,7 +542,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "rice-noodles"
+									"ingredient": "rice-noodles",
+									"said": "noodles#2"
 								}
 							]
 						},
@@ -537,7 +551,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "broccoli"
+									"ingredient": "broccoli",
+									"said": "broccoli#2"
 								}
 							]
 						},
@@ -559,7 +574,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						}
@@ -602,13 +618,16 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "carrot"
+									"ingredient": "carrot",
+									"said": "carrots"
 								},
 								{
-									"ingredient": "peanuts"
+									"ingredient": "peanuts",
+									"said": "nuts"
 								},
 								{
-									"ingredient": "mixed-vegetables"
+									"ingredient": "mixed-vegetables",
+									"said": null
 								}
 							]
 						},
@@ -624,7 +643,11 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": [
+										"good dash of salt",
+										"red pepper flakes"
+									]
 								}
 							]
 						},

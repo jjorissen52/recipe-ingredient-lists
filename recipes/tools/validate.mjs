@@ -1,4 +1,6 @@
 // Checks one recipe. Returns a list of problems; empty means it is safe to publish.
+import { findWords } from '../../frontend/src/lib/recipe-math.js';
+
 const FRACTION = /^(\d+)\/(\d+)$/;
 const KINDS = ['air-fryer', 'baking-dish', 'baking-sheet', 'blender', 'bowl', 'cover', 'grinder', 'oven', 'pan', 'pot', 'pressure-cooker', 'serving', 'skillet', 'strainer'];
 const UNITS = [null, 'clove', 'cup', 'dash', 'fl oz', 'inch', 'oz', 'pinch', 'sheet', 'sprig', 'stalk', 'tbsp', 'tsp'];
@@ -58,6 +60,11 @@ export function validateRecipe(r) {
 			const where = `${at} step ${i + 1}`;
 			if (!s.text) add(`${where}: no text`);
 			for (const p of s.scales ?? []) if (!s.text.includes(p)) add(`${where}: scales "${p}", which is not in the text`);
+			for (const t of s.adds.flatMap((a) => a.add)) {
+				if (!t.ingredient) continue;
+				if (t.said === undefined) add(`${where}: "${t.ingredient}" needs "said", the words that name it (or null)`);
+				for (const words of [t.said ?? []].flat()) if (findWords(s.text, words)[0] < 0) add(`${where}: "${words}" is not in the text`);
+			}
 			for (const { into, add: things, apart = [] } of s.adds) {
 				for (const id of apart) if (!things.some((t) => t.ingredient === id)) add(`${where}: keeps "${id}" apart, but it isn't added there`);
 				if (!vessels.has(into)) add(`${where}: no equipment "${into}"`);

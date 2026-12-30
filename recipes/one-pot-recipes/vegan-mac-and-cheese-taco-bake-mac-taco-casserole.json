@@ -651,7 +651,8 @@
 							"into": "processor",
 							"add": [
 								{
-									"ingredient": "walnuts"
+									"ingredient": "walnuts",
+									"said": "walnuts"
 								}
 							]
 						}
@@ -665,37 +666,48 @@
 							"into": "processor",
 							"add": [
 								{
-									"ingredient": "chickpeas"
+									"ingredient": "chickpeas",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "sun-dried-tomato"
+									"ingredient": "sun-dried-tomato",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "smoked-paprika"
+									"ingredient": "smoked-paprika",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "cumin"
+									"ingredient": "cumin",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "garlic-powder"
+									"ingredient": "garlic-powder",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "onion-powder"
+									"ingredient": "onion-powder",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "chili-powder-blend"
+									"ingredient": "chili-powder-blend",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "jalapeno"
+									"ingredient": "jalapeno",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "pickled-jalapeno"
+									"ingredient": "pickled-jalapeno",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "oregano"
+									"ingredient": "oregano",
+									"said": "rest of the ingredients"
 								}
 							],
 							"tip": "Grind the walnuts first, then measure these in on top."
@@ -724,7 +736,8 @@
 							"into": "soak",
 							"add": [
 								{
-									"ingredient": "cashews"
+									"ingredient": "cashews",
+									"said": "cashews"
 								}
 							]
 						},
@@ -735,28 +748,36 @@
 									"from": "soak"
 								},
 								{
-									"ingredient": "nutritional-yeast"
+									"ingredient": "nutritional-yeast",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "cumin-2"
+									"ingredient": "cumin-2",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "chili-powder-blend-2"
+									"ingredient": "chili-powder-blend-2",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "chipotle-pepper-flakes"
+									"ingredient": "chipotle-pepper-flakes",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "miso"
+									"ingredient": "miso",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "half a cup of water"
 								}
 							]
 						}
@@ -773,7 +794,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": null
 								}
 							]
 						},
@@ -781,7 +803,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "pasta"
+									"ingredient": "pasta",
+									"said": "pasta"
 								}
 							]
 						}
@@ -809,7 +832,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "tomato"
+									"ingredient": "tomato",
+									"said": "tomato or salsa"
 								}
 							]
 						}
@@ -831,7 +855,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "salt-3"
+									"ingredient": "salt-3",
+									"said": "salt"
 								}
 							]
 						},
@@ -839,7 +864,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "water-2"
+									"ingredient": "water-2",
+									"said": "2 cups of water"
 								}
 							]
 						}
@@ -866,7 +892,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "tortilla-chips"
+									"ingredient": "tortilla-chips",
+									"said": "crushed tortilla chips"
 								}
 							]
 						},
@@ -874,7 +901,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "pickled-jalapeno-2"
+									"ingredient": "pickled-jalapeno-2",
+									"said": "sliced up pickled jalapenos"
 								}
 							]
 						}

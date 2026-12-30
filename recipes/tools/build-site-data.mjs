@@ -23,12 +23,18 @@ function sections(steps) {
 
 /* What goes in together, step by step, for working out shared bowls. */
 function moments(r, m) {
-	const apart = new Set(r.ingredients.filter((x) => x.keepSeparate).map((x) => x.id));
+	const separate = new Set(r.ingredients.filter((x) => x.keepSeparate).map((x) => x.id));
 	const vessels = new Map(m.equipment.map((e) => [e.id, e]));
 	return m.steps.flatMap((s, i) => s.adds.map((a) => ({
-		step: i + 1, into: vessels.get(a.into).label, kind: vessels.get(a.into).kind, ...pick(a, ['apart', 'tip', 'straight']),
-		add: a.add.filter((t) => t.ingredient && !apart.has(t.ingredient)).map((t) => ({ id: t.ingredient, ...(t.portion ? { portion: t.portion } : {}) }))
-	}))).filter((a) => a.add.length > 1 || a.tip);
+		step: i + 1, into: vessels.get(a.into).label, kind: vessels.get(a.into).kind, ...pick(a, ['tip', 'straight']),
+		...keepApart(a, separate),
+		add: a.add.filter((t) => t.ingredient).map((t) => ({ id: t.ingredient, ...(t.portion ? { portion: t.portion } : {}), ...(t.said ? { said: t.said } : {}) }))
+	}))).filter((a) => a.add.length || a.tip);
+}
+
+function keepApart(a, separate) {
+	const ids = [...new Set([...(a.apart ?? []), ...a.add.map((t) => t.ingredient).filter((id) => separate.has(id))])];
+	return ids.length ? { apart: ids } : {};
 }
 
 const pick = (x, keys) => Object.fromEntries(keys.filter((k) => x[k] !== undefined).map((k) => [k, x[k]]));

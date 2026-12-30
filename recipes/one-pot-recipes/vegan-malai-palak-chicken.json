@@ -603,22 +603,28 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water"
 								},
 								{
-									"ingredient": "non-dairy-yogurt"
+									"ingredient": "non-dairy-yogurt",
+									"said": "yogurt"
 								},
 								{
-									"ingredient": "ground-coriander"
+									"ingredient": "ground-coriander",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cumin"
+									"ingredient": "cumin",
+									"said": "spices"
 								},
 								{
-									"ingredient": "garlic-powder"
+									"ingredient": "garlic-powder",
+									"said": "spices"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "spices"
 								}
 							]
 						},
@@ -626,7 +632,8 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "soy-curls"
+									"ingredient": "soy-curls",
+									"said": "soy curls"
 								}
 							]
 						}
@@ -640,7 +647,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -648,44 +656,57 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "bay-leaf"
+									"ingredient": "bay-leaf",
+									"said": "bay leaves"
 								},
 								{
-									"ingredient": "whole-cloves"
+									"ingredient": "whole-cloves",
+									"said": "cloves"
 								},
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "ginger"
+									"ingredient": "ginger",
+									"said": "ginger"
 								},
 								{
-									"ingredient": "green-chili"
+									"ingredient": "green-chili",
+									"said": "green chili"
 								},
 								{
-									"ingredient": "ground-coriander-2"
+									"ingredient": "ground-coriander-2",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "cumin-2"
+									"ingredient": "cumin-2",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "cayenne"
+									"ingredient": "cayenne",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "cinnamon"
+									"ingredient": "cinnamon",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "dried-fenugreek-leaves"
+									"ingredient": "dried-fenugreek-leaves",
+									"said": "all the spices"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "1/3"
+									"portion": "1/3",
+									"said": "1/4 teaspoon salt"
 								}
 							]
 						}
@@ -716,20 +737,25 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "coconut-milk"
+									"ingredient": "coconut-milk",
+									"said": "coconut milk"
 								},
 								{
-									"ingredient": "non-dairy-yogurt-2"
+									"ingredient": "non-dairy-yogurt-2",
+									"said": "yogurt"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "2/3"
+									"portion": "2/3",
+									"said": "salt"
 								},
 								{
-									"ingredient": "sugar"
+									"ingredient": "sugar",
+									"said": "sugar"
 								},
 								{
-									"ingredient": "water-2"
+									"ingredient": "water-2",
+									"said": "water"
 								}
 							],
 							"tip": "Glass or ceramic dish: warm the coconut milk, stir these in, then pour."
@@ -738,7 +764,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "spinach"
+									"ingredient": "spinach",
+									"said": "spinach"
 								}
 							]
 						}
@@ -757,7 +784,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "garam-masala"
+									"ingredient": "garam-masala",
+									"said": "Garam masala and pepper flakes"
 								}
 							]
 						}
@@ -818,22 +846,28 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water"
 								},
 								{
-									"ingredient": "non-dairy-yogurt"
+									"ingredient": "non-dairy-yogurt",
+									"said": "yogurt"
 								},
 								{
-									"ingredient": "ground-coriander"
+									"ingredient": "ground-coriander",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cumin"
+									"ingredient": "cumin",
+									"said": "spices"
 								},
 								{
-									"ingredient": "garlic-powder"
+									"ingredient": "garlic-powder",
+									"said": "spices"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "spices"
 								}
 							]
 						},
@@ -841,7 +875,8 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "soy-curls"
+									"ingredient": "soy-curls",
+									"said": "soy curls"
 								}
 							]
 						}
@@ -856,7 +891,8 @@
 							"add": [
 								{
 									"ingredient": "oil",
-									"portion": "1/3"
+									"portion": "1/3",
+									"said": "1 teaspoon oil"
 								}
 							]
 						},
@@ -890,7 +926,8 @@
 							"add": [
 								{
 									"ingredient": "oil",
-									"portion": "2/3"
+									"portion": "2/3",
+									"said": "2 teaspoons oil"
 								}
 							]
 						},
@@ -898,44 +935,57 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "bay-leaf"
+									"ingredient": "bay-leaf",
+									"said": "whole and ground spices"
 								},
 								{
-									"ingredient": "whole-cloves"
+									"ingredient": "whole-cloves",
+									"said": "whole and ground spices"
 								},
 								{
-									"ingredient": "ground-coriander-2"
+									"ingredient": "ground-coriander-2",
+									"said": "whole and ground spices"
 								},
 								{
-									"ingredient": "cumin-2"
+									"ingredient": "cumin-2",
+									"said": "whole and ground spices"
 								},
 								{
-									"ingredient": "cayenne"
+									"ingredient": "cayenne",
+									"said": "whole and ground spices"
 								},
 								{
-									"ingredient": "cinnamon"
+									"ingredient": "cinnamon",
+									"said": "whole and ground spices"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "whole and ground spices"
 								},
 								{
-									"ingredient": "dried-fenugreek-leaves"
+									"ingredient": "dried-fenugreek-leaves",
+									"said": "whole and ground spices"
 								},
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "ginger"
+									"ingredient": "ginger",
+									"said": "ginger"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "green-chili"
+									"ingredient": "green-chili",
+									"said": "chilies"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "1/3"
+									"portion": "1/3",
+									"said": "1/4 teaspoon salt"
 								}
 							]
 						}
@@ -953,23 +1003,29 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "coconut-milk"
+									"ingredient": "coconut-milk",
+									"said": "coconut milk"
 								},
 								{
-									"ingredient": "non-dairy-yogurt-2"
+									"ingredient": "non-dairy-yogurt-2",
+									"said": "yogurt"
 								},
 								{
-									"ingredient": "water-2"
+									"ingredient": "water-2",
+									"said": "water"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "2/3"
+									"portion": "2/3",
+									"said": "remaining salt"
 								},
 								{
-									"ingredient": "sugar"
+									"ingredient": "sugar",
+									"said": "sugar"
 								},
 								{
-									"ingredient": "spinach"
+									"ingredient": "spinach",
+									"said": "spinach"
 								}
 							],
 							"apart": [
@@ -995,7 +1051,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "garam-masala"
+									"ingredient": "garam-masala",
+									"said": null
 								}
 							]
 						}

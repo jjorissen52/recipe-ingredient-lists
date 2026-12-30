@@ -46,6 +46,10 @@ Ingredients in the same `adds` entry go into the same vessel at the same moment,
 
 An entry's `tip` is one short line that makes sharing easier. When `into` is a bowl, blender or grinder, the site says to measure straight into it. Set `straight` when a pan or dish is still cold and empty, for the same reason. Whole cans are left out, since they get poured and not measured.
 
+### Words to highlight
+
+Every ingredient in `adds` has `said`: the exact words in that step that name it, so the site can highlight them in the bowl's color. Include the amount and preparation when they're right beside it (`"1/4 teaspoon of the salt"`). Several ingredients can share a phrase (`"all the spices"`). Use `"salt#2"` for the second time the step says it, a list for two places, and `null` if the step never names it. The build fails if the words aren't in the step.
+
 ### Pots that can stand in
 
 A piece of equipment can have `standIns`: a `label`, a `kind` and a `note` on what to do differently in this dish. Sizes assume the household's 5 quart Dutch oven and 9x11 dish.

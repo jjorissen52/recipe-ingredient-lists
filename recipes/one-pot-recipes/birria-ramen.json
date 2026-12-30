@@ -518,25 +518,32 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "chili-powder-blend"
+									"ingredient": "chili-powder-blend",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "chipotle-chili-powder"
+									"ingredient": "chipotle-chili-powder",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "smoked-paprika"
+									"ingredient": "smoked-paprika",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "onion-powder"
+									"ingredient": "onion-powder",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "cumin"
+									"ingredient": "cumin",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "oregano"
+									"ingredient": "oregano",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "all the spices"
 								}
 							]
 						}
@@ -550,7 +557,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -558,16 +566,20 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "bell-pepper"
+									"ingredient": "bell-pepper",
+									"said": "bell peppers"
 								},
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushrooms"
 								},
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "tofu"
 								}
 							]
 						},
@@ -602,17 +614,20 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "ginger-garlic-paste"
+									"ingredient": "ginger-garlic-paste",
+									"said": "ginger-garlic paste"
 								},
 								{
-									"ingredient": "tomato-paste"
+									"ingredient": "tomato-paste",
+									"said": "tomato paste"
 								},
 								{
 									"from": "bowl",
 									"portion": "rest"
 								},
 								{
-									"ingredient": "flour"
+									"ingredient": "flour",
+									"said": "flour"
 								}
 							]
 						},
@@ -621,7 +636,8 @@
 							"add": [
 								{
 									"ingredient": "water",
-									"portion": "1/9"
+									"portion": "1/9",
+									"said": "1/2 cup of broth"
 								}
 							]
 						}
@@ -638,14 +654,17 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
 									"ingredient": "water",
-									"portion": "8/9"
+									"portion": "8/9",
+									"said": "broth"
 								},
 								{
-									"ingredient": "orange-juice"
+									"ingredient": "orange-juice",
+									"said": "orange juice"
 								}
 							]
 						},
@@ -653,7 +672,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "udon-noodles"
+									"ingredient": "udon-noodles",
+									"said": "noodles"
 								}
 							]
 						}
@@ -670,7 +690,8 @@
 									"from": "rest"
 								},
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": "garnishes"
 								}
 							]
 						}

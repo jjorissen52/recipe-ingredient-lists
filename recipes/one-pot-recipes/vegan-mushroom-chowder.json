@@ -457,7 +457,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil or vegan butter"
 								}
 							]
 						},
@@ -465,13 +466,16 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "celery"
+									"ingredient": "celery",
+									"said": "celery"
 								}
 							]
 						}
@@ -485,7 +489,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushrooms"
 								}
 							]
 						}
@@ -499,22 +504,28 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "bay-leaf"
+									"ingredient": "bay-leaf",
+									"said": "bay leaves"
 								},
 								{
-									"ingredient": "dried-thyme"
+									"ingredient": "dried-thyme",
+									"said": "thyme"
 								},
 								{
-									"ingredient": "dried-sage"
+									"ingredient": "dried-sage",
+									"said": "sage"
 								},
 								{
-									"ingredient": "onion-powder"
+									"ingredient": "onion-powder",
+									"said": "onion powder"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "black pepper"
 								},
 								{
-									"ingredient": "flour"
+									"ingredient": "flour",
+									"said": "flour"
 								}
 							]
 						}
@@ -529,7 +540,8 @@
 							"add": [
 								{
 									"ingredient": "broth",
-									"portion": "1/3"
+									"portion": "1/3",
+									"said": "1 cup broth"
 								}
 							]
 						},
@@ -538,7 +550,8 @@
 							"add": [
 								{
 									"ingredient": "broth",
-									"portion": "2/3"
+									"portion": "2/3",
+									"said": "rest"
 								}
 							]
 						},
@@ -546,13 +559,16 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "potato"
+									"ingredient": "potato",
+									"said": "potatoes"
 								},
 								{
-									"ingredient": "vegan-worcestershire-sauce"
+									"ingredient": "vegan-worcestershire-sauce",
+									"said": "vegan worcestershire sauce"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								}
 							]
 						}
@@ -569,10 +585,12 @@
 							"into": "blender",
 							"add": [
 								{
-									"ingredient": "cashews"
+									"ingredient": "cashews",
+									"said": "cashew cream"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "cashew cream"
 								}
 							],
 							"tip": "Soak or boil the cashews first unless your blender is very strong."
@@ -595,10 +613,12 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "green-onion"
+									"ingredient": "green-onion",
+									"said": "green onions"
 								},
 								{
-									"ingredient": "black-pepper-2"
+									"ingredient": "black-pepper-2",
+									"said": "black pepper"
 								}
 							]
 						}

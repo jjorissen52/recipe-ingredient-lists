@@ -595,7 +595,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						}
@@ -609,13 +610,16 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "ginger"
+									"ingredient": "ginger",
+									"said": "ginger"
 								}
 							]
 						},
@@ -623,7 +627,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "sweet-potato"
+									"ingredient": "sweet-potato",
+									"said": "sweet potato"
 								}
 							]
 						}
@@ -637,22 +642,28 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "ground-coriander"
+									"ingredient": "ground-coriander",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "cumin"
+									"ingredient": "cumin",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "paprika"
+									"ingredient": "paprika",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "cinnamon"
+									"ingredient": "cinnamon",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "curry-powder"
+									"ingredient": "curry-powder",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "all the spices"
 								}
 							]
 						},
@@ -684,10 +695,12 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "coconut-milk"
+									"ingredient": "coconut-milk",
+									"said": "coconut milk"
 								},
 								{
-									"ingredient": "peanut-butter"
+									"ingredient": "peanut-butter",
+									"said": "peanut butter"
 								}
 							],
 							"tip": "Stir the peanut butter into the coconut milk before you add them."
@@ -702,16 +715,20 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "diced-tomatoes"
+									"ingredient": "diced-tomatoes",
+									"said": "tomato"
 								},
 								{
-									"ingredient": "chickpeas"
+									"ingredient": "chickpeas",
+									"said": "chickpeas"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water"
 								}
 							]
 						}
@@ -730,7 +747,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "spinach"
+									"ingredient": "spinach",
+									"said": "spinach"
 								}
 							]
 						}
@@ -744,7 +762,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": "cilantro, red pepper flakes, and lime juice"
 								}
 							]
 						}
@@ -786,7 +805,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -794,31 +814,40 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "ginger"
+									"ingredient": "ginger",
+									"said": "ginger"
 								},
 								{
-									"ingredient": "ground-coriander"
+									"ingredient": "ground-coriander",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cumin"
+									"ingredient": "cumin",
+									"said": "spices"
 								},
 								{
-									"ingredient": "paprika"
+									"ingredient": "paprika",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cinnamon"
+									"ingredient": "cinnamon",
+									"said": "spices"
 								},
 								{
-									"ingredient": "curry-powder"
+									"ingredient": "curry-powder",
+									"said": "spices"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "spices"
 								}
 							]
 						}
@@ -832,22 +861,31 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "diced-tomatoes"
+									"ingredient": "diced-tomatoes",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "chickpeas"
+									"ingredient": "chickpeas",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "sweet-potato"
+									"ingredient": "sweet-potato",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "coconut-milk"
+									"ingredient": "coconut-milk",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "peanut-butter"
+									"ingredient": "peanut-butter",
+									"said": [
+										"rest of the ingredients",
+										"peanut butter"
+									]
 								}
 							],
 							"tip": "Stir the peanut butter into the coconut milk first, then add the rest."
@@ -856,7 +894,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "spinach"
+									"ingredient": "spinach",
+									"said": "rest of the ingredients"
 								}
 							]
 						}
@@ -870,7 +909,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": null
 								}
 							]
 						}

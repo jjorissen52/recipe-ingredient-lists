@@ -437,7 +437,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -445,16 +446,20 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "whole-cloves"
+									"ingredient": "whole-cloves",
+									"said": "cloves"
 								},
 								{
-									"ingredient": "bay-leaf"
+									"ingredient": "bay-leaf",
+									"said": "bay leaf"
 								},
 								{
-									"ingredient": "cardamom-pods"
+									"ingredient": "cardamom-pods",
+									"said": "cardamom"
 								},
 								{
-									"ingredient": "cinnamon-stick"
+									"ingredient": "cinnamon-stick",
+									"said": "cinnamon stick"
 								}
 							]
 						},
@@ -462,13 +467,16 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "black pepper"
 								},
 								{
-									"ingredient": "dried-fenugreek-leaves"
+									"ingredient": "dried-fenugreek-leaves",
+									"said": "fenugreek"
 								},
 								{
-									"ingredient": "garam-masala"
+									"ingredient": "garam-masala",
+									"said": "garam masala"
 								}
 							]
 						},
@@ -476,11 +484,13 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
 									"ingredient": "salt",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "1/4 teaspoon of the salt"
 								}
 							]
 						}
@@ -497,7 +507,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "ginger-garlic-paste"
+									"ingredient": "ginger-garlic-paste",
+									"said": "ginger garlic paste"
 								}
 							]
 						}
@@ -511,17 +522,21 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "non-dairy-yogurt"
+									"ingredient": "non-dairy-yogurt",
+									"said": "non-dairy yogurt"
 								},
 								{
 									"ingredient": "salt",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "remaining 1/4 teaspoon of salt"
 								},
 								{
-									"ingredient": "spinach"
+									"ingredient": "spinach",
+									"said": "spinach"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water or stock or non dairy milk"
 								}
 							],
 							"apart": [
@@ -533,7 +548,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "white-beans"
+									"ingredient": "white-beans",
+									"said": "beans"
 								}
 							]
 						},
@@ -541,7 +557,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "red-pepper-flakes"
+									"ingredient": "red-pepper-flakes",
+									"said": "red pepper flakes, black pepper, cilantro, and vegan parmesan"
 								}
 							]
 						}

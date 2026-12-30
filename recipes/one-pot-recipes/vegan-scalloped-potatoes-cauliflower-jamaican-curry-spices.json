@@ -647,7 +647,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -655,10 +656,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								}
 							]
 						}
@@ -672,40 +675,52 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "ground-coriander"
+									"ingredient": "ground-coriander",
+									"said": "spice blend"
 								},
 								{
-									"ingredient": "cumin"
+									"ingredient": "cumin",
+									"said": "spice blend"
 								},
 								{
-									"ingredient": "mustard-powder"
+									"ingredient": "mustard-powder",
+									"said": "spice blend"
 								},
 								{
-									"ingredient": "onion-powder"
+									"ingredient": "onion-powder",
+									"said": "spice blend"
 								},
 								{
-									"ingredient": "dried-thyme-2"
+									"ingredient": "dried-thyme-2",
+									"said": "spice blend"
 								},
 								{
-									"ingredient": "dried-parsley"
+									"ingredient": "dried-parsley",
+									"said": "spice blend"
 								},
 								{
-									"ingredient": "cayenne"
+									"ingredient": "cayenne",
+									"said": "spice blend"
 								},
 								{
-									"ingredient": "black-pepper-2"
+									"ingredient": "black-pepper-2",
+									"said": "spice blend"
 								},
 								{
-									"ingredient": "allspice"
+									"ingredient": "allspice",
+									"said": "spice blend"
 								},
 								{
-									"ingredient": "cinnamon"
+									"ingredient": "cinnamon",
+									"said": "spice blend"
 								},
 								{
-									"ingredient": "flour"
+									"ingredient": "flour",
+									"said": "flour"
 								},
 								{
-									"ingredient": "lime-zest"
+									"ingredient": "lime-zest",
+									"said": "lime zest"
 								}
 							]
 						},
@@ -727,10 +742,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "non-dairy-milk"
+									"ingredient": "non-dairy-milk",
+									"said": "non dairy milk"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								}
 							]
 						}
@@ -759,7 +776,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "cauliflower"
+									"ingredient": "cauliflower",
+									"said": "Cauliflower slices"
 								}
 							]
 						}
@@ -773,7 +791,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "potato"
+									"ingredient": "potato",
+									"said": "potatoes"
 								}
 							]
 						},
@@ -790,7 +809,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "1/4 cup water/broth"
 								}
 							]
 						}
@@ -813,22 +833,28 @@
 							"into": "bowl2",
 							"add": [
 								{
-									"ingredient": "breadcrumbs"
+									"ingredient": "breadcrumbs",
+									"said": "everything"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "everything"
 								},
 								{
-									"ingredient": "garlic-2"
+									"ingredient": "garlic-2",
+									"said": "everything"
 								},
 								{
-									"ingredient": "dried-thyme"
+									"ingredient": "dried-thyme",
+									"said": "everything"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "everything"
 								},
 								{
-									"ingredient": "smoked-paprika"
+									"ingredient": "smoked-paprika",
+									"said": "everything"
 								}
 							]
 						},

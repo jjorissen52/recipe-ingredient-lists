@@ -426,7 +426,8 @@
 							"into": "pan",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "yellow onion"
 								}
 							]
 						}
@@ -440,28 +441,36 @@
 							"into": "pan",
 							"add": [
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "sugar"
+									"ingredient": "sugar",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "dried-thyme"
+									"ingredient": "dried-thyme",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "bay-leaf"
+									"ingredient": "bay-leaf",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "vegan-butter"
+									"ingredient": "vegan-butter",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "balsamic-vinegar"
+									"ingredient": "balsamic-vinegar",
+									"said": "rest of the ingredients"
 								}
 							]
 						}
@@ -485,11 +494,13 @@
 							"into": "cup",
 							"add": [
 								{
-									"ingredient": "flour"
+									"ingredient": "flour",
+									"said": "flour"
 								},
 								{
 									"ingredient": "broth",
-									"portion": "1/6"
+									"portion": "1/6",
+									"said": "1/2 cup of the broth"
 								}
 							],
 							"tip": "Stir again right before pouring; the flour settles."
@@ -507,13 +518,16 @@
 							"add": [
 								{
 									"ingredient": "broth",
-									"portion": "5/6"
+									"portion": "5/6",
+									"said": "rest of the broth"
 								},
 								{
-									"ingredient": "vegan-worcestershire-sauce"
+									"ingredient": "vegan-worcestershire-sauce",
+									"said": "rest of the ingredients"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "rest of the ingredients"
 								},
 								{
 									"from": "pan"
@@ -547,7 +561,8 @@
 							"add": [
 								{
 									"ingredient": "bread",
-									"portion": "some"
+									"portion": "some",
+									"said": "sourdough bread"
 								}
 							]
 						},
@@ -556,7 +571,8 @@
 							"add": [
 								{
 									"ingredient": "vegan-mozzarella",
-									"portion": "some"
+									"portion": "some",
+									"said": "vegan mozzarella"
 								}
 							]
 						}
@@ -571,7 +587,8 @@
 							"add": [
 								{
 									"ingredient": "bread",
-									"portion": "rest"
+									"portion": "rest",
+									"said": "sliced sourdough or baguette"
 								}
 							]
 						},
@@ -579,7 +596,8 @@
 							"into": "tray",
 							"add": [
 								{
-									"ingredient": "vegan-butter-2"
+									"ingredient": "vegan-butter-2",
+									"said": "oil or melted vegan butter"
 								}
 							]
 						},
@@ -588,10 +606,12 @@
 							"add": [
 								{
 									"ingredient": "vegan-mozzarella",
-									"portion": "rest"
+									"portion": "rest",
+									"said": "vegan mozzarella cheese"
 								},
 								{
-									"ingredient": "herbs"
+									"ingredient": "herbs",
+									"said": "herbs such as thyme or oregano"
 								}
 							]
 						}
@@ -682,16 +702,20 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "sugar"
+									"ingredient": "sugar",
+									"said": "sugar"
 								},
 								{
-									"ingredient": "vegan-butter"
+									"ingredient": "vegan-butter",
+									"said": "vegan butter"
 								}
 							]
 						}
@@ -705,19 +729,24 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "dried-thyme"
+									"ingredient": "dried-thyme",
+									"said": "thyme"
 								},
 								{
-									"ingredient": "bay-leaf"
+									"ingredient": "bay-leaf",
+									"said": "bay leaves"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "black pepper"
 								},
 								{
-									"ingredient": "balsamic-vinegar"
+									"ingredient": "balsamic-vinegar",
+									"said": "balsamic vinegar"
 								}
 							]
 						}
@@ -745,11 +774,13 @@
 							"into": "cup",
 							"add": [
 								{
-									"ingredient": "flour"
+									"ingredient": "flour",
+									"said": "flour"
 								},
 								{
 									"ingredient": "broth",
-									"portion": "1/6"
+									"portion": "1/6",
+									"said": "1/2 cup of the broth"
 								}
 							],
 							"tip": "Stir again right before pouring; the flour settles."
@@ -767,13 +798,16 @@
 							"add": [
 								{
 									"ingredient": "broth",
-									"portion": "5/6"
+									"portion": "5/6",
+									"said": "rest of the broth"
 								},
 								{
-									"ingredient": "vegan-worcestershire-sauce"
+									"ingredient": "vegan-worcestershire-sauce",
+									"said": "remaining soup ingredients"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "remaining soup ingredients"
 								}
 							]
 						}
@@ -804,7 +838,8 @@
 							"add": [
 								{
 									"ingredient": "bread",
-									"portion": "some"
+									"portion": "some",
+									"said": "sourdough bread"
 								}
 							]
 						},
@@ -813,7 +848,8 @@
 							"add": [
 								{
 									"ingredient": "vegan-mozzarella",
-									"portion": "some"
+									"portion": "some",
+									"said": "vegan mozzarella"
 								}
 							]
 						}
@@ -828,7 +864,8 @@
 							"add": [
 								{
 									"ingredient": "bread",
-									"portion": "rest"
+									"portion": "rest",
+									"said": "sliced sourdough or baguette"
 								}
 							]
 						},
@@ -836,7 +873,8 @@
 							"into": "tray",
 							"add": [
 								{
-									"ingredient": "vegan-butter-2"
+									"ingredient": "vegan-butter-2",
+									"said": "oil or melted vegan butter"
 								}
 							]
 						},
@@ -845,10 +883,12 @@
 							"add": [
 								{
 									"ingredient": "vegan-mozzarella",
-									"portion": "rest"
+									"portion": "rest",
+									"said": "vegan mozzarella cheese"
 								},
 								{
-									"ingredient": "herbs"
+									"ingredient": "herbs",
+									"said": "herbs such as thyme or oregano"
 								}
 							]
 						}

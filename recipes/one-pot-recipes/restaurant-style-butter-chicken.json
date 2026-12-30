@@ -732,7 +732,8 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "tofu"
 								}
 							]
 						},
@@ -740,10 +741,12 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "non-dairy-yogurt"
+									"ingredient": "non-dairy-yogurt",
+									"said": "non-dairy yogurt"
 								},
 								{
-									"ingredient": "ginger-garlic-paste"
+									"ingredient": "ginger-garlic-paste",
+									"said": "ginger and garlic paste"
 								}
 							]
 						},
@@ -751,22 +754,28 @@
 							"into": "bowl2",
 							"add": [
 								{
-									"ingredient": "garam-masala"
+									"ingredient": "garam-masala",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "dried-fenugreek-leaves"
+									"ingredient": "dried-fenugreek-leaves",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "kashmiri-chili-powder"
+									"ingredient": "kashmiri-chili-powder",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "chaat-masala"
+									"ingredient": "chaat-masala",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "cornstarch"
+									"ingredient": "cornstarch",
+									"said": "cornstarch"
 								}
 							]
 						},
@@ -789,7 +798,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -819,7 +829,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil-2"
+									"ingredient": "oil-2",
+									"said": "oil"
 								}
 							]
 						},
@@ -827,10 +838,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cumin-seeds"
+									"ingredient": "cumin-seeds",
+									"said": "cumin seeds"
 								},
 								{
-									"ingredient": "coriander-seeds"
+									"ingredient": "coriander-seeds",
+									"said": "coriander seeds"
 								}
 							],
 							"tip": "Using ground coriander instead of seeds? Put it with the garam masala."
@@ -845,11 +858,13 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "chopped onion"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "1/4 teaspoon of the salt"
 								}
 							]
 						},
@@ -857,7 +872,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "ginger-garlic-paste-2"
+									"ingredient": "ginger-garlic-paste-2",
+									"said": "ginger garlic paste"
 								}
 							]
 						},
@@ -865,20 +881,25 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "turmeric"
+									"ingredient": "turmeric",
+									"said": "all of the ground spices"
 								},
 								{
-									"ingredient": "kashmiri-chili-powder-2"
+									"ingredient": "kashmiri-chili-powder-2",
+									"said": "all of the ground spices"
 								},
 								{
-									"ingredient": "garam-masala-2"
+									"ingredient": "garam-masala-2",
+									"said": "all of the ground spices"
 								},
 								{
-									"ingredient": "dried-fenugreek-leaves-2"
+									"ingredient": "dried-fenugreek-leaves-2",
+									"said": "all of the ground spices"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "remaining salt"
 								}
 							]
 						},
@@ -886,7 +907,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "tomato-puree"
+									"ingredient": "tomato-puree",
+									"said": "tomato puree"
 								}
 							]
 						},
@@ -894,10 +916,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cashews"
+									"ingredient": "cashews",
+									"said": "cashews"
 								},
 								{
-									"ingredient": "coconut-milk"
+									"ingredient": "coconut-milk",
+									"said": "coconut milk"
 								}
 							]
 						}
@@ -917,7 +941,8 @@
 									"from": "skillet"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "a cup of water"
 								}
 							]
 						}
@@ -934,7 +959,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "vegan-butter"
+									"ingredient": "vegan-butter",
+									"said": "vegan butter or oil"
 								}
 							]
 						},
@@ -942,19 +968,24 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "bay-leaf"
+									"ingredient": "bay-leaf",
+									"said": "bay leaves"
 								},
 								{
-									"ingredient": "cardamom-pods"
+									"ingredient": "cardamom-pods",
+									"said": "cardamom"
 								},
 								{
-									"ingredient": "whole-cloves"
+									"ingredient": "whole-cloves",
+									"said": "cloves"
 								},
 								{
-									"ingredient": "cinnamon-stick"
+									"ingredient": "cinnamon-stick",
+									"said": "cinnamon stick"
 								},
 								{
-									"ingredient": "dried-fenugreek-leaves-3"
+									"ingredient": "dried-fenugreek-leaves-3",
+									"said": "crushed fenugreek leaves"
 								}
 							],
 							"tip": "Save a pinch of the fenugreek to crush over the finished dish."
@@ -971,7 +1002,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "sugar"
+									"ingredient": "sugar",
+									"said": "1/4 to 1/2 teaspoon of sugar"
 								}
 							]
 						},
@@ -987,7 +1019,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": "cilantro, lemon juice, green chili and pepper flakes"
 								}
 							]
 						}
@@ -1068,7 +1101,8 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "tofu"
 								}
 							]
 						},
@@ -1076,10 +1110,12 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "non-dairy-yogurt"
+									"ingredient": "non-dairy-yogurt",
+									"said": "non-dairy yogurt"
 								},
 								{
-									"ingredient": "ginger-garlic-paste"
+									"ingredient": "ginger-garlic-paste",
+									"said": "ginger and garlic paste"
 								}
 							]
 						},
@@ -1087,22 +1123,28 @@
 							"into": "bowl2",
 							"add": [
 								{
-									"ingredient": "garam-masala"
+									"ingredient": "garam-masala",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "dried-fenugreek-leaves"
+									"ingredient": "dried-fenugreek-leaves",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "kashmiri-chili-powder"
+									"ingredient": "kashmiri-chili-powder",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "chaat-masala"
+									"ingredient": "chaat-masala",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "cornstarch"
+									"ingredient": "cornstarch",
+									"said": "cornstarch"
 								}
 							]
 						},
@@ -1125,7 +1167,8 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -1147,7 +1190,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil-2"
+									"ingredient": "oil-2",
+									"said": "oil"
 								}
 							]
 						},
@@ -1155,10 +1199,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cumin-seeds"
+									"ingredient": "cumin-seeds",
+									"said": "cumin seeds"
 								},
 								{
-									"ingredient": "coriander-seeds"
+									"ingredient": "coriander-seeds",
+									"said": "coriander seeds"
 								}
 							],
 							"tip": "Using ground coriander instead of seeds? Put it with the garam masala."
@@ -1174,11 +1220,13 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "chopped onion"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "1/4 teaspoon of the salt"
 								}
 							]
 						},
@@ -1186,7 +1234,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "ginger-garlic-paste-2"
+									"ingredient": "ginger-garlic-paste-2",
+									"said": "ginger garlic paste"
 								}
 							]
 						},
@@ -1194,20 +1243,25 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "turmeric"
+									"ingredient": "turmeric",
+									"said": "all of the ground spices"
 								},
 								{
-									"ingredient": "kashmiri-chili-powder-2"
+									"ingredient": "kashmiri-chili-powder-2",
+									"said": "all of the ground spices"
 								},
 								{
-									"ingredient": "garam-masala-2"
+									"ingredient": "garam-masala-2",
+									"said": "all of the ground spices"
 								},
 								{
-									"ingredient": "dried-fenugreek-leaves-2"
+									"ingredient": "dried-fenugreek-leaves-2",
+									"said": "all of the ground spices"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "remaining salt"
 								}
 							]
 						},
@@ -1215,7 +1269,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "tomato-puree"
+									"ingredient": "tomato-puree",
+									"said": "tomato puree"
 								}
 							]
 						},
@@ -1223,10 +1278,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cashews"
+									"ingredient": "cashews",
+									"said": "cashews"
 								},
 								{
-									"ingredient": "coconut-milk"
+									"ingredient": "coconut-milk",
+									"said": "coconut milk"
 								}
 							]
 						}
@@ -1246,7 +1303,8 @@
 									"from": "skillet"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "a cup of water"
 								}
 							]
 						}
@@ -1263,7 +1321,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "vegan-butter"
+									"ingredient": "vegan-butter",
+									"said": "vegan butter or oil"
 								}
 							]
 						},
@@ -1271,19 +1330,24 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "bay-leaf"
+									"ingredient": "bay-leaf",
+									"said": "bay leaves"
 								},
 								{
-									"ingredient": "cardamom-pods"
+									"ingredient": "cardamom-pods",
+									"said": "cardamom"
 								},
 								{
-									"ingredient": "whole-cloves"
+									"ingredient": "whole-cloves",
+									"said": "cloves"
 								},
 								{
-									"ingredient": "cinnamon-stick"
+									"ingredient": "cinnamon-stick",
+									"said": "cinnamon stick"
 								},
 								{
-									"ingredient": "dried-fenugreek-leaves-3"
+									"ingredient": "dried-fenugreek-leaves-3",
+									"said": "crushed fenugreek leaves"
 								}
 							],
 							"tip": "Save a pinch of the fenugreek to crush over the finished dish."
@@ -1300,7 +1364,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "sugar"
+									"ingredient": "sugar",
+									"said": "1/4 to 1/2 teaspoon of sugar"
 								}
 							]
 						},
@@ -1316,7 +1381,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": "cilantro, lemon juice, green chili and pepper flakes"
 								}
 							]
 						}
@@ -1390,7 +1456,8 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "tofu"
 								}
 							]
 						},
@@ -1398,10 +1465,12 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "non-dairy-yogurt"
+									"ingredient": "non-dairy-yogurt",
+									"said": "non-dairy yogurt"
 								},
 								{
-									"ingredient": "ginger-garlic-paste"
+									"ingredient": "ginger-garlic-paste",
+									"said": "ginger and garlic paste"
 								}
 							]
 						},
@@ -1409,22 +1478,28 @@
 							"into": "bowl2",
 							"add": [
 								{
-									"ingredient": "garam-masala"
+									"ingredient": "garam-masala",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "dried-fenugreek-leaves"
+									"ingredient": "dried-fenugreek-leaves",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "kashmiri-chili-powder"
+									"ingredient": "kashmiri-chili-powder",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "chaat-masala"
+									"ingredient": "chaat-masala",
+									"said": "all the spices"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "cornstarch"
+									"ingredient": "cornstarch",
+									"said": "cornstarch"
 								}
 							]
 						},
@@ -1447,7 +1522,8 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -1469,7 +1545,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil-2"
+									"ingredient": "oil-2",
+									"said": "oil"
 								}
 							]
 						},
@@ -1477,10 +1554,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cumin-seeds"
+									"ingredient": "cumin-seeds",
+									"said": "cumin seeds"
 								},
 								{
-									"ingredient": "coriander-seeds"
+									"ingredient": "coriander-seeds",
+									"said": "coriander seeds"
 								}
 							],
 							"tip": "Using ground coriander instead of seeds? Put it with the garam masala."
@@ -1496,11 +1575,13 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "chopped onion"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "1/4 teaspoon of the salt"
 								}
 							]
 						},
@@ -1508,7 +1589,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "ginger-garlic-paste-2"
+									"ingredient": "ginger-garlic-paste-2",
+									"said": "ginger garlic paste"
 								}
 							]
 						},
@@ -1516,20 +1598,25 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "turmeric"
+									"ingredient": "turmeric",
+									"said": "all of the ground spices"
 								},
 								{
-									"ingredient": "kashmiri-chili-powder-2"
+									"ingredient": "kashmiri-chili-powder-2",
+									"said": "all of the ground spices"
 								},
 								{
-									"ingredient": "garam-masala-2"
+									"ingredient": "garam-masala-2",
+									"said": "all of the ground spices"
 								},
 								{
-									"ingredient": "dried-fenugreek-leaves-2"
+									"ingredient": "dried-fenugreek-leaves-2",
+									"said": "all of the ground spices"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "remaining salt"
 								}
 							]
 						},
@@ -1537,7 +1624,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "tomato-puree"
+									"ingredient": "tomato-puree",
+									"said": "tomato puree"
 								}
 							]
 						},
@@ -1545,10 +1633,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cashews"
+									"ingredient": "cashews",
+									"said": "cashews"
 								},
 								{
-									"ingredient": "coconut-milk"
+									"ingredient": "coconut-milk",
+									"said": "coconut milk"
 								}
 							]
 						}
@@ -1568,7 +1658,8 @@
 									"from": "skillet"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "a cup of water"
 								}
 							]
 						}
@@ -1585,7 +1676,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "vegan-butter"
+									"ingredient": "vegan-butter",
+									"said": "vegan butter or oil"
 								}
 							]
 						},
@@ -1593,19 +1685,24 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "bay-leaf"
+									"ingredient": "bay-leaf",
+									"said": "bay leaves"
 								},
 								{
-									"ingredient": "cardamom-pods"
+									"ingredient": "cardamom-pods",
+									"said": "cardamom"
 								},
 								{
-									"ingredient": "whole-cloves"
+									"ingredient": "whole-cloves",
+									"said": "cloves"
 								},
 								{
-									"ingredient": "cinnamon-stick"
+									"ingredient": "cinnamon-stick",
+									"said": "cinnamon stick"
 								},
 								{
-									"ingredient": "dried-fenugreek-leaves-3"
+									"ingredient": "dried-fenugreek-leaves-3",
+									"said": "crushed fenugreek leaves"
 								}
 							],
 							"tip": "Save a pinch of the fenugreek to crush over the finished dish."
@@ -1622,7 +1719,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "sugar"
+									"ingredient": "sugar",
+									"said": "1/4 to 1/2 teaspoon of sugar"
 								}
 							]
 						},
@@ -1638,7 +1736,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": "cilantro, lemon juice, green chili and pepper flakes"
 								}
 							]
 						}

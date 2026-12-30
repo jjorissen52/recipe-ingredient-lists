@@ -456,7 +456,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -464,24 +465,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "mushroom"
-								}
-							]
-						},
-						{
-							"into": "dish",
-							"add": [
-								{
-									"ingredient": "sesame-oil",
-									"portion": "1/2"
-								}
-							]
-						},
-						{
-							"into": "dish",
-							"add": [
-								{
-									"ingredient": "tofu"
+									"ingredient": "mushroom",
+									"said": "sliced mushrooms"
 								}
 							]
 						},
@@ -490,7 +475,27 @@
 							"add": [
 								{
 									"ingredient": "sesame-oil",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "1 teaspoon of the sesame oil"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "tofu",
+									"said": "torn tofu"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "sesame-oil",
+									"portion": "1/2",
+									"said": "rest of the sesame oil"
 								}
 							]
 						}
@@ -508,13 +513,16 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "cornstarch"
+									"ingredient": "cornstarch",
+									"said": "cornstarch"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "pepper"
 								}
 							]
 						},
@@ -555,37 +563,48 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "ginger-garlic-paste"
+									"ingredient": "ginger-garlic-paste",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "green-chili"
+									"ingredient": "green-chili",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "bell-pepper"
+									"ingredient": "bell-pepper",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "sambal-oelek"
+									"ingredient": "sambal-oelek",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "soy-sauce"
+									"ingredient": "soy-sauce",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "ketchup"
+									"ingredient": "ketchup",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "white-vinegar"
+									"ingredient": "white-vinegar",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "maple-syrup"
+									"ingredient": "maple-syrup",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "cornstarch-2"
+									"ingredient": "cornstarch-2",
+									"said": "all of the sauce ingredients"
 								}
 							],
 							"tip": "Whisk the cornstarch into the cold sauce just before pouring it over."
@@ -605,7 +624,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "green-onion"
+									"ingredient": "green-onion",
+									"said": "fresh green onion and sesame seeds"
 								}
 							]
 						}

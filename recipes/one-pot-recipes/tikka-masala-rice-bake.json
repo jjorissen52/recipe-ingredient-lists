@@ -495,7 +495,8 @@
 							"add": [
 								{
 									"ingredient": "oil",
-									"portion": "1/4"
+									"portion": "1/4",
+									"said": "1/2 teaspoon of the oil"
 								}
 							]
 						},
@@ -503,13 +504,16 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "chopped onion"
 								},
 								{
-									"ingredient": "green-chili"
+									"ingredient": "green-chili",
+									"said": "green chili"
 								},
 								{
-									"ingredient": "bell-pepper"
+									"ingredient": "bell-pepper",
+									"said": "bell pepper"
 								}
 							]
 						},
@@ -517,7 +521,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "torn tofu"
 								}
 							]
 						},
@@ -526,7 +531,8 @@
 							"add": [
 								{
 									"ingredient": "oil",
-									"portion": "3/4"
+									"portion": "3/4",
+									"said": "remaining oil"
 								}
 							]
 						},
@@ -534,25 +540,32 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "garam-masala"
+									"ingredient": "garam-masala",
+									"said": "all of the spices"
 								},
 								{
-									"ingredient": "garlic-powder"
+									"ingredient": "garlic-powder",
+									"said": "all of the spices"
 								},
 								{
-									"ingredient": "onion-powder"
+									"ingredient": "onion-powder",
+									"said": "all of the spices"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "all of the spices"
 								},
 								{
-									"ingredient": "kashmiri-chili-powder"
+									"ingredient": "kashmiri-chili-powder",
+									"said": "all of the spices"
 								},
 								{
-									"ingredient": "cayenne"
+									"ingredient": "cayenne",
+									"said": "all of the spices"
 								},
 								{
-									"ingredient": "dried-fenugreek-leaves"
+									"ingredient": "dried-fenugreek-leaves",
+									"said": "all of the spices"
 								}
 							]
 						},
@@ -601,16 +614,20 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "tomato-puree"
+									"ingredient": "tomato-puree",
+									"said": "tomato puree"
 								},
 								{
-									"ingredient": "ginger-garlic-paste"
+									"ingredient": "ginger-garlic-paste",
+									"said": "ginger garlic paste"
 								},
 								{
-									"ingredient": "non-dairy-yogurt"
+									"ingredient": "non-dairy-yogurt",
+									"said": "non-dairy yogurt"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "salt"
 								}
 							],
 							"tip": "Glass or ceramic dish? Use room-temperature sauce and warm water; cold can crack it."
@@ -619,7 +636,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water"
 								}
 							]
 						},
@@ -627,10 +645,12 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "basmati-rice"
+									"ingredient": "basmati-rice",
+									"said": "rice"
 								},
 								{
-									"ingredient": "mixed-vegetables"
+									"ingredient": "mixed-vegetables",
+									"said": "veggies"
 								}
 							]
 						}
@@ -652,7 +672,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": "cilantro, lime juice, and pepper flakes"
 								}
 							]
 						}

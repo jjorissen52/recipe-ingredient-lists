@@ -367,7 +367,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushrooms"
 								}
 							]
 						},
@@ -375,7 +376,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "sesame-oil"
+									"ingredient": "sesame-oil",
+									"said": "sesame oil"
 								}
 							]
 						}
@@ -389,7 +391,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "cornstarch"
+									"ingredient": "cornstarch",
+									"said": "cornstarch"
 								}
 							]
 						}
@@ -413,28 +416,36 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "sesame-oil-2"
+									"ingredient": "sesame-oil-2",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "ginger"
+									"ingredient": "ginger",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "soy-sauce"
+									"ingredient": "soy-sauce",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "maple-syrup"
+									"ingredient": "maple-syrup",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "rice-vinegar"
+									"ingredient": "rice-vinegar",
+									"said": "all of the sauce ingredients"
 								},
 								{
-									"ingredient": "sambal-oelek"
+									"ingredient": "sambal-oelek",
+									"said": "all of the sauce ingredients"
 								}
 							]
 						},
@@ -442,10 +453,12 @@
 							"into": "cup",
 							"add": [
 								{
-									"ingredient": "cornstarch-2"
+									"ingredient": "cornstarch-2",
+									"said": "cornstarch#2"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water#2"
 								}
 							],
 							"tip": "Stir again just before pouring, because the cornstarch settles."
@@ -478,7 +491,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "green-onion"
+									"ingredient": "green-onion",
+									"said": "sesame seeds and green onions"
 								}
 							]
 						}
@@ -519,37 +533,48 @@
 							"into": "cooker",
 							"add": [
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushrooms"
 								},
 								{
-									"ingredient": "sesame-oil"
+									"ingredient": "sesame-oil",
+									"said": "both amounts of sesame oil"
 								},
 								{
-									"ingredient": "sesame-oil-2"
+									"ingredient": "sesame-oil-2",
+									"said": "both amounts of sesame oil"
 								},
 								{
-									"ingredient": "ginger"
+									"ingredient": "ginger",
+									"said": "ginger"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "soy-sauce"
+									"ingredient": "soy-sauce",
+									"said": "soy sauce"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "black pepper"
 								},
 								{
-									"ingredient": "maple-syrup"
+									"ingredient": "maple-syrup",
+									"said": "maple syrup"
 								},
 								{
-									"ingredient": "rice-vinegar"
+									"ingredient": "rice-vinegar",
+									"said": "rice vinegar"
 								},
 								{
-									"ingredient": "sambal-oelek"
+									"ingredient": "sambal-oelek",
+									"said": "sambal oelek"
 								},
 								{
-									"ingredient": "water-2"
+									"ingredient": "water-2",
+									"said": "2 tablespoons of water"
 								}
 							],
 							"straight": true
@@ -572,10 +597,12 @@
 							"into": "cup",
 							"add": [
 								{
-									"ingredient": "cornstarch-2"
+									"ingredient": "cornstarch-2",
+									"said": "cornstarch"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water"
 								}
 							],
 							"tip": "Stir again just before pouring, because the cornstarch settles."
@@ -598,7 +625,8 @@
 							"into": "cooker",
 							"add": [
 								{
-									"ingredient": "green-onion"
+									"ingredient": "green-onion",
+									"said": "sesame seeds and green onions"
 								}
 							]
 						}

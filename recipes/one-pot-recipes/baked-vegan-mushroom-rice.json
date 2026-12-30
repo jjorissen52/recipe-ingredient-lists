@@ -337,7 +337,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "olive-oil"
+									"ingredient": "olive-oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -345,22 +346,28 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushroom"
 								},
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "dried-thyme"
+									"ingredient": "dried-thyme",
+									"said": "thyme"
 								},
 								{
-									"ingredient": "bay-leaf"
+									"ingredient": "bay-leaf",
+									"said": "bay leaves"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "generous pinch of salt"
 								}
 							],
 							"apart": [
@@ -399,13 +406,16 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "miso"
+									"ingredient": "miso",
+									"said": "miso"
 								},
 								{
-									"ingredient": "molasses"
+									"ingredient": "molasses",
+									"said": "molasses"
 								},
 								{
-									"ingredient": "broth"
+									"ingredient": "broth",
+									"said": "stock"
 								}
 							],
 							"tip": "Whisk the miso smooth in the broth before adding."
@@ -420,7 +430,8 @@
 							"into": "soak",
 							"add": [
 								{
-									"ingredient": "basmati-rice"
+									"ingredient": "basmati-rice",
+									"said": "rice"
 								}
 							]
 						},
@@ -431,7 +442,8 @@
 									"from": "soak"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								}
 							]
 						}
@@ -453,7 +465,8 @@
 									"from": "rest"
 								},
 								{
-									"ingredient": "green-onion"
+									"ingredient": "green-onion",
+									"said": "green onions"
 								}
 							]
 						}
@@ -502,7 +515,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "olive-oil"
+									"ingredient": "olive-oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -510,13 +524,16 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushrooms"
 								},
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								}
 							]
 						},
@@ -524,16 +541,20 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "dried-thyme"
+									"ingredient": "dried-thyme",
+									"said": "herbs"
 								},
 								{
-									"ingredient": "bay-leaf"
+									"ingredient": "bay-leaf",
+									"said": "herbs"
 								},
 								{
-									"ingredient": "miso"
+									"ingredient": "miso",
+									"said": "sauces"
 								},
 								{
-									"ingredient": "molasses"
+									"ingredient": "molasses",
+									"said": "sauces"
 								}
 							]
 						}
@@ -548,7 +569,8 @@
 							"into": "soak",
 							"add": [
 								{
-									"ingredient": "basmati-rice"
+									"ingredient": "basmati-rice",
+									"said": "drained rice"
 								}
 							]
 						},
@@ -559,10 +581,12 @@
 									"from": "soak"
 								},
 								{
-									"ingredient": "broth"
+									"ingredient": "broth",
+									"said": "broth"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "rest of the salt"
 								}
 							]
 						}
@@ -577,7 +601,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "green-onion"
+									"ingredient": "green-onion",
+									"said": null
 								}
 							]
 						}

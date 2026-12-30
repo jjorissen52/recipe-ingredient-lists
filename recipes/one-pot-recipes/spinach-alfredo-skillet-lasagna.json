@@ -522,7 +522,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -530,7 +531,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								}
 							]
 						},
@@ -538,13 +540,16 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "spinach"
+									"ingredient": "spinach",
+									"said": "spinach"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "red-pepper-flakes"
+									"ingredient": "red-pepper-flakes",
+									"said": "pepper flakes"
 								}
 							]
 						}
@@ -572,7 +577,8 @@
 							"into": "soak",
 							"add": [
 								{
-									"ingredient": "cashews"
+									"ingredient": "cashews",
+									"said": "all of the ingredients"
 								}
 							]
 						},
@@ -583,25 +589,32 @@
 									"from": "soak"
 								},
 								{
-									"ingredient": "broth"
+									"ingredient": "broth",
+									"said": "all of the ingredients"
 								},
 								{
-									"ingredient": "lemon-juice"
+									"ingredient": "lemon-juice",
+									"said": "all of the ingredients"
 								},
 								{
-									"ingredient": "nutritional-yeast"
+									"ingredient": "nutritional-yeast",
+									"said": "all of the ingredients"
 								},
 								{
-									"ingredient": "italian-herbs"
+									"ingredient": "italian-herbs",
+									"said": "all of the ingredients"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "all of the ingredients"
 								},
 								{
-									"ingredient": "miso"
+									"ingredient": "miso",
+									"said": "all of the ingredients"
 								},
 								{
-									"ingredient": "flour"
+									"ingredient": "flour",
+									"said": "all of the ingredients"
 								}
 							]
 						}
@@ -615,7 +628,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil-2"
+									"ingredient": "oil-2",
+									"said": "oil"
 								}
 							]
 						},
@@ -623,19 +637,24 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushroom"
 								},
 								{
-									"ingredient": "garlic-2"
+									"ingredient": "garlic-2",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "salt-3"
+									"ingredient": "salt-3",
+									"said": "salt"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "pepper"
 								}
 							]
 						}
@@ -649,7 +668,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "balsamic-vinegar"
+									"ingredient": "balsamic-vinegar",
+									"said": "balsamic vinegar"
 								}
 							]
 						},
@@ -657,10 +677,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "lasagna-sheets"
+									"ingredient": "lasagna-sheets",
+									"said": "broken lasagna sheets"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water or broth"
 								},
 								{
 									"from": "blender",

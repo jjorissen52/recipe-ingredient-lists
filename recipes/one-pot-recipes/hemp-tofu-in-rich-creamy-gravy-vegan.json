@@ -538,7 +538,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "1 teaspoon of oil"
 								}
 							]
 						},
@@ -546,13 +547,16 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "tofu#2"
 								},
 								{
-									"ingredient": "garam-masala"
+									"ingredient": "garam-masala",
+									"said": "garam masala"
 								},
 								{
-									"ingredient": "cinnamon"
+									"ingredient": "cinnamon",
+									"said": "cinnamon"
 								}
 							]
 						},
@@ -578,7 +582,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil-2"
+									"ingredient": "oil-2",
+									"said": "another teaspoon of oil"
 								}
 							]
 						},
@@ -586,16 +591,20 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cumin-seeds"
+									"ingredient": "cumin-seeds",
+									"said": "cumin seeds"
 								},
 								{
-									"ingredient": "coriander-seeds"
+									"ingredient": "coriander-seeds",
+									"said": "coriander seeds"
 								},
 								{
-									"ingredient": "fennel-seeds"
+									"ingredient": "fennel-seeds",
+									"said": "fennel seeds"
 								},
 								{
-									"ingredient": "whole-cloves"
+									"ingredient": "whole-cloves",
+									"said": "whole cloves"
 								}
 							]
 						},
@@ -603,11 +612,13 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
 									"ingredient": "salt",
-									"portion": "a pinch"
+									"portion": "a pinch",
+									"said": "good pinch of salt"
 								}
 							]
 						},
@@ -615,10 +626,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "ginger"
+									"ingredient": "ginger",
+									"said": "ginger"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								}
 							]
 						}
@@ -636,17 +649,21 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "pumpkin-seeds"
+									"ingredient": "pumpkin-seeds",
+									"said": "pumpkin seeds"
 								},
 								{
-									"ingredient": "poppy-seeds"
+									"ingredient": "poppy-seeds",
+									"said": "poppyseeds"
 								},
 								{
-									"ingredient": "tomato"
+									"ingredient": "tomato",
+									"said": "tomato"
 								},
 								{
 									"ingredient": "salt",
-									"portion": "1/2 tsp"
+									"portion": "1/2 tsp",
+									"said": "1/2 teaspoon of salt"
 								}
 							]
 						},
@@ -657,7 +674,8 @@
 									"from": "skillet"
 								},
 								{
-									"ingredient": "coconut-milk"
+									"ingredient": "coconut-milk",
+									"said": "coconut milk"
 								}
 							]
 						}
@@ -685,20 +703,25 @@
 									"from": "rest"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water"
 								},
 								{
-									"ingredient": "paprika"
+									"ingredient": "paprika",
+									"said": "paprika"
 								},
 								{
-									"ingredient": "cayenne"
+									"ingredient": "cayenne",
+									"said": "cayenne"
 								},
 								{
 									"ingredient": "salt",
-									"portion": "rest"
+									"portion": "rest",
+									"said": "remaining salt"
 								},
 								{
-									"ingredient": "sugar"
+									"ingredient": "sugar",
+									"said": "sugar"
 								}
 							]
 						},
@@ -706,10 +729,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": "non-dairy cream, cilantro"
 								},
 								{
-									"ingredient": "lemon-juice"
+									"ingredient": "lemon-juice",
+									"said": "squeeze of lemon juice"
 								}
 							]
 						}

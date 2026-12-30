@@ -473,10 +473,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onions"
 								},
 								{
-									"ingredient": "vegan-butter"
+									"ingredient": "vegan-butter",
+									"said": "butter"
 								}
 							]
 						}
@@ -490,16 +492,20 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "dried-thyme"
+									"ingredient": "dried-thyme",
+									"said": "thyme"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "pepper"
 								}
 							]
 						}
@@ -513,7 +519,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "balsamic-vinegar"
+									"ingredient": "balsamic-vinegar",
+									"said": "balsamic vinegar or red wine"
 								}
 							]
 						},
@@ -536,7 +543,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushrooms"
 								}
 							]
 						}
@@ -550,7 +558,8 @@
 							"into": "soak",
 							"add": [
 								{
-									"ingredient": "cashews"
+									"ingredient": "cashews",
+									"said": "all ingredients"
 								}
 							]
 						},
@@ -561,25 +570,32 @@
 									"from": "soak"
 								},
 								{
-									"ingredient": "broth"
+									"ingredient": "broth",
+									"said": "all ingredients"
 								},
 								{
-									"ingredient": "lemon-juice"
+									"ingredient": "lemon-juice",
+									"said": "all ingredients"
 								},
 								{
-									"ingredient": "nutritional-yeast"
+									"ingredient": "nutritional-yeast",
+									"said": "all ingredients"
 								},
 								{
-									"ingredient": "italian-herbs"
+									"ingredient": "italian-herbs",
+									"said": "all ingredients"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "all ingredients"
 								},
 								{
-									"ingredient": "miso"
+									"ingredient": "miso",
+									"said": "all ingredients"
 								},
 								{
-									"ingredient": "black-pepper-2"
+									"ingredient": "black-pepper-2",
+									"said": "all ingredients"
 								}
 							],
 							"tip": "Drain the soaked cashews first."
@@ -602,10 +618,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "lasagna-sheets"
+									"ingredient": "lasagna-sheets",
+									"said": "broken pieces of lasagna sheets"
 								},
 								{
-									"ingredient": "broth-2"
+									"ingredient": "broth-2",
+									"said": "2 cups of broth"
 								}
 							]
 						}
@@ -627,7 +645,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "spinach"
+									"ingredient": "spinach",
+									"said": "spinach"
 								}
 							]
 						}
@@ -649,7 +668,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "red-pepper-flakes"
+									"ingredient": "red-pepper-flakes",
+									"said": "some red pepper flakes"
 								}
 							]
 						}

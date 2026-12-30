@@ -508,25 +508,32 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								},
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "tofu"
 								},
 								{
-									"ingredient": "green-onion"
+									"ingredient": "green-onion",
+									"said": "green onions"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "ginger"
+									"ingredient": "ginger",
+									"said": "ginger"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "pepper"
 								}
 							],
 							"straight": true
@@ -541,11 +548,13 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "peanut-butter"
+									"ingredient": "peanut-butter",
+									"said": "peanut butter"
 								},
 								{
 									"ingredient": "water",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "1 cup warm-hot water"
 								}
 							],
 							"apart": [
@@ -574,25 +583,32 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "carrot"
+									"ingredient": "carrot",
+									"said": "carrots"
 								},
 								{
-									"ingredient": "bell-pepper"
+									"ingredient": "bell-pepper",
+									"said": "bell pepper"
 								},
 								{
-									"ingredient": "soy-sauce"
+									"ingredient": "soy-sauce",
+									"said": "soy sauce"
 								},
 								{
-									"ingredient": "lime-juice"
+									"ingredient": "lime-juice",
+									"said": "lime juice"
 								},
 								{
-									"ingredient": "maple-syrup"
+									"ingredient": "maple-syrup",
+									"said": "maple syrup"
 								},
 								{
-									"ingredient": "sambal-oelek"
+									"ingredient": "sambal-oelek",
+									"said": "sambal oelek"
 								},
 								{
-									"ingredient": "sesame-oil"
+									"ingredient": "sesame-oil",
+									"said": "sesame oil"
 								}
 							]
 						}
@@ -606,7 +622,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "rice-noodles"
+									"ingredient": "rice-noodles",
+									"said": "noodles"
 								}
 							]
 						},
@@ -615,7 +632,8 @@
 							"add": [
 								{
 									"ingredient": "water",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "rest of the 1 cup of the water"
 								}
 							],
 							"tip": "Use warm water; the dish is still hot."
@@ -643,7 +661,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "green-cabbage"
+									"ingredient": "green-cabbage",
+									"said": "cabbage"
 								}
 							]
 						}
@@ -657,7 +676,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "peanuts"
+									"ingredient": "peanuts",
+									"said": "peanuts and green onion"
 								}
 							]
 						},
@@ -665,7 +685,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "peanut-butter-2"
+									"ingredient": "peanut-butter-2",
+									"said": "drizzle of softened peanut butter"
 								}
 							]
 						}
@@ -726,7 +747,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "rice-noodles"
+									"ingredient": "rice-noodles",
+									"said": "noodles"
 								}
 							]
 						}
@@ -740,16 +762,20 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								},
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "tofu"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "pepper"
 								}
 							],
 							"apart": [
@@ -761,16 +787,20 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "ginger"
+									"ingredient": "ginger",
+									"said": "ginger"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "green-onion"
+									"ingredient": "green-onion",
+									"said": null
 								},
 								{
-									"ingredient": "carrot"
+									"ingredient": "carrot",
+									"said": "carrots"
 								}
 							]
 						}
@@ -784,28 +814,36 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "bell-pepper"
+									"ingredient": "bell-pepper",
+									"said": "peppers"
 								},
 								{
-									"ingredient": "peanut-butter"
+									"ingredient": "peanut-butter",
+									"said": "sauce ingredients"
 								},
 								{
-									"ingredient": "soy-sauce"
+									"ingredient": "soy-sauce",
+									"said": "sauce ingredients"
 								},
 								{
-									"ingredient": "lime-juice"
+									"ingredient": "lime-juice",
+									"said": "sauce ingredients"
 								},
 								{
-									"ingredient": "maple-syrup"
+									"ingredient": "maple-syrup",
+									"said": "sauce ingredients"
 								},
 								{
-									"ingredient": "sambal-oelek"
+									"ingredient": "sambal-oelek",
+									"said": "sauce ingredients"
 								},
 								{
-									"ingredient": "sesame-oil"
+									"ingredient": "sesame-oil",
+									"said": "sauce ingredients"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "1/2 cup water"
 								}
 							],
 							"tip": "Stir the peanut butter smooth with the liquids before adding the peppers."
@@ -826,7 +864,8 @@
 									"from": "pot"
 								},
 								{
-									"ingredient": "green-cabbage"
+									"ingredient": "green-cabbage",
+									"said": "cabbage"
 								}
 							]
 						},
@@ -834,7 +873,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "peanuts"
+									"ingredient": "peanuts",
+									"said": null
 								}
 							]
 						},
@@ -842,7 +882,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "peanut-butter-2"
+									"ingredient": "peanut-butter-2",
+									"said": null
 								}
 							]
 						}

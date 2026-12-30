@@ -537,25 +537,32 @@
 							"into": "blender",
 							"add": [
 								{
-									"ingredient": "cashews"
+									"ingredient": "cashews",
+									"said": "all sauce ingredients"
 								},
 								{
-									"ingredient": "tofu-2"
+									"ingredient": "tofu-2",
+									"said": "all sauce ingredients"
 								},
 								{
-									"ingredient": "pasta-sauce"
+									"ingredient": "pasta-sauce",
+									"said": "all sauce ingredients"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "all sauce ingredients"
 								},
 								{
-									"ingredient": "smoked-paprika"
+									"ingredient": "smoked-paprika",
+									"said": "all sauce ingredients"
 								},
 								{
-									"ingredient": "nutritional-yeast"
+									"ingredient": "nutritional-yeast",
+									"said": "all sauce ingredients"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "1/2 cup of water"
 								}
 							],
 							"tip": "Soak and drain the cashews before they go into the blender."
@@ -573,10 +580,12 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "spinach"
+									"ingredient": "spinach",
+									"said": "spinach"
 								},
 								{
-									"ingredient": "tofu-3"
+									"ingredient": "tofu-3",
+									"said": "tofu"
 								}
 							]
 						},
@@ -584,28 +593,36 @@
 							"into": "bowl",
 							"add": [
 								{
-									"ingredient": "vegan-mozzarella"
+									"ingredient": "vegan-mozzarella",
+									"said": "remaining filling ingredients"
 								},
 								{
-									"ingredient": "italian-herbs"
+									"ingredient": "italian-herbs",
+									"said": "remaining filling ingredients"
 								},
 								{
-									"ingredient": "sun-dried-tomato"
+									"ingredient": "sun-dried-tomato",
+									"said": "remaining filling ingredients"
 								},
 								{
-									"ingredient": "garlic-powder"
+									"ingredient": "garlic-powder",
+									"said": "remaining filling ingredients"
 								},
 								{
-									"ingredient": "onion-powder"
+									"ingredient": "onion-powder",
+									"said": "remaining filling ingredients"
 								},
 								{
-									"ingredient": "red-pepper-flakes"
+									"ingredient": "red-pepper-flakes",
+									"said": "remaining filling ingredients"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "remaining filling ingredients"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "remaining filling ingredients"
 								}
 							]
 						}
@@ -629,7 +646,8 @@
 							"add": [
 								{
 									"ingredient": "mushroom",
-									"portion": "some"
+									"portion": "some",
+									"said": "some vegetables"
 								}
 							]
 						},
@@ -638,7 +656,8 @@
 							"add": [
 								{
 									"ingredient": "tofu",
-									"portion": "some"
+									"portion": "some",
+									"said": "tofu slices"
 								}
 							]
 						},
@@ -665,7 +684,8 @@
 							"add": [
 								{
 									"ingredient": "mushroom",
-									"portion": "rest"
+									"portion": "rest",
+									"said": "more mushrooms or vegetables"
 								}
 							]
 						},
@@ -674,7 +694,8 @@
 							"add": [
 								{
 									"ingredient": "tofu",
-									"portion": "rest"
+									"portion": "rest",
+									"said": "another tofu layer"
 								}
 							]
 						},
@@ -706,7 +727,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "breadcrumbs"
+									"ingredient": "breadcrumbs",
+									"said": "breadcrumbs"
 								}
 							]
 						},
@@ -714,10 +736,12 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "vegan-parmesan"
+									"ingredient": "vegan-parmesan",
+									"said": "optional vegan parmesan"
 								},
 								{
-									"ingredient": "black-pepper-2"
+									"ingredient": "black-pepper-2",
+									"said": "some black pepper, red pepper flakes"
 								}
 							]
 						},
@@ -725,7 +749,8 @@
 							"into": "dish",
 							"add": [
 								{
-									"ingredient": "olive-oil"
+									"ingredient": "olive-oil",
+									"said": "olive oil"
 								}
 							]
 						}

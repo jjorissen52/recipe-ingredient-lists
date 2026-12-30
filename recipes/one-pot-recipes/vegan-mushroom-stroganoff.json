@@ -396,7 +396,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -404,17 +405,21 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushrooms"
 								},
 								{
 									"ingredient": "salt",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "half of the salt"
 								}
 							],
 							"apart": [
@@ -452,22 +457,28 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "soy-sauce"
+									"ingredient": "soy-sauce",
+									"said": "sauces"
 								},
 								{
-									"ingredient": "vegan-worcestershire-sauce"
+									"ingredient": "vegan-worcestershire-sauce",
+									"said": "sauces"
 								},
 								{
-									"ingredient": "mustard"
+									"ingredient": "mustard",
+									"said": "sauces"
 								},
 								{
-									"ingredient": "dried-thyme"
+									"ingredient": "dried-thyme",
+									"said": "herbs"
 								},
 								{
-									"ingredient": "white-wine"
+									"ingredient": "white-wine",
+									"said": "white wine"
 								},
 								{
-									"ingredient": "broth"
+									"ingredient": "broth",
+									"said": "stock"
 								}
 							]
 						},
@@ -476,10 +487,12 @@
 							"add": [
 								{
 									"ingredient": "salt",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "rest of the salt"
 								},
 								{
-									"ingredient": "pasta"
+									"ingredient": "pasta",
+									"said": "pasta"
 								}
 							]
 						}
@@ -507,10 +520,12 @@
 							"into": "blender",
 							"add": [
 								{
-									"ingredient": "cashews"
+									"ingredient": "cashews",
+									"said": "cashew cream"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "cashew cream"
 								}
 							],
 							"tip": "Soak or boil the cashews first unless your blender is very strong."
@@ -536,7 +551,8 @@
 									"from": "rest"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "pepper flakes, vegan parm, and dill"
 								}
 							]
 						}
@@ -607,7 +623,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -615,17 +632,21 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushrooms"
 								},
 								{
 									"ingredient": "salt",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "half of the salt"
 								}
 							],
 							"apart": [
@@ -663,13 +684,16 @@
 							"into": "blender",
 							"add": [
 								{
-									"ingredient": "cashews"
+									"ingredient": "cashews",
+									"said": "cashews"
 								},
 								{
-									"ingredient": "broth"
+									"ingredient": "broth",
+									"said": "stock"
 								},
 								{
-									"ingredient": "cornstarch"
+									"ingredient": "cornstarch",
+									"said": "2 teaspoons of cornstarch"
 								}
 							],
 							"tip": "Soak or boil the cashews first unless your blender is very strong."
@@ -688,23 +712,29 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "soy-sauce"
+									"ingredient": "soy-sauce",
+									"said": "sauces"
 								},
 								{
-									"ingredient": "vegan-worcestershire-sauce"
+									"ingredient": "vegan-worcestershire-sauce",
+									"said": "sauces"
 								},
 								{
-									"ingredient": "mustard"
+									"ingredient": "mustard",
+									"said": "sauces"
 								},
 								{
-									"ingredient": "dried-thyme"
+									"ingredient": "dried-thyme",
+									"said": "herbs"
 								},
 								{
-									"ingredient": "white-wine"
+									"ingredient": "white-wine",
+									"said": "white wine"
 								},
 								{
 									"ingredient": "salt",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "rest of the salt"
 								}
 							]
 						},
@@ -730,7 +760,8 @@
 									"from": "rest"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "pepper flakes, vegan parm, and dill"
 								}
 							]
 						}

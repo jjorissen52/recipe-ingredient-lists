@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { toSite } from './build-site-data.mjs';
 import {
-	buildRecipeIndex, buildShoppingSummary, buildTerms, findAmounts, describeIncrease, getLooseTips, getMatches, getRecipeImpact, getSharedBowls, isGlutenFree,
+	buildRecipeIndex, buildShoppingSummary, buildTerms, findAmounts, describeIncrease, getLooseTips, getMatches, getRecipeImpact, getSharedBowls, getRecipePreparations, getUses, markSteps, isGlutenFree,
 	labelWeight, readAmount, resolveIngredients, scaleSteps, scaleText, searchRecipesByHave, shoppingText
 } from '../../frontend/src/lib/recipe-math.js';
 import { aisleFor, OTHER_AISLE } from '../../frontend/src/lib/aisles.js';
@@ -263,4 +263,33 @@ test('every tip written in a recipe reaches the page', () => {
 		v.method.steps.forEach((step, i) => (step.adds || []).forEach((a) =>
 			assert.ok(!a.tip || shown.includes(`${i + 1} ${a.tip}`), `${v.name} step ${i + 1}: ${a.tip}`)));
 	}
+});
+
+test('highlighting never changes the words, at any serving size', () => {
+	for (const recipe of recipes) for (const listed of getRecipePreparations(recipe)) for (const scale of [1, 0.5, 2, 1.75]) {
+		const lines = resolveIngredients(recipe, { prepId: listed.id, scale });
+		const marked = markSteps(listed, getSharedBowls(listed, lines), lines, scale).flatMap((s) => s.steps);
+		const plain = scaleSteps(listed.steps, scale).flatMap((s) => s.steps);
+		assert.deepEqual(marked.map((parts) => parts.map((p) => p.text).join('')), plain, `${recipe.slug} ${listed.id} x${scale}`);
+		assert.ok(marked.flat().every((p) => p.text && (!p.named || p.text.trim())), recipe.slug);
+	}
+});
+
+test('highlights stay on the right words when amounts change', () => {
+	const beans = recipes.find((r) => r.slug === 'kali-mirch-beans');
+	const prep = getRecipePreparations(beans)[0];
+	const salt = (scale) => {
+		const lines = resolveIngredients(beans, { scale });
+		return markSteps(prep, getSharedBowls(prep, lines), lines, scale).flatMap((s) => s.steps)[2].find((p) => /salt/.test(p.text) && p.named).text;
+	};
+	assert.match(salt(1), /1\/4 teaspoon of salt$/);
+	assert.match(salt(2), /1\/2 tsp of salt$/);
+});
+
+test('a divided ingredient shows each part and its bowl', () => {
+	const beans = recipes.find((r) => r.slug === 'kali-mirch-beans');
+	const prep = getRecipePreparations(beans)[0];
+	const lines = resolveIngredients(beans);
+	const uses = getUses(lines.find((l) => l.id === 'salt'), prep, getSharedBowls(prep, lines));
+	assert.deepEqual(uses.map((u) => [u.text, u.letter]), [['1/4 tsp salt', 'C'], ['1/4 tsp salt', 'D']]);
 });

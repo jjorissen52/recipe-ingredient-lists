@@ -545,7 +545,8 @@
 							"add": [
 								{
 									"ingredient": "oil",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "1 tsp oil"
 								}
 							]
 						},
@@ -553,7 +554,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "presses and cubed tofu"
 								}
 							]
 						},
@@ -579,7 +581,8 @@
 							"add": [
 								{
 									"ingredient": "oil",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "oil"
 								}
 							]
 						},
@@ -587,25 +590,32 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "ground-coriander"
+									"ingredient": "ground-coriander",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cumin"
+									"ingredient": "cumin",
+									"said": "spices"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "spices"
 								},
 								{
-									"ingredient": "mustard-powder"
+									"ingredient": "mustard-powder",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cardamom"
+									"ingredient": "cardamom",
+									"said": "spices"
 								},
 								{
-									"ingredient": "garam-masala"
+									"ingredient": "garam-masala",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cayenne"
+									"ingredient": "cayenne",
+									"said": "spices"
 								}
 							]
 						}
@@ -619,19 +629,24 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "ginger"
+									"ingredient": "ginger",
+									"said": "ginger"
 								},
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "green-chili"
+									"ingredient": "green-chili",
+									"said": "chili"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "good pinch of salt"
 								}
 							]
 						}
@@ -645,16 +660,20 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "diced-tomatoes"
+									"ingredient": "diced-tomatoes",
+									"said": "tomato"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "sugar"
+									"ingredient": "sugar",
+									"said": "sugar"
 								}
 							]
 						},
@@ -662,10 +681,12 @@
 							"into": "blender",
 							"add": [
 								{
-									"ingredient": "cashews"
+									"ingredient": "cashews",
+									"said": "cashew milk"
 								},
 								{
-									"ingredient": "water-2"
+									"ingredient": "water-2",
+									"said": "cashew milk"
 								}
 							]
 						},
@@ -695,7 +716,11 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "garam-masala-2"
+									"ingredient": "garam-masala-2",
+									"said": [
+										"more garam masala and cayenne",
+										"pepper flakes"
+									]
 								}
 							]
 						},
@@ -703,7 +728,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "dried-fenugreek-leaves"
+									"ingredient": "dried-fenugreek-leaves",
+									"said": "1 tbsp kasoori methi"
 								}
 							]
 						},
@@ -711,7 +737,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": "cilantro"
 								}
 							]
 						}
@@ -771,11 +798,13 @@
 							"into": "sheet",
 							"add": [
 								{
-									"ingredient": "tofu"
+									"ingredient": "tofu",
+									"said": "pressed and cubed tofu"
 								},
 								{
 									"ingredient": "oil",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "half the oil"
 								}
 							],
 							"straight": true
@@ -792,7 +821,8 @@
 							"add": [
 								{
 									"ingredient": "oil",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "oil"
 								}
 							]
 						},
@@ -800,25 +830,32 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "ground-coriander"
+									"ingredient": "ground-coriander",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cumin"
+									"ingredient": "cumin",
+									"said": "spices"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "spices"
 								},
 								{
-									"ingredient": "mustard-powder"
+									"ingredient": "mustard-powder",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cardamom"
+									"ingredient": "cardamom",
+									"said": "spices"
 								},
 								{
-									"ingredient": "garam-masala"
+									"ingredient": "garam-masala",
+									"said": "spices"
 								},
 								{
-									"ingredient": "cayenne"
+									"ingredient": "cayenne",
+									"said": "spices"
 								}
 							]
 						}
@@ -832,19 +869,24 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "ginger"
+									"ingredient": "ginger",
+									"said": "ginger"
 								},
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "green-chili"
+									"ingredient": "green-chili",
+									"said": "chili"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "good pinch of salt"
 								}
 							]
 						}
@@ -858,16 +900,20 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "diced-tomatoes"
+									"ingredient": "diced-tomatoes",
+									"said": "tomato"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
-									"ingredient": "sugar"
+									"ingredient": "sugar",
+									"said": "sugar"
 								}
 							]
 						},
@@ -875,10 +921,12 @@
 							"into": "blender",
 							"add": [
 								{
-									"ingredient": "cashews"
+									"ingredient": "cashews",
+									"said": "cashew milk"
 								},
 								{
-									"ingredient": "water-2"
+									"ingredient": "water-2",
+									"said": "cashew milk"
 								}
 							]
 						},
@@ -908,7 +956,11 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "garam-masala-2"
+									"ingredient": "garam-masala-2",
+									"said": [
+										"more garam masala and cayenne",
+										"pepper flakes"
+									]
 								}
 							]
 						},
@@ -916,7 +968,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "dried-fenugreek-leaves"
+									"ingredient": "dried-fenugreek-leaves",
+									"said": "1 tbsp kasoori methi"
 								}
 							]
 						},
@@ -924,7 +977,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": "cilantro"
 								}
 							]
 						}

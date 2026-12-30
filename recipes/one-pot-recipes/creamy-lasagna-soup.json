@@ -546,7 +546,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "olive-oil"
+									"ingredient": "olive-oil",
+									"said": "olive oil"
 								}
 							]
 						},
@@ -554,10 +555,12 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								}
 							]
 						}
@@ -571,10 +574,12 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushrooms"
 								},
 								{
-									"ingredient": "balsamic-vinegar"
+									"ingredient": "balsamic-vinegar",
+									"said": "balsamic vinegar"
 								}
 							]
 						},
@@ -582,28 +587,36 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water or stock"
 								},
 								{
-									"ingredient": "italian-herbs"
+									"ingredient": "italian-herbs",
+									"said": "dried herbs and spices"
 								},
 								{
-									"ingredient": "dried-basil"
+									"ingredient": "dried-basil",
+									"said": "dried herbs and spices"
 								},
 								{
-									"ingredient": "onion-powder"
+									"ingredient": "onion-powder",
+									"said": "dried herbs and spices"
 								},
 								{
-									"ingredient": "red-pepper-flakes"
+									"ingredient": "red-pepper-flakes",
+									"said": "pepper flakes"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt#2"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "pepper#2"
 								},
 								{
-									"ingredient": "nutritional-yeast"
+									"ingredient": "nutritional-yeast",
+									"said": "nutritional yeast"
 								}
 							],
 							"apart": [
@@ -614,7 +627,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "lasagna-sheets"
+									"ingredient": "lasagna-sheets",
+									"said": "broken lasagna sheets"
 								}
 							]
 						}
@@ -628,13 +642,16 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "tomato-puree"
+									"ingredient": "tomato-puree",
+									"said": "tomato puree"
 								},
 								{
-									"ingredient": "vegan-parmesan"
+									"ingredient": "vegan-parmesan",
+									"said": "vegan parmesan"
 								},
 								{
-									"ingredient": "non-dairy-sour-cream"
+									"ingredient": "non-dairy-sour-cream",
+									"said": "non-dairy sour cream"
 								}
 							]
 						}
@@ -656,16 +673,20 @@
 							"into": "bowls",
 							"add": [
 								{
-									"ingredient": "vegan-mozzarella"
+									"ingredient": "vegan-mozzarella",
+									"said": "vegan mozzarella"
 								},
 								{
-									"ingredient": "dried-basil-2"
+									"ingredient": "dried-basil-2",
+									"said": "basil"
 								},
 								{
-									"ingredient": "tajin-seasoning"
+									"ingredient": "tajin-seasoning",
+									"said": "Tajin"
 								},
 								{
-									"ingredient": "veggie-grounds"
+									"ingredient": "veggie-grounds",
+									"said": "veggie crumbles"
 								}
 							]
 						}
@@ -706,7 +727,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "olive-oil"
+									"ingredient": "olive-oil",
+									"said": "olive oil"
 								}
 							]
 						},
@@ -714,10 +736,12 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								}
 							]
 						}
@@ -731,10 +755,12 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushrooms"
 								},
 								{
-									"ingredient": "balsamic-vinegar"
+									"ingredient": "balsamic-vinegar",
+									"said": "balsamic vinegar"
 								}
 							]
 						},
@@ -742,28 +768,36 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water or stock"
 								},
 								{
-									"ingredient": "italian-herbs"
+									"ingredient": "italian-herbs",
+									"said": "dried herbs and spices"
 								},
 								{
-									"ingredient": "dried-basil"
+									"ingredient": "dried-basil",
+									"said": "dried herbs and spices"
 								},
 								{
-									"ingredient": "onion-powder"
+									"ingredient": "onion-powder",
+									"said": "dried herbs and spices"
 								},
 								{
-									"ingredient": "red-pepper-flakes"
+									"ingredient": "red-pepper-flakes",
+									"said": "pepper flakes"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt#2"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "pepper#2"
 								},
 								{
-									"ingredient": "nutritional-yeast"
+									"ingredient": "nutritional-yeast",
+									"said": "nutritional yeast"
 								}
 							],
 							"apart": [
@@ -774,7 +808,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "lasagna-sheets"
+									"ingredient": "lasagna-sheets",
+									"said": "broken lasagna sheets"
 								}
 							]
 						}
@@ -788,13 +823,16 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "tomato-puree"
+									"ingredient": "tomato-puree",
+									"said": "tomato puree"
 								},
 								{
-									"ingredient": "vegan-parmesan"
+									"ingredient": "vegan-parmesan",
+									"said": "vegan parmesan"
 								},
 								{
-									"ingredient": "non-dairy-sour-cream"
+									"ingredient": "non-dairy-sour-cream",
+									"said": "non-dairy sour cream"
 								}
 							]
 						}
@@ -808,16 +846,20 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "veggie-grounds"
+									"ingredient": "veggie-grounds",
+									"said": "veggie grounds"
 								},
 								{
-									"ingredient": "tajin-seasoning"
+									"ingredient": "tajin-seasoning",
+									"said": "Tajin or pepper flakes"
 								},
 								{
-									"ingredient": "dried-basil-2"
+									"ingredient": "dried-basil-2",
+									"said": "dried basil"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "pinch of salt"
 								}
 							]
 						}
@@ -839,7 +881,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "vegan-mozzarella"
+									"ingredient": "vegan-mozzarella",
+									"said": "vegan mozzarella"
 								}
 							]
 						}

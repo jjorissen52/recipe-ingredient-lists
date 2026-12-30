@@ -447,7 +447,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "olive-oil"
+									"ingredient": "olive-oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -455,13 +456,16 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "a pinch of salt"
 								}
 							]
 						}
@@ -475,22 +479,28 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "zucchini"
+									"ingredient": "zucchini",
+									"said": "zucchini"
 								},
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushrooms"
 								},
 								{
-									"ingredient": "bell-pepper"
+									"ingredient": "bell-pepper",
+									"said": "bell peppers"
 								},
 								{
-									"ingredient": "chard"
+									"ingredient": "chard",
+									"said": "chard"
 								},
 								{
-									"ingredient": "tomato"
+									"ingredient": "tomato",
+									"said": "tomatoes"
 								},
 								{
-									"ingredient": "balsamic-vinegar"
+									"ingredient": "balsamic-vinegar",
+									"said": "vinegar"
 								}
 							]
 						},
@@ -498,19 +508,24 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "italian-herbs"
+									"ingredient": "italian-herbs",
+									"said": "all of the seasoning"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "Salt"
 								},
 								{
-									"ingredient": "red-pepper-flakes"
+									"ingredient": "red-pepper-flakes",
+									"said": "pepper flakes"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "black pepper"
 								},
 								{
-									"ingredient": "tomato-paste"
+									"ingredient": "tomato-paste",
+									"said": "tomato paste"
 								}
 							]
 						}
@@ -529,10 +544,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "sun-dried-tomato"
+									"ingredient": "sun-dried-tomato",
+									"said": "sun-dried tomato"
 								},
 								{
-									"ingredient": "walnuts"
+									"ingredient": "walnuts",
+									"said": "walnuts"
 								}
 							]
 						}
@@ -547,7 +564,8 @@
 							"add": [
 								{
 									"ingredient": "basil",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "half of the basil"
 								}
 							]
 						}
@@ -561,10 +579,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "pasta"
+									"ingredient": "pasta",
+									"said": "uncooked pasta"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "2 cups of water"
 								}
 							]
 						}
@@ -581,7 +601,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "red-pepper-flakes-2"
+									"ingredient": "red-pepper-flakes-2",
+									"said": "some vegan parmesan, pepper flakes"
 								}
 							]
 						},
@@ -590,7 +611,8 @@
 							"add": [
 								{
 									"ingredient": "basil",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "remaining basil"
 								}
 							]
 						}

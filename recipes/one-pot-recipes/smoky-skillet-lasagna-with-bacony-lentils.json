@@ -571,7 +571,8 @@
 							"into": "strainer",
 							"add": [
 								{
-									"ingredient": "cooked-lentils"
+									"ingredient": "cooked-lentils",
+									"said": "cooked lentils"
 								}
 							]
 						}
@@ -585,7 +586,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -607,22 +609,28 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "soy-sauce"
+									"ingredient": "soy-sauce",
+									"said": "soy sauce"
 								},
 								{
-									"ingredient": "maple-syrup"
+									"ingredient": "maple-syrup",
+									"said": "maple syrup"
 								},
 								{
-									"ingredient": "onion-powder"
+									"ingredient": "onion-powder",
+									"said": "spices"
 								},
 								{
-									"ingredient": "garlic-powder"
+									"ingredient": "garlic-powder",
+									"said": "spices"
 								},
 								{
-									"ingredient": "smoked-paprika"
+									"ingredient": "smoked-paprika",
+									"said": "spices"
 								},
 								{
-									"ingredient": "liquid-smoke"
+									"ingredient": "liquid-smoke",
+									"said": "a few drops of liquid smoke"
 								}
 							],
 							"apart": [
@@ -649,7 +657,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil-2"
+									"ingredient": "oil-2",
+									"said": "1 teaspoon of oil"
 								}
 							]
 						},
@@ -657,14 +666,17 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "mushroom"
+									"ingredient": "mushroom",
+									"said": "mushroom"
 								},
 								{
 									"ingredient": "salt",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "1/4 teaspoon salt"
 								}
 							]
 						},
@@ -672,19 +684,24 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion-powder-2"
+									"ingredient": "onion-powder-2",
+									"said": "all of the dry spices and herbs"
 								},
 								{
-									"ingredient": "garlic-powder-2"
+									"ingredient": "garlic-powder-2",
+									"said": "all of the dry spices and herbs"
 								},
 								{
-									"ingredient": "smoked-paprika-2"
+									"ingredient": "smoked-paprika-2",
+									"said": "all of the dry spices and herbs"
 								},
 								{
-									"ingredient": "italian-herbs"
+									"ingredient": "italian-herbs",
+									"said": "all of the dry spices and herbs"
 								},
 								{
-									"ingredient": "flour"
+									"ingredient": "flour",
+									"said": "flour"
 								}
 							]
 						},
@@ -692,14 +709,17 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "soy-sauce-2"
+									"ingredient": "soy-sauce-2",
+									"said": "soy sauce"
 								},
 								{
-									"ingredient": "balsamic-vinegar"
+									"ingredient": "balsamic-vinegar",
+									"said": "balsamic vinegar"
 								},
 								{
 									"ingredient": "water",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "half the water"
 								}
 							]
 						},
@@ -707,14 +727,17 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "coconut-milk"
+									"ingredient": "coconut-milk",
+									"said": "coconut milk"
 								},
 								{
-									"ingredient": "nutritional-yeast"
+									"ingredient": "nutritional-yeast",
+									"said": "nutritional yeast"
 								},
 								{
 									"ingredient": "salt",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "remaining 1/4 teaspoon of salt"
 								}
 							]
 						}
@@ -733,11 +756,13 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "no-boil-lasagna-sheets"
+									"ingredient": "no-boil-lasagna-sheets",
+									"said": "broken up lasagna sheets/pasta"
 								},
 								{
 									"ingredient": "water",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "remaining water"
 								}
 							]
 						}
@@ -759,13 +784,16 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "red-pepper-flakes"
+									"ingredient": "red-pepper-flakes",
+									"said": "pepper flakes"
 								},
 								{
-									"ingredient": "vegan-parmesan"
+									"ingredient": "vegan-parmesan",
+									"said": "vegan parmesan"
 								},
 								{
-									"ingredient": "spinach"
+									"ingredient": "spinach",
+									"said": "spinach"
 								}
 							],
 							"tip": "Squeeze the thawed spinach dry first so the parmesan doesn't clump."
@@ -783,7 +811,8 @@
 									"from": "rest"
 								},
 								{
-									"ingredient": "vegan-parmesan-2"
+									"ingredient": "vegan-parmesan-2",
+									"said": "some fresh herbs, black pepper, and more vegan parmesan"
 								}
 							]
 						}

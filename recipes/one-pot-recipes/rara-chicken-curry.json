@@ -621,22 +621,28 @@
 							"into": "pan",
 							"add": [
 								{
-									"ingredient": "black-peppercorns"
+									"ingredient": "black-peppercorns",
+									"said": "all of the whole spices"
 								},
 								{
-									"ingredient": "whole-cloves"
+									"ingredient": "whole-cloves",
+									"said": "all of the whole spices"
 								},
 								{
-									"ingredient": "cardamom-pods"
+									"ingredient": "cardamom-pods",
+									"said": "all of the whole spices"
 								},
 								{
-									"ingredient": "black-cardamom-pods"
+									"ingredient": "black-cardamom-pods",
+									"said": "all of the whole spices"
 								},
 								{
-									"ingredient": "bay-leaf"
+									"ingredient": "bay-leaf",
+									"said": "all of the whole spices"
 								},
 								{
-									"ingredient": "fennel-seeds"
+									"ingredient": "fennel-seeds",
+									"said": "all of the whole spices"
 								}
 							]
 						},
@@ -647,7 +653,8 @@
 									"from": "pan"
 								},
 								{
-									"ingredient": "nutmeg"
+									"ingredient": "nutmeg",
+									"said": "nutmeg"
 								}
 							]
 						}
@@ -662,7 +669,8 @@
 							"add": [
 								{
 									"ingredient": "tofu",
-									"portion": "6/7"
+									"portion": "6/7",
+									"said": "about 12 ounces of it"
 								}
 							]
 						},
@@ -671,7 +679,8 @@
 							"add": [
 								{
 									"ingredient": "tofu",
-									"portion": "1/7"
+									"portion": "1/7",
+									"said": "remaining 2 ounces"
 								}
 							]
 						}
@@ -689,20 +698,24 @@
 							"into": "bowl3",
 							"add": [
 								{
-									"ingredient": "garlic-powder"
+									"ingredient": "garlic-powder",
+									"said": "garlic powder"
 								},
 								{
-									"ingredient": "kashmiri-chili-powder"
+									"ingredient": "kashmiri-chili-powder",
+									"said": "Kashmiri chili powder"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
 									"from": "grinder",
 									"portion": "1/2"
 								},
 								{
-									"ingredient": "cornstarch"
+									"ingredient": "cornstarch",
+									"said": "cornstarch"
 								}
 							]
 						},
@@ -724,7 +737,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil-2"
+									"ingredient": "oil-2",
+									"said": "1 teaspoon oil"
 								}
 							]
 						},
@@ -758,7 +772,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "a teaspoon of oil"
 								}
 							]
 						},
@@ -766,7 +781,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cumin-seeds"
+									"ingredient": "cumin-seeds",
+									"said": "cumin seeds"
 								}
 							]
 						},
@@ -774,10 +790,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "black-cardamom-pods-2"
+									"ingredient": "black-cardamom-pods-2",
+									"said": "black cardamom"
 								},
 								{
-									"ingredient": "cinnamon-stick"
+									"ingredient": "cinnamon-stick",
+									"said": "cinnamon stick"
 								}
 							]
 						},
@@ -785,11 +803,13 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "1/4 teaspoon of the salt"
 								}
 							]
 						}
@@ -807,24 +827,29 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "ground-coriander"
+									"ingredient": "ground-coriander",
+									"said": "ground spices"
 								},
 								{
-									"ingredient": "kashmiri-chili-powder-2"
+									"ingredient": "kashmiri-chili-powder-2",
+									"said": "ground spices"
 								},
 								{
 									"from": "grinder",
 									"portion": "1/2"
 								},
 								{
-									"ingredient": "green-chili"
+									"ingredient": "green-chili",
+									"said": "green chili"
 								},
 								{
-									"ingredient": "ginger-garlic-paste"
+									"ingredient": "ginger-garlic-paste",
+									"said": "ginger garlic paste"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "salt"
 								}
 							]
 						},
@@ -832,10 +857,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "tomato-puree"
+									"ingredient": "tomato-puree",
+									"said": "tomato puree"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water#2"
 								},
 								{
 									"from": "bowl2"
@@ -853,7 +880,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "water-2"
+									"ingredient": "water-2",
+									"said": "another 1/2 to 1 cup of water or stock"
 								}
 							]
 						},
@@ -869,7 +897,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": "cilantro and lime juice"
 								}
 							]
 						}
@@ -964,22 +993,28 @@
 							"into": "pan",
 							"add": [
 								{
-									"ingredient": "black-peppercorns"
+									"ingredient": "black-peppercorns",
+									"said": "all of the whole spices"
 								},
 								{
-									"ingredient": "whole-cloves"
+									"ingredient": "whole-cloves",
+									"said": "all of the whole spices"
 								},
 								{
-									"ingredient": "cardamom-pods"
+									"ingredient": "cardamom-pods",
+									"said": "all of the whole spices"
 								},
 								{
-									"ingredient": "black-cardamom-pods"
+									"ingredient": "black-cardamom-pods",
+									"said": "all of the whole spices"
 								},
 								{
-									"ingredient": "bay-leaf"
+									"ingredient": "bay-leaf",
+									"said": "all of the whole spices"
 								},
 								{
-									"ingredient": "fennel-seeds"
+									"ingredient": "fennel-seeds",
+									"said": "all of the whole spices"
 								}
 							]
 						},
@@ -990,7 +1025,8 @@
 									"from": "pan"
 								},
 								{
-									"ingredient": "nutmeg"
+									"ingredient": "nutmeg",
+									"said": "nutmeg"
 								}
 							]
 						}
@@ -1005,7 +1041,8 @@
 							"add": [
 								{
 									"ingredient": "tofu",
-									"portion": "6/7"
+									"portion": "6/7",
+									"said": "about 12 ounces of it"
 								}
 							]
 						},
@@ -1014,7 +1051,8 @@
 							"add": [
 								{
 									"ingredient": "tofu",
-									"portion": "1/7"
+									"portion": "1/7",
+									"said": "remaining 2 ounces"
 								}
 							]
 						}
@@ -1032,20 +1070,24 @@
 							"into": "bowl3",
 							"add": [
 								{
-									"ingredient": "garlic-powder"
+									"ingredient": "garlic-powder",
+									"said": "garlic powder"
 								},
 								{
-									"ingredient": "kashmiri-chili-powder"
+									"ingredient": "kashmiri-chili-powder",
+									"said": "Kashmiri chili powder"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								},
 								{
 									"from": "grinder",
 									"portion": "1/2"
 								},
 								{
-									"ingredient": "cornstarch"
+									"ingredient": "cornstarch",
+									"said": "cornstarch"
 								}
 							]
 						},
@@ -1075,7 +1117,8 @@
 							"into": "sheet",
 							"add": [
 								{
-									"ingredient": "oil-2"
+									"ingredient": "oil-2",
+									"said": "1 teaspoon of oil"
 								}
 							]
 						}
@@ -1093,7 +1136,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "a teaspoon of oil"
 								}
 							]
 						},
@@ -1101,7 +1145,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cumin-seeds"
+									"ingredient": "cumin-seeds",
+									"said": "cumin seeds"
 								}
 							]
 						},
@@ -1109,10 +1154,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "black-cardamom-pods-2"
+									"ingredient": "black-cardamom-pods-2",
+									"said": "black cardamom"
 								},
 								{
-									"ingredient": "cinnamon-stick"
+									"ingredient": "cinnamon-stick",
+									"said": "cinnamon stick"
 								}
 							]
 						},
@@ -1120,11 +1167,13 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "1/4 teaspoon of the salt"
 								}
 							]
 						}
@@ -1143,24 +1192,29 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "ground-coriander"
+									"ingredient": "ground-coriander",
+									"said": "ground spices"
 								},
 								{
-									"ingredient": "kashmiri-chili-powder-2"
+									"ingredient": "kashmiri-chili-powder-2",
+									"said": "ground spices"
 								},
 								{
 									"from": "grinder",
 									"portion": "1/2"
 								},
 								{
-									"ingredient": "green-chili"
+									"ingredient": "green-chili",
+									"said": "green chili"
 								},
 								{
-									"ingredient": "ginger-garlic-paste"
+									"ingredient": "ginger-garlic-paste",
+									"said": "ginger garlic paste"
 								},
 								{
 									"ingredient": "salt-2",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "salt"
 								}
 							]
 						},
@@ -1168,10 +1222,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "tomato-puree"
+									"ingredient": "tomato-puree",
+									"said": "tomato puree"
 								},
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water#2"
 								},
 								{
 									"from": "bowl2"
@@ -1189,7 +1245,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "water-2"
+									"ingredient": "water-2",
+									"said": "another 1/2 to 1 cup of water or stock"
 								}
 							]
 						},
@@ -1205,7 +1262,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "cilantro"
+									"ingredient": "cilantro",
+									"said": "cilantro and lime juice"
 								}
 							]
 						}

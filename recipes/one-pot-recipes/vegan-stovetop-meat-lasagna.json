@@ -439,7 +439,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "oil"
+									"ingredient": "oil",
+									"said": "oil"
 								}
 							]
 						},
@@ -447,10 +448,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								}
 							]
 						},
@@ -458,25 +461,32 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "dried-thyme"
+									"ingredient": "dried-thyme",
+									"said": "herbs"
 								},
 								{
-									"ingredient": "oregano"
+									"ingredient": "oregano",
+									"said": "herbs"
 								},
 								{
-									"ingredient": "dried-basil"
+									"ingredient": "dried-basil",
+									"said": "herbs"
 								},
 								{
-									"ingredient": "veggie-grounds"
+									"ingredient": "veggie-grounds",
+									"said": "crumbles"
 								},
 								{
-									"ingredient": "fennel-seeds"
+									"ingredient": "fennel-seeds",
+									"said": "fennel seeds"
 								},
 								{
-									"ingredient": "balsamic-vinegar"
+									"ingredient": "balsamic-vinegar",
+									"said": "balsamic"
 								},
 								{
-									"ingredient": "salt"
+									"ingredient": "salt",
+									"said": "salt"
 								}
 							]
 						}
@@ -505,7 +515,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "pasta-sauce"
+									"ingredient": "pasta-sauce",
+									"said": "pasta sauce"
 								}
 							]
 						}
@@ -519,10 +530,12 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "water"
 								},
 								{
-									"ingredient": "salt-2"
+									"ingredient": "salt-2",
+									"said": "salt"
 								}
 							]
 						}
@@ -536,7 +549,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "lasagna-sheets"
+									"ingredient": "lasagna-sheets",
+									"said": "lasagna noodles"
 								}
 							]
 						}
@@ -550,7 +564,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "spinach"
+									"ingredient": "spinach",
+									"said": "spinach"
 								}
 							]
 						},
@@ -566,7 +581,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "vegan-cheese-shreds"
+									"ingredient": "vegan-cheese-shreds",
+									"said": "vegan cheese"
 								}
 							]
 						}
@@ -580,7 +596,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "red-pepper-flakes"
+									"ingredient": "red-pepper-flakes",
+									"said": "pepper flakes"
 								}
 							]
 						},
@@ -588,7 +605,8 @@
 							"into": "skillet",
 							"add": [
 								{
-									"ingredient": "basil"
+									"ingredient": "basil",
+									"said": "fresh basil"
 								}
 							]
 						}

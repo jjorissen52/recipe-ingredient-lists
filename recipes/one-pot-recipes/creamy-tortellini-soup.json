@@ -606,22 +606,28 @@
 							"into": "mortar",
 							"add": [
 								{
-									"ingredient": "smoked-paprika"
+									"ingredient": "smoked-paprika",
+									"said": "spices"
 								},
 								{
-									"ingredient": "garlic-powder"
+									"ingredient": "garlic-powder",
+									"said": "spices"
 								},
 								{
-									"ingredient": "black-pepper"
+									"ingredient": "black-pepper",
+									"said": "spices"
 								},
 								{
-									"ingredient": "oregano"
+									"ingredient": "oregano",
+									"said": "spices"
 								},
 								{
-									"ingredient": "red-pepper-flakes"
+									"ingredient": "red-pepper-flakes",
+									"said": "spices"
 								},
 								{
-									"ingredient": "fennel-seeds"
+									"ingredient": "fennel-seeds",
+									"said": "spices"
 								}
 							]
 						}
@@ -640,7 +646,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "olive-oil"
+									"ingredient": "olive-oil",
+									"said": "olive oil"
 								}
 							]
 						},
@@ -648,7 +655,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "garlic"
+									"ingredient": "garlic",
+									"said": "garlic"
 								}
 							]
 						},
@@ -656,7 +664,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "vegan-sausage"
+									"ingredient": "vegan-sausage",
+									"said": "protein mixture"
 								}
 							]
 						},
@@ -679,17 +688,21 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "onion"
+									"ingredient": "onion",
+									"said": "onion"
 								},
 								{
-									"ingredient": "carrot"
+									"ingredient": "carrot",
+									"said": "carrot"
 								},
 								{
-									"ingredient": "celery"
+									"ingredient": "celery",
+									"said": "celery"
 								},
 								{
 									"ingredient": "salt",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "half of the salt"
 								}
 							]
 						},
@@ -697,7 +710,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "flour"
+									"ingredient": "flour",
+									"said": "flour"
 								}
 							]
 						},
@@ -705,11 +719,13 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "tomato-puree"
+									"ingredient": "tomato-puree",
+									"said": "spaghetti sauce (or tomato purée)"
 								},
 								{
 									"ingredient": "salt",
-									"portion": "1/2"
+									"portion": "1/2",
+									"said": "remaining salt"
 								}
 							]
 						}
@@ -724,10 +740,12 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "broth"
+									"ingredient": "broth",
+									"said": "stock"
 								},
 								{
-									"ingredient": "italian-herbs"
+									"ingredient": "italian-herbs",
+									"said": "Italian herbs"
 								}
 							]
 						},
@@ -735,7 +753,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "vegan-tortellini"
+									"ingredient": "vegan-tortellini",
+									"said": "tortellini"
 								}
 							]
 						},
@@ -743,7 +762,8 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "water"
+									"ingredient": "water",
+									"said": "1/4 to 1/2 cup water or stock"
 								}
 							]
 						},
@@ -751,10 +771,12 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "non-dairy-yogurt"
+									"ingredient": "non-dairy-yogurt",
+									"said": "non-dairy cream/yogurt"
 								},
 								{
-									"ingredient": "spinach"
+									"ingredient": "spinach",
+									"said": "spinach"
 								}
 							],
 							"apart": [
@@ -765,10 +787,12 @@
 							"into": "pot",
 							"add": [
 								{
-									"ingredient": "vegan-parmesan"
+									"ingredient": "vegan-parmesan",
+									"said": "vegan parmesan"
 								},
 								{
-									"ingredient": "basil"
+									"ingredient": "basil",
+									"said": "fresh basil"
 								}
 							]
 						},
@@ -780,7 +804,8 @@
 									"portion": "rest"
 								},
 								{
-									"ingredient": "red-pepper-flakes-2"
+									"ingredient": "red-pepper-flakes-2",
+									"said": "crushed red pepper flakes"
 								}
 							]
 						}
