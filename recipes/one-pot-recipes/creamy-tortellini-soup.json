@@ -335,8 +335,20 @@
 		{
 			"id": "tomato-puree",
 			"section": "For the Soup",
-			"text": "8 ounces tomato purée (or tomato sauce)",
+			"text": "8 ounces spaghetti sauce (or tomato purée or tomato sauce)",
+			"original": "8 ounces tomato purée (or tomato sauce)",
 			"choices": [
+				[
+					{
+						"item": "pasta sauce",
+						"buy": "spaghetti sauce",
+						"amount": {
+							"min": 8,
+							"max": 8
+						},
+						"unit": "oz"
+					}
+				],
 				[
 					{
 						"item": "tomato puree",

@@ -538,10 +538,14 @@
 				},
 				{
 					"id": "dish",
-					"label": "Baking dish",
+					"label": "9x9 baking dish",
 					"kind": "baking-dish",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"sizeInches": [
+						9,
+						9
+					]
 				},
 				{
 					"id": "bowl",

@@ -9,7 +9,8 @@ One JSON file per recipe, at `<list>/<slug>.json`. These files are the only plac
 
 ## Ingredients
 
-- `text`: the line as the source wrote it, shown to the cook.
+- `text`: the line shown to the cook. It is the source's wording unless the household cooks it differently.
+- `original`: the source's wording, kept when `text` is a household change. To record a preference, put it first in `choices` and leave the source's options after it.
 - `choices`: what to buy. The first is the default, the rest are swaps. Each choice is a list of items, because a swap can be several things ("3 cloves garlic + 1 inch ginger").
 - `item`: the plain name used to match ingredients across recipes ("onion"). `buy`: the wording for the shopping list when it matters ("red onion").
 - `amount`: `{min, max}`, equal unless the source gives a range. `null` means "to taste" or "for garnish".
@@ -20,6 +21,8 @@ One JSON file per recipe, at `<list>/<slug>.json`. These files are the only plac
 - `keepSeparate`: never pre-measure into a container with anything else.
 
 ## Methods
+
+A swap that only changes what you buy is a choice on the ingredient. A swap that also changes the cooking (brown rice needs an hour, not 25 minutes) gets its own method.
 
 Each way of cooking the recipe has its own equipment and steps. The first is the default. `overrides` changes or omits an ingredient for that method.
 
