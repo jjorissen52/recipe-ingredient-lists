@@ -151,9 +151,6 @@
 	}
 
 	.shop__bar {
-		position: sticky;
-		top: 0;
-		z-index: 1;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -161,7 +158,6 @@
 		margin-bottom: var(--space-4);
 		padding-block: var(--space-2);
 		border-bottom: 2px solid var(--ink);
-		background: var(--paper);
 	}
 
 	.shop__bar label {

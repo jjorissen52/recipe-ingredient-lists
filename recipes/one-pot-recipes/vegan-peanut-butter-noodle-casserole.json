@@ -762,7 +762,7 @@
 				},
 				{
 					"section": "",
-					"text": "In a skillet, add the oil, tofu, salt and pepper and cook over medium-high until golden. Add the ginger, garlic and carrots and cook for 2–3 minutes.",
+					"text": "Heat the oil in a skillet over medium-high heat. Add the tofu, salt and pepper and cook until golden. Add the ginger, garlic and carrots and cook for 2–3 minutes.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -770,7 +770,12 @@
 								{
 									"ingredient": "oil",
 									"said": "oil"
-								},
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
 								{
 									"ingredient": "tofu",
 									"said": "tofu"
@@ -785,7 +790,6 @@
 								}
 							],
 							"apart": [
-								"oil",
 								"salt"
 							]
 						},

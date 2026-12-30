@@ -690,8 +690,17 @@
 			"steps": [
 				{
 					"section": "",
-					"text": "Add the onion, salt, sugar and vegan butter to a large skillet and cook over medium heat for 14–16 minutes. Stir occasionally and deglaze with splashes of broth if needed.",
+					"text": "Melt the vegan butter in a large skillet over medium heat. Add the onion, salt and sugar and cook for 14–16 minutes. Stir occasionally and deglaze with splashes of broth if needed.",
 					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "vegan-butter",
+									"said": "vegan butter"
+								}
+							]
+						},
 						{
 							"into": "skillet",
 							"add": [
@@ -706,10 +715,6 @@
 								{
 									"ingredient": "sugar",
 									"said": "sugar"
-								},
-								{
-									"ingredient": "vegan-butter",
-									"said": "vegan butter"
 								}
 							]
 						}
@@ -894,7 +899,17 @@
 						}
 					]
 				}
-			]
+			],
+			"overrides": {
+				"vegan-butter": {
+					"amount": {
+						"min": 1,
+						"max": 1
+					},
+					"unit": "tbsp",
+					"text": "1 tablespoon vegan butter"
+				}
+			}
 		}
 	],
 	"variants": [

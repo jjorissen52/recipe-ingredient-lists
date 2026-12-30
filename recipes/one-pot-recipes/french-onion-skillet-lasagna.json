@@ -467,18 +467,23 @@
 			"steps": [
 				{
 					"section": "",
-					"text": "Heat a skillet over medium heat then add butter with onions and cook for about 8 mins, or until onions start to look translucent",
+					"text": "Melt the butter in a skillet over medium heat, then add the onions and cook for about 8 mins, or until onions start to look translucent",
 					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "vegan-butter",
+									"said": "butter"
+								}
+							]
+						},
 						{
 							"into": "skillet",
 							"add": [
 								{
 									"ingredient": "onion",
 									"said": "onions"
-								},
-								{
-									"ingredient": "vegan-butter",
-									"said": "butter"
 								}
 							]
 						}

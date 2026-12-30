@@ -4,9 +4,9 @@
 	import { addSaved, daysOld, loadSaved, removeSaved, sameEntry, snapshot, watchPlan } from '$lib/plan-store.js';
 
 	/* entry: this recipe as set up on the page: { id, variantId, prepId, servings, choices } */
-	let { entry } = $props();
+	/* nudge: only speak up when the recipe is on the list but set up differently. */
+	let { entry, saved = $bindable([]), nudge = false } = $props();
 
-	let saved = $state([]);
 	let ready = $state(false);
 	let asking = $state('');
 	let undo = $state(null);
@@ -44,6 +44,14 @@
 	}
 </script>
 
+{#if nudge}
+	{#if onList && !current}
+		<div class="add" role="group" aria-label="Update shopping list">
+			<p>Your shopping list still has this recipe the old way.</p>
+			<button class="btn btn--primary" type="button" onclick={() => add()}>Update list</button>
+		</div>
+	{/if}
+{:else}
 <div class="add" role="group" aria-label="Shopping list">
 	{#if asking}
 		<p>You have a list from {asking} with {count(saved.length)}.</p>
@@ -64,6 +72,7 @@
 		{/if}
 	{/if}
 </div>
+{/if}
 
 <style>
 	.add {
@@ -71,36 +80,6 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-2) var(--space-3);
-	}
-
-	/* On a phone it stays under your thumb, wherever you are in the recipe. */
-	@media (max-width: 720px) {
-		:global(body:has(.add)) {
-			padding-bottom: 130px;
-		}
-
-		.add {
-			position: fixed;
-			inset: auto 0 0;
-			z-index: 20;
-			padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom));
-			border-top: 2px solid var(--ink);
-			background: var(--paper);
-		}
-
-		.add p {
-			width: 100%;
-		}
-
-		.add .btn {
-			flex: 1;
-			min-height: 48px;
-			justify-content: center;
-		}
-
-		.add .add__main {
-			flex: 2;
-		}
 	}
 
 	@media print {

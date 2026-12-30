@@ -73,6 +73,14 @@
 	/* What it can be cooked in: one choice, however many pots it takes. */
 	let cookware = $derived(getCookware(currentPreparation));
 	let cooking = $derived(cookware.find((way) => way.label === potChoices[currentPreparation.id]) || cookware[0]);
+	let savedPlan = $state([]);
+	let listEntry = $derived({
+		id: recipeId,
+		variantId: selectedVariantId,
+		prepId: selectedPreparationId,
+		servings: Number(desiredServings) || baseServings || 1,
+		choices: Object.fromEntries(Object.entries(choiceSelections).filter(([, option]) => Number(option) > 0))
+	});
 	let hasTimes = $derived(currentPreparation.id === preparations[0].id && Boolean(recipe.prepTime || recipe.cookTime || recipe.totalTime));
 	let gear = $derived(cooking?.equipment || equipmentList);
 	let lineGroups = $derived.by(() => {
@@ -295,6 +303,9 @@
 			<p class="detail__meta">
 				<span>{lines.length} ingredients</span>
 			</p>
+			<div class="detail__add">
+				<AddToList entry={listEntry} bind:saved={savedPlan} />
+			</div>
 			{#if recipe.description}
 				<p class="detail__description">{recipe.description}</p>
 			{/if}
@@ -363,15 +374,6 @@
 	</header>
 
 	<div class="detail__actions">
-		<AddToList
-			entry={{
-				id: recipeId,
-				variantId: selectedVariantId,
-				prepId: selectedPreparationId,
-				servings: Number(desiredServings) || baseServings || 1,
-				choices: Object.fromEntries(Object.entries(choiceSelections).filter(([, option]) => Number(option) > 0))
-			}}
-		/>
 		<a class="btn btn--secondary" href={planHref}>Find recipes that share ingredients</a>
 		<button
 			class="btn btn--secondary"
@@ -484,6 +486,7 @@
 			{#if currentVariant.note}
 				<p class="detail__variant-note">{currentVariant.note}</p>
 			{/if}
+			<AddToList entry={listEntry} bind:saved={savedPlan} nudge />
 		</div>
 	{/if}
 
@@ -767,6 +770,10 @@
 
 	.original-link .icon {
 		--od-icon-size: 14px;
+	}
+
+	.detail__add {
+		margin-block: var(--space-4);
 	}
 
 	.detail__actions {

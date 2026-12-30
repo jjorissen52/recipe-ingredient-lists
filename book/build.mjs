@@ -264,10 +264,9 @@ function showBook(smallest) {
 	const button = document.querySelector('.viewer button');
 	let two = innerWidth > innerHeight;
 	const layout = () => {
-		const at = [...book.children].find((sheet) => sheet.getBoundingClientRect().bottom > 60);
+		const at = [...book.children].find((sheet) => sheet.getBoundingClientRect().bottom > 0);
 		document.body.classList.toggle('two', two);
 		button.textContent = two ? 'One page at a time' : 'Facing pages';
-		document.documentElement.style.scrollPaddingTop = `${document.querySelector('.viewer').offsetHeight}px`;
 		const scale = document.documentElement.clientWidth / book.offsetWidth;
 		book.style.transform = `scale(${scale})`;
 		book.parentElement.style.height = `${book.offsetHeight * scale}px`;
@@ -290,7 +289,7 @@ main { width: 8.5in; display: grid; row-gap: 0.2in; transform-origin: 0 0; }
 .two main { width: 17.1in; grid-template-columns: 1fr 1fr; column-gap: 0.1in; }
 .two .cover { grid-column: 2; }
 .page { background: #fff; contain: layout paint; }
-.viewer { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 4px 12px; background: #1b2821; color: #fff; font-size: 14px; }
+.viewer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 4px 12px; background: #1b2821; color: #fff; font-size: 14px; }
 .viewer span { flex: 1 1 90px; line-height: 1.2; }
 .viewer a { padding: 10px 0; color: #fff; }
 .viewer button { min-height: 40px; padding: 0 14px; border: 1px solid #fff; border-radius: 4px; background: none; color: #fff; font: inherit; font-weight: 600; }
