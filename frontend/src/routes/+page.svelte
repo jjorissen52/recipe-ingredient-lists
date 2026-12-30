@@ -3,6 +3,7 @@
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import FavoriteButton from '$lib/components/FavoriteButton.svelte';
+	import PreviewToggle from '$lib/components/PreviewToggle.svelte';
 	import RecipePreview from '$lib/components/RecipePreview.svelte';
 	import { formatDuration, formatListName, toAnchorId } from '$lib/format.js';
 	import { getRecipeImage } from '$lib/recipe-images.js';
@@ -38,11 +39,16 @@
 	}
 
 	const allLists = buildLists(data.recipes);
-	const totalCategories = allLists.reduce((count, list) => count + list.groups.length, 0);
-	const totalLists = allLists.length;
-
 	let openPreview = $state(null);
 	let activeFilter = $state('all');
+	// Recipes that were favorites when that view opened. One you un-heart stays
+	// put, so nothing jumps and a slip is easy to undo.
+	let shownFavorites = $state([]);
+
+	function showFavorites() {
+		shownFavorites = $userData.favorites;
+		activeFilter = 'favorites';
+	}
 
 	let favoriteSet = $derived(new Set($userData.favorites));
 	let tagsByRecipe = $derived($userData.tags || {});
@@ -54,7 +60,7 @@
 		if (activeFilter === 'all') return data.recipes;
 		return data.recipes.filter((recipe) => {
 			const id = `${recipe.listName}/${recipe.slug}`;
-			if (activeFilter === 'favorites') return favoriteSet.has(id);
+			if (activeFilter === 'favorites') return favoriteSet.has(id) || shownFavorites.includes(id);
 			if (activeFilter.startsWith('tag:')) {
 				return (tagsByRecipe[id] || []).includes(activeFilter.slice(4));
 			}
@@ -103,39 +109,23 @@
 <main>
 	<section class="hero container" aria-labelledby="page-title">
 		<div class="hero__copy">
-			<span class="eyebrow">The one-pot recipe index</span>
-			<h1 id="page-title">Make the list before you shop.</h1>
+			<h1 id="page-title">What are we cooking?</h1>
 			<p class="hero__lede">
-				{data.recipes.length} one-pot recipes, gathered in one place. Pick the dishes you want to
-				cook, set servings and swaps, and get one shopping list that shows what you need.
+				Pick a few recipes and get one shopping list for all of them, sorted by aisle. Cooking from
+				the printed book? Scan a recipe’s code to open it here.
 			</p>
 			<div class="hero__actions">
 				<a class="btn btn--primary" href="{base}/plan">Build a shopping list</a>
-				<a class="btn btn--quiet" href="#recipes">Browse all recipes</a>
+				<a class="btn btn--quiet" href="#recipes">Browse recipes</a>
 			</div>
-			<dl class="hero__facts" aria-label="Recipe collection at a glance">
-				<div>
-					<dt>Recipes</dt>
-					<dd>{data.recipes.length}</dd>
-				</div>
-				<div>
-					<dt>Categories</dt>
-					<dd>{totalCategories}</dd>
-				</div>
-				<div>
-					<dt>Recipe lists</dt>
-					<dd>{totalLists}</dd>
-				</div>
-			</dl>
 		</div>
 
 	</section>
 
 	<section class="catalogue container" id="recipes" aria-labelledby="recipes-title">
 		<header class="section-heading">
-			<span class="eyebrow">Browse</span>
-			<h2 id="recipes-title">Recipe lists</h2>
-			<p>Every recipe stays filed under its own list and category. Choose a title to see its ingredients.</p>
+			<h2 id="recipes-title">All recipes</h2>
+			<p>Open a recipe, or tap its arrow for a quick look. Tap the heart to keep it in your favorites.</p>
 		</header>
 
 		<div class="filter-bar" role="group" aria-label="Filter recipes">
@@ -155,7 +145,7 @@
 					class:is-active={activeFilter === 'favorites'}
 					type="button"
 					aria-pressed={activeFilter === 'favorites'}
-					onclick={() => (activeFilter = 'favorites')}
+					onclick={showFavorites}
 				>
 					Favorites <span>{favoriteSet.size}</span>
 				</button>
@@ -198,8 +188,13 @@
 
 		{#if visibleRecipes.length === 0}
 			<div class="catalogue-empty">
-				<h3>No recipes in “{activeFilterLabel}” yet.</h3>
-				<p>Add it to a recipe with the tag field, or clear the filter to see everything again.</p>
+				{#if activeFilter === 'favorites'}
+					<h3>No favorites yet.</h3>
+					<p>Tap the heart beside any recipe and it will show up here.</p>
+				{:else}
+					<h3>No recipes tagged “{activeFilterLabel}”.</h3>
+					<p>Open a recipe to add a tag to it.</p>
+				{/if}
 				<button class="btn btn--secondary btn--small" type="button" onclick={() => (activeFilter = 'all')}>
 					Show all recipes
 				</button>
@@ -208,9 +203,10 @@
 
 		{#each lists as list}
 			<section class="list-block" aria-labelledby="list-{list.name}">
-				<header class="list-block__head">
+				<!-- The collection only needs a name once there's more than one. -->
+				<header class="list-block__head" class:visually-hidden={allLists.length === 1}>
 					<h3 id="list-{list.name}">{formatListName(list.name)}</h3>
-					<p>{list.recipes.length} recipes</p>
+					<p>{list.recipes.length} {list.recipes.length === 1 ? 'recipe' : 'recipes'}</p>
 				</header>
 
 				<div class="groups">
@@ -231,14 +227,7 @@
 									{@const tags = recipeTags(recipe)}
 									<li class="recipe-entry">
 										<div class="recipe-row">
-											<button
-												class="recipe-row__header"
-												class:has-media={image}
-												type="button"
-												aria-expanded={isOpen}
-												aria-controls={previewId}
-												onclick={() => togglePreview(recipe)}
-											>
+											<a class="recipe-row__header" class:has-media={image} href={detailHref}>
 												{#if image}
 													<span class="recipe-row__media">
 														<img
@@ -254,8 +243,7 @@
 												<span class="recipe-row__main">
 													<span class="recipe-row__title">{recipe.title || recipe.slug}</span>
 													<span class="recipe-row__meta">
-														{recipe.ingredients.filter((x) => !x.fromSteps).length} ingredients{#if recipe.totalTime}
-															· {formatDuration(recipe.totalTime)}{/if}
+														{recipe.ingredients.filter((x) => !x.fromSteps).length} ingredients{#if recipe.totalTime}{' '}· {formatDuration(recipe.totalTime)}{/if}
 													</span>
 													{#if tags.length > 0}
 														<span class="recipe-row__tags">
@@ -265,43 +253,15 @@
 														</span>
 													{/if}
 												</span>
-												<svg
-													class="icon recipe-row__chevron"
-													class:is-open={isOpen}
-													viewBox="0 0 16 16"
-													aria-hidden="true"
-												>
-													<path
-														d="m4 6 4 4 4-4"
-														fill="none"
-														stroke="currentColor"
-														stroke-width="1.6"
-														stroke-linecap="round"
-														stroke-linejoin="round"
-													/>
-												</svg>
-											</button>
+											</a>
 											<div class="recipe-row__actions">
-												<FavoriteButton
-													recipeId={recipeId(recipe)}
-													recipeTitle={recipe.title || recipe.slug}
+												<FavoriteButton recipeId={recipeId(recipe)} recipeTitle={recipe.title || recipe.slug} />
+												<PreviewToggle
+													open={isOpen}
+													controls={previewId}
+													title={recipe.title || recipe.slug}
+													onclick={() => togglePreview(recipe)}
 												/>
-												<a
-													class="recipe-row__arrow"
-													href={detailHref}
-													aria-label="Open recipe: {recipe.title || recipe.slug}"
-												>
-													<svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
-														<path
-															d="M3 8h9M8.5 4 12.5 8l-4 4"
-															fill="none"
-															stroke="currentColor"
-															stroke-width="1.5"
-															stroke-linecap="round"
-															stroke-linejoin="round"
-														/>
-													</svg>
-												</a>
 											</div>
 										</div>
 
@@ -331,8 +291,7 @@
 	}
 
 	.hero__copy h1 {
-		max-width: 12ch;
-		margin-top: var(--space-3);
+		max-width: 14ch;
 		font-size: var(--text-4xl);
 	}
 
@@ -349,37 +308,6 @@
 		flex-wrap: wrap;
 		gap: var(--space-3);
 		margin-top: var(--space-5);
-	}
-
-	.hero__facts {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-6);
-		margin-top: var(--space-6);
-		padding-top: var(--space-4);
-		border-top: 1px solid var(--line);
-	}
-
-	.hero__facts div {
-		display: flex;
-		flex-direction: column-reverse;
-		gap: 2px;
-	}
-
-	.hero__facts dt {
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-	}
-
-	.hero__facts dd {
-		font-family: var(--font-display);
-		font-size: var(--text-2xl);
-		font-weight: 600;
-		line-height: 1;
-		font-variant-numeric: tabular-nums;
 	}
 
 	.catalogue {
@@ -620,21 +548,17 @@
 
 	.recipe-row__header {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) 24px;
+		grid-template-columns: minmax(0, 1fr);
 		align-items: center;
 		gap: var(--space-4);
-		width: 100%;
 		padding: var(--space-2) 0;
-		border: 0;
 		border-radius: var(--radius);
-		background: transparent;
 		color: var(--ink);
-		text-align: left;
-		cursor: pointer;
+		text-decoration: none;
 	}
 
 	.recipe-row__header.has-media {
-		grid-template-columns: 64px minmax(0, 1fr) 24px;
+		grid-template-columns: 64px minmax(0, 1fr);
 	}
 
 	.recipe-row__header:hover .recipe-row__title {
@@ -656,7 +580,7 @@
 		display: block;
 		width: 100%;
 		height: 100%;
-		object-fit: contain;
+		object-fit: cover;
 	}
 
 	.recipe-row__main {
@@ -702,40 +626,10 @@
 		line-height: 1.4;
 	}
 
-	.recipe-row__chevron {
-		--od-icon-size: 18px;
-		justify-self: end;
-		color: var(--tomato);
-		transition: transform var(--duration) var(--ease-out);
-	}
-
-	.recipe-row__chevron.is-open {
-		transform: rotate(180deg);
-	}
-
 	.recipe-row__actions {
 		display: flex;
 		align-items: center;
 		gap: var(--space-1);
-	}
-
-	.recipe-row__arrow {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 44px;
-		height: 44px;
-		border-radius: var(--radius);
-		color: var(--tomato);
-		transition: background-color var(--duration) var(--ease-out);
-	}
-
-	.recipe-row__arrow .icon {
-		--od-icon-size: 16px;
-	}
-
-	.recipe-row__arrow:hover {
-		background: var(--tomato-tint);
 	}
 
 	@media (max-width: 900px) {
@@ -750,40 +644,32 @@
 
 	@media (max-width: 620px) {
 		.recipe-row {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 0;
-			padding-block: var(--space-2);
+			gap: var(--space-1);
 		}
 
-		.recipe-row__header,
 		.recipe-row__header.has-media {
-			grid-template-columns: 56px minmax(0, 1fr) 20px;
+			grid-template-columns: 56px minmax(0, 1fr);
 			gap: var(--space-3);
 		}
 
-		.recipe-row__header:not(.has-media) {
-			grid-template-columns: minmax(0, 1fr) 20px;
+		.recipe-row__title {
+			font-size: 1.15rem;
 		}
 
 		.recipe-row__media {
 			width: 56px;
-			height: 70px;
+			height: 64px;
 		}
 
 		.recipe-row__actions {
-			justify-content: flex-start;
-			padding-bottom: var(--space-1);
+			gap: 0;
+			margin-right: -10px; /* lines the arrow up with the page edge */
 		}
-
 	}
 
 	@media (max-width: 520px) {
 		.hero__copy h1 {
 			font-size: clamp(2.5rem, 12vw, 3.25rem);
-		}
-
-		.hero__facts {
-			gap: var(--space-5);
 		}
 
 		.filter-bar__count {

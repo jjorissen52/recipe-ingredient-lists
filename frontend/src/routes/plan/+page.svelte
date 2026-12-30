@@ -6,6 +6,7 @@
 	import ShoppingChecklist from '$lib/components/ShoppingChecklist.svelte';
 	import IngredientChoice from '$lib/components/IngredientChoice.svelte';
 	import ShareList from '$lib/components/ShareList.svelte';
+	import PreviewToggle from '$lib/components/PreviewToggle.svelte';
 	import RecipePreview from '$lib/components/RecipePreview.svelte';
 	import { getRecipeImage } from '$lib/recipe-images.js';
 	import {
@@ -657,7 +658,7 @@
 											<span class="picker-row__body">
 												<span class="picker-row__title">{recipe.title}</span>
 												<span class="picker-row__meta">
-													{recipe.group || 'Recipe'} · {recipe.lines.length} ingredients
+													{recipe.group || 'Recipe'} · {recipe.ingredients.filter((x) => !x.fromSteps).length} ingredients
 												</span>
 												{#if requiredEquipmentLabels(recipe.equipment)}
 													<span class="picker-row__equipment">
@@ -673,34 +674,16 @@
 												{/if}
 											</span>
 										</label>
-										<button
-											class="preview-button"
-											type="button"
-											aria-expanded={openPickerPreview === recipe.idx}
-											aria-controls="picker-preview-{recipe.idx}"
+										<PreviewToggle
+											open={openPickerPreview === recipe.idx}
+											controls="picker-preview-{recipe.idx}"
+											title={recipe.title}
 											onclick={() => togglePreview('picker', recipe.idx)}
-										>
-											{openPickerPreview === recipe.idx ? 'Hide' : 'Preview'}
-											<svg
-												class="icon preview-button__chevron"
-												class:is-open={openPickerPreview === recipe.idx}
-												viewBox="0 0 16 16"
-												aria-hidden="true"
-											>
-												<path
-													d="m4 6 4 4 4-4"
-													fill="none"
-													stroke="currentColor"
-													stroke-width="1.6"
-													stroke-linecap="round"
-													stroke-linejoin="round"
-												/>
-											</svg>
-										</button>
+										/>
 									</div>
 									{#if openPickerPreview === recipe.idx}
 										<div class="picker-item__preview">
-											<RecipePreview recipe={recipe} id="picker-preview-{recipe.idx}" />
+											<RecipePreview recipe={recipe} id="picker-preview-{recipe.idx}" compact />
 										</div>
 									{/if}
 								</li>
@@ -715,7 +698,7 @@
 							<span class="eyebrow">Your list starts here</span>
 							<h2>Add the first recipe</h2>
 							<p>
-								Choose a dish on the left and its ingredients become your shopping list. We’ll
+								Choose a dish and its ingredients become your shopping list. We’ll
 								also show other recipes that share what you’re already buying.
 							</p>
 						</div>
@@ -1876,40 +1859,7 @@
 	}
 
 	.picker-item__preview {
-		padding: 0 var(--space-2) var(--space-4);
-	}
-
-	.preview-button {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: 4px;
-		min-height: 44px;
-		margin-top: var(--space-2);
-		padding: 0 var(--space-2);
-		border: 1px solid var(--line-strong);
-		border-radius: var(--radius);
-		background: var(--paper-raised);
-		color: var(--ink-soft);
-		font-size: var(--text-xs);
-		font-weight: 600;
-		line-height: 1.2;
-	}
-
-	.preview-button:hover,
-	.preview-button[aria-expanded='true'] {
-		background: var(--green-tint);
-		border-color: var(--green);
-		color: var(--green-deep);
-	}
-
-	.preview-button__chevron {
-		--od-icon-size: 12px;
-		transition: transform var(--duration) var(--ease-out);
-	}
-
-	.preview-button__chevron.is-open {
-		transform: rotate(180deg);
+		padding: 0 var(--space-2) var(--space-2);
 	}
 
 	.picker-row {
@@ -1952,7 +1902,7 @@
 		display: block;
 		width: 100%;
 		height: 100%;
-		object-fit: contain;
+		object-fit: cover;
 	}
 
 	.picker-row__body {

@@ -8,7 +8,21 @@
 		resolveIngredients
 	} from '$lib/recipe-math.js';
 
-	let { recipe, id = undefined } = $props();
+	/* compact: for narrow lists that already show the photo beside the title. */
+	let { recipe, id = undefined, compact = false } = $props();
+	const shown = compact ? 8 : 5;
+
+	/* In a scrolling list, one opened near the bottom would be cut off. Bring its
+	   row to the top, moving only the list, so the name and arrow stay in view. */
+	function reveal(node) {
+		const row = node.closest('li');
+		const list = row?.parentElement;
+		if (!compact || !list) return;
+		const box = list.getBoundingClientRect();
+		if (node.getBoundingClientRect().bottom > box.bottom) {
+			list.scrollTop += row.getBoundingClientRect().top - box.top;
+		}
+	}
 
 	const image = getRecipeImage(recipe.listName, recipe.slug);
 	const previewIngredients = resolveIngredients(recipe, { variantId: recipe.variantId });
@@ -21,9 +35,9 @@
 	const detailHref = `${base}/${recipe.listName}/${recipe.slug}`;
 </script>
 
-<div class="recipe-preview" {id}>
+<div class="recipe-preview" class:is-compact={compact} {id} use:reveal>
 	<div class="recipe-preview__inner">
-		{#if image}
+		{#if image && !compact}
 			<figure class="recipe-preview__photo">
 				<img
 					src={image.src}
@@ -71,12 +85,12 @@
 			{#if variants.length > 1 || preparations.length > 1}
 				<p class="recipe-preview__options">
 					{#if variants.length > 1}
-						<span><strong>Variants:</strong> {variants.map((item) => item.label).join(' / ')}</span>
+						<span><strong>Variants:</strong> {variants.map((item) => item.label).join(' or ')}</span>
 					{/if}
 					{#if preparations.length > 1}
 						<span>
 							<strong>Preparations:</strong>
-							{preparations.map((item) => item.label).join(' / ')}
+							{preparations.map((item) => item.label).join(' or ')}
 						</span>
 					{/if}
 				</p>
@@ -105,13 +119,13 @@
 			<div class="recipe-preview__ingredients">
 				<p class="recipe-preview__label">Ingredients</p>
 				<ul>
-					{#each previewIngredients.slice(0, 5) as ingredient}
+					{#each previewIngredients.slice(0, shown) as ingredient}
 						<li>{ingredient.display}</li>
 					{/each}
 				</ul>
-				{#if previewIngredients.length > 5}
+				{#if previewIngredients.length > shown}
 					<p class="recipe-preview__more">
-						+{previewIngredients.length - 5} more in the full recipe
+						+{previewIngredients.length - shown} more in the full recipe
 					</p>
 				{/if}
 			</div>
@@ -145,6 +159,15 @@
 		grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
 		gap: var(--space-7);
 		align-items: start;
+	}
+
+	.is-compact .recipe-preview__inner {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.is-compact .recipe-preview__desc {
+		font-size: var(--text-sm);
+		line-height: 1.5;
 	}
 
 	.recipe-preview__photo {

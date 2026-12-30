@@ -289,7 +289,7 @@
 				stroke-linejoin="round"
 			/>
 		</svg>
-		Back to lists
+		All recipes
 	</a>
 
 	<header class="detail__head" class:has-photo={image}>
@@ -298,8 +298,6 @@
 			<h1>{recipe.title || recipe.slug}</h1>
 			<p class="detail__meta">
 				<span>{lines.length} ingredients</span>
-				<span aria-hidden="true">·</span>
-				<span>{formatListName(recipe.listName)}</span>
 			</p>
 			{#if recipe.description}
 				<p class="detail__description">{recipe.description}</p>

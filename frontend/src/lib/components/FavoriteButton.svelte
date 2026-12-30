@@ -27,7 +27,7 @@
 		/>
 	</svg>
 	{#if showLabel}
-		<span>{isFavorite ? 'Favorited' : 'Favorite'}</span>
+		<span>Favorite</span>
 	{/if}
 </button>
 
@@ -37,45 +37,58 @@
 		align-items: center;
 		justify-content: center;
 		gap: 6px;
-		min-width: 44px;
-		min-height: 44px;
+		width: 44px;
+		height: 44px;
+		flex: none;
 		padding: 0;
-		border: 1px solid var(--line-strong);
-		border-radius: var(--radius);
-		background: var(--paper-raised);
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
 		color: var(--ink-soft);
 		font-size: var(--text-sm);
 		font-weight: 600;
 		line-height: 1.2;
-		transition:
-			background-color var(--duration) var(--ease-out),
-			border-color var(--duration) var(--ease-out),
-			color var(--duration) var(--ease-out);
+		cursor: pointer;
 	}
 
 	.favorite-button.has-label {
+		width: auto;
 		padding: 0 var(--space-4);
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius);
+		background: var(--paper-raised);
+		color: var(--ink);
 	}
 
-	.favorite-button .icon {
-		--od-icon-size: 18px;
+	.icon {
+		--od-icon-size: 24px;
 	}
 
-	.favorite-button:hover {
-		background: var(--green-tint);
-		border-color: var(--green);
-		color: var(--green-deep);
+	.has-label .icon {
+		--od-icon-size: 20px;
 	}
 
-	.favorite-button.is-favorite {
-		background: var(--tomato-tint);
-		border-color: var(--tomato);
+	.is-favorite .icon {
 		color: var(--tomato);
+		animation: beat 220ms var(--ease-out);
 	}
 
-	.favorite-button.is-favorite:hover {
-		background: var(--tomato-tint);
-		border-color: var(--tomato);
-		color: var(--tomato);
+	@keyframes beat {
+		50% {
+			transform: scale(1.25);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.is-favorite .icon {
+			animation: none;
+		}
+	}
+
+	/* On a touch screen, hover would stay stuck on after a tap. */
+	@media (hover: hover) {
+		.favorite-button:hover {
+			background: var(--tomato-tint);
+		}
 	}
 </style>

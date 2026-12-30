@@ -6,8 +6,7 @@ import path from 'node:path';
 import { toSite } from './build-site-data.mjs';
 import {
 	buildRecipeIndex, buildShoppingSummary, buildTerms, findAmounts, describeIncrease, getLooseTips, getMatches, getRecipeImpact, getSharedBowls, getRecipePreparations, getUses, markSteps, isGlutenFree,
-	labelWeight, readAmount, resolveIngredients, scaleSteps, scaleText, searchRecipesByHave, shoppingText
-} from '../../frontend/src/lib/recipe-math.js';
+	labelWeight, readAmount, resolveIngredients, scaleSteps, scaleText, searchRecipesByHave, shoppingText, getRecipeVariants } from '../../frontend/src/lib/recipe-math.js';
 import { aisleFor, OTHER_AISLE } from '../../frontend/src/lib/aisles.js';
 
 const dir = path.join(import.meta.dirname, '../one-pot-recipes');
@@ -329,4 +328,10 @@ test('every safety warning is in its step, once, in order', () => {
 test('safety warnings are never left as a tip people might skip', () => {
 	for (const raw of source) for (const m of raw.methods) for (const s of m.steps) for (const a of s.adds)
 		assert.ok(!/crack|shatter|glass|ceramic/i.test(a.tip ?? ''), `${raw.slug}: ${a.tip}`);
+});
+
+test('a recipe prepared for the planner lists each version once', () => {
+	const once = getRecipeVariants({ variants: [{ id: 'gluten-free', label: 'Gluten-free' }] });
+	assert.deepEqual(once.map((v) => v.id), ['vegan', 'gluten-free']);
+	assert.deepEqual(getRecipeVariants({ variants: once }).map((v) => v.id), ['vegan', 'gluten-free']);
 });

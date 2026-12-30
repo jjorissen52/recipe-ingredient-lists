@@ -356,7 +356,10 @@ export function getSharedBowls(preparation, lines) {
 /* -------------------------------------- One recipe, with everything chosen --- */
 
 export function getRecipeVariants(recipe) {
-	return [{ id: 'vegan', label: 'Vegan', swaps: {} }, ...(recipe.variants || [])];
+	const variants = recipe.variants || [];
+	// Recipes prepared for the planner already carry the vegan version.
+	if (variants.some((variant) => variant.id === 'vegan')) return variants;
+	return [{ id: 'vegan', label: 'Vegan', swaps: {} }, ...variants];
 }
 
 export function getRecipePreparations(recipe) {
