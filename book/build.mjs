@@ -91,6 +91,15 @@ function stepList(method, bowls, lines) {
 			p.letter ? `<span class="mark tone-${p.tone}">${esc(p.text)}<sup>${p.letter}</sup></span>` : p.named ? `<span class="mark alone">${esc(p.text)}</span>` : esc(p.text)).join('')}</p></li>`).join('')}</ol>`).join('');
 }
 
+/* A band across both pages when a recipe has more than one set of pages. */
+function versionBand(methods, ids, current, page) {
+	if (ids.length < 2) return '';
+	const at = ids.indexOf(current);
+	const label = (id) => methods.find((m) => m.id === id).label;
+	const others = ids.map((id, i) => (i === at ? '' : `<span>${i < at ? '← ' : ''}${esc(label(id))}, page ${page + (i - at) * 2}${i > at ? ' →' : ''}</span>`)).join('');
+	return `<div class="band band-${at % 3}"><b>Version ${at + 1} of ${ids.length}</b><strong>${esc(label(current))}</strong><em>${others}</em></div>`;
+}
+
 async function spread(entry, methodId, page) {
 	const raw = JSON.parse(fs.readFileSync(path.join(root, `recipes/${entry.list ?? book.list}/${entry.slug}.json`), 'utf8'));
 	const recipe = toSite(raw);
@@ -108,14 +117,15 @@ async function spread(entry, methodId, page) {
 	const notes = bowlNotes(method, bowls);
 	const swaps = swapNotes(recipe, method);
 	const version = methods.length > 1 ? method.label : '';
-	const others = [...(methodId ? [methods[0].id] : []), ...(entry.also ?? []).filter((id) => id !== methodId)].map((id) => methods.find((m) => m.id === id).label);
+	const band = versionBand(methods, [methods[0].id, ...(entry.also ?? [])], method.id, page);
 	return {
-		title: recipe.title, version, url,
+		title: recipe.title, version, url, isExtra: Boolean(methodId),
 		html: `
 <article class="page left" data-name="${esc(entry.slug)} ${esc(method.id)} left">
+	${band}
 	<header>
 		<div>
-			<p class="kicker">${esc(recipe.group)}${version ? ` · ${esc(version)}` : ''}</p>
+			<p class="kicker">${esc(recipe.group)}${version && !band ? ` · ${esc(version)}` : ''}</p>
 			<h1>${esc(title)}</h1>
 			${subtitle ? `<p class="subtitle">${esc(subtitle)}</p>` : ''}
 			<dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
@@ -132,7 +142,8 @@ async function spread(entry, methodId, page) {
 	<footer><span>${page}</span><span>${esc(title)}</span></footer>
 </article>
 <article class="page right" data-name="${esc(entry.slug)} ${esc(method.id)} right">
-	<div class="top"><h2>Method</h2><div class="scan"><p>${others.length ? `Also in this book: ${esc(others.join(', '))}, ${methodId ? 'the pages before' : 'the next pages'}.<br>` : ''}Scan for this ${version ? 'version' : 'recipe'} on the site.</p>${qr}</div></div>
+	${band}
+	<div class="top"><h2>Method</h2><div class="scan"><p>Scan for this ${version ? 'version' : 'recipe'} on the site.</p>${qr}</div></div>
 	<div class="fit">
 		${stepList(method, bowls, lines)}
 		${!methodId && entry.notes?.length ? methodNotes(recipe, method, entry.notes) : ''}
@@ -156,13 +167,14 @@ const cover = `
 <article class="page right cover">
 	<p class="kicker">The Recipe Index</p>
 	<h1>${esc(book.title)}</h1>
-	<ol class="contents">${spreads.map((s, i) => `<li><span>${esc(s.title)}${s.version ? ` <em>${esc(s.version)}</em>` : ''}</span><b>${2 + i * 2}</b></li>`).join('')}</ol>
+	<ol class="contents">${spreads.map((s, i) => `<li${s.isExtra ? ' class="extra"' : ''}><span>${s.isExtra ? '' : esc(s.title)}${s.version ? ` <em>${s.isExtra ? 'or ' : ''}${esc(s.version)}</em>` : ''}</span><b>${2 + i * 2}</b></li>`).join('')}</ol>
 	<section class="key">
 		<h2>How to read a recipe</h2>
 		<p><b class="step">3</b> The number beside an ingredient is the step it goes in.</p>
 		<p><b class="chip tone-1">B</b> Ingredients with the same letter and color go in together, so they can share a bowl.</p>
 		<p><span class="mark tone-1">garam masala<sup>B</sup></span> In the steps, the same color shows where that bowl goes.</p>
 		<p><span class="mark alone">beans</span> Gray goes in on its own.</p>
+		<p>A colored band across the top means the recipe has more than one set of pages. It says which version you're on and where the others are.</p>
 	</section>
 </article>`;
 
