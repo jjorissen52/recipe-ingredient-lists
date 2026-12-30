@@ -55,7 +55,7 @@
 		{
 			"id": "oil",
 			"section": "",
-			"text": "2 tsp oil (see note for oilfree)",
+			"text": "2 tsp oil (for oil-free, leave it out, dry toast the spices, and cook the onion, garlic and ginger in a few tbsp of broth)",
 			"choices": [
 				[
 					{
@@ -68,7 +68,8 @@
 					}
 				]
 			],
-			"note": "see note for oilfree"
+			"note": "see note for oilfree",
+			"original": "2 tsp oil (see note for oilfree)"
 		},
 		{
 			"id": "ground-coriander",

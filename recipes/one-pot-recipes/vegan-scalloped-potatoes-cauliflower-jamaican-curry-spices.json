@@ -104,7 +104,7 @@
 		{
 			"id": "bowl",
 			"section": "Gratin",
-			"text": "1 Tbsp Jamaican Curry Powder (recipe below)",
+			"text": "1 Tbsp Jamaican Curry Powder (mix it from the spices under “Jamaican Curry Powder”, and use it all)",
 			"original": "1 Tbsp Jamaican Curry Powder: Recipe below",
 			"madeFrom": "bowl",
 			"alsoScale": [
@@ -210,115 +210,6 @@
 					}
 				]
 			]
-		},
-		{
-			"id": "breadcrumbs",
-			"section": "Breadcrumb topping: Optional",
-			"text": "1/3 cup breadcrumbs (gluten-free if necessary)",
-			"choices": [
-				[
-					{
-						"item": "breadcrumbs",
-						"amount": {
-							"min": 0.3333,
-							"max": 0.3333
-						},
-						"unit": "cup"
-					}
-				]
-			],
-			"optional": true,
-			"note": "(gluten-free if necessary)"
-		},
-		{
-			"id": "salt-2",
-			"section": "Breadcrumb topping: Optional",
-			"text": "1/4 tsp salt",
-			"choices": [
-				[
-					{
-						"item": "salt",
-						"amount": {
-							"min": 0.25,
-							"max": 0.25
-						},
-						"unit": "tsp"
-					}
-				]
-			],
-			"optional": true
-		},
-		{
-			"id": "garlic-2",
-			"section": "Breadcrumb topping: Optional",
-			"text": "2 cloves of garlic minced",
-			"choices": [
-				[
-					{
-						"item": "garlic",
-						"amount": {
-							"min": 2,
-							"max": 2
-						},
-						"unit": "clove"
-					}
-				]
-			],
-			"optional": true
-		},
-		{
-			"id": "dried-thyme",
-			"section": "Breadcrumb topping: Optional",
-			"text": "1/4 tsp dried thyme",
-			"choices": [
-				[
-					{
-						"item": "dried thyme",
-						"amount": {
-							"min": 0.25,
-							"max": 0.25
-						},
-						"unit": "tsp"
-					}
-				]
-			],
-			"optional": true
-		},
-		{
-			"id": "black-pepper",
-			"section": "Breadcrumb topping: Optional",
-			"text": "1/4 tsp black pepper",
-			"choices": [
-				[
-					{
-						"item": "black pepper",
-						"amount": {
-							"min": 0.25,
-							"max": 0.25
-						},
-						"unit": "tsp"
-					}
-				]
-			],
-			"optional": true
-		},
-		{
-			"id": "smoked-paprika",
-			"section": "Breadcrumb topping: Optional",
-			"text": "1/4 tsp or more smoked paprika",
-			"choices": [
-				[
-					{
-						"item": "smoked paprika",
-						"amount": {
-							"min": 0.25,
-							"max": 0.25
-						},
-						"unit": "tsp"
-					}
-				]
-			],
-			"optional": true
 		},
 		{
 			"id": "ground-coriander",
@@ -565,6 +456,115 @@
 			"choiceNotes": {
 				"1": "Stir in after the spices have toasted."
 			}
+		},
+		{
+			"id": "breadcrumbs",
+			"section": "Breadcrumb topping: Optional",
+			"text": "1/3 cup breadcrumbs (gluten-free if necessary)",
+			"choices": [
+				[
+					{
+						"item": "breadcrumbs",
+						"amount": {
+							"min": 0.3333,
+							"max": 0.3333
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"optional": true,
+			"note": "(gluten-free if necessary)"
+		},
+		{
+			"id": "salt-2",
+			"section": "Breadcrumb topping: Optional",
+			"text": "1/4 tsp salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "garlic-2",
+			"section": "Breadcrumb topping: Optional",
+			"text": "2 cloves of garlic minced",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "clove"
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "dried-thyme",
+			"section": "Breadcrumb topping: Optional",
+			"text": "1/4 tsp dried thyme",
+			"choices": [
+				[
+					{
+						"item": "dried thyme",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "black-pepper",
+			"section": "Breadcrumb topping: Optional",
+			"text": "1/4 tsp black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "smoked-paprika",
+			"section": "Breadcrumb topping: Optional",
+			"text": "1/4 tsp or more smoked paprika",
+			"choices": [
+				[
+					{
+						"item": "smoked paprika",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"optional": true
 		}
 	],
 	"methods": [
@@ -665,7 +665,7 @@
 				},
 				{
 					"section": "",
-					"text": "Add flour and spice blend, lime zest and cook for a minute. If using lime juice, cook the spices and flour until roasted then add the lime juice and mix in for a few seconds.",
+					"text": "Mix the Jamaican curry powder spices together. Add the flour, spice blend and lime zest to the skillet and cook for a minute. If using lime juice, cook the spices and flour until roasted then add the lime juice and mix in for a few seconds.",
 					"adds": [
 						{
 							"into": "bowl",
@@ -730,7 +730,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Add flour and spice blend, lime zest and cook for a minute. If using lime juice, cook the spices and flour until roasted then add the lime juice and mix in for a few seconds."
 				},
 				{
 					"section": "",

@@ -8,7 +8,7 @@
 		"url": "https://www.veganricha.com/vegan-french-onion-soup/",
 		"name": "Vegan Richa"
 	},
-	"description": "Learn how to make Vegan French Onion Soup in the Instant Pot. The easiest and most hands-off way of making this French Bistro Classic without compromising one the flavor! No standing around sautéing for hours! Stove top option in notes.",
+	"description": "Learn how to make Vegan French Onion Soup in the Instant Pot. The easiest and most hands-off way of making this French Bistro Classic without compromising one the flavor! No standing around sautéing for hours! Stovetop version included.",
 	"times": {
 		"prep": "PT20M",
 		"cook": "PT80M",
@@ -413,7 +413,7 @@
 			"steps": [
 				{
 					"section": "",
-					"text": "Make the caramelized onions in Instant pot- see recipe notes for stove top instructions. Add 3.5 cups(for 6 qt) to 4 cups(for 8 qt) of water to your inner pot. Add the yellow onion to a large flat inset pan (steel, see pictures). Use a size so that the onion isn’t more than 2-3 layers thick otherwise the onions won’t caramelize well.",
+					"text": "Make the caramelized onions in the Instant Pot. Add 3.5 cups(for 6 qt) to 4 cups(for 8 qt) of water to your inner pot. Add the yellow onion to a large flat inset pan (steel). Use a size so that the onion isn’t more than 2-3 layers thick otherwise the onions won’t caramelize well.",
 					"adds": [
 						{
 							"into": "pan",
@@ -424,7 +424,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Make the caramelized onions in Instant pot- see recipe notes for stove top instructions. Add 3.5 cups(for 6 qt) to 4 cups(for 8 qt) of water to your inner pot. Add the yellow onion to a large flat inset pan (steel, see pictures). Use a size so that the onion isn’t more than 2-3 layers thick otherwise the onions won’t caramelize well."
 				},
 				{
 					"section": "",
@@ -632,7 +633,7 @@
 		{
 			"id": "stovetop",
 			"label": "Stovetop",
-			"note": "Based on the stovetop instructions in the recipe notes.",
+			"note": "Based on the original recipe’s stovetop notes.",
 			"equipment": [
 				{
 					"id": "skillet",

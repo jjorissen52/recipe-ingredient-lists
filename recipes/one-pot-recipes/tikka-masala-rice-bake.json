@@ -663,7 +663,7 @@
 				},
 				{
 					"section": "",
-					"text": "Remove the baking dish from the oven, and let it sit for a minute or two, then use a large fork or spatula to fluff the rice really well, top it with the crisped up tofu, and garish with cilantro, lime juice, and pepper flakes. You can also drizzle on some non-dairy yogurt, if you like. Serve with raita dip(see recipe notes for recipe), pickled onion or mango chutney.",
+					"text": "Remove the baking dish from the oven, and let it sit for a minute or two, then use a large fork or spatula to fluff the rice really well, top it with the crisped up tofu, and garish with cilantro, lime juice, and pepper flakes. You can also drizzle on some non-dairy yogurt, if you like. Serve with raita dip, pickled onion or mango chutney. For the raita, mix 1/4 cup non-dairy yogurt, 2-3 tablespoons water, 1/4 teaspoon each of cumin, salt, sugar and cayenne, and 1/2 cup or more grated cucumber or finely chopped onion or tomato.",
 					"adds": [
 						{
 							"into": "dish",
@@ -682,7 +682,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Remove the baking dish from the oven, and let it sit for a minute or two, then use a large fork or spatula to fluff the rice really well, top it with the crisped up tofu, and garish with cilantro, lime juice, and pepper flakes. You can also drizzle on some non-dairy yogurt, if you like. Serve with raita dip(see recipe notes for recipe), pickled onion or mango chutney."
 				}
 			]
 		}

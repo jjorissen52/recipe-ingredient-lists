@@ -171,7 +171,7 @@
 		{
 			"id": "cashews",
 			"section": "White Sauce",
-			"text": "½ cup raw cashews (soaked for at least 20 mins in hot water, see notes for Nutfree option)",
+			"text": "½ cup raw cashews (soaked for at least 20 mins in hot water, or for nut-free, use 4-5 oz firm or silken tofu instead)",
 			"choices": [
 				[
 					{
@@ -195,7 +195,8 @@
 					}
 				]
 			],
-			"note": "soaked for at least 20 mins in hot water, see notes for Nutfree option"
+			"note": "soaked for at least 20 mins in hot water, see notes for Nutfree option",
+			"original": "½ cup raw cashews (soaked for at least 20 mins in hot water, see notes for Nutfree option)"
 		},
 		{
 			"id": "broth",

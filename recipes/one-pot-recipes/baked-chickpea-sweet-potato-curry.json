@@ -786,7 +786,7 @@
 		{
 			"id": "stovetop",
 			"label": "Stovetop",
-			"note": "Based on the stovetop instructions in the recipe notes.",
+			"note": "Based on the original recipe’s stovetop notes.",
 			"equipment": [
 				{
 					"id": "pot",
