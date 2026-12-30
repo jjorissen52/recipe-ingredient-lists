@@ -58,7 +58,7 @@ Anything that could hurt someone or break a dish goes in the step's `warnings`, 
 
 ### Pots that can stand in
 
-A piece of equipment can have `standIns`: a `label`, a `kind` and a `note` on what to do differently in this dish. Sizes assume the household's 5 quart Dutch oven and 9x11 dish.
+A piece of equipment can have `standIns`: a `label`, a `kind` and a `note` on what to do differently in this dish. Sizes assume the household's 5 quart Dutch oven and 9x11 dish. Only one piece of equipment per method can have them, so the site asks one question. If one pot does the job of two, list the other's id in `alsoReplaces` and write the note for cooking the whole dish in it.
 
 ## Gluten-free
 

@@ -14,6 +14,7 @@
 	import {
 		getLooseTips,
 		getRecipePreparations,
+		getCookware,
 		getRecipeVariants,
 		getSharedBowls,
 		parseServingCount,
@@ -69,16 +70,11 @@
 			?.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
 	}
 	let looseTips = $derived(getLooseTips(currentPreparation, bowls));
-	/* Pots someone could use instead, for this method. */
-	let swappable = $derived(equipmentList.filter((item) => item.standIns?.length));
-	const potKey = (item) => `${currentPreparation.id}/${item.label}`;
-	const chosenPot = (item) => item.standIns?.find((pot) => pot.label === potChoices[potKey(item)]);
-	function choosePot(item, label) {
-		// There's only one of each, so using it here frees it from anywhere else.
-		const others = Object.entries(potChoices).filter(([, chosen]) => chosen !== label);
-		potChoices = { ...Object.fromEntries(others), [potKey(item)]: label };
-	}
-	let potNotes = $derived(swappable.map(chosenPot).filter(Boolean));
+	/* What it can be cooked in: one choice, however many pots it takes. */
+	let cookware = $derived(getCookware(currentPreparation));
+	let cooking = $derived(cookware.find((way) => way.label === potChoices[currentPreparation.id]) || cookware[0]);
+	let hasTimes = $derived(currentPreparation.id === preparations[0].id && Boolean(recipe.prepTime || recipe.cookTime || recipe.totalTime));
+	let gear = $derived(cooking?.equipment || equipmentList);
 	let lineGroups = $derived.by(() => {
 		const groups = [];
 		for (const line of lines.filter((item) => !item.fromSteps)) {
@@ -302,21 +298,22 @@
 			{#if recipe.description}
 				<p class="detail__description">{recipe.description}</p>
 			{/if}
-			{#if recipe.prepTime || recipe.cookTime || recipe.totalTime || recipe.servings}
+			<!-- The times are for the first method; the others don't have their own yet. -->
+			{#if hasTimes || recipe.servings}
 				<dl class="detail__facts">
-					{#if recipe.prepTime}
+					{#if hasTimes && recipe.prepTime}
 						<div>
 							<dt>Prep</dt>
 							<dd>{formatDuration(recipe.prepTime)}</dd>
 						</div>
 					{/if}
-					{#if recipe.cookTime}
+					{#if hasTimes && recipe.cookTime}
 						<div>
 							<dt>Cook</dt>
 							<dd>{formatDuration(recipe.cookTime)}</dd>
 						</div>
 					{/if}
-					{#if recipe.totalTime}
+					{#if hasTimes && recipe.totalTime}
 						<div>
 							<dt>Total</dt>
 							<dd>{formatDuration(recipe.totalTime)}</dd>
@@ -496,10 +493,10 @@
 				Equipment{#if preparations.length > 1} · {currentPreparation.label}{/if}
 			</span>
 			<ul class="equipment-list">
-				{#each equipmentList.filter((item) => item.required) as item}
-					<li class="equipment-chip" class:is-specialty={item.specialty}>{chosenPot(item)?.label || item.label}</li>
+				{#each gear.filter((item) => item.required) as item}
+					<li class="equipment-chip" class:is-specialty={item.specialty}>{item.label}</li>
 				{/each}
-				{#each equipmentList.filter((item) => !item.required) as item}
+				{#each gear.filter((item) => !item.required) as item}
 					<li class="equipment-chip is-optional">
 						{item.label}
 						<span class="equipment-chip__optional">optional</span>
@@ -509,25 +506,24 @@
 			{#if currentPreparation.note}
 				<p class="detail__variant-note">{currentPreparation.note}</p>
 			{/if}
-			{#each swappable as item (potKey(item))}
+			{#if cookware.length > 1}
 				<div class="setting">
-					<span class="setting__label">Cook it in</span>
-					<div class="segmented" role="group" aria-label="Use instead of {item.label}">
-						{#each [{ label: item.label }, ...item.standIns] as pot}
-							{@const isChosen = (chosenPot(item)?.label || item.label) === pot.label}
+					<span class="setting__label" id="cookware-label">Cook it in</span>
+					<div class="segmented" role="group" aria-labelledby="cookware-label">
+						{#each cookware as way (way.label)}
 							<button
 								class="segmented__option"
-								class:is-selected={isChosen}
+								class:is-selected={cooking === way}
 								type="button"
-								aria-pressed={isChosen}
-								onclick={() => choosePot(item, pot.label)}
+								aria-pressed={cooking === way}
+								onclick={() => (potChoices = { ...potChoices, [currentPreparation.id]: way.label })}
 							>
-								{pot.label}
+								{way.label}
 							</button>
 						{/each}
 					</div>
 				</div>
-			{/each}
+			{/if}
 		</div>
 	{/if}
 
@@ -574,9 +570,9 @@
 					Amounts in the steps match your servings. Pan sizes and times are still for {baseServings}. {batchNote}
 				</p>
 			{/if}
-			{#each potNotes as pot (pot.label + pot.note)}
-				<p class="instructions__scaled"><strong>Using the {pot.label}{scaleFactor === 1 ? '' : ` (written for ${baseServings} servings)`}:</strong> {pot.note}</p>
-			{/each}
+			{#if cooking?.note}
+				<p class="instructions__scaled"><strong>Using the {cooking.pot}{scaleFactor === 1 ? '' : ` (written for ${baseServings} servings)`}:</strong> {cooking.note}</p>
+			{/if}
 			{#if bowls.length > 0 || looseTips.length > 0}
 				<SharedBowls {bowls} tips={looseTips} />
 			{/if}
@@ -798,6 +794,10 @@
 		justify-items: start;
 	}
 
+	.detail__equipment .setting {
+		margin-top: var(--space-4);
+	}
+
 	.setting__label {
 		color: var(--ink-faint);
 		font-size: var(--text-xs);
@@ -810,18 +810,21 @@
 	.segmented {
 		display: inline-flex;
 		flex-wrap: wrap;
+		gap: 1px;
+		max-width: 100%;
 		border: 1px solid var(--line-strong);
 		border-radius: var(--radius);
-		background: var(--paper-raised);
+		background: var(--line-strong);
 		overflow: hidden;
 	}
 
 	.segmented__option {
+		flex: 1 0 auto;
+		max-width: 100%;
 		min-height: 44px;
 		padding: 0 var(--space-4);
 		border: 0;
-		border-right: 1px solid var(--line);
-		background: transparent;
+		background: var(--paper-raised);
 		color: var(--ink-soft);
 		font-size: var(--text-sm);
 		font-weight: 600;
@@ -830,10 +833,6 @@
 		transition:
 			background-color var(--duration) var(--ease-out),
 			color var(--duration) var(--ease-out);
-	}
-
-	.segmented__option:last-child {
-		border-right: 0;
 	}
 
 	.segmented__option:hover {

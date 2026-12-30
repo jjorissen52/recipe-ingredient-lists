@@ -47,9 +47,11 @@ export function validateRecipe(r) {
 		const at = `method ${m.id}`;
 		const vessels = new Map(m.equipment.map((e) => [e.id, e]));
 		if (vessels.size !== m.equipment.length) add(`${at}: duplicate equipment id`);
+		if (m.equipment.filter((e) => e.standIns?.length).length > 1) add(`${at}: only one piece of equipment can have stand-ins; use alsoReplaces when one pot does two jobs`);
 		for (const e of m.equipment) {
 			if (!KINDS.includes(e.kind)) add(`${at}: unknown equipment kind ${e.kind}`);
 			for (const x of e.standIns ?? []) if (!x.label || !x.note || !KINDS.includes(x.kind)) add(`${at}: ${e.id} stand-in needs a label, kind and note`);
+			for (const x of e.standIns ?? []) for (const id of x.alsoReplaces ?? []) if (id === e.id || !m.equipment.some((y) => y.id === id)) add(`${at}: ${e.id} stand-in also replaces "${id}", which isn't other equipment here`);
 		}
 		for (const id of Object.keys(m.overrides ?? {})) if (!byId.has(id)) add(`${at}: override for unknown ingredient ${id}`);
 		const filled = new Set();

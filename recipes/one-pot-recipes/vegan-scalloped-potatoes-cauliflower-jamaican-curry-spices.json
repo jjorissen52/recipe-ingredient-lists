@@ -584,14 +584,7 @@
 					"label": "Skillet",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false,
-					"standIns": [
-						{
-							"kind": "pot",
-							"label": "Dutch oven",
-							"note": "Lower the heat before the flour and spices go in, because the heavy pot stays hot and can scorch them. Whisk into the corners as the milk thickens."
-						}
-					]
+					"specialty": false
 				},
 				{
 					"id": "dish",
@@ -612,7 +605,10 @@
 						{
 							"kind": "pot",
 							"label": "Dutch oven",
-							"note": "Nearly the same area. Make the sauce in it, scoop half into a bowl, then layer. Use the lid instead of foil. The crumbs may brown more slowly."
+							"alsoReplaces": [
+								"skillet"
+							],
+							"note": "Make the sauce in it, lowering the heat before the flour and spices go in, because the heavy pot stays hot. Scoop half the sauce into a bowl, then layer. Use the lid instead of foil. The crumbs may brown more slowly."
 						}
 					]
 				},

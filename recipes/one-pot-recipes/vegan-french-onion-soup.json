@@ -644,7 +644,10 @@
 						{
 							"kind": "pot",
 							"label": "Dutch oven",
-							"note": "Caramelize the onions here, then build the soup in it and skip the saucepan. Tall sides trap steam, so keep the lid off unless the onions start drying out."
+							"alsoReplaces": [
+								"pot"
+							],
+							"note": "Caramelize the onions in it, then leave them there and build the soup on top. Keep the lid off unless the onions start drying out. The wide base boils broth away faster, so simmer gently and add more if it gets too thick."
 						}
 					]
 				},
@@ -653,14 +656,7 @@
 					"label": "Large saucepan",
 					"kind": "pot",
 					"required": true,
-					"specialty": false,
-					"standIns": [
-						{
-							"kind": "pot",
-							"label": "Dutch oven",
-							"note": "Plenty of room for this small batch. The wide base boils broth away faster than a saucepan, so simmer gently and add broth if it gets too thick."
-						}
-					]
+					"specialty": false
 				},
 				{
 					"id": "cup",

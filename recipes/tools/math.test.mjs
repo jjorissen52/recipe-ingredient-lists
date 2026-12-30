@@ -6,7 +6,7 @@ import path from 'node:path';
 import { toSite } from './build-site-data.mjs';
 import {
 	buildRecipeIndex, buildShoppingSummary, buildTerms, findAmounts, describeIncrease, getLooseTips, getMatches, getRecipeImpact, getSharedBowls, getRecipePreparations, getUses, markSteps, isGlutenFree,
-	labelWeight, readAmount, resolveIngredients, scaleSteps, scaleText, searchRecipesByHave, shoppingText, getRecipeVariants } from '../../frontend/src/lib/recipe-math.js';
+	labelWeight, readAmount, resolveIngredients, scaleSteps, scaleText, searchRecipesByHave, shoppingText, getCookware, getRecipeVariants } from '../../frontend/src/lib/recipe-math.js';
 import { aisleFor, OTHER_AISLE } from '../../frontend/src/lib/aisles.js';
 
 const dir = path.join(import.meta.dirname, '../one-pot-recipes');
@@ -334,4 +334,19 @@ test('a recipe prepared for the planner lists each version once', () => {
 	const once = getRecipeVariants({ variants: [{ id: 'gluten-free', label: 'Gluten-free' }] });
 	assert.deepEqual(once.map((v) => v.id), ['vegan', 'gluten-free']);
 	assert.deepEqual(getRecipeVariants({ variants: once }).map((v) => v.id), ['vegan', 'gluten-free']);
+});
+
+test('every method asks at most one question about what to cook it in', () => {
+	const at = (slug, id) => getCookware(getRecipePreparations(index.find((r) => r.slug === slug)).find((m) => m.id === id));
+	const soup = at('vegan-french-onion-soup', 'stovetop');
+	assert.deepEqual(soup.map((x) => x.label), ['Large skillet and large saucepan', 'Just the Dutch oven']);
+	assert.equal(soup[1].equipment.filter((e) => e.label === 'Dutch oven').length, 1);
+	assert.ok(!soup[1].equipment.some((e) => /skillet|saucepan/i.test(e.label)));
+	assert.deepEqual(at('vegan-scalloped-potatoes-cauliflower-jamaican-curry-spices', 'default').map((x) => x.label),
+		['Skillet and 9x9 baking dish', 'Skillet and 9x11 baking dish', 'Just the Dutch oven']);
+	assert.deepEqual(at('kali-mirch-beans', 'default').map((x) => x.label), ['Large skillet with lid', 'Dutch oven']);
+	for (const { recipe, method, name } of versions) {
+		const ways = getCookware(getRecipePreparations(recipe).find((m) => m.id === method.id));
+		assert.equal(new Set(ways.map((w) => w.label)).size, ways.length, name);
+	}
 });

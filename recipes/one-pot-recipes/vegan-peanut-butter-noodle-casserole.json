@@ -719,7 +719,10 @@
 						{
 							"kind": "pot",
 							"label": "Dutch oven",
-							"note": "Plenty of room for 4 ounces of noodles. Drain them into a colander, and you can use the same pot for the tofu and sauce."
+							"alsoReplaces": [
+								"skillet"
+							],
+							"note": "Boil and drain the noodles, then dry the pot and spread the tofu in one layer to brown. Turn the heat down once the peanut butter goes in, and stir the bottom so it doesn't catch."
 						}
 					]
 				},
@@ -728,14 +731,7 @@
 					"label": "Large skillet",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false,
-					"standIns": [
-						{
-							"kind": "pot",
-							"label": "Dutch oven",
-							"note": "Dry the pot and spread the tofu in one layer to brown. Turn the heat down once the peanut butter goes in, and stir the bottom so it doesn't catch."
-						}
-					]
+					"specialty": false
 				}
 			],
 			"overrides": {

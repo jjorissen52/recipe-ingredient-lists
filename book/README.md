@@ -8,6 +8,8 @@ node build.mjs sample        # writes out/sample.pdf
 node check-codes.mjs sample  # reads every QR code back off the PDF
 ```
 
+`books/full.json` is the draft of the whole book. To look through it on screen, open https://recipes.mtb-crew.com/book. That copy is built with the site, and its codes open that site instead of GitHub Pages, so use it for checking and never print from it.
+
 Print double-sided, flipped on the long edge, at 100% size.
 
 ## Book files

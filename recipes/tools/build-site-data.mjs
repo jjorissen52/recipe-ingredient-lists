@@ -10,7 +10,12 @@ const order = JSON.parse(fs.readFileSync(path.join(root, 'order.json'), 'utf8'))
 
 const chips = (method) => method.equipment
 	.filter((e) => e.kind !== 'bowl')
-	.map(({ label, required, specialty, standIns }) => ({ label, required, specialty, ...(standIns ? { standIns } : {}) }));
+	.map(({ label, required, specialty, standIns }) => ({ label, required, specialty, ...(standIns ? { standIns: standIns.map((pot) => named(pot, method)) } : {}) }));
+
+/* The site knows equipment by its label, not its id. */
+const named = ({ alsoReplaces, ...pot }, method) => (alsoReplaces
+	? { ...pot, alsoReplaces: alsoReplaces.map((id) => method.equipment.find((e) => e.id === id).label) }
+	: pot);
 
 function sections(steps) {
 	const groups = [];

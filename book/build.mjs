@@ -1,24 +1,34 @@
 // Turns a book file (books/<name>.json) into a printable PDF.
-//   node build.mjs sample
+//   node build.mjs sample                              -> out/sample.pdf
+//   node build.mjs full --web <site address> <folder>  -> a page to look through on
+//     screen, whose codes open that site. For checking, never for printing.
 // US Letter, double-sided, for a ring notebook. Every version opens on two
 // facing pages: what to get out on the left, what to do on the right.
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium } from 'playwright-core';
 import QRCode from 'qrcode';
 import { toSite } from '../recipes/tools/build-site-data.mjs';
-import { getLooseTips, getRecipePreparations, getRecipeVariants, getSharedBowls, getUses, markSteps, resolveIngredients } from '../frontend/src/lib/recipe-math.js';
+import { getCookware, getLooseTips, getRecipePreparations, getRecipeVariants, getSharedBowls, getUses, markSteps, resolveIngredients } from '../frontend/src/lib/recipe-math.js';
 import { formatDuration } from '../frontend/src/lib/format.js';
 
 const here = import.meta.dirname;
 const root = path.join(here, '..');
-const SITE = 'https://jjorissen52.github.io/recipe-ingredient-lists';
 const SMALLEST = 9.5; // points; anything smaller is hard to read from the counter
 
-const name = process.argv[2] ?? 'sample';
+const [name = 'sample', flag, webSite, webDir] = process.argv.slice(2);
+const web = flag === '--web';
+if (flag && !(web && webSite && webDir)) throw new Error('Usage: node build.mjs <book> [--web <site address> <folder>]');
+// Printed codes always go to GitHub Pages, so they keep working without a server at home.
+const SITE = web ? webSite : 'https://jjorissen52.github.io/recipe-ingredient-lists';
+if (web) fs.mkdirSync(webDir, { recursive: true });
 const book = JSON.parse(fs.readFileSync(path.join(here, `books/${name}.json`), 'utf8'));
 const esc = (text) => String(text ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const dataUri = (file, type) => `data:${type};base64,${fs.readFileSync(file).toString('base64')}`;
+/* The PDF carries its pictures and fonts; the web page has them alongside. */
+function dataUri(file, type) {
+	if (!web) return `data:${type};base64,${fs.readFileSync(file).toString('base64')}`;
+	fs.copyFileSync(file, path.join(webDir, path.basename(file)));
+	return `/book/${path.basename(file)}`;
+}
 const asset = (file) => path.join(root, 'frontend/src/lib/assets', file);
 
 const SIGN = '<svg class="sign" viewBox="0 0 24 22"><path d="M12 1.5 23 20.5H1Z" fill="#c4281a" stroke="#c4281a" stroke-width="2" stroke-linejoin="round"/><path d="M12 8v6M12 17.2v.1" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>';
@@ -61,8 +71,8 @@ function bowlNotes(method, bowls) {
 
 function swapNotes(recipe, method) {
 	const out = [];
-	for (const pot of method.equipment.flatMap((e) => (e.standIns ?? []).map((s) => ({ ...s, instead: e.label }))))
-		out.push(`<p><strong>${esc(pot.label)} instead of the ${esc(pot.instead.toLowerCase())}:</strong> ${esc(pot.note)}</p>`);
+	for (const way of getCookware(method).slice(1))
+		out.push(`<p><strong>${esc(way.pot)} instead of the ${esc(way.instead.toLowerCase())}:</strong> ${esc(way.note)}</p>`);
 	for (const variant of getRecipeVariants(recipe).slice(1)) {
 		const swaps = Object.values(variant.swaps).map((s) => s.text).filter(Boolean);
 		if (swaps.length) out.push(`<p><strong>${esc(variant.label)}:</strong> use ${esc(swaps.join('; '))}.</p>`);
@@ -131,15 +141,17 @@ async function spread(entry, methodId, page) {
 	const photo = asset(`recipe-images/${recipe.listName}/${recipe.slug}.webp`);
 	// Long titles keep their explanation as a second, smaller line.
 	const [, title, subtitle] = recipe.title.match(/^(.*?)(?:\s*\((.*)\))?$/s);
-	const facts = [['Serves', recipe.servings], ['Prep', formatDuration(recipe.prepTime)], ['Cook', formatDuration(recipe.cookTime)], ['Total', formatDuration(recipe.totalTime)]].filter(([, v]) => v);
+	// The times are for the first method; the others don't have their own yet.
+	const timed = method.id === methods[0].id ? [['Prep', formatDuration(recipe.prepTime)], ['Cook', formatDuration(recipe.cookTime)], ['Total', formatDuration(recipe.totalTime)]] : [];
+	const facts = [['Serves', recipe.servings], ...timed].filter(([, v]) => v);
 	const notes = bowlNotes(method, bowls);
 	const swaps = swapNotes(recipe, method);
 	const version = methods.length > 1 ? method.label : '';
 	const band = versionBand(methods, [methods[0].id, ...(entry.also ?? [])], method.id, page);
 	return {
-		title: recipe.title, version, url, isExtra: Boolean(methodId),
+		title: recipe.title, group: recipe.group, version, url, isExtra: Boolean(methodId),
 		html: `
-<article class="page left" data-name="${esc(entry.slug)} ${esc(method.id)} left">
+<article class="page left" id="page-${page}" data-name="${esc(entry.slug)} ${esc(method.id)} left">
 	${band}
 	<header>
 		<div>
@@ -161,7 +173,7 @@ async function spread(entry, methodId, page) {
 </article>
 <article class="page right" data-name="${esc(entry.slug)} ${esc(method.id)} right">
 	${band}
-	<div class="top"><h2>Method</h2><div class="scan"><p>Scan for this ${version ? 'version' : 'recipe'} on the site.</p>${qr}</div></div>
+	<div class="top"><h2>Method</h2><div class="scan"><p>Scan for this ${version ? 'version' : 'recipe'} on the site.${web ? `<br><b>Preview: opens ${esc(new URL(SITE).hostname)}</b>` : ''}</p><a href="${esc(url)}">${qr}</a></div></div>
 	<div class="fit">
 		${stepList(method, bowls, lines)}
 		${!methodId && entry.notes?.length ? methodNotes(recipe, method, entry.notes) : ''}
@@ -173,20 +185,40 @@ async function spread(entry, methodId, page) {
 	};
 }
 
-// Page 1 is a right-hand page, so recipes start on page 2, a left-hand one.
+// Page 1 is a right-hand page, so recipes start on a left-hand one: page 2, or
+// page 4 when the contents need two pages of their own.
+const versions = book.recipes.reduce((n, entry) => n + 1 + (entry.also?.length ?? 0), 0);
+const longList = versions > 10;
 const spreads = [];
-let page = 2;
+const firstPage = longList ? 4 : 2;
+let page = firstPage;
 for (const entry of book.recipes)
 	for (const id of [undefined, ...(entry.also ?? [])]) {
 		spreads.push(await spread(entry, id, page));
 		page += 2;
 	}
 
+const rows = spreads.map((s, i) => ({ ...s, page: firstPage + i * 2 }));
+const contentsRow = (s) => `<li${s.isExtra ? ' class="extra"' : ''}><a href="#page-${s.page}"><span>${s.isExtra ? '' : esc(s.title.replace(/\s*\(.*$/s, ''))}${s.version ? ` <em>${s.isExtra ? 'or ' : ''}${esc(s.version)}</em>` : ''}</span><b>${s.page}</b></a></li>`;
+function contentsPages() {
+	const groups = [...new Set(rows.map((s) => s.group))].map((group) => ({ group, rows: rows.filter((s) => s.group === group) }));
+	// Split between categories, as evenly as they allow.
+	const size = (list) => list.reduce((n, g) => n + g.rows.length + 2, 0);
+	let cut = 1;
+	for (let i = 1; i < groups.length; i++) if (Math.abs(size(groups.slice(0, i)) - size(groups.slice(i))) < Math.abs(size(groups.slice(0, cut)) - size(groups.slice(cut)))) cut = i;
+	return [groups.slice(0, cut), groups.slice(cut)].map((half, i) => `
+<article class="page ${i ? 'right' : 'left'} listing"${i ? '' : ' id="contents"'}>
+	<h2>${i ? '&nbsp;' : 'Contents'}</h2>
+	${half.map((g) => `<h3>${esc(g.group)}</h3><ol class="contents">${g.rows.map(contentsRow).join('')}</ol>`).join('')}
+	<footer>${i ? '<span></span>' : ''}<span>${2 + i}</span></footer>
+</article>`).join('');
+}
+
 const cover = `
 <article class="page right cover">
 	<p class="kicker">The Recipe Index</p>
 	<h1>${esc(book.title)}</h1>
-	<ol class="contents">${spreads.map((s, i) => `<li${s.isExtra ? ' class="extra"' : ''}><span>${s.isExtra ? '' : esc(s.title)}${s.version ? ` <em>${s.isExtra ? 'or ' : ''}${esc(s.version)}</em>` : ''}</span><b>${2 + i * 2}</b></li>`).join('')}</ol>
+	${longList ? '' : `<ol class="contents">${rows.map(contentsRow).join('')}</ol>`}
 	<section class="key">
 		<h2>How to read a recipe</h2>
 		<p><b class="step">3</b> The number beside an ingredient is the step it goes in.</p>
@@ -196,12 +228,86 @@ const cover = `
 		<p>${SIGN}<sup>1</sup> A safety warning. The note with the same number is at the bottom of that page.</p>
 		<p>A colored band across the top means the recipe has more than one set of pages. It says which version you're on and where the others are.</p>
 	</section>
-</article>`;
+</article>${longList ? contentsPages() : ''}`;
 
-const html = `<!doctype html><meta charset="utf-8"><title>${esc(book.title)}</title><style>
+/* Use the biggest type that fits each page, within reason. Runs in the browser. */
+function fitPages(smallest) {
+	return [...document.querySelectorAll('.page .fit')].map((box) => {
+		const sheet = box.closest('.page');
+		const jot = box.querySelector('.jot');
+		jot?.remove();
+		const fits = () => box.scrollHeight <= box.clientHeight + 1 && box.scrollWidth <= box.clientWidth + 1;
+		let size;
+		const shrink = (from, to) => {
+			for (size = from; size >= to; size -= 0.25) {
+				sheet.style.setProperty('--fs', `${size}pt`);
+				if (fits()) return true;
+			}
+			return false;
+		};
+		// Long recipes give up photo size and spacing before the type gets small.
+		const ok = shrink(12.5, 10.5) || (sheet.classList.add('tight'), shrink(11, smallest));
+		// Room to write in, where there is some.
+		const last = box.lastElementChild.getBoundingClientRect().bottom;
+		const spare = box.getBoundingClientRect().bottom - last;
+		if (jot && spare > 140) {
+			jot.style.height = `${spare - 24}px`;
+			box.append(jot);
+		}
+		return { name: sheet.dataset.name, size: Math.max(size, smallest), fits: ok, tight: sheet.classList.contains('tight') };
+	});
+}
+
+/* On screen: facing pages side by side, scaled to the window. Runs in the browser. */
+function showBook(smallest) {
+	const book = document.querySelector('main');
+	const button = document.querySelector('.viewer button');
+	let two = innerWidth > innerHeight;
+	const layout = () => {
+		const at = [...book.children].find((sheet) => sheet.getBoundingClientRect().bottom > 60);
+		document.body.classList.toggle('two', two);
+		button.textContent = two ? 'One page at a time' : 'Facing pages';
+		document.documentElement.style.scrollPaddingTop = `${document.querySelector('.viewer').offsetHeight}px`;
+		const scale = document.documentElement.clientWidth / book.offsetWidth;
+		book.style.transform = `scale(${scale})`;
+		book.parentElement.style.height = `${book.offsetHeight * scale}px`;
+		return at;
+	};
+	button.onclick = () => { two = !two; layout()?.scrollIntoView(); };
+	addEventListener('resize', layout);
+	document.fonts.ready.then(() => {
+		window.sizes = fitPages(smallest);
+		layout();
+		if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+	});
+}
+
+const viewer = `
+<nav class="viewer"><span>Book preview, not for printing</span> <a href="#contents">Contents</a> <button type="button">Facing pages</button></nav>`;
+const viewerStyle = `
+html { background: #6d756f; }
+main { width: 8.5in; display: grid; row-gap: 0.2in; transform-origin: 0 0; }
+.two main { width: 17.1in; grid-template-columns: 1fr 1fr; column-gap: 0.1in; }
+.two .cover { grid-column: 2; }
+.page { background: #fff; contain: layout paint; }
+.viewer { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 4px 12px; background: #1b2821; color: #fff; font-size: 14px; }
+.viewer span { flex: 1 1 90px; line-height: 1.2; }
+.viewer a { padding: 10px 0; color: #fff; }
+.viewer button { min-height: 40px; padding: 0 14px; border: 1px solid #fff; border-radius: 4px; background: none; color: #fff; font: inherit; font-weight: 600; }
+@media print { .viewer { display: none; } }`;
+
+const html = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${esc(book.title)}</title><style>
 @font-face { font-family: Newsreader; font-weight: 200 800; src: url(${dataUri(asset('fonts/newsreader-latin.woff2'), 'font/woff2')}); }
 @font-face { font-family: 'Public Sans'; font-weight: 100 900; src: url(${dataUri(asset('fonts/public-sans-latin.woff2'), 'font/woff2')}); }
-${fs.readFileSync(path.join(here, 'book.css'), 'utf8')}</style>${cover}${spreads.map((s) => s.html).join('')}`;
+${fs.readFileSync(path.join(here, 'book.css'), 'utf8')}${web ? viewerStyle : ''}</style>${web ? viewer : ''}${web ? '<div><main>' : ''}${cover}${spreads.map((s) => s.html).join('')}${web ? `</main></div><script>${fitPages}\n(${showBook})(${SMALLEST});</script>` : ''}`;
+
+if (web) {
+	fs.writeFileSync(path.join(webDir, 'index.html'), html);
+	fs.writeFileSync(path.join(webDir, 'codes.json'), JSON.stringify(rows.map((s) => ({ page: s.page + 1, url: s.url }))));
+	console.log(`${rows.length * 2 + firstPage - 1} pages in ${webDir}`);
+	process.exit();
+}
+const { chromium } = await import('playwright-core');
 
 const out = path.join(here, 'out');
 fs.mkdirSync(out, { recursive: true });
@@ -213,36 +319,12 @@ const browser = await chromium.launch({ executablePath: shell });
 const tab = await browser.newPage();
 await tab.setContent(html, { waitUntil: 'load' });
 await tab.evaluate(() => document.fonts.ready);
-/* Use the biggest type that fits each page, within reason. */
-const sizes = await tab.evaluate((smallest) => [...document.querySelectorAll('.page .fit')].map((box) => {
-	const sheet = box.closest('.page');
-	const jot = box.querySelector('.jot');
-	jot?.remove();
-	const fits = () => box.scrollHeight <= box.clientHeight + 1 && box.scrollWidth <= box.clientWidth + 1;
-	let size;
-	const shrink = (from, to) => {
-		for (size = from; size >= to; size -= 0.25) {
-			sheet.style.setProperty('--fs', `${size}pt`);
-			if (fits()) return true;
-		}
-		return false;
-	};
-	// Long recipes give up photo size and spacing before the type gets small.
-	const ok = shrink(12.5, 10.5) || (sheet.classList.add('tight'), shrink(11, smallest));
-	// Room to write in, where there is some.
-	const last = box.lastElementChild.getBoundingClientRect().bottom;
-	const spare = box.getBoundingClientRect().bottom - last;
-	if (jot && spare > 140) {
-		jot.style.height = `${spare - 24}px`;
-		box.append(jot);
-	}
-	return { name: sheet.dataset.name, size: Math.max(size, smallest), fits: ok, tight: sheet.classList.contains('tight') };
-}), SMALLEST);
+const sizes = await tab.evaluate(fitPages, SMALLEST);
 await tab.pdf({ path: path.join(out, `${name}.pdf`), preferCSSPageSize: true, printBackground: true });
 await browser.close();
 
 for (const s of sizes) console.log(s.fits ? `${s.size.toFixed(2)}pt${s.tight ? ' tight' : ''}` : 'TOO LONG', s.name);
-fs.writeFileSync(path.join(out, `${name}.json`), JSON.stringify(spreads.map((s, i) => ({ page: 3 + i * 2, url: s.url })), null, '\t'));
+fs.writeFileSync(path.join(out, `${name}.json`), JSON.stringify(rows.map((s) => ({ page: s.page + 1, url: s.url })), null, '\t'));
 if (sizes.some((s) => !s.fits)) {
 	console.error('These pages need a hand: they do not fit at a readable size.');
 	process.exitCode = 1;

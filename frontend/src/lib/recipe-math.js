@@ -887,3 +887,24 @@ export function findWords(text, words) {
 	}
 	return [start, start + phrase.length];
 }
+
+/* The ways to cook a method: the pots it's written for, then each stand-in.
+   Always one list, so the page asks one question even when a dish takes two pots. */
+export function getCookware(method) {
+	const main = method.equipment.find((item) => item.standIns?.length);
+	if (!main) return [];
+	const replaced = new Set([main.label, ...main.standIns.flatMap((pot) => pot.alsoReplaces ?? [])]);
+	const pots = method.equipment.filter((item) => replaced.has(item.label)).map((item) => item.label);
+	const name = (labels) => labels.map((label, i) => (i ? label[0].toLowerCase() + label.slice(1) : label)).join(' and ');
+	return [{ label: name(pots), equipment: method.equipment }, ...main.standIns.map((pot) => {
+		const gone = pot.alsoReplaces ?? [];
+		const used = pots.filter((label) => !gone.includes(label)).map((label) => (label === main.label ? pot.label : label));
+		return {
+			label: gone.length ? `Just the ${pot.label}` : name(used),
+			pot: pot.label,
+			note: pot.note,
+			instead: name(pots.filter((label) => label === main.label || gone.includes(label))),
+			equipment: method.equipment.filter((item) => !gone.includes(item.label)).map((item) => (item === main ? { ...item, label: pot.label } : item))
+		};
+	})];
+}
