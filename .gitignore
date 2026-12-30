@@ -56,3 +56,6 @@ frontend/public/recipes.json
 
 # Generated from recipes/ by the site build
 /frontend/static/recipes.json
+
+# Built books
+book/out/

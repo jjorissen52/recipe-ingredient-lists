@@ -1,0 +1,217 @@
+// Turns a book file (books/<name>.json) into a printable PDF.
+//   node build.mjs sample
+// US Letter, double-sided, for a ring notebook. Every version opens on two
+// facing pages: what to get out on the left, what to do on the right.
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright-core';
+import QRCode from 'qrcode';
+import { toSite } from '../recipes/tools/build-site-data.mjs';
+import { getLooseTips, getRecipePreparations, getRecipeVariants, getSharedBowls, getUses, markSteps, resolveIngredients } from '../frontend/src/lib/recipe-math.js';
+import { formatDuration } from '../frontend/src/lib/format.js';
+
+const here = import.meta.dirname;
+const root = path.join(here, '..');
+const SITE = 'https://jjorissen52.github.io/recipe-ingredient-lists';
+const SMALLEST = 9.5; // points; anything smaller is hard to read from the counter
+
+const name = process.argv[2] ?? 'sample';
+const book = JSON.parse(fs.readFileSync(path.join(here, `books/${name}.json`), 'utf8'));
+const esc = (text) => String(text ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const dataUri = (file, type) => `data:${type};base64,${fs.readFileSync(file).toString('base64')}`;
+const asset = (file) => path.join(root, 'frontend/src/lib/assets', file);
+
+const chip = (use) => (use?.letter ? `<b class="chip tone-${use.tone}">${use.letter}</b>` : '');
+const mark = (use, text) => (use?.letter ? `<span class="mark tone-${use.tone}">${esc(text)}</span>` : esc(text));
+
+export function addressFor(recipe, method) {
+	const isMain = method.id === getRecipePreparations(recipe)[0].id;
+	return `${SITE}/${recipe.listName}/${recipe.slug}${isMain ? '' : `?method=${encodeURIComponent(method.id)}`}`;
+}
+
+function ingredientRow(line, method, bowls) {
+	const uses = getUses(line, method, bowls);
+	const divided = uses.length > 1 && uses.some((use) => use.letter || use.text);
+	const only = divided ? null : uses.find((use) => use.letter);
+	const steps = [...new Set(uses.map((use) => use.step))].map((n) => `<b class="step">${n}</b>`).join('');
+	const parts = divided
+		? uses.map((use) => `<div class="row part"><i><b class="step">${use.step}</b></i>${chip(use) || '<b></b>'}<span>${mark(use, use.text || 'some')}</span></div>`).join('')
+		: '';
+	return `<li><div class="row"><i>${divided ? '' : steps}</i>${chip(only) || '<b></b>'}<span>${mark(only, line.display)}</span></div>${parts}</li>`;
+}
+
+function ingredientList(lines, method, bowls) {
+	const groups = [];
+	for (const line of lines) {
+		const title = line.fromSteps ? 'Also used in the steps' : line.section;
+		if (groups.at(-1)?.title !== title) groups.push({ title, lines: [] });
+		groups.at(-1).lines.push(line);
+	}
+	return groups.map((g) => `<section>${g.title ? `<h3>${esc(g.title)}</h3>` : ''}<ul>${g.lines.map((l) => ingredientRow(l, method, bowls)).join('')}</ul></section>`).join('');
+}
+
+/* Only what the colored list can't say by itself. */
+function bowlNotes(method, bowls) {
+	const rows = bowls.filter((b) => b.direct || b.tip).map((b) =>
+		`<p>${chip(b)}<span>${b.direct ? `Step ${b.step}: measure straight into the ${esc(b.into.toLowerCase())}.` : `Step ${b.step}:`} ${esc(b.tip)}</span></p>`);
+	const loose = getLooseTips(method, bowls).map((t) => `<p><b class="bang">!</b><span>Step ${t.step}: ${esc(t.tip)}</span></p>`);
+	return rows.concat(loose).join('');
+}
+
+function swapNotes(recipe, method) {
+	const out = [];
+	for (const pot of method.equipment.flatMap((e) => (e.standIns ?? []).map((s) => ({ ...s, instead: e.label }))))
+		out.push(`<p><strong>${esc(pot.label)} instead of the ${esc(pot.instead.toLowerCase())}:</strong> ${esc(pot.note)}</p>`);
+	for (const variant of getRecipeVariants(recipe).slice(1)) {
+		const swaps = Object.values(variant.swaps).map((s) => s.text).filter(Boolean);
+		if (swaps.length) out.push(`<p><strong>${esc(variant.label)}:</strong> use ${esc(swaps.join('; '))}.</p>`);
+	}
+	return out.join('');
+}
+
+const stepTexts = (method) => method.steps.flatMap((s) => s.steps).map((s) => s.text ?? s);
+
+/* A version close enough to the main one to be a note: only the steps that change.
+   `short` holds hand-shortened wording for a step, to save room. */
+function methodNotes(recipe, main, notes) {
+	const boxes = notes.map(({ method: id, short = {} }) => {
+		const other = getRecipePreparations(recipe).find((p) => p.id === id);
+		const [a, b] = [stepTexts(main), stepTexts(other)];
+		if (a.length !== b.length) throw new Error(`${recipe.slug}: "${id}" has a different number of steps, so give it its own pages`);
+		const changed = b.map((text, i) => (text === a[i] ? '' : `<p><b class="step">${i + 1}</b> ${esc(short[i + 1] ?? text)}</p>`)).join('');
+		return `<section class="instead"><h3>${esc(other.label)} instead</h3>${changed}</section>`;
+	});
+	return `<div class="others">${boxes.join('')}</div>`;
+}
+
+function stepList(method, bowls, lines) {
+	return markSteps(method, bowls, lines, 1).map((section) => `
+		${section.title ? `<h3>${esc(section.title)}</h3>` : ''}
+		<ol start="${section.first}">${section.steps.map((parts, i) => `<li><b class="step n">${section.first + i}</b><p>${parts.map((p) =>
+			p.letter ? `<span class="mark tone-${p.tone}">${esc(p.text)}<sup>${p.letter}</sup></span>` : p.named ? `<span class="mark alone">${esc(p.text)}</span>` : esc(p.text)).join('')}</p></li>`).join('')}</ol>`).join('');
+}
+
+async function spread(entry, methodId, page) {
+	const raw = JSON.parse(fs.readFileSync(path.join(root, `recipes/${entry.list ?? book.list}/${entry.slug}.json`), 'utf8'));
+	const recipe = toSite(raw);
+	const methods = getRecipePreparations(recipe);
+	const method = methodId ? methods.find((m) => m.id === methodId) : methods[0];
+	if (!method) throw new Error(`${entry.slug} has no version called "${methodId}"`);
+	const lines = resolveIngredients(recipe, { prepId: method.id });
+	const bowls = getSharedBowls(method, lines);
+	const url = addressFor(recipe, method);
+	const qr = await QRCode.toString(url, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' });
+	const photo = asset(`recipe-images/${recipe.listName}/${recipe.slug}.webp`);
+	// Long titles keep their explanation as a second, smaller line.
+	const [, title, subtitle] = recipe.title.match(/^(.*?)(?:\s*\((.*)\))?$/s);
+	const facts = [['Serves', recipe.servings], ['Prep', formatDuration(recipe.prepTime)], ['Cook', formatDuration(recipe.cookTime)], ['Total', formatDuration(recipe.totalTime)]].filter(([, v]) => v);
+	const notes = bowlNotes(method, bowls);
+	const swaps = swapNotes(recipe, method);
+	const version = methods.length > 1 ? method.label : '';
+	const others = [...(methodId ? [methods[0].id] : []), ...(entry.also ?? []).filter((id) => id !== methodId)].map((id) => methods.find((m) => m.id === id).label);
+	return {
+		title: recipe.title, version, url,
+		html: `
+<article class="page left" data-name="${esc(entry.slug)} ${esc(method.id)} left">
+	<header>
+		<div>
+			<p class="kicker">${esc(recipe.group)}${version ? ` · ${esc(version)}` : ''}</p>
+			<h1>${esc(title)}</h1>
+			${subtitle ? `<p class="subtitle">${esc(subtitle)}</p>` : ''}
+			<dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+			<p class="gear"><strong>Get out:</strong> ${esc(method.equipment.map((e) => e.label + (e.required === false ? ' (optional)' : '')).join(', '))}</p>
+		</div>
+		${fs.existsSync(photo) ? `<img src="${dataUri(photo, 'image/webp')}" alt="">` : ''}
+	</header>
+	<div class="fit">
+		<h2>Ingredients <small><b class="step">1</b> the step it goes in &nbsp; <b class="chip tone-0">A</b> same letter, same bowl</small></h2>
+		<div class="ingredients">${ingredientList(lines, method, bowls)}</div>
+		${notes ? `<aside class="bowls"><h3>Bowls</h3>${notes}</aside>` : ''}
+		${swaps ? `<aside><h3>Swaps</h3>${swaps}</aside>` : ''}
+	</div>
+	<footer><span>${page}</span><span>${esc(title)}</span></footer>
+</article>
+<article class="page right" data-name="${esc(entry.slug)} ${esc(method.id)} right">
+	<div class="top"><h2>Method</h2><div class="scan"><p>${others.length ? `Also in this book: ${esc(others.join(', '))}, ${methodId ? 'the pages before' : 'the next pages'}.<br>` : ''}Scan for this ${version ? 'version' : 'recipe'} on the site.</p>${qr}</div></div>
+	<div class="fit">
+		${stepList(method, bowls, lines)}
+		${!methodId && entry.notes?.length ? methodNotes(recipe, method, entry.notes) : ''}
+		<div class="jot"><h3>Notes</h3></div>
+	</div>
+	<footer><span>From ${esc(new URL(recipe.url).hostname.replace('www.', ''))}</span><span>${page + 1}</span></footer>
+</article>`
+	};
+}
+
+// Page 1 is a right-hand page, so recipes start on page 2, a left-hand one.
+const spreads = [];
+let page = 2;
+for (const entry of book.recipes)
+	for (const id of [undefined, ...(entry.also ?? [])]) {
+		spreads.push(await spread(entry, id, page));
+		page += 2;
+	}
+
+const cover = `
+<article class="page right cover">
+	<p class="kicker">The Recipe Index</p>
+	<h1>${esc(book.title)}</h1>
+	<ol class="contents">${spreads.map((s, i) => `<li><span>${esc(s.title)}${s.version ? ` <em>${esc(s.version)}</em>` : ''}</span><b>${2 + i * 2}</b></li>`).join('')}</ol>
+	<section class="key">
+		<h2>How to read a recipe</h2>
+		<p><b class="step">3</b> The number beside an ingredient is the step it goes in.</p>
+		<p><b class="chip tone-1">B</b> Ingredients with the same letter and color go in together, so they can share a bowl.</p>
+		<p><span class="mark tone-1">garam masala<sup>B</sup></span> In the steps, the same color shows where that bowl goes.</p>
+		<p><span class="mark alone">beans</span> Gray goes in on its own.</p>
+	</section>
+</article>`;
+
+const html = `<!doctype html><meta charset="utf-8"><title>${esc(book.title)}</title><style>
+@font-face { font-family: Newsreader; font-weight: 200 800; src: url(${dataUri(asset('fonts/newsreader-latin.woff2'), 'font/woff2')}); }
+@font-face { font-family: 'Public Sans'; font-weight: 100 900; src: url(${dataUri(asset('fonts/public-sans-latin.woff2'), 'font/woff2')}); }
+${fs.readFileSync(path.join(here, 'book.css'), 'utf8')}</style>${cover}${spreads.map((s) => s.html).join('')}`;
+
+const out = path.join(here, 'out');
+fs.mkdirSync(out, { recursive: true });
+fs.writeFileSync(path.join(out, `${name}.html`), html);
+
+const cache = path.join(process.env.HOME, '.cache/ms-playwright');
+const shell = process.env.CHROMIUM ?? fs.readdirSync(cache, { recursive: true }).map((f) => path.join(cache, f)).find((f) => /\/chrome-headless-shell$/.test(f) && fs.statSync(f).isFile());
+const browser = await chromium.launch({ executablePath: shell });
+const tab = await browser.newPage();
+await tab.setContent(html, { waitUntil: 'load' });
+await tab.evaluate(() => document.fonts.ready);
+/* Use the biggest type that fits each page, within reason. */
+const sizes = await tab.evaluate((smallest) => [...document.querySelectorAll('.page .fit')].map((box) => {
+	const sheet = box.closest('.page');
+	const jot = box.querySelector('.jot');
+	jot?.remove();
+	const fits = () => box.scrollHeight <= box.clientHeight + 1 && box.scrollWidth <= box.clientWidth + 1;
+	let size;
+	const shrink = (from, to) => {
+		for (size = from; size >= to; size -= 0.25) {
+			sheet.style.setProperty('--fs', `${size}pt`);
+			if (fits()) return true;
+		}
+		return false;
+	};
+	// Long recipes give up photo size and spacing before the type gets small.
+	const ok = shrink(12.5, 10.5) || (sheet.classList.add('tight'), shrink(11, smallest));
+	// Room to write in, where there is some.
+	const last = box.lastElementChild.getBoundingClientRect().bottom;
+	const spare = box.getBoundingClientRect().bottom - last;
+	if (jot && spare > 140) {
+		jot.style.height = `${spare - 24}px`;
+		box.append(jot);
+	}
+	return { name: sheet.dataset.name, size: Math.max(size, smallest), fits: ok, tight: sheet.classList.contains('tight') };
+}), SMALLEST);
+await tab.pdf({ path: path.join(out, `${name}.pdf`), preferCSSPageSize: true, printBackground: true });
+await browser.close();
+
+for (const s of sizes) console.log(s.fits ? `${s.size.toFixed(2)}pt${s.tight ? ' tight' : ''}` : 'TOO LONG', s.name);
+fs.writeFileSync(path.join(out, `${name}.json`), JSON.stringify(spreads.map((s, i) => ({ page: 3 + i * 2, url: s.url })), null, '\t'));
+if (sizes.some((s) => !s.fits)) {
+	console.error('These pages need a hand: they do not fit at a readable size.');
+	process.exitCode = 1;
+}

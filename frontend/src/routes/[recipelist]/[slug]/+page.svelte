@@ -1,5 +1,5 @@
 <script>
-	import { tick } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { base } from '$app/paths';
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
@@ -134,12 +134,38 @@
 		desiredServings = Math.max(1, Math.min(24, Math.round(numeric)));
 	}
 
+	/* A link can name a version: ?method=stovetop&version=gluten-free. Printed
+	   QR codes use this, so an unknown name just shows the main version. */
+	onMount(() => {
+		const params = new URLSearchParams(window.location.search);
+		const method = params.get('method');
+		const version = params.get('version');
+		if (preparations.some((item) => item.id === method)) selectedPreparationId = method;
+		if (recipeVariants.some((item) => item.id === version)) selectedVariantId = version;
+	});
+
+	/* Keeps the address in step, so copying it shares what's on screen. */
+	function nameVersionInAddress() {
+		if (window.location.hash.startsWith('#/')) return;
+		const url = new URL(window.location.href);
+		for (const [key, value, main] of [
+			['method', selectedPreparationId, preparations[0].id],
+			['version', selectedVariantId, recipeVariants[0].id]
+		]) {
+			if (value === main) url.searchParams.delete(key);
+			else url.searchParams.set(key, value);
+		}
+		window.history.replaceState(window.history.state, '', url);
+	}
+
 	function setVariantChoice(value) {
 		selectedVariantId = value;
+		nameVersionInAddress();
 	}
 
 	function setPreparationChoice(value) {
 		selectedPreparationId = value;
+		nameVersionInAddress();
 	}
 
 	function setChoice(id, optionIndex) {
@@ -201,7 +227,7 @@
 		aria-label="Find {name} in step {use.step}"
 		onclick={() => findInSteps(use)}
 	>
-		step {use.step}
+		{use.step}
 	</button>
 {/snippet}
 
@@ -505,6 +531,10 @@
 						· scaled for {desiredServings}{/if}
 				</p>
 			</header>
+			<p class="list-key">
+				<b>1</b> its step, tap to find it
+				{#if bowls.length > 0}<span class="bowl-letter tone-0">A</span> same letter, same bowl{/if}
+			</p>
 			{#each lineGroups as group}
 				{#if group.title}
 					<h3 class="ingredients__section">{group.title}</h3>
@@ -970,11 +1000,11 @@
 		justify-content: center;
 		width: 28px;
 		height: 28px;
-		border-radius: 50%;
-		background: var(--green-tint);
-		color: var(--green-deep);
+		border-radius: 5px;
+		background: var(--ink);
+		color: var(--paper-raised);
 		font-family: var(--font-body);
-		font-size: var(--text-xs);
+		font-size: 0.9375rem;
 		font-weight: 700;
 		line-height: 1;
 		font-variant-numeric: tabular-nums;
@@ -1122,7 +1152,7 @@
 	/* Three straight columns: step, bowl letter, ingredient. */
 	.ingredient-row {
 		display: grid;
-		grid-template-columns: 52px 24px minmax(0, 1fr);
+		grid-template-columns: 28px 24px minmax(0, 1fr);
 		align-items: start;
 		column-gap: var(--space-2);
 	}
@@ -1156,21 +1186,53 @@
 	}
 
 	.find-step {
-		padding: 6px 0;
-		border: 1px solid var(--line-strong);
-		border-radius: 999px;
-		background: var(--paper-raised);
-		color: var(--ink-soft);
-		font: 600 var(--text-xs) / 1 var(--font-body);
-		white-space: nowrap;
+		position: relative;
+		height: 26px;
+		padding: 0;
+		border: 0;
+		border-radius: 5px;
+		background: var(--ink);
+		color: var(--paper-raised);
+		font: 700 0.875rem / 1 var(--font-body);
 		cursor: pointer;
+	}
+
+	/* A bigger target for thumbs than the square looks. */
+	.find-step::after {
+		content: '';
+		position: absolute;
+		inset: -7px -6px;
 	}
 
 	.find-step:hover,
 	.find-step.is-on {
-		border-color: var(--ink);
+		background: var(--tomato);
+	}
+
+	.list-key {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-1) var(--space-2);
+		margin-top: var(--space-3);
+		color: var(--ink-soft);
+		font-size: var(--text-xs);
+	}
+
+	.list-key b {
+		display: inline-grid;
+		place-items: center;
+		width: 20px;
+		height: 20px;
+		border-radius: 4px;
 		background: var(--ink);
 		color: var(--paper-raised);
+	}
+
+	.list-key .bowl-letter {
+		width: 20px;
+		height: 20px;
+		margin-left: var(--space-2);
 	}
 
 	/* Goes in on its own, so it gets gray instead of a bowl color. */

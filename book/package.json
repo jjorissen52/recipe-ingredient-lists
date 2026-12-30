@@ -1,0 +1,16 @@
+{
+	"name": "recipe-book",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "node build.mjs"
+	},
+	"dependencies": {
+		"playwright-core": "^1.58.0",
+		"qrcode": "^1.5.4"
+	},
+	"devDependencies": {
+		"jsqr": "^1.4.0",
+		"pngjs": "^7.0.0"
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"title": "Sample pages",
+	"list": "one-pot-recipes",
+	"recipes": [
+		{ "slug": "kali-mirch-beans" },
+		{ "slug": "restaurant-style-butter-chicken", "notes": [
+			{ "method": "baked", "short": { "3": "Heat the oil in a large skillet over medium heat, then carry on as written." } },
+			{ "method": "air-fryer", "short": { "3": "Heat the oil in a large skillet over medium heat, then carry on as written." } }
+		] },
+		{ "slug": "vegan-french-onion-soup", "also": ["stovetop"] }
+	]
+}
