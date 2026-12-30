@@ -9,7 +9,7 @@
 	import AlertSign from '$lib/components/AlertSign.svelte';
 	import SharedBowls from '$lib/components/SharedBowls.svelte';
 	import RecipeTags from '$lib/components/RecipeTags.svelte';
-	import { formatDuration, formatListName } from '$lib/format.js';
+	import { formatDuration } from '$lib/format.js';
 	import { getRecipeImage } from '$lib/recipe-images.js';
 	import {
 		getLooseTips,
@@ -81,6 +81,8 @@
 		servings: Number(desiredServings) || baseServings || 1,
 		choices: Object.fromEntries(Object.entries(choiceSelections).filter(([, option]) => Number(option) > 0))
 	});
+	// Long titles keep their explanation as a second, smaller line, like the book.
+	const [, title, subtitle] = (recipe.title || recipe.slug).match(/^(.*?)(?:\s*\(\s*(.*)\))?$/s);
 	let hasTimes = $derived(currentPreparation.id === preparations[0].id && Boolean(recipe.prepTime || recipe.cookTime || recipe.totalTime));
 	let gear = $derived(cooking?.equipment || equipmentList);
 	let lineGroups = $derived.by(() => {
@@ -298,11 +300,8 @@
 
 	<header class="detail__head" class:has-photo={image}>
 		<div class="detail__intro">
-			<span class="eyebrow">{recipe.group || formatListName(recipe.listName)}</span>
-			<h1>{recipe.title || recipe.slug}</h1>
-			<p class="detail__meta">
-				<span>{lines.length} ingredients</span>
-			</p>
+			<h1>{title}</h1>
+			{#if subtitle}<p class="detail__subtitle">{subtitle}</p>{/if}
 			<div class="detail__add">
 				<AddToList entry={listEntry} bind:saved={savedPlan} />
 			</div>
@@ -374,7 +373,7 @@
 	</header>
 
 	<div class="detail__actions">
-		<a class="btn btn--secondary" href={planHref}>Find recipes that share ingredients</a>
+		<a class="btn btn--secondary" href={planHref}>Find similar recipes</a>
 		<button
 			class="btn btn--secondary"
 			type="button"
@@ -654,7 +653,7 @@
 
 <style>
 	.detail {
-		padding-top: var(--space-5);
+		padding-top: var(--space-2);
 	}
 
 	.back-link {
@@ -681,7 +680,7 @@
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-5) var(--space-7);
 		align-items: center;
-		padding-block: var(--space-5) var(--space-6);
+		padding-block: var(--space-2) var(--space-4);
 		border-bottom: 2px solid var(--ink);
 	}
 
@@ -705,19 +704,17 @@
 	}
 
 	.detail__intro h1 {
-		max-width: 17ch;
-		margin-top: var(--space-3);
-		font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+		max-width: 22ch;
+		font-size: clamp(2rem, 4vw, 3rem);
 	}
 
-	.detail__meta {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-2);
-		margin-top: var(--space-4);
-		color: var(--ink-faint);
-		font-size: var(--text-sm);
-		font-variant-numeric: tabular-nums;
+	.detail__subtitle {
+		margin-top: var(--space-1);
+		color: var(--ink-soft);
+		font-family: var(--font-display);
+		font-size: var(--text-lg);
+		font-style: italic;
+		line-height: 1.3;
 	}
 
 	.detail__description {
@@ -1145,21 +1142,13 @@
 	@media (max-width: 560px) {
 		.detail__photo {
 			max-width: 100%;
+			padding: 0;
+			border: 0;
 		}
 
-		.detail__actions {
-			flex-direction: column;
-			align-items: stretch;
-		}
-
-		.ingredients__head {
-			align-items: flex-start;
-			flex-direction: column;
-			gap: var(--space-1);
-		}
-
-		.ingredients__head p {
-			text-align: left;
+		.detail__photo img {
+			height: 160px;
+			object-fit: cover;
 		}
 
 		.method li {
@@ -1291,5 +1280,131 @@
 		font-size: 0.7em;
 		font-weight: 700;
 		vertical-align: 0.25em;
+	}
+
+	/* Phones: less scrolling. */
+	@media (max-width: 560px) {
+		.detail,
+		.detail__head {
+			padding-top: 0;
+		}
+
+		.detail__head {
+			gap: var(--space-3);
+			padding-bottom: var(--space-3);
+		}
+
+		.detail__intro h1 {
+			font-size: 1.75rem;
+		}
+
+		.detail__add {
+			margin-block: var(--space-3);
+		}
+
+		.detail__description {
+			margin-top: 0;
+			font-size: var(--text-base);
+			line-height: 1.5;
+		}
+
+		.detail__facts {
+			gap: var(--space-1) var(--space-4);
+			margin-top: var(--space-3);
+			padding-top: var(--space-2);
+		}
+
+		.detail__facts div {
+			flex-direction: row;
+			align-items: baseline;
+			gap: 5px;
+		}
+
+		.detail__facts dd {
+			font-size: var(--text-sm);
+		}
+
+		.original-link {
+			margin-top: 0;
+		}
+
+		.detail__actions,
+		.recipe-settings,
+		.detail__equipment {
+			padding-block: var(--space-3);
+		}
+
+		.detail__actions :global(.btn),
+		.detail__actions :global(.favorite-button) {
+			flex: 1 1 auto;
+			padding-inline: var(--space-3);
+		}
+
+		.recipe-settings {
+			gap: var(--space-2);
+		}
+
+		/* The name beside the choice, not above it. */
+		.setting {
+			grid-template-columns: 74px minmax(0, 1fr);
+			gap: var(--space-2);
+			align-items: center;
+			width: 100%;
+		}
+
+		.detail__equipment .setting {
+			margin-top: var(--space-1);
+		}
+
+		.segmented__option {
+			min-height: 40px;
+			padding: 0 var(--space-3);
+		}
+
+		.detail__body {
+			gap: var(--space-5);
+			padding-top: var(--space-4);
+		}
+
+		.ingredients__head,
+		.instructions__head {
+			padding-bottom: var(--space-1);
+		}
+
+		.ingredients__head h2,
+		.instructions__head h2 {
+			font-size: var(--text-xl);
+		}
+
+		.list-key {
+			margin-block: var(--space-2) 0;
+		}
+
+		.ingredients__section {
+			margin-top: var(--space-3);
+		}
+
+		.ingredient-list > li {
+			padding-block: 7px;
+			line-height: 1.45;
+		}
+
+		.divided {
+			margin-top: var(--space-1);
+		}
+
+		.method-sections {
+			gap: var(--space-4);
+			padding-top: var(--space-3);
+		}
+
+		.method {
+			gap: var(--space-3);
+		}
+
+		.method li {
+			font-size: 1rem;
+			line-height: 1.55;
+		}
 	}
 </style>

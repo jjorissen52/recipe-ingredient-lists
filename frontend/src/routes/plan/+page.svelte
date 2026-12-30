@@ -7,6 +7,7 @@
 	import IngredientChoice from '$lib/components/IngredientChoice.svelte';
 	import ShareList from '$lib/components/ShareList.svelte';
 	import PreviewToggle from '$lib/components/PreviewToggle.svelte';
+	import SuggestRow from '$lib/components/SuggestRow.svelte';
 	import RecipePreview from '$lib/components/RecipePreview.svelte';
 	import { getRecipeImage } from '$lib/recipe-images.js';
 	import {
@@ -58,7 +59,9 @@
 	let diet = $state('any');
 	let ticks = $state({});
 	let showAllMatches = $state(false);
-	let showSelectionList = $state(true);
+	// On a phone, the long parts start folded up.
+	const wide = typeof window === 'undefined' || window.matchMedia('(min-width: 721px)').matches;
+	let showSelectionList = $state(wide);
 	let ready = $state(false);
 	let searchInput = $state(null);
 	let haveInput = $state('');
@@ -77,6 +80,9 @@
 	function makeSelectionEntry(idx, variantId, prepId) {
 		return makeEntry(index[idx], variantId || dietVariant(index[idx]), prepId);
 	}
+
+	/* "Uses 4 oz (weight) · leaves 12 oz (weight)" is a lot to read in a small row. */
+	const usesText = (text) => (text[0].toLowerCase() + text.slice(1)).replaceAll(' (weight)', '').replace(' · ', ', ');
 
 	function requiredEquipmentLabels(equipment) {
 		return (equipment || [])
@@ -304,22 +310,8 @@
 
 <main class="planner container">
 	<div class="planner-screen no-print">
-		<header class="planner-hero">
-			<div>
-				<span class="eyebrow">Shopping list planner</span>
-				<h1>Build the shopping list.</h1>
-				<p class="planner-hero__lede">
-					Pick the recipes you want to cook, then set servings, swaps and methods. The list adds
-					up what you need and points out ingredients you're buying for more than one dish.
-				</p>
-			</div>
-			<aside class="planner-hero__note" aria-label="How the list works">
-				<span>How the list works</span>
-				<p>
-					Pick recipes and set servings. Everything adds up into one checklist, sorted by aisle.
-					Tick off what you have, then shop from what’s left.
-				</p>
-			</aside>
+		<header class="page-top">
+			<h1>Shopping list</h1>
 		</header>
 
 		<div class="mode-switch" role="group" aria-label="Planner mode">
@@ -331,7 +323,6 @@
 				onclick={() => (mode = 'overlap')}
 			>
 				<span class="mode-switch__title">Build from recipes</span>
-				<span class="mode-switch__hint">Pick dishes and build the shopping list</span>
 			</button>
 			<button
 				class="mode-switch__button"
@@ -341,17 +332,16 @@
 				onclick={() => (mode = 'have')}
 			>
 				<span class="mode-switch__title">Use what I have</span>
-				<span class="mode-switch__hint">Start with ingredients you need to use</span>
 			</button>
 		</div>
 
 		{#if !ready}
 			<p class="loading-note" role="status">Preparing your selection…</p>
 		{:else if mode === 'overlap'}
+			{#if selected.length > 0}
 			<section class="selection-bar" aria-labelledby="selection-title">
 				<div class="selection-bar__head">
 					<div>
-						<span class="eyebrow">Recipes on your list</span>
 						<h2 id="selection-title">
 							{selected.length}
 							{selected.length === 1 ? 'recipe' : 'recipes'} on the list
@@ -489,10 +479,6 @@
 							</li>
 						{/each}
 					</ul>
-				{:else}
-					<p class="selection-bar__empty">
-						Nothing on the list yet. Choose a recipe below to start the shopping list.
-					</p>
 				{/if}
 
 				{#if selected.length > 0}
@@ -501,9 +487,7 @@
 							<div>
 								<h3 class="shopping__title">Shopping checklist</h3>
 								<p class="shopping__meta">
-									{tickedCount} of {shopping.total} ticked. Tick off anything you already have.{shopping.possibleCount > 0
-										? ' Swaps you haven’t picked are left out.'
-										: ''}
+									{tickedCount} of {shopping.total} ticked. 
 								</p>
 							</div>
 							<div class="shopping__actions">
@@ -540,12 +524,12 @@
 					</div>
 				{/if}
 			</section>
+			{/if}
 
 			<div class="planner-grid">
 				<aside class="panel picker" aria-labelledby="picker-title">
 					<header class="panel__head">
 						<div>
-							<span class="eyebrow">Pick</span>
 							<h2 id="picker-title">Choose recipes</h2>
 						</div>
 					</header>
@@ -695,18 +679,12 @@
 				<div class="results">
 					{#if selected.length === 0}
 						<div class="empty-state">
-							<span class="eyebrow">Your list starts here</span>
-							<h2>Add the first recipe</h2>
-							<p>
-								Choose a dish and its ingredients become your shopping list. We’ll
-								also show other recipes that share what you’re already buying.
-							</p>
+							<p>Tick a recipe to start your list.</p>
 						</div>
 					{:else}
 						<section class="panel suggestions" aria-labelledby="suggestions-title">
 							<header class="panel__head">
 								<div>
-									<span class="eyebrow">Add to the list</span>
 									<h2 id="suggestions-title">More recipes for your list</h2>
 								</div>
 								<p class="panel__count">
@@ -715,8 +693,7 @@
 								</p>
 							</header>
 							<p class="suggestions__hint">
-								Fewest new ingredients first, in whichever version fits your list best. Not counted:
-								{PANTRY_DESCRIPTION}.
+								Fewest new ingredients first. Not counting {PANTRY_DESCRIPTION}.
 							</p>
 
 							{#if matchViews.length === 0}
@@ -724,135 +701,38 @@
 									<p>No other recipe shares an ingredient with your list yet.</p>
 								</div>
 							{:else}
-								<ol class="match-list">
+								<ol class="suggest-list">
 									{#each visibleMatches as match (match.recipe.id)}
-										{@const image = getRecipeImage(match.recipe.listName, match.recipe.slug)}
-										<li class="match-row">
-											<div class="match-row__lead" class:has-media={image}>
-												{#if image}
-													<span class="match-row__media">
-														<img
-															src={image.src}
-															alt=""
-															width={image.width}
-															height={image.height}
-															loading="lazy"
-															decoding="async"
-														/>
-													</span>
-												{/if}
-												<div class="match-row__body">
-													<a
-														class="match-row__title"
-														href="{base}/{match.recipe.listName}/{match.recipe.slug}"
-													>
-														{match.recipe.title}
-													</a>
-													{#if match.recipe.variantId !== match.recipe.variants[0].id}
-														<span class="tag">{match.recipe.variantLabel} version</span>
-													{/if}
-													<p class="match-row__meta">
-														{match.recipe.group || match.recipe.listName} · {match.recipe.lines.length}
-														ingredients
-													</p>
-													{#if requiredEquipmentLabels(match.recipe.equipment) || match.recipe.preparations.length > 1}
-														<p class="item-equipment">
-															{#if requiredEquipmentLabels(match.recipe.equipment)}
-																<span>Needs: {requiredEquipmentLabels(match.recipe.equipment)}</span>
-															{/if}
-															{#if match.recipe.preparations.length > 1}
-																<span class="tag tag--neutral">
-																	{match.recipe.preparations.length} prep options
-																</span>
-															{/if}
-														</p>
-													{/if}
-													<div class="match-row__impact">
-														{#if match.newCount === 0}
-															<span class="impact impact--clear">
-																<svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
-																	<path
-																		d="m3.5 8.5 3 3 6-7"
-																		fill="none"
-																		stroke="currentColor"
-																		stroke-width="1.8"
-																		stroke-linecap="round"
-																		stroke-linejoin="round"
-																	/>
-																</svg>
-																No new ingredients
-															</span>
-														{:else}
-															<span class="impact impact--adds">
-																Adds {match.newCount} new
-																{match.newCount === 1 ? 'ingredient' : 'ingredients'}
-															</span>
-														{/if}
-														{#if match.coveredCount > 0}
-															<span class="impact__note">
-																Uses {match.coveredCount} you already need
-															</span>
-														{/if}
-														{#if match.possibleCount > 0}
-															<span class="impact__note">
-																{match.possibleCount} more with a swap
-															</span>
-														{/if}
-													</div>
-													{#if match.newLines.length > 0}
-														<div class="new-block">
-															<p class="new-block__title">New to your list</p>
-															<ul class="new-lines">
-																{#each match.newLines as line}
-																	<li>{line}</li>
-																{/each}
-															</ul>
-														</div>
-													{/if}
-													{#if match.increases.length > 0}
-														{@const shown = match.increases.slice(0, 4)}
-														{@const rest = match.increases.slice(4)}
-														<div class="more-block">
-															<p class="more-block__title">More of what you’re already buying</p>
-															{@render increases(shown)}
-															{#if rest.length > 0}
-																<details>
-																	<summary>{rest.length} more</summary>
-																	{@render increases(rest)}
-																</details>
-															{/if}
-														</div>
-													{/if}
-												</div>
-											</div>
-											<div class="match-row__actions">
-												<button
-													class="btn btn--quiet btn--small"
-													type="button"
-													aria-expanded={openMatchPreview === match.recipe.idx}
-													aria-controls="match-preview-{match.recipe.idx}"
-													onclick={() => togglePreview('match', match.recipe.idx)}
-												>
-													{openMatchPreview === match.recipe.idx ? 'Hide preview' : 'Preview'}
-												</button>
-												<button
-													class="btn btn--secondary btn--small"
-													type="button"
-													onclick={() => addRecipe(match.recipe.idx, match.recipe.variantId)}
-													aria-label="Add {match.recipe.title} to the list"
-												>
-													Add
-												</button>
-											</div>
-											{#if openMatchPreview === match.recipe.idx}
-												<div class="match-row__preview">
-													<RecipePreview
-														recipe={match.recipe}
-														id="match-preview-{match.recipe.idx}"
-													/>
+										<SuggestRow
+											recipe={match.recipe}
+											id="match-preview-{match.recipe.idx}"
+											open={openMatchPreview === match.recipe.idx}
+											onToggle={() => togglePreview('match', match.recipe.idx)}
+											onAdd={() => addRecipe(match.recipe.idx, match.recipe.variantId)}
+										>
+											{#snippet why()}
+												<strong>{match.newCount === 0 ? 'Nothing new to buy' : `${match.newCount} new`}</strong>{#if match.coveredCount > 0}, uses {match.coveredCount} on your list{/if}{#if match.recipe.variantId !== match.recipe.variants[0].id}<br />{match.recipe.variantLabel} version{/if}
+											{/snippet}
+											{#if match.newLines.length > 0}
+												<div class="new-block">
+													<p class="new-block__title">New to your list</p>
+													<ul class="new-lines">
+														{#each match.newLines as line}
+															<li>{line}</li>
+														{/each}
+													</ul>
 												</div>
 											{/if}
-										</li>
+											{#if match.increases.length > 0}
+												<div class="more-block">
+													<p class="more-block__title">More of what you’re already buying</p>
+													{@render increases(match.increases)}
+												</div>
+											{/if}
+											{#if match.possibleCount > 0}
+												<p class="more-block">A swap would use {match.possibleCount} more from your list.</p>
+											{/if}
+										</SuggestRow>
 									{/each}
 								</ol>
 
@@ -878,42 +758,29 @@
 			<section class="have-panel" aria-labelledby="have-title">
 				<header class="panel__head">
 					<div>
-						<span class="eyebrow">Use what you have</span>
 						<h2 id="have-title">What do you need to use?</h2>
 					</div>
-					<p class="panel__count">One per line. Amounts are optional, like “16 oz mushrooms”</p>
 				</header>
 
 				<div class="have-grid">
 					<div class="have-entry">
-						<label class="field-label" for="have-input">Ingredients you need to use</label>
+						<label class="visually-hidden" for="have-input">Ingredients you need to use</label>
 						<textarea
 							id="have-input"
 							class="have-input"
-							rows="8"
+							rows="4"
 							bind:value={haveInput}
 							oninput={() => (showAllHave = false)}
 							placeholder={'16 oz mushrooms\nspinach\n2 cups broth\ntofu'}
 						></textarea>
 						<p class="have-entry__hint">
-							One ingredient per line. Add an amount, like “16 oz mushrooms”, to see what would be
-							left over.
+							One per line. Add an amount to see what would be left over.
 						</p>
 
 						{#if haveSearch.items.length > 0 || haveSearch.unmatched.length > 0}
 							<div class="have-parsed" aria-live="polite">
 								{#if haveSearch.items.length > 0}
-									<p class="have-parsed__label">
-										Reading {haveSearch.items.length}
-										{haveSearch.items.length === 1 ? 'ingredient' : 'ingredients'}
-									</p>
-									<ul class="have-parsed__list">
-										{#each haveSearch.items as item}
-											<li>
-												<span class="have-parsed__name">{item.label}</span>
-											</li>
-										{/each}
-									</ul>
+									<p class="have-entry__hint">Reading: {haveSearch.items.map((item) => item.label).join(', ')}</p>
 								{/if}
 								{#if haveSearch.unmatched.length > 0}
 									<p class="have-parsed__unmatched">
@@ -928,14 +795,8 @@
 						{#if haveSearch.results.length === 0}
 							<div class="empty-state have-empty">
 								{#if haveSearch.items.length === 0}
-									<span class="eyebrow">Recipes will appear here</span>
-									<h2>Start with what’s in the fridge</h2>
-									<p>
-										Try “spinach”, “garlic”, “onion”, or “tofu”. We’ll show which recipes use
-										them and how much of each one they take.
-									</p>
+									<p>Recipes that use them will show up here.</p>
 								{:else}
-									<span class="eyebrow">No matches yet</span>
 									<h2>No recipes use those ingredients</h2>
 									<p>
 										Try a different ingredient name, or check the reading list for lines we
@@ -946,142 +807,67 @@
 						{:else}
 							<div class="have-results__head">
 								<div>
-									<span class="eyebrow">Best matches</span>
 									<h2>
 										{haveSearch.results.length}
-										{haveSearch.results.length === 1 ? 'recipe uses' : 'recipes use'} something
-										you have
+										{haveSearch.results.length === 1 ? 'recipe' : 'recipes'}
 									</h2>
 								</div>
 							</div>
 
-							<ol class="have-result-list">
+							<ol class="suggest-list">
 								{#each visibleHaveResults as result (result.recipe.id)}
-									{@const image = getRecipeImage(result.recipe.listName, result.recipe.slug)}
-									<li class="have-result">
-										<div class="have-result__top" class:has-media={image}>
-											{#if image}
-												<span class="have-result__media">
-													<img
-														src={image.src}
-														alt=""
-														width={image.width}
-														height={image.height}
-														loading="lazy"
-														decoding="async"
-													/>
-												</span>
-											{/if}
-											<div class="have-result__title-group">
-												<a
-													class="have-result__title"
-													href="{base}/{result.recipe.listName}/{result.recipe.slug}"
-												>
-													{result.recipe.title}
-												</a>
-												<p class="have-result__meta">
-													{result.recipe.group || result.recipe.listName} · uses
-													{result.matchedCount} of your {result.totalInputCount}
-													{result.totalInputCount === 1 ? 'ingredient' : 'ingredients'}
-												</p>
-												{#if requiredEquipmentLabels(result.equipment) || result.recipe.preparations.length > 1}
-													<p class="item-equipment">
-														{#if requiredEquipmentLabels(result.equipment)}
-															<span>Needs: {requiredEquipmentLabels(result.equipment)}</span>
-														{/if}
-														{#if result.recipe.preparations.length > 1}
-															<span class="tag tag--neutral">
-																{result.recipe.preparations.length} prep options
-															</span>
-														{/if}
-													</p>
-												{/if}
-												{#if result.recipe.variants.length > 1 || result.recipe.preparations.length > 1}
-													<div class="have-result__choices">
-														{#if result.recipe.variants.length > 1}
-															<label class="have-result__variant">
-																<span>Variant</span>
-																<select
-																	value={result.variantId}
-																	onchange={(event) =>
-																		(haveVariantChoices = {
-																			...haveVariantChoices,
-																			[result.recipe.idx]: event.currentTarget.value
-																		})}
-																>
-																	{#each result.recipe.variants as variant}
-																		<option value={variant.id}>{variant.label}</option>
-																	{/each}
-																</select>
-															</label>
-														{/if}
-														{#if result.recipe.preparations.length > 1}
-															<label class="have-result__variant">
-																<span>Preparation</span>
-																<select
-																	value={result.preparationId}
-																	onchange={(event) =>
-																		(havePrepChoices = {
-																			...havePrepChoices,
-																			[result.recipe.idx]: event.currentTarget.value
-																		})}
-																>
-																	{#each result.recipe.preparations as preparation}
-																		<option value={preparation.id}>{preparation.label}</option>
-																	{/each}
-																</select>
-															</label>
-														{/if}
-													</div>
-												{/if}
-											</div>
-											<div class="have-result__actions">
-												<button
-													class="btn btn--quiet btn--small"
-													type="button"
-													aria-expanded={openHavePreview === result.recipe.idx}
-													aria-controls="have-preview-{result.recipe.idx}"
-													onclick={() => togglePreview('have', result.recipe.idx)}
-												>
-													{openHavePreview === result.recipe.idx
-														? 'Hide preview'
-														: 'Preview'}
-												</button>
-												<button
-													class="btn btn--secondary btn--small"
-													type="button"
-													onclick={() =>
-														addFromHave(
-															result.recipe.idx,
-															result.variantId,
-															result.preparationId
-														)}
-												>
-													Add to plan
-												</button>
-											</div>
-										</div>
-
-										{#if openHavePreview === result.recipe.idx}
-											<div class="have-result__preview">
-												<RecipePreview
-													recipe={result.recipe}
-													id="have-preview-{result.recipe.idx}"
-												/>
-											</div>
-										{/if}
-
-										<ul class="usage-list">
+									<SuggestRow
+										recipe={result.recipe}
+										id="have-preview-{result.recipe.idx}"
+										open={openHavePreview === result.recipe.idx}
+										onToggle={() => togglePreview('have', result.recipe.idx)}
+										onAdd={() => addFromHave(result.recipe.idx, result.variantId, result.preparationId)}
+									>
+										{#snippet why()}
 											{#each result.matched as match}
-												<li class="usage-row">
-													<div class="usage-row__head">
-														<span class="usage-row__ingredient">{match.label}</span>
-														<span class="usage-row__text">{match.text}</span>
-													</div>
-												</li>
+												<span class="uses">{#if result.totalInputCount > 1}<strong>{match.label}</strong> {usesText(match.text)}{:else}{match.text.replaceAll(' (weight)', '').replace(' · ', ', ')}{/if}</span>
 											{/each}
-										</ul>
-									</li>
+										{/snippet}
+										{#if result.recipe.variants.length > 1 || result.recipe.preparations.length > 1}
+									<div class="choices">
+										{#if result.recipe.variants.length > 1}
+											<label>
+												<span>Variant</span>
+												<select
+													value={result.variantId}
+													onchange={(event) =>
+														(haveVariantChoices = {
+															...haveVariantChoices,
+															[result.recipe.idx]: event.currentTarget.value
+														})}
+												>
+													{#each result.recipe.variants as variant}
+														<option value={variant.id}>{variant.label}</option>
+													{/each}
+												</select>
+											</label>
+										{/if}
+										{#if result.recipe.preparations.length > 1}
+											<label>
+												<span>Preparation</span>
+												<select
+													value={result.preparationId}
+													onchange={(event) =>
+														(havePrepChoices = {
+															...havePrepChoices,
+															[result.recipe.idx]: event.currentTarget.value
+														})}
+												>
+													{#each result.recipe.preparations as preparation}
+														<option value={preparation.id}>{preparation.label}</option>
+													{/each}
+												</select>
+											</label>
+										{/if}
+									</div>
+										{/if}
+										<RecipePreview recipe={result.recipe} compact />
+									</SuggestRow>
 								{/each}
 							</ol>
 
@@ -1135,54 +921,6 @@
 <SiteFooter />
 
 <style>
-	.planner {
-		padding-top: var(--space-6);
-	}
-
-	.planner-hero {
-		display: grid;
-		grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.7fr);
-		gap: var(--space-7);
-		align-items: end;
-		padding-bottom: var(--space-6);
-		border-bottom: 2px solid var(--ink);
-	}
-
-	.planner-hero h1 {
-		max-width: 11ch;
-		margin-top: var(--space-3);
-		font-size: clamp(2.75rem, 5.5vw, 4.5rem);
-	}
-
-	.planner-hero__lede {
-		max-width: 58ch;
-		margin-top: var(--space-4);
-		color: var(--ink-soft);
-		font-size: var(--text-lg);
-		line-height: 1.6;
-	}
-
-	.planner-hero__note {
-		display: grid;
-		gap: var(--space-2);
-		padding-top: var(--space-3);
-		border-top: 1px solid var(--line-strong);
-	}
-
-	.planner-hero__note span {
-		color: var(--ink);
-		font-size: var(--text-xs);
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-	}
-
-	.planner-hero__note p {
-		color: var(--ink-soft);
-		font-size: var(--text-sm);
-		line-height: 1.55;
-	}
-
 	.loading-note {
 		padding-block: var(--space-6);
 		color: var(--ink-soft);
@@ -1207,11 +945,6 @@
 		font-size: var(--text-2xl);
 	}
 
-	.selection-bar__empty {
-		color: var(--ink-soft);
-		font-size: var(--text-sm);
-	}
-
 	.mode-switch {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1224,8 +957,9 @@
 		display: grid;
 		gap: 4px;
 		justify-items: start;
-		min-height: 64px;
-		padding: var(--space-3) var(--space-4);
+		align-content: center;
+		min-height: 44px;
+		padding: var(--space-2) var(--space-3);
 		border: 1px solid var(--line-strong);
 		border-radius: var(--radius);
 		background: var(--paper-raised);
@@ -1250,21 +984,9 @@
 	}
 
 	.mode-switch__title {
-		font-family: var(--font-display);
-		font-size: var(--text-xl);
+		font-size: var(--text-sm);
 		font-weight: 600;
 		line-height: 1.2;
-	}
-
-	.mode-switch__hint {
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-		line-height: 1.4;
-	}
-
-	.mode-switch__button.is-active .mode-switch__hint {
-		color: var(--paper-raised);
-		opacity: 0.86;
 	}
 
 	.selection-recipes {
@@ -1431,7 +1153,7 @@
 		justify-content: flex-end;
 	}
 
-	.shopping__toggle {
+	.shopping__actions :global(.shopping__toggle) {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -1448,7 +1170,7 @@
 		cursor: pointer;
 	}
 
-	.shopping__toggle:hover {
+	.shopping__actions :global(.shopping__toggle:hover) {
 		color: var(--green-deep);
 	}
 
@@ -1477,7 +1199,6 @@
 
 	.have-input {
 		width: 100%;
-		min-height: 190px;
 		padding: var(--space-3);
 		border: 1px solid var(--line-strong);
 		border-radius: var(--radius);
@@ -1511,35 +1232,6 @@
 		border-top: 1px solid var(--line);
 	}
 
-	.have-parsed__label {
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-	}
-
-	.have-parsed__list {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-	}
-
-	.have-parsed__list li {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: var(--space-3);
-		padding-block: 6px;
-		border-bottom: 1px solid var(--line);
-		font-size: var(--text-sm);
-	}
-
-	.have-parsed__name {
-		color: var(--ink);
-		font-weight: 600;
-	}
-
 	.have-parsed__unmatched {
 		color: var(--tomato);
 		font-size: var(--text-xs);
@@ -1562,149 +1254,6 @@
 	.have-results__head h2 {
 		margin-top: 2px;
 		font-size: var(--text-2xl);
-	}
-
-	.have-result-list {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-	}
-
-	.have-result {
-		display: grid;
-		gap: var(--space-3);
-		padding-block: var(--space-4);
-		border-bottom: 1px solid var(--line);
-	}
-
-	.have-result__top {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		gap: var(--space-4);
-		align-items: start;
-	}
-
-	.have-result__top.has-media {
-		grid-template-columns: 88px minmax(0, 1fr) auto;
-	}
-
-	.have-result__media {
-		display: block;
-		width: 88px;
-		height: 110px;
-		border: 1px solid var(--line);
-		background: var(--green-tint);
-		overflow: hidden;
-	}
-
-	.have-result__media img {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
-	}
-
-	.have-result__title-group {
-		display: grid;
-		gap: 4px;
-		min-width: 0;
-	}
-
-	.have-result__title {
-		color: var(--ink);
-		font-family: var(--font-display);
-		font-size: 1.4rem;
-		font-weight: 500;
-		line-height: 1.2;
-		letter-spacing: -0.012em;
-		text-decoration: none;
-		overflow-wrap: anywhere;
-	}
-
-	.have-result__title:hover {
-		color: var(--green-deep);
-		text-decoration: underline;
-	}
-
-	.have-result__meta {
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-		line-height: 1.45;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.have-result__choices {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		gap: var(--space-2) var(--space-4);
-		margin-top: var(--space-1);
-	}
-
-	.have-result__variant {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-		font-weight: 600;
-	}
-
-	.have-result__variant select {
-		min-height: 44px;
-		padding: 0 var(--space-2);
-		border: 1px solid var(--line-strong);
-		border-radius: var(--radius);
-		background: var(--paper-raised);
-		color: var(--ink);
-		font-size: var(--text-sm);
-		font-weight: 600;
-	}
-
-	.have-result__actions {
-		display: flex;
-		flex-direction: column;
-		align-items: stretch;
-		gap: var(--space-2);
-	}
-
-	.have-result__preview {
-		min-width: 0;
-	}
-
-	.usage-list {
-		display: grid;
-		gap: var(--space-3);
-		list-style: none;
-		padding: 0;
-		margin: 0;
-	}
-
-	.usage-row {
-		display: grid;
-		gap: 6px;
-		padding-top: var(--space-2);
-		border-top: 1px solid var(--line);
-	}
-
-	.usage-row__head {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 4px var(--space-3);
-	}
-
-	.usage-row__ingredient {
-		color: var(--ink);
-		font-size: var(--text-sm);
-		font-weight: 600;
-	}
-
-	.usage-row__text {
-		color: var(--ink-soft);
-		font-size: var(--text-sm);
-		font-variant-numeric: tabular-nums;
 	}
 
 	.planner-grid {
@@ -1953,145 +1502,6 @@
 		line-height: 1.5;
 	}
 
-	.match-list {
-		list-style: none;
-		padding: 0;
-		margin-top: var(--space-3);
-		border-top: 1px solid var(--line-strong);
-	}
-
-	.match-row {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		gap: var(--space-4);
-		align-items: start;
-		padding-block: var(--space-4);
-		border-bottom: 1px solid var(--line);
-	}
-
-	.match-row__lead {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: var(--space-4);
-		align-items: start;
-		min-width: 0;
-	}
-
-	.match-row__lead.has-media {
-		grid-template-columns: 88px minmax(0, 1fr);
-	}
-
-	.match-row__media {
-		display: block;
-		width: 88px;
-		height: 110px;
-		border: 1px solid var(--line);
-		background: var(--green-tint);
-		overflow: hidden;
-	}
-
-	.match-row__media img {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
-	}
-
-	.match-row__body {
-		min-width: 0;
-	}
-
-	.match-row__title {
-		display: inline;
-		color: var(--ink);
-		font-family: var(--font-display);
-		font-size: 1.4rem;
-		font-weight: 500;
-		line-height: 1.2;
-		letter-spacing: -0.012em;
-		text-decoration: none;
-		overflow-wrap: anywhere;
-	}
-
-	.match-row__title:hover {
-		color: var(--green-deep);
-		text-decoration: underline;
-	}
-
-	.match-row__meta {
-		margin-top: 4px;
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-		line-height: 1.45;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.item-equipment {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 4px var(--space-2);
-		margin-top: 4px;
-		color: var(--ink-soft);
-		font-size: var(--text-xs);
-		line-height: 1.45;
-	}
-
-	.item-equipment .tag {
-		white-space: nowrap;
-	}
-
-	.match-row__actions {
-		display: flex;
-		flex-direction: column;
-		align-items: stretch;
-		gap: var(--space-2);
-	}
-
-	.match-row__preview {
-		grid-column: 1 / -1;
-		min-width: 0;
-	}
-
-	.match-row__impact {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 6px var(--space-3);
-		margin-top: var(--space-2);
-	}
-
-	.impact {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		padding: 3px var(--space-2);
-		border-radius: var(--radius-sm);
-		font-size: var(--text-xs);
-		font-weight: 700;
-		line-height: 1.45;
-	}
-
-	.impact .icon {
-		--od-icon-size: 13px;
-	}
-
-	.impact--clear {
-		background: var(--green-tint);
-		color: var(--green-deep);
-	}
-
-	.impact--adds {
-		background: var(--amber-tint);
-		color: var(--amber);
-	}
-
-	.impact__note {
-		color: var(--ink-soft);
-		font-size: var(--text-xs);
-		font-variant-numeric: tabular-nums;
-	}
-
 	.new-block {
 		margin-top: var(--space-3);
 		padding: var(--space-3);
@@ -2174,16 +1584,6 @@
 	}
 
 	@media (max-width: 980px) {
-		.planner-hero {
-			grid-template-columns: minmax(0, 1fr);
-			gap: var(--space-5);
-			align-items: start;
-		}
-
-		.planner-hero__note {
-			max-width: 600px;
-		}
-
 		.planner-grid,
 		.have-grid {
 			grid-template-columns: minmax(0, 1fr);
@@ -2196,55 +1596,8 @@
 	}
 
 	@media (max-width: 600px) {
-		.mode-switch {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
 		.selection-bar__head {
 			align-items: start;
-		}
-
-		.have-result__top {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.have-result__top.has-media {
-			grid-template-columns: 64px minmax(0, 1fr);
-			gap: var(--space-3);
-		}
-
-		.have-result__media {
-			width: 64px;
-			height: 80px;
-		}
-
-		.have-result__actions {
-			grid-column: 1 / -1;
-			flex-direction: row;
-			flex-wrap: wrap;
-			justify-content: flex-start;
-		}
-
-		.match-row {
-			grid-template-columns: minmax(0, 1fr);
-			gap: var(--space-2);
-			align-items: start;
-		}
-
-		.match-row__actions {
-			flex-direction: row;
-			flex-wrap: wrap;
-			justify-content: flex-start;
-		}
-
-		.match-row__lead.has-media {
-			grid-template-columns: 64px minmax(0, 1fr);
-			gap: var(--space-3);
-		}
-
-		.match-row__media {
-			width: 64px;
-			height: 80px;
 		}
 
 		.panel__head {
@@ -2304,13 +1657,6 @@
 	.more-block__title {
 		color: var(--green-deep);
 		font-weight: 700;
-	}
-
-	.more-block summary {
-		min-height: 32px;
-		color: var(--green);
-		font-weight: 600;
-		cursor: pointer;
 	}
 
 	.increase-list {
@@ -2379,6 +1725,177 @@
 			font-size: 9pt;
 			line-height: 1;
 			text-align: center;
+		}
+	}
+
+	/* Phones: less scrolling. */
+	@media (max-width: 720px) {
+		.mode-switch {
+			padding-block: 0 var(--space-3);
+		}
+
+		.selection-bar {
+			gap: var(--space-2);
+			padding-block: var(--space-2);
+		}
+
+		.selection-bar__head {
+			align-items: center;
+		}
+
+		.selection-bar__head h2,
+		.panel__head h2,
+		.shopping__title {
+			font-size: var(--text-xl);
+		}
+
+		.selection-recipe {
+			gap: var(--space-2);
+			padding-block: var(--space-2);
+		}
+
+		.selection-recipe__title {
+			font-size: var(--text-lg);
+		}
+
+		.selection-recipe__controls {
+			gap: var(--space-2);
+		}
+
+		.selection-control__label {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+
+		.selection-control__select {
+			max-width: 150px;
+			padding: 0 var(--space-2);
+		}
+
+		.shopping__head {
+			flex-direction: column;
+			gap: var(--space-1);
+		}
+
+		.shopping__actions {
+			align-items: center;
+			justify-content: flex-start;
+			gap: 0 var(--space-1);
+		}
+
+		.planner-grid {
+			gap: var(--space-4);
+			padding-top: var(--space-3);
+		}
+
+		.panel {
+			padding-top: var(--space-3);
+		}
+
+		.category-filter,
+		.picker__search {
+			margin-top: var(--space-2);
+		}
+
+		.category-filter .field-label,
+		.picker-row__equipment {
+			display: none;
+		}
+
+		.category-filter__list {
+			gap: 6px;
+		}
+
+		.category-chip {
+			min-height: 40px;
+			padding: 0 10px;
+		}
+
+		.diet-toggle {
+			margin-top: var(--space-1);
+		}
+
+	}
+
+	.suggest-list {
+		margin: var(--space-2) 0 0;
+		padding: 0;
+		border-top: 1px solid var(--line-strong);
+		list-style: none;
+	}
+
+	.uses {
+		display: block;
+	}
+
+	.uses strong {
+		color: var(--ink);
+	}
+
+	.choices {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2) var(--space-4);
+	}
+
+	.choices label {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		color: var(--ink-faint);
+		font-size: var(--text-xs);
+		font-weight: 600;
+	}
+
+	.choices select {
+		min-height: 40px;
+		padding: 0 var(--space-2);
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius);
+		background: var(--paper-raised);
+		color: var(--ink);
+		font-size: var(--text-sm);
+		font-weight: 600;
+	}
+
+	@media (max-width: 720px) {
+		.have-panel,
+		.have-grid {
+			padding-top: var(--space-3);
+		}
+
+		.have-panel > .panel__head {
+			padding-top: 0;
+			border-top: 0;
+		}
+
+		.have-grid {
+			gap: var(--space-4);
+		}
+
+		.have-results__head {
+			padding-bottom: var(--space-1);
+			border-bottom: 0;
+		}
+
+		.have-results__head h2 {
+			font-size: var(--text-xl);
+		}
+
+		.new-block,
+		.more-block {
+			margin-top: 0;
+		}
+
+		.empty-state {
+			padding-block: var(--space-3);
+		}
+
+		.empty-state p {
+			font-size: var(--text-base);
 		}
 	}
 </style>

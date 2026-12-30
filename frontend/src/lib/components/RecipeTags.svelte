@@ -43,7 +43,6 @@
 <section class="tags-editor" aria-labelledby="tags-title">
 	<header class="tags-editor__head">
 		<h2 id="tags-title">Your tags</h2>
-		<p>Private to this browser. Group recipes your way.</p>
 	</header>
 
 	{#if tags.length > 0}
@@ -74,12 +73,10 @@
 				</li>
 			{/each}
 		</ul>
-	{:else}
-		<p class="tags-editor__empty">No tags yet. Add one like “Weeknight” or “To try”.</p>
 	{/if}
 
 	<div class="tag-add">
-		<label class="tag-add__label" for="recipe-tag-input">Add a tag</label>
+		<label class="visually-hidden" for="recipe-tag-input">Add a tag</label>
 		<div class="tag-add__row">
 			<input
 				id="recipe-tag-input"
@@ -110,7 +107,7 @@
 		display: grid;
 		gap: var(--space-3);
 		max-width: 640px;
-		margin-top: var(--space-6);
+		margin-top: var(--space-5);
 		padding-top: var(--space-4);
 		border-top: 2px solid var(--ink);
 	}
@@ -124,12 +121,6 @@
 
 	.tags-editor__head h2 {
 		font-size: var(--text-xl);
-	}
-
-	.tags-editor__head p,
-	.tags-editor__empty {
-		color: var(--ink-faint);
-		font-size: var(--text-sm);
 	}
 
 	.tag-chips {
@@ -178,12 +169,6 @@
 		display: grid;
 		gap: var(--space-2);
 		margin-top: var(--space-1);
-	}
-
-	.tag-add__label {
-		color: var(--ink);
-		font-size: var(--text-sm);
-		font-weight: 600;
 	}
 
 	.tag-add__row {

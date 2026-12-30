@@ -101,10 +101,10 @@
 			<button class="btn btn--quiet" type="button" onclick={() => take(entries)}>Keep mine</button>
 		</section>
 	{:else if !recipes.length}
-		<p class="shop__soft">Your list is empty. Pick some recipes first and everything you need will show up here.</p>
+		<p class="shop__soft">Your list is empty.</p>
 		<a class="btn btn--primary" href="{base}/plan">Pick recipes</a>
 	{:else}
-		<p class="shop__soft">For {recipes.map((recipe) => recipe.title).join(', ')}</p>
+		<p class="shop__soft">For {recipes.map((recipe) => recipe.title.replace(/\s*\(.*$/s, '')).join(', ')}</p>
 		<div class="shop__bar">
 			<strong aria-live="polite">{left === 0 ? 'You’ve got everything' : `${left} of ${items.length} left`}</strong>
 			<label><input type="checkbox" bind:checked={hideTicked} /> Hide ticked items</label>
@@ -131,11 +131,11 @@
 <style>
 	.shop {
 		max-width: 680px;
-		padding-block: var(--space-5) var(--space-8);
+		padding-block: var(--space-2) var(--space-8);
 	}
 
 	h1 {
-		font-size: var(--text-3xl);
+		font-size: var(--text-2xl);
 	}
 
 	.shop__back {

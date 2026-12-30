@@ -30,7 +30,7 @@
 								{#if extras(item)}<span class="check__more">{extras(item)}</span>{/if}
 								{#if item.split.length > 1}
 									<span class="check__more">
-										For {item.split.map((part) => `${part.title} (${part.amount.toLowerCase()})`).join(' and ')}
+										For {item.split.map((part) => `${part.title.replace(/\s*\(.*$/s, '')} (${part.amount.toLowerCase()})`).join(' and ')}
 									</span>
 								{/if}
 							</span>
@@ -154,6 +154,27 @@
 	@media (max-width: 760px) {
 		.checklist {
 			columns: 1;
+		}
+
+		.checklist__aisle {
+			margin-bottom: var(--space-3);
+		}
+
+		h3 {
+			padding-bottom: 0;
+			font-size: var(--text-base);
+		}
+
+		.check,
+		.checklist--large .check {
+			min-height: 44px;
+			padding-block: 9px;
+			font-size: var(--text-base);
+		}
+
+		.checklist--large input {
+			width: 24px;
+			height: 24px;
 		}
 	}
 </style>

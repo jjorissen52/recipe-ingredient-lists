@@ -1,9 +1,15 @@
 <script>
+	import { onMount } from 'svelte';
+
 	/* Which ingredients can be measured together before cooking starts. */
 	let { bowls, tips = [] } = $props();
+	let open = $state(true);
+
+	/* The colors already show this, so on a phone it starts folded up. */
+	onMount(() => (open = window.matchMedia('(min-width: 561px)').matches));
 </script>
 
-<details class="bowls" open>
+<details class="bowls" bind:open>
 	<summary>Fewer dishes: what can share a bowl</summary>
 	{#if bowls.length > 0}
 		<p>Each color goes in at the same moment, so measure it together. Look for the same color in the list and the steps. Gray in the steps means it goes in on its own.</p>
@@ -78,5 +84,17 @@
 	.bowls__note {
 		font-weight: 700;
 		text-align: center;
+	}
+
+	@media (max-width: 560px) {
+		.bowls {
+			margin-top: var(--space-3);
+			padding: var(--space-2) var(--space-3);
+		}
+
+		summary {
+			font-size: var(--text-sm);
+			line-height: 32px;
+		}
 	}
 </style>

@@ -107,29 +107,13 @@
 <SiteHeader active="home" />
 
 <main>
-	<section class="hero container" aria-labelledby="page-title">
-		<div class="hero__copy">
-			<h1 id="page-title">What are we cooking?</h1>
-			<p class="hero__lede">
-				Pick a few recipes and get one shopping list for all of them, sorted by aisle. Cooking from
-				the printed book? Scan a recipe’s code to open it here.
-			</p>
-			<div class="hero__actions">
-				<a class="btn btn--primary" href="{base}/plan">Build a shopping list</a>
-				<a class="btn btn--quiet" href="#recipes">Browse recipes</a>
-			</div>
-		</div>
-
-	</section>
-
-	<section class="catalogue container" id="recipes" aria-labelledby="recipes-title">
-		<header class="section-heading">
-			<h2 id="recipes-title">All recipes</h2>
-			<p>Open a recipe, or tap its arrow for a quick look. Tap the heart to keep it in your favorites.</p>
+	<section class="catalogue container" aria-labelledby="page-title">
+		<header class="page-top">
+			<h1 id="page-title">Recipes</h1>
+			<a class="btn btn--primary" href="{base}/plan">Build a shopping list</a>
 		</header>
 
 		<div class="filter-bar" role="group" aria-label="Filter recipes">
-			<span class="filter-bar__label">Show</span>
 			<div class="filter-bar__options">
 				<button
 					class="filter-chip"
@@ -170,7 +154,6 @@
 
 		{#if categories.length > 0}
 			<nav class="category-index" aria-label="Recipe categories">
-				<span class="category-index__label">Categories</span>
 				<ul class="category-index__list">
 					{#each categories as category}
 						<li>
@@ -241,7 +224,7 @@
 													</span>
 												{/if}
 												<span class="recipe-row__main">
-													<span class="recipe-row__title">{recipe.title || recipe.slug}</span>
+													<span class="recipe-row__title">{(recipe.title || recipe.slug).replace(/\s*\(.*$/s, '')}</span>
 													<span class="recipe-row__meta">
 														{recipe.ingredients.filter((x) => !x.fromSteps).length} ingredients{#if recipe.totalTime}{' '}· {formatDuration(recipe.totalTime)}{/if}
 													</span>
@@ -282,83 +265,26 @@
 <SiteFooter />
 
 <style>
-	.hero {
-		padding-block: var(--space-8) var(--space-7);
-	}
-
-	.hero__copy {
-		max-width: 760px;
-	}
-
-	.hero__copy h1 {
-		max-width: 14ch;
-		font-size: var(--text-4xl);
-	}
-
-	.hero__lede {
-		max-width: 52ch;
-		margin-top: var(--space-5);
-		color: var(--ink-soft);
-		font-size: var(--text-lg);
-		line-height: 1.6;
-	}
-
-	.hero__actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-3);
-		margin-top: var(--space-5);
-	}
-
-	.catalogue {
-		padding-top: var(--space-7);
-	}
-
-	.section-heading {
-		display: grid;
-		gap: var(--space-2);
-		padding-bottom: var(--space-5);
-		border-bottom: 2px solid var(--ink);
-	}
-
-	.section-heading h2 {
-		font-size: var(--text-3xl);
-	}
-
-	.section-heading p {
-		max-width: 62ch;
-		color: var(--ink-soft);
-	}
-
 	.filter-bar {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--space-2) var(--space-4);
-		padding-block: var(--space-4);
-		border-bottom: 1px solid var(--line);
-	}
-
-	.filter-bar__label {
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-		font-weight: 700;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
+		gap: var(--space-2) var(--space-3);
+		padding-bottom: var(--space-2);
 	}
 
 	.filter-bar__options {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-2);
+		gap: 6px;
 	}
 
 	.filter-chip {
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
-		min-height: 44px;
-		padding: 0 var(--space-3);
+		min-height: 40px;
+		padding: 0 10px;
 		border: 1px solid var(--line-strong);
 		border-radius: var(--radius);
 		background: var(--paper-raised);
@@ -402,25 +328,14 @@
 	}
 
 	.category-index {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: var(--space-2);
-		padding-block: var(--space-5);
+		padding-bottom: var(--space-3);
 		border-bottom: 1px solid var(--line);
-	}
-
-	.category-index__label {
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-		font-weight: 700;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
 	}
 
 	.category-index__list {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--space-2);
+		gap: 6px;
 		list-style: none;
 		padding: 0;
 	}
@@ -429,8 +344,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-2);
-		min-height: 44px;
-		padding: 0 var(--space-3);
+		min-height: 40px;
+		padding: 0 10px;
 		border: 1px solid var(--line-strong);
 		border-radius: var(--radius);
 		background: var(--paper-raised);
@@ -474,7 +389,7 @@
 	}
 
 	.list-block {
-		padding-block: var(--space-6);
+		padding-block: var(--space-4) var(--space-6);
 		border-bottom: 1px solid var(--line);
 	}
 
@@ -632,23 +547,16 @@
 		gap: var(--space-1);
 	}
 
-	@media (max-width: 900px) {
-		.hero {
-			padding-block: var(--space-6);
-		}
-
-		.list-block {
-			padding-block: var(--space-5);
-		}
-	}
 
 	@media (max-width: 620px) {
 		.recipe-row {
 			gap: var(--space-1);
+			min-height: 56px;
+			padding-block: 0;
 		}
 
 		.recipe-row__header.has-media {
-			grid-template-columns: 56px minmax(0, 1fr);
+			grid-template-columns: 48px minmax(0, 1fr);
 			gap: var(--space-3);
 		}
 
@@ -657,8 +565,24 @@
 		}
 
 		.recipe-row__media {
-			width: 56px;
-			height: 64px;
+			width: 48px;
+			height: 48px;
+		}
+
+		.recipe-row__header {
+			padding-block: 6px;
+		}
+
+		.list-block {
+			padding-block: var(--space-3) var(--space-4);
+		}
+
+		.groups {
+			gap: var(--space-4);
+		}
+
+		.group__head {
+			padding-bottom: var(--space-1);
 		}
 
 		.recipe-row__actions {
@@ -668,10 +592,6 @@
 	}
 
 	@media (max-width: 520px) {
-		.hero__copy h1 {
-			font-size: clamp(2.5rem, 12vw, 3.25rem);
-		}
-
 		.filter-bar__count {
 			margin-left: 0;
 		}
