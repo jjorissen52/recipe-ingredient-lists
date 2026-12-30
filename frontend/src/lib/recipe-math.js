@@ -448,31 +448,6 @@ export function presenceFor(recipe, key) {
 	return !term ? 'no' : term.confirmed ? 'yes' : 'maybe';
 }
 
-/** Ingredients that at least two of the selected recipes use. */
-export function getSharedGroups(selected, includePantry = false) {
-	const groups = { all: [], some: [], possible: [], hiddenPantryCount: 0, total: 0 };
-	if (selected.length < 2) return groups;
-	for (const key of new Set(selected.flatMap((recipe) => [...recipe.terms.keys()]))) {
-		const presence = selected.map((recipe) => presenceFor(recipe, key));
-		const yesCount = presence.filter((value) => value === 'yes').length;
-		const maybeCount = presence.filter((value) => value === 'maybe').length;
-		if (yesCount + maybeCount < 2) continue;
-		const pantry = PANTRY_KEYS.has(key);
-		if (pantry && !includePantry) {
-			groups.hiddenPantryCount++;
-			continue;
-		}
-		const row = { key, label: formatTermLabel(key), presence, yesCount, maybeCount, totalCount: yesCount + maybeCount, pantry };
-		(yesCount === selected.length ? groups.all : yesCount >= 2 ? groups.some : groups.possible).push(row);
-	}
-	const byLabel = (a, b) => a.label.localeCompare(b.label);
-	groups.all.sort(byLabel);
-	groups.some.sort((a, b) => b.yesCount - a.yesCount || byLabel(a, b));
-	groups.possible.sort((a, b) => b.totalCount - a.totalCount || byLabel(a, b));
-	groups.total = groups.all.length + groups.some.length + groups.possible.length;
-	return groups;
-}
-
 /** What adding one recipe would change: covered already, new to buy, or possibly covered. */
 export function getRecipeImpact(recipe, selected, includePantry = false) {
 	const impact = { coveredKeys: [], newKeys: [], possibleKeys: [] };
@@ -492,15 +467,43 @@ export function getRecipeImpact(recipe, selected, includePantry = false) {
 	};
 }
 
-/** Unselected recipes that share something, smallest addition to the list first. */
-export function getMatches(index, selected, includePantry = false) {
-	if (!selected.length) return [];
+/** Can this version be cooked for someone avoiding gluten? */
+export const isGlutenFree = (recipe, variantId) => recipe.glutenFree === 'as-written' || variantId === 'gluten-free';
+
+/** Every other recipe, in whichever dietary version adds the least to the list. */
+export function getBestVersions(index, selected, diet = 'any') {
 	const taken = new Set(selected.map((recipe) => recipe.idx));
 	return index
 		.filter((recipe) => !taken.has(recipe.idx))
-		.map((recipe) => ({ recipe, ...getRecipeImpact(recipe, selected, includePantry) }))
+		.flatMap((recipe) => {
+			const versions = recipe.variants
+				.filter((variant) => diet !== 'gluten-free' || isGlutenFree(recipe, variant.id))
+				.map((variant) => {
+					const lines = variant === recipe.variants[0] ? recipe.lines : resolveIngredients(recipe, { variantId: variant.id });
+					const version = { ...recipe, variantId: variant.id, variantLabel: variant.label, lines, terms: buildTerms(lines) };
+					return { recipe: version, ...getRecipeImpact(version, selected) };
+				});
+			// The sort is stable, so the usual version wins a tie.
+			return versions.sort((a, b) => a.newCount - b.newCount || b.coveredCount - a.coveredCount).slice(0, 1);
+		});
+}
+
+/** The ones that share something with the list, fewest new ingredients first. */
+export function getMatches(index, selected, diet = 'any') {
+	if (!selected.length) return [];
+	return getBestVersions(index, selected, diet)
 		.filter((match) => match.coveredCount || match.possibleCount)
 		.sort((a, b) => a.newCount - b.newCount || b.coveredCount - a.coveredCount || b.possibleCount - a.possibleCount || a.recipe.title.localeCompare(b.recipe.title));
+}
+
+/** How much more of what's already on the list a recipe would need. */
+export function describeIncrease(match, selected) {
+	return match.coveredKeys.map((key) => {
+		const added = match.recipe.terms.get(key).uses;
+		const before = selected.flatMap((recipe) => (recipe.terms.get(key)?.confirmed ? recipe.terms.get(key).uses : []));
+		const more = formatUses(key, addUses(added)).amount;
+		return { key, label: formatTermLabel(key), more, total: formatUses(key, addUses([...before, ...added])).amount };
+	});
 }
 
 /* ------------------------------------------------------------- Shopping --- */
@@ -599,7 +602,10 @@ export function buildShoppingSummary(selected) {
 			...formatUses(key, addUses(uses)),
 			optional: uses.every((use) => use.optional),
 			detail: only ? [] : [...kinds].map(([name, list]) => `${name}: ${formatUses(key, addUses(list)).amount.toLowerCase()}`),
-			recipes: [...new Set(uses.map((use) => use.recipe))]
+			split: [...new Set(uses.map((use) => use.recipe))].map((title) => ({
+				title,
+				amount: formatUses(key, addUses(uses.filter((use) => use.recipe === title))).amount
+			}))
 		};
 	}).sort((a, b) => a.label.localeCompare(b.label));
 	return {

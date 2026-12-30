@@ -19,12 +19,11 @@
 			>
 				Recipes
 			</a>
-			<a
-				class="site-nav__link"
-				href="{base}/plan"
-				aria-current={active === 'plan' ? 'page' : undefined}
-			>
-				Build a shopping list
+			<a class="site-nav__link" href="{base}/plan" aria-current={active === 'plan' ? 'page' : undefined}>
+				Plan
+			</a>
+			<a class="site-nav__link" href="{base}/shop" aria-current={active === 'shop' ? 'page' : undefined}>
+				Shop
 			</a>
 		</nav>
 	</div>

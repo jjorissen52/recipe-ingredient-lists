@@ -11,7 +11,7 @@
 	let { recipe, id = undefined } = $props();
 
 	const image = getRecipeImage(recipe.listName, recipe.slug);
-	const previewIngredients = resolveIngredients(recipe);
+	const previewIngredients = resolveIngredients(recipe, { variantId: recipe.variantId });
 	const variants = getRecipeVariants(recipe);
 	const preparations = getRecipePreparations(recipe);
 	const primaryPreparation = preparations[0];

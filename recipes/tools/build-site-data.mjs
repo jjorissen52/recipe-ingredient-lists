@@ -30,7 +30,7 @@ export function toSite(r) {
 		prepTime: r.times?.prep, cookTime: r.times?.cook, totalTime: r.times?.total, servings: r.servings,
 		ingredients: r.ingredients.map((x) => pick(x, ['id', 'section', 'text', 'choices', 'madeFrom', 'optional', 'choiceNotes', 'choiceDrops', 'alsoScale', 'fromSteps'])),
 		instructions: sections(r.methods[0].steps),
-		...pick(r, ['bigBatch', 'smallBatch']),
+		...pick(r, ['glutenFree', 'bigBatch', 'smallBatch']),
 		variants: (r.variants ?? []).map((v) => ({
 			id: v.id, label: v.label, note: v.note,
 			swaps: Object.fromEntries(v.swaps.map((s) => [s.ingredient, { text: s.text, items: s.items }]))

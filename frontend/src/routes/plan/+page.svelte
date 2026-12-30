@@ -3,31 +3,40 @@
 	import { base } from '$app/paths';
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
-	import SharedIngredient from '$lib/components/SharedIngredient.svelte';
+	import ShoppingChecklist from '$lib/components/ShoppingChecklist.svelte';
 	import IngredientChoice from '$lib/components/IngredientChoice.svelte';
 	import RecipePreview from '$lib/components/RecipePreview.svelte';
 	import { getRecipeImage } from '$lib/recipe-images.js';
 	import {
 		buildRecipeIndex,
 		buildShoppingSummary,
-		buildTerms,
-		formatTermLabel,
+		describeIncrease,
+		getBestVersions,
 		getMatches,
-		getRecipeImpact,
-		getSharedGroups,
+		isGlutenFree,
 		PANTRY_DESCRIPTION,
-		parseServingCount,
-		resolveIngredients,
 		searchRecipesByHave,
 		shoppingText
 	} from '$lib/recipe-math.js';
-
-	const SAVED_KEY = 'recipe-index:plan:v1';
+	import { aisleFor, groupByAisle } from '$lib/aisles.js';
+	import {
+		clampServings,
+		isTicked,
+		loadDiet,
+		loadPlan,
+		loadTicks,
+		makeEntry,
+		resolveEntry,
+		restoreEntry,
+		saveDiet,
+		savePlan,
+		saveTicks,
+		toggleTick
+	} from '$lib/plan-store.js';
 
 	let { data } = $props();
 
 	const index = buildRecipeIndex(data.recipes);
-	const byId = new Map(index.map((recipe) => [recipe.id, recipe]));
 	const categories = [];
 	const categoryCounts = new Map();
 	for (const recipe of index) {
@@ -43,7 +52,8 @@
 	let mode = $state('overlap');
 	let query = $state('');
 	let activeCategory = $state('all');
-	let includePantry = $state(false);
+	let diet = $state('any');
+	let ticks = $state({});
 	let showAllMatches = $state(false);
 	let showSelectionList = $state(true);
 	let ready = $state(false);
@@ -56,23 +66,13 @@
 	let openMatchPreview = $state(null);
 	let openHavePreview = $state(null);
 
-	function baseServingsFor(recipe) {
-		return parseServingCount(recipe.servings) || 1;
+	/* Recipes start in the version that suits the diet setting. */
+	function dietVariant(recipe) {
+		return diet === 'gluten-free' && recipe.variants.some((v) => v.id === 'gluten-free') ? 'gluten-free' : undefined;
 	}
 
 	function makeSelectionEntry(idx, variantId, prepId) {
-		const recipe = index[idx];
-		const variant =
-			recipe.variants.find((option) => option.id === variantId) || recipe.variants[0];
-		const preparation =
-			recipe.preparations.find((option) => option.id === prepId) || recipe.preparations[0];
-		return {
-			idx,
-			variantId: variant.id,
-			prepId: preparation.id,
-			servings: baseServingsFor(recipe),
-			choices: {}
-		};
+		return makeEntry(index[idx], variantId || dietVariant(index[idx]), prepId);
 	}
 
 	function requiredEquipmentLabels(equipment) {
@@ -88,30 +88,6 @@
 		if (kind === 'have') openHavePreview = openHavePreview === idx ? null : idx;
 	}
 
-	const clampServings = (value) => Math.max(1, Math.min(24, Math.round(value)));
-
-	/* Swaps are saved by ingredient name, so editing a recipe can't move them to another line. */
-	function restoreEntry(saved) {
-		const recipe = byId.get(saved?.id);
-		if (!recipe) return null;
-		const entry = makeSelectionEntry(recipe.idx, saved.variantId, saved.prepId);
-		if (Number(saved.servings) > 0) entry.servings = clampServings(Number(saved.servings));
-		for (const [id, option] of Object.entries(saved.choices || {})) {
-			const source = recipe.ingredients.find((item) => item.id === id);
-			if (source?.choices?.[option]) entry.choices[id] = Number(option);
-		}
-		return entry;
-	}
-
-	function loadSaved() {
-		try {
-			const saved = JSON.parse(window.localStorage.getItem(SAVED_KEY));
-			return Array.isArray(saved) ? saved.map(restoreEntry).filter(Boolean) : [];
-		} catch {
-			return []; // Storage can be blocked; the planner still works without it.
-		}
-	}
-
 	onMount(() => {
 		const hash = window.location.hash.startsWith('#/') ? window.location.hash : '';
 		const hashParams = new URLSearchParams(hash.includes('?') ? hash.slice(hash.indexOf('?') + 1) : '');
@@ -122,7 +98,7 @@
 		const pairs = (param('choices') || '').split(',').filter(Boolean).map((pair) => pair.split(':'));
 		const added = ids
 			.map((id) =>
-				restoreEntry({
+				restoreEntry(index, {
 					id,
 					variantId: only ? param('variant') : null,
 					prepId: only ? param('prep') : null,
@@ -133,95 +109,44 @@
 			.filter(Boolean);
 
 		// A recipe arriving by link joins the saved list and replaces its older entry.
-		const entries = new Map(loadSaved().map((entry) => [entry.idx, entry]));
+		const entries = new Map(loadPlan(index).map((entry) => [entry.idx, entry]));
 		for (const entry of added) entries.set(entry.idx, entry);
 		selected = [...entries.values()];
 		// Drop the link's settings, or a refresh would undo later changes.
 		if (params.has('with')) {
 			window.history.replaceState(window.history.state, '', window.location.pathname);
 		}
+		diet = loadDiet();
+		ticks = loadTicks();
 		ready = true;
 	});
 
 	$effect(() => {
 		if (!ready) return;
-		const saved = selected.map(({ idx, ...entry }) => ({ id: index[idx].id, ...entry }));
-		try {
-			window.localStorage.setItem(SAVED_KEY, JSON.stringify(saved));
-		} catch {
-			// Keep the in-memory list if storage is blocked.
-		}
+		savePlan(index, selected);
+		saveTicks(ticks, shopping);
+		saveDiet(diet);
 	});
 
-	let selectedRecipes = $derived(
-		selected
-			.map((entry) => {
-				const baseRecipe = index[entry.idx];
-				if (!baseRecipe) return null;
-				const variant =
-					baseRecipe.variants.find((option) => option.id === entry.variantId) ||
-					baseRecipe.variants[0];
-				const preparation =
-					baseRecipe.preparations.find((option) => option.id === entry.prepId) ||
-					baseRecipe.preparations[0];
-				const baseServings = parseServingCount(baseRecipe.servings);
-				const servings = Number(entry.servings) || baseServings || 1;
-				const scale = baseServings && servings ? servings / baseServings : 1;
-				const lines = resolveIngredients(baseRecipe, {
-					variantId: variant.id,
-					prepId: preparation.id,
-					choices: entry.choices,
-					scale
-				});
-				return {
-					...baseRecipe,
-					variantId: variant.id,
-					variantLabel: variant.label,
-					variantNote: variant.note,
-					prepId: preparation.id,
-					prepLabel: preparation.label,
-					prepNote: preparation.note,
-					equipment: preparation.equipment,
-					steps: preparation.steps,
-					baseServings,
-					servings,
-					scale,
-					lines,
-					terms: buildTerms(lines)
-				};
-			})
-			.filter(Boolean)
-	);
+	let selectedRecipes = $derived(selected.map((entry) => resolveEntry(index, entry)));
 	let selectedSet = $derived(new Set(selected.map((entry) => entry.idx)));
 	let shopping = $derived(buildShoppingSummary(selectedRecipes));
-	let shared = $derived(getSharedGroups(selectedRecipes, includePantry));
-	let matches = $derived(getMatches(index, selectedRecipes, includePantry));
+	let tickedCount = $derived([...shopping.main, ...shopping.pantry].filter((item) => isTicked(ticks, item)).length);
+	let matches = $derived(getMatches(index, selectedRecipes, diet));
 
-	let impacts = $derived.by(() => {
-		const map = new Map();
-		if (selected.length === 0) return map;
-		for (const recipe of index) {
-			if (selectedSet.has(recipe.idx)) continue;
-			map.set(recipe.idx, getRecipeImpact(recipe, selectedRecipes, includePantry));
-		}
-		return map;
-	});
+	let impacts = $derived(
+		new Map(selected.length ? getBestVersions(index, selectedRecipes, diet).map((match) => [match.recipe.idx, match]) : [])
+	);
 
-	let matchViews = $derived.by(() =>
-		matches.map((match) => {
-			const confirmed = match.coveredKeys.slice(0, 4);
-			const possible = match.possibleKeys.slice(0, Math.max(0, 4 - confirmed.length));
-			const newLines = [
-				...new Set(match.newKeys.flatMap((key) => match.recipe.terms.get(key).uses.map((use) => use.text)))
-			];
-			return {
-				...match,
-				previewConfirmed: confirmed,
-				previewPossible: possible,
-				newLines,
-				moreCount: match.coveredKeys.length + match.possibleKeys.length - confirmed.length - possible.length
-			};
-		})
+	let matchViews = $derived(
+		matches.map((match) => ({
+			...match,
+			newLines: [...new Set(match.newKeys.flatMap((key) => match.recipe.terms.get(key).uses.map((use) => use.text)))],
+			// A few more cloves of garlic matter more than another pinch of paprika.
+			increases: describeIncrease(match, selectedRecipes).sort(
+				(a, b) => (aisleFor(a.key) === 'Spices') - (aisleFor(b.key) === 'Spices')
+			)
+		}))
 	);
 
 	let visibleMatches = $derived(showAllMatches ? matchViews : matchViews.slice(0, 5));
@@ -240,14 +165,15 @@
 	});
 
 	let haveSearch = $derived(
-		searchRecipesByHave(index, haveInput, haveVariantChoices, havePrepChoices)
+		searchRecipesByHave(
+			index,
+			haveInput,
+			{ ...Object.fromEntries(index.map((recipe) => [recipe.idx, dietVariant(recipe)])), ...haveVariantChoices },
+			havePrepChoices
+		)
 	);
 	let visibleHaveResults = $derived(
 		showAllHave ? haveSearch.results : haveSearch.results.slice(0, 6)
-	);
-
-	let hiddenPantryLabel = $derived(
-		`${shared.hiddenPantryCount} pantry ${shared.hiddenPantryCount === 1 ? 'basic' : 'basics'}`
 	);
 
 	function toggleFromPicker(idx, checked) {
@@ -306,7 +232,7 @@
 	function setSelectedServings(idx, value) {
 		const numeric = Number(value);
 		if (!Number.isFinite(numeric)) return;
-		const servings = Math.max(1, Math.min(24, Math.round(numeric)));
+		const servings = clampServings(numeric);
 		selected = selected.map((entry) =>
 			entry.idx === idx ? { ...entry, servings } : entry
 		);
@@ -350,26 +276,24 @@
 		if (typeof window !== 'undefined') window.print();
 	}
 
-	function printPresence(row, recipes) {
-		const included = [];
-		const maybe = [];
-		recipes.forEach((recipe, position) => {
-			const status = row.presence[position];
-			if (status === 'no') return;
-			const term = recipe.terms.get(row.key);
-			const lines = (term?.uses || []).map((use) => use.text).join('; ');
-			const entry = lines ? `${recipe.title}: ${lines}` : recipe.title;
-			if (status === 'yes') included.push(entry);
-			else maybe.push(entry);
-		});
-		const parts = [];
-		if (included.length) parts.push(`Included — ${included.join(' | ')}`);
-		if (maybe.length) parts.push(`Maybe — ${maybe.join(' | ')}`);
-		return parts.join(' · ');
-	}
 </script>
 
 <SiteHeader active="plan" />
+
+{#snippet increases(rows)}
+	<ul class="increase-list">
+		{#each rows as row (row.key)}
+			<li>
+				<strong>{row.label}</strong>
+				{#if row.more === 'As needed'}
+					a little more
+				{:else}
+					{row.more} more, {row.total} in all
+				{/if}
+			</li>
+		{/each}
+	</ul>
+{/snippet}
 
 <main class="planner container">
 	<div class="planner-screen no-print">
@@ -385,9 +309,8 @@
 			<aside class="planner-hero__note" aria-label="How the list works">
 				<span>How the list works</span>
 				<p>
-					Start with the recipes you want to cook. Shared ingredients are grouped so you can buy
-					once, new items are listed with quantities, and pantry basics stay out of overlap
-					counts until you include them.
+					Pick recipes and set servings. Everything adds up into one checklist, sorted by aisle.
+					Tick off what you have, then shop from what’s left.
 				</p>
 			</aside>
 		</header>
@@ -527,6 +450,14 @@
 											</ul>
 										</details>
 									{/if}
+									{#if diet === 'gluten-free' && !isGlutenFree(recipe, recipe.variantId)}
+										<p class="selection-recipe__warning">
+											This version has gluten.
+											<button type="button" onclick={() => setVariant(recipe.idx, 'gluten-free')}>
+												Switch to gluten-free
+											</button>
+										</p>
+									{/if}
 									{#if recipe.variantNote}
 										<p class="selection-recipe__note">{recipe.variantNote}</p>
 									{/if}
@@ -561,26 +492,19 @@
 					<div class="shopping">
 						<div class="shopping__head">
 							<div>
-								<h3 class="shopping__title">Shopping list</h3>
+								<h3 class="shopping__title">Shopping checklist</h3>
 								<p class="shopping__meta">
-									{shopping.total} {shopping.total === 1 ? 'ingredient' : 'ingredients'} for
-									{selected.length} {selected.length === 1 ? 'recipe' : 'recipes'} · quantities
-									added up across recipes{#if shopping.possibleCount > 0}
-										· {shopping.possibleCount} possible
-										{shopping.possibleCount === 1 ? 'swap' : 'swaps'} not included{/if}
+									{tickedCount} of {shopping.total} ticked. Tick off anything you already have.{shopping.possibleCount > 0
+										? ' Swaps you haven’t picked are left out.'
+										: ''}
 								</p>
 							</div>
 							<div class="shopping__actions">
+								<a class="btn btn--primary" href="{base}/shop">Start shopping</a>
 								<button class="shopping__toggle" type="button" onclick={copyList}>
-									{copyStatus === 'copied'
-										? 'Copied'
-										: copyStatus === 'error'
-											? 'Copy failed'
-											: 'Copy list'}
+									{copyStatus === 'copied' ? 'Copied' : copyStatus === 'error' ? 'Copy failed' : 'Copy list'}
 								</button>
-								<button class="shopping__toggle" type="button" onclick={printSelection}>
-									Print list
-								</button>
+								<button class="shopping__toggle" type="button" onclick={printSelection}>Print list</button>
 								<button
 									class="shopping__toggle"
 									type="button"
@@ -601,64 +525,8 @@
 						</div>
 
 						{#if showSelectionList}
-							<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-							<div
-								class="shopping__body"
-								id="selection-shopping"
-								role="region"
-								tabindex="0"
-								aria-label="Shopping list with quantities"
-							>
-								{#if shopping.main.length > 0}
-									<section class="shopping__group" aria-labelledby="shopping-main-label">
-										<h4 class="shopping__group-label" id="shopping-main-label">
-											Main ingredients
-										</h4>
-										<ul class="shopping-rows">
-											{#each shopping.main as item (item.key)}
-												<li class="shopping-row">
-													<span class="shopping-row__qty">{item.amount}</span>
-													<span class="shopping-row__name">
-														{item.label}{#if item.optional}&nbsp;(optional){/if}
-													</span>
-													{#if item.about || item.detail.length > 0}
-														<span class="shopping-row__raw">
-															{[item.about, ...item.detail].filter(Boolean).join(' · ')}
-														</span>
-													{/if}
-												</li>
-											{/each}
-										</ul>
-									</section>
-								{/if}
-
-								{#if shopping.pantry.length > 0}
-									<section class="shopping__group" aria-labelledby="shopping-pantry-label">
-										<h4 class="shopping__group-label" id="shopping-pantry-label">
-											Pantry basics
-										</h4>
-										<ul class="shopping-rows">
-											{#each shopping.pantry as item (item.key)}
-												<li class="shopping-row">
-													<span class="shopping-row__qty">{item.amount}</span>
-													<span class="shopping-row__name">
-														{item.label}{#if item.optional}&nbsp;(optional){/if}
-													</span>
-													{#if item.about || item.detail.length > 0}
-														<span class="shopping-row__raw">
-															{[item.about, ...item.detail].filter(Boolean).join(' · ')}
-														</span>
-													{/if}
-												</li>
-											{/each}
-										</ul>
-									</section>
-								{/if}
-
-								<p class="shopping__note">
-									“About” is a rough total for things recipes measure in different ways. Swaps you
-									haven’t picked are left out.
-								</p>
+							<div id="selection-shopping">
+								<ShoppingChecklist summary={shopping} {ticks} onToggle={(item) => (ticks = toggleTick(ticks, item))} />
 							</div>
 						{/if}
 					</div>
@@ -699,6 +567,15 @@
 							{/each}
 						</div>
 					</div>
+
+					<label class="diet-toggle">
+						<input
+							type="checkbox"
+							checked={diet === 'gluten-free'}
+							onchange={(event) => (diet = event.currentTarget.checked ? 'gluten-free' : 'any')}
+						/>
+						<span>Cooking gluten-free</span>
+					</label>
 
 					<div class="picker__search">
 						<label class="field-label" for="recipe-search">Search recipes or ingredients</label>
@@ -848,22 +725,13 @@
 								</p>
 							</header>
 							<p class="suggestions__hint">
-								Sorted by fewest new ingredients first. Counts compare confirmed ingredients with
-								your list; pantry basics are {includePantry ? 'included' : 'left out'}.
+								Fewest new ingredients first, in whichever version fits your list best. Not counted:
+								{PANTRY_DESCRIPTION}.
 							</p>
 
 							{#if matchViews.length === 0}
 								<div class="empty">
-									<p>
-										No other recipe shares
-										{includePantry ? 'an ingredient' : 'a non-pantry ingredient'} with your list
-										yet.
-									</p>
-									<p class="empty__hint">
-										{includePantry
-											? 'Try choosing a different recipe.'
-											: 'Include pantry basics or try a different recipe.'}
-									</p>
+									<p>No other recipe shares an ingredient with your list yet.</p>
 								</div>
 							{:else}
 								<ol class="match-list">
@@ -890,6 +758,9 @@
 													>
 														{match.recipe.title}
 													</a>
+													{#if match.recipe.variantId !== match.recipe.variants[0].id}
+														<span class="tag">{match.recipe.variantLabel} version</span>
+													{/if}
 													<p class="match-row__meta">
 														{match.recipe.group || match.recipe.listName} · {match.recipe.lines.length}
 														ingredients
@@ -934,7 +805,7 @@
 														{/if}
 														{#if match.possibleCount > 0}
 															<span class="impact__note">
-																{match.possibleCount} possible
+																{match.possibleCount} more with a swap
 															</span>
 														{/if}
 													</div>
@@ -947,27 +818,20 @@
 																{/each}
 															</ul>
 														</div>
-													{:else if match.coveredCount > 0}
-														<p class="match-row__new match-row__new--clear">
-															Adds nothing new beyond your current selection.
-														</p>
-													{:else}
-														<p class="match-row__new match-row__new--clear">
-															No confirmed new ingredients; this only overlaps as a possible match.
-														</p>
 													{/if}
-													{#if match.previewConfirmed.length || match.previewPossible.length}
-														<ul class="match-row__terms" aria-label="Overlapping ingredients">
-															{#each match.previewConfirmed as key}
-																<li class="tag">{formatTermLabel(key)}</li>
-															{/each}
-															{#each match.previewPossible as key}
-																<li class="tag tag--maybe">{formatTermLabel(key)} maybe</li>
-															{/each}
-															{#if match.moreCount > 0}
-																<li class="more-terms">+{match.moreCount} more</li>
+													{#if match.increases.length > 0}
+														{@const shown = match.increases.slice(0, 4)}
+														{@const rest = match.increases.slice(4)}
+														<div class="more-block">
+															<p class="more-block__title">More of what you’re already buying</p>
+															{@render increases(shown)}
+															{#if rest.length > 0}
+																<details>
+																	<summary>{rest.length} more</summary>
+																	{@render increases(rest)}
+																</details>
 															{/if}
-														</ul>
+														</div>
 													{/if}
 												</div>
 											</div>
@@ -984,8 +848,8 @@
 												<button
 													class="btn btn--secondary btn--small"
 													type="button"
-													onclick={() => addRecipe(match.recipe.idx)}
-													aria-label="Add {match.recipe.title} to the comparison"
+													onclick={() => addRecipe(match.recipe.idx, match.recipe.variantId)}
+													aria-label="Add {match.recipe.title} to the list"
 												>
 													Add
 												</button>
@@ -1017,100 +881,6 @@
 							{/if}
 						</section>
 
-						{#if selected.length >= 2}
-							<section class="panel shared" aria-labelledby="shared-title">
-								<header class="panel__head">
-									<div>
-										<span class="eyebrow">Buy once</span>
-										<h2 id="shared-title">Shared across your recipes</h2>
-									</div>
-									<button
-										class="btn btn--secondary btn--small"
-										type="button"
-										onclick={printSelection}
-									>
-										Print list
-									</button>
-								</header>
-
-								<div class="shared__tools">
-									<label class="pantry-toggle">
-										<input
-											type="checkbox"
-											bind:checked={includePantry}
-											aria-describedby="pantry-help"
-										/>
-										<span>Include pantry basics</span>
-									</label>
-									<p id="pantry-help">{PANTRY_DESCRIPTION} are not counted unless this is on.</p>
-								</div>
-
-								<p class="shared__summary" aria-live="polite">
-									{shared.total} shared {shared.total === 1 ? 'ingredient' : 'ingredients'} across
-									{selected.length} recipes.{#if !includePantry && shared.hiddenPantryCount > 0}
-										{hiddenPantryLabel} {shared.hiddenPantryCount === 1 ? 'is' : 'are'} not counted.{/if}
-								</p>
-
-								{#if shared.total === 0}
-									<div class="empty">
-										{#if !includePantry && shared.hiddenPantryCount > 0}
-											<p>
-												No shared non-pantry ingredients yet, but {hiddenPantryLabel}
-												{shared.hiddenPantryCount === 1 ? 'is' : 'are'} hidden above.
-											</p>
-											<button
-												class="btn btn--secondary btn--small"
-												type="button"
-												onclick={() => (includePantry = true)}
-											>
-												Include {hiddenPantryLabel}
-											</button>
-										{:else}
-											<p>No shared ingredients yet. Try a different mix of recipes.</p>
-										{/if}
-									</div>
-								{:else}
-									{#if shared.all.length > 0}
-										<section class="shared-group" aria-labelledby="shared-all-title">
-											<header class="shared-group__head">
-												<h3 id="shared-all-title">In every selected recipe</h3>
-												<span>{shared.all.length}</span>
-											</header>
-											{#each shared.all as row (row.key)}
-												<SharedIngredient {row} recipes={selectedRecipes} />
-											{/each}
-										</section>
-									{/if}
-
-									{#if shared.some.length > 0}
-										<section class="shared-group" aria-labelledby="shared-some-title">
-											<header class="shared-group__head">
-												<h3 id="shared-some-title">Shared by some</h3>
-												<span>{shared.some.length}</span>
-											</header>
-											{#each shared.some as row (row.key)}
-												<SharedIngredient {row} recipes={selectedRecipes} />
-											{/each}
-										</section>
-									{/if}
-
-									{#if shared.possible.length > 0}
-										<section class="shared-group" aria-labelledby="shared-possible-title">
-											<header class="shared-group__head">
-												<h3 id="shared-possible-title">Possible matches</h3>
-												<span>{shared.possible.length}</span>
-											</header>
-											<p class="shared-group__intro">
-												These lines name a choice, so the ingredient may not be in every pot.
-											</p>
-											{#each shared.possible as row (row.key)}
-												<SharedIngredient {row} recipes={selectedRecipes} />
-											{/each}
-										</section>
-									{/if}
-								{/if}
-							</section>
-						{/if}
 					{/if}
 				</div>
 			</div>
@@ -1345,103 +1115,29 @@
 	</div>
 
 	{#if ready && mode === 'overlap' && selected.length > 0}
-		<section class="print-sheet" aria-label="Printable shared ingredient sheet">
-			<p class="print-sheet__eyebrow">The Recipe Index · Shopping list</p>
-			<h1>Shopping list</h1>
+		<section class="print-sheet" aria-label="Printable shopping checklist">
+			<h1>Shopping checklist</h1>
 			<p class="print-sheet__meta">
-				{selected.length} {selected.length === 1 ? 'recipe' : 'recipes'} · {shared.total} shared
-				{shared.total === 1 ? 'ingredient' : 'ingredients'}{includePantry
-					? ' including pantry basics'
-					: ' excluding pantry basics'}.
+				{selectedRecipes.map((recipe) => `${recipe.title} (serves ${recipe.servings})`).join(' · ')}
 			</p>
-
-			<h2>Recipes</h2>
-			<ol class="print-sheet__recipes">
-				{#each selectedRecipes as recipe}
-					<li>
-						<strong>{recipe.title}</strong>
-						<span>
-							{#if recipe.variants.length > 1}{recipe.variantLabel} · {/if}{#if recipe.preparations.length > 1}{recipe.prepLabel} · {/if}Serves
-							{recipe.servings} · {recipe.url}
-						</span>
-					</li>
+			<div class="print-sheet__aisles">
+				{#each groupByAisle(shopping) as group (group.title)}
+					<section>
+						<h2>{group.title}</h2>
+						<ul>
+							{#each group.items as item (item.key)}
+								<li>
+									<span class="print-box">{isTicked(ticks, item) ? '✓' : ''}</span>
+									<span>
+										<strong>{item.label}</strong>
+										{[item.amount, item.about, ...item.detail].filter(Boolean).join(' · ')}{item.optional ? ' (optional)' : ''}
+									</span>
+								</li>
+							{/each}
+						</ul>
+					</section>
 				{/each}
-			</ol>
-
-			<h2>What you're buying</h2>
-			{#if shopping.main.length > 0}
-				<ul class="print-sheet__shopping">
-					{#each shopping.main as item}
-						<li>
-							<strong>{item.label}</strong>
-							<span>{[item.amount, item.about, ...item.detail].filter(Boolean).join(' · ')}</span>
-						</li>
-					{/each}
-				</ul>
-			{/if}
-			{#if shopping.pantry.length > 0}
-				<h3>Pantry basics</h3>
-				<ul class="print-sheet__shopping">
-					{#each shopping.pantry as item}
-						<li>
-							<strong>{item.label}</strong>
-							<span>{[item.amount, item.about, ...item.detail].filter(Boolean).join(' · ')}</span>
-						</li>
-					{/each}
-				</ul>
-			{/if}
-			<p class="print-sheet__note">
-				Quantities are combined where units match. Ranges and alternatives stay as written;
-				possible swaps are excluded.
-			</p>
-
-			{#if selected.length >= 2}
-				<h2>Shared across recipes</h2>
-				{#if shared.total === 0}
-					<p>No shared ingredients under the current pantry setting.</p>
-				{:else}
-					{#if shared.all.length > 0}
-						<h3>In every recipe</h3>
-						<ul class="print-sheet__ingredients">
-							{#each shared.all as row}
-								<li>
-									<strong>{row.label}</strong>
-									<span>{printPresence(row, selectedRecipes)}</span>
-								</li>
-							{/each}
-						</ul>
-					{/if}
-					{#if shared.some.length > 0}
-						<h3>Shared by some</h3>
-						<ul class="print-sheet__ingredients">
-							{#each shared.some as row}
-								<li>
-									<strong>{row.label}</strong>
-									<span>{printPresence(row, selectedRecipes)}</span>
-								</li>
-							{/each}
-						</ul>
-					{/if}
-					{#if shared.possible.length > 0}
-						<h3>Possible matches</h3>
-						<ul class="print-sheet__ingredients">
-							{#each shared.possible as row}
-								<li>
-									<strong>{row.label}</strong>
-									<span>{printPresence(row, selectedRecipes)}</span>
-								</li>
-							{/each}
-						</ul>
-					{/if}
-					{#if !includePantry}
-						<p class="print-sheet__note">
-							Pantry basics ({PANTRY_DESCRIPTION}) are not counted.
-						</p>
-					{/if}
-				{/if}
-			{:else}
-				<p>Add a second recipe to compare shared ingredients.</p>
-			{/if}
+			</div>
 		</section>
 	{/if}
 </main>
@@ -1766,81 +1462,6 @@
 		color: var(--green-deep);
 	}
 
-	.shopping__body {
-		display: grid;
-		gap: var(--space-5);
-	}
-
-	.shopping__group {
-		display: grid;
-		gap: var(--space-1);
-	}
-
-	.shopping__group + .shopping__group {
-		padding-top: var(--space-4);
-		border-top: 1px solid var(--line);
-	}
-
-	.shopping__group-label {
-		padding-bottom: var(--space-1);
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-		font-weight: 700;
-		letter-spacing: 0.1em;
-		line-height: 1.4;
-		text-transform: uppercase;
-	}
-
-	.shopping-rows {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-		column-gap: var(--space-7);
-		list-style: none;
-		padding: 0;
-		margin: 0;
-	}
-
-	.shopping-row {
-		display: grid;
-		grid-template-columns: 96px minmax(0, 1fr);
-		column-gap: var(--space-3);
-		align-items: baseline;
-		padding-block: 8px;
-		border-top: 1px solid var(--line);
-	}
-
-	.shopping-row__qty {
-		color: var(--green-deep);
-		font-size: var(--text-sm);
-		font-weight: 700;
-		font-variant-numeric: tabular-nums;
-		line-height: 1.45;
-		overflow-wrap: anywhere;
-	}
-
-	.shopping-row__name {
-		color: var(--ink);
-		font-size: var(--text-base);
-		font-weight: 500;
-		line-height: 1.45;
-		overflow-wrap: anywhere;
-	}
-
-	.shopping-row__raw {
-		grid-column: 2;
-		margin-top: 2px;
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-		line-height: 1.45;
-		overflow-wrap: anywhere;
-	}
-
-	.shopping__note {
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-		line-height: 1.5;
-	}
-
 	.have-panel {
 		padding-top: var(--space-6);
 	}
@@ -2108,10 +1729,6 @@
 		padding-top: var(--space-4);
 		border-top: 2px solid var(--ink);
 		min-width: 0;
-	}
-
-	.results > .panel + .panel {
-		margin-top: var(--space-7);
 	}
 
 	.panel__head {
@@ -2518,18 +2135,6 @@
 		font-variant-numeric: tabular-nums;
 	}
 
-	.match-row__new {
-		margin-top: var(--space-2);
-		color: var(--ink-soft);
-		font-size: var(--text-sm);
-		line-height: 1.5;
-		overflow-wrap: anywhere;
-	}
-
-	.match-row__new--clear {
-		color: var(--ink-faint);
-	}
-
 	.new-block {
 		margin-top: var(--space-3);
 		padding: var(--space-3);
@@ -2574,27 +2179,6 @@
 		background: var(--tomato);
 	}
 
-	.match-row__terms {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 6px;
-		list-style: none;
-		padding: 0;
-		margin-top: var(--space-2);
-	}
-
-	.match-row__terms .tag {
-		white-space: normal;
-		text-align: left;
-	}
-
-	.more-terms {
-		display: inline-flex;
-		align-items: center;
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-	}
-
 	.show-all {
 		margin-top: var(--space-2);
 	}
@@ -2614,10 +2198,6 @@
 		border-top: 1px solid var(--line);
 	}
 
-	.empty__hint {
-		color: var(--ink-faint);
-	}
-
 	.empty-state {
 		display: grid;
 		gap: var(--space-3);
@@ -2634,146 +2214,6 @@
 		color: var(--ink-soft);
 		font-size: var(--text-lg);
 		line-height: 1.6;
-	}
-
-	.shared__tools {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2) var(--space-5);
-		margin-top: var(--space-4);
-	}
-
-	.pantry-toggle {
-		display: inline-flex;
-		align-items: center;
-		gap: var(--space-2);
-		min-height: 44px;
-		font-size: var(--text-sm);
-		font-weight: 600;
-		cursor: pointer;
-	}
-
-	.pantry-toggle input {
-		width: 20px;
-		height: 20px;
-		margin: 0;
-		accent-color: var(--green);
-		cursor: pointer;
-	}
-
-	.shared__tools p {
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-		line-height: 1.45;
-	}
-
-	.shared__summary {
-		margin-top: var(--space-1);
-		color: var(--ink-soft);
-		font-size: var(--text-sm);
-		font-variant-numeric: tabular-nums;
-	}
-
-	.shared-group {
-		margin-top: var(--space-5);
-	}
-
-	.shared-group__head {
-		display: flex;
-		align-items: baseline;
-		gap: var(--space-2);
-	}
-
-	.shared-group__head h3 {
-		font-size: var(--text-xl);
-		letter-spacing: -0.01em;
-	}
-
-	.shared-group__head span {
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-		font-variant-numeric: tabular-nums;
-	}
-
-	.shared-group__intro {
-		margin-top: var(--space-1);
-		margin-bottom: var(--space-2);
-		color: var(--ink-faint);
-		font-size: var(--text-sm);
-	}
-
-	.shared :global(.shared-item:first-of-type) {
-		border-top-color: var(--line-strong);
-	}
-
-	.print-sheet {
-		display: none;
-		color: #000;
-		background: #fff;
-	}
-
-	.print-sheet h1 {
-		margin-top: 8pt;
-		font-size: 26pt;
-	}
-
-	.print-sheet h2 {
-		margin-top: 18pt;
-		padding-bottom: 4pt;
-		border-bottom: 1pt solid #000;
-		font-size: 16pt;
-	}
-
-	.print-sheet h3 {
-		margin-top: 12pt;
-		font-family: var(--font-body);
-		font-size: 10pt;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-	}
-
-	.print-sheet__eyebrow {
-		font-size: 9pt;
-		font-weight: 700;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-	}
-
-	.print-sheet__meta,
-	.print-sheet__note {
-		margin-top: 6pt;
-		font-size: 10pt;
-	}
-
-	.print-sheet__recipes,
-	.print-sheet__ingredients,
-	.print-sheet__shopping {
-		margin-top: 6pt;
-		padding-left: 16pt;
-		font-size: 10pt;
-	}
-
-	.print-sheet__recipes li,
-	.print-sheet__ingredients li,
-	.print-sheet__shopping li {
-		margin-top: 4pt;
-		break-inside: avoid;
-	}
-
-	.print-sheet__recipes strong,
-	.print-sheet__ingredients strong,
-	.print-sheet__shopping strong {
-		display: block;
-	}
-
-	.print-sheet__recipes span,
-	.print-sheet__ingredients span,
-	.print-sheet__shopping span {
-		display: block;
-		font-size: 9pt;
-		overflow-wrap: anywhere;
 	}
 
 	@media (max-width: 980px) {
@@ -2828,10 +2268,6 @@
 			justify-content: flex-start;
 		}
 
-		.shopping-row {
-			grid-template-columns: 82px minmax(0, 1fr);
-		}
-
 		.match-row {
 			grid-template-columns: minmax(0, 1fr);
 			gap: var(--space-2);
@@ -2864,6 +2300,128 @@
 
 		.planner-grid {
 			gap: var(--space-5);
+		}
+	}
+
+	.selection-recipe__warning {
+		color: var(--tomato);
+		font-size: var(--text-sm);
+	}
+
+	.selection-recipe__warning button {
+		min-height: 44px;
+		border: 0;
+		background: none;
+		color: var(--green);
+		font: inherit;
+		font-weight: 600;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+
+	.diet-toggle {
+		display: flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: 44px;
+		margin-top: var(--space-3);
+		font-size: var(--text-sm);
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.diet-toggle input {
+		width: 20px;
+		height: 20px;
+		margin: 0;
+		accent-color: var(--green);
+	}
+
+	.more-block {
+		margin-top: var(--space-3);
+		color: var(--ink-soft);
+		font-size: var(--text-sm);
+		line-height: 1.5;
+	}
+
+	.more-block__title {
+		color: var(--green-deep);
+		font-weight: 700;
+	}
+
+	.more-block summary {
+		min-height: 32px;
+		color: var(--green);
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.increase-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.increase-list strong {
+		color: var(--ink);
+	}
+
+	.print-sheet {
+		display: none;
+	}
+
+	@media print {
+		.print-sheet {
+			font-size: 11pt;
+			line-height: 1.35;
+		}
+
+		.print-sheet h1 {
+			font-size: 20pt;
+		}
+
+		.print-sheet__meta {
+			margin-block: 4pt 12pt;
+		}
+
+		.print-sheet__aisles {
+			columns: 2;
+			column-gap: 24pt;
+		}
+
+		.print-sheet h2 {
+			padding-bottom: 2pt;
+			border-bottom: 1pt solid #000;
+			font-size: 13pt;
+			break-after: avoid;
+		}
+
+		.print-sheet section {
+			margin-bottom: 12pt;
+		}
+
+		.print-sheet ul {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.print-sheet li {
+			display: grid;
+			grid-template-columns: 12pt minmax(0, 1fr);
+			gap: 7pt;
+			padding-block: 3pt;
+			break-inside: avoid;
+		}
+
+		.print-box {
+			width: 11pt;
+			height: 11pt;
+			margin-top: 2pt;
+			border: 1pt solid #000;
+			font-size: 9pt;
+			line-height: 1;
+			text-align: center;
 		}
 	}
 </style>

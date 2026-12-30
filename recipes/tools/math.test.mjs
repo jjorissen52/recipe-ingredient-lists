@@ -5,9 +5,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { toSite } from './build-site-data.mjs';
 import {
-	buildRecipeIndex, buildShoppingSummary, buildTerms, findAmounts, getMatches, getRecipeImpact, getSharedGroups,
+	buildRecipeIndex, buildShoppingSummary, buildTerms, findAmounts, describeIncrease, getMatches, getRecipeImpact, isGlutenFree,
 	labelWeight, readAmount, resolveIngredients, scaleSteps, scaleText, searchRecipesByHave, shoppingText
 } from '../../frontend/src/lib/recipe-math.js';
+import { aisleFor, OTHER_AISLE } from '../../frontend/src/lib/aisles.js';
 
 const dir = path.join(import.meta.dirname, '../one-pot-recipes');
 const source = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
@@ -140,7 +141,7 @@ test('two recipes add up and overlap', () => {
 	const pair = [pick('creamy-tortellini-soup'), pick('vegan-pesto-skillet-lasagna')];
 	const garlic = pair.flatMap((r) => r.terms.get('garlic').uses).reduce((n, u) => n + u.item.amount.max, 0);
 	assert.equal(shop(...pair).garlic.amount, `${garlic} cloves`);
-	assert.ok(getSharedGroups(pair).all.some((row) => row.key === 'garlic'));
+	assert.equal(buildShoppingSummary(pair).main.find((item) => item.key === 'garlic').split.length, 2);
 	for (const match of getMatches(index, pair)) {
 		const now = Object.keys(shop(...pair)).filter((k) => !['salt', 'oil', 'black pepper', 'sugar'].includes(k)).length;
 		const then = Object.keys(shop(...pair, match.recipe)).filter((k) => !['salt', 'oil', 'black pepper', 'sugar'].includes(k)).length;
@@ -202,4 +203,31 @@ test('wording a person would use at other sizes', () => {
 	assert.match(line('tofu-brown-rice-noodles-hoisin-sauce', 'green-chili', { scale: 2 }).display, /^1–2 hot green or red chili peppers/);
 	assert.match(line('marry-me-tofu', 'tofu', { scale: 2 }).display, /sliced into 24 or more slices/);
 	assert.equal(shop(pick('hemp-tofu-in-rich-creamy-gravy-vegan', { scale: 2 }))['coconut milk'].about.includes('1 1/2') || /2 ×/.test(shop(pick('hemp-tofu-in-rich-creamy-gravy-vegan', { scale: 2 }))['coconut milk'].about), true);
+});
+
+test('every ingredient has a place in the store', () => {
+	const lost = new Set(source.flatMap((r) => [
+		...r.ingredients.flatMap((x) => (x.choices ?? []).flat()),
+		...(r.variants ?? []).flatMap((v) => v.swaps.flatMap((s) => s.items))
+	]).map((x) => x.item).filter((item) => item !== 'water' && aisleFor(item) === OTHER_AISLE));
+	assert.deepEqual([...lost], []);
+});
+
+test('suggestions use the version that fits the list and the diet', () => {
+	const version = (recipe, variantId) => ({ ...recipe, variantId, terms: buildTerms(resolveIngredients(recipe, { variantId })) });
+	const list = [version(index.find((r) => r.slug === 'one-pan-veggie-pasta'), 'gluten-free')];
+	const matches = getMatches(index, list);
+	const chosen = matches.find((m) => m.recipe.variantId === 'gluten-free');
+	assert.ok(chosen, 'a gluten-free list should pull in gluten-free versions');
+	for (const match of matches) for (const v of match.recipe.variants)
+		assert.ok(match.newCount <= getRecipeImpact(version(match.recipe, v.id), list).newCount, match.recipe.slug);
+	for (const match of getMatches(index, list, 'gluten-free')) assert.ok(isGlutenFree(match.recipe, match.recipe.variantId), match.recipe.slug);
+	assert.ok(getMatches(index, [index[0]]).every((m) => m.recipe.variants.length === 1 || m.recipe.variantId));
+});
+
+test('increases add up to what the list would say', () => {
+	const list = [index.find((r) => r.slug === 'creamy-tortellini-soup')];
+	for (const match of getMatches(index, list)) for (const row of describeIncrease(match, list)) {
+		assert.equal(row.total, shop(...list, match.recipe)[row.key].amount, `${match.recipe.slug} ${row.key}`);
+	}
 });
