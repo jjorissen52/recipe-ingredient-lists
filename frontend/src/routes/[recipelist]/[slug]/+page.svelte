@@ -1,4 +1,5 @@
 <script>
+	import { tick } from 'svelte';
 	import { base } from '$app/paths';
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
@@ -55,6 +56,16 @@
 	let bowls = $derived(getSharedBowls(currentPreparation, lines));
 	let sections = $derived(markSteps(currentPreparation, bowls, lines, scaleFactor));
 	let stepCount = $derived(sections.reduce((count, section) => count + section.steps.length, 0));
+	/* The ingredient someone is looking for in the steps. */
+	let found = $state(null);
+	async function findInSteps(use) {
+		found = found?.key === use.key ? null : use;
+		if (!found) return;
+		await tick();
+		const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		(document.querySelector('.method .is-found') || document.getElementById(`step-${use.step}`))
+			?.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+	}
 	let looseTips = $derived(getLooseTips(currentPreparation, bowls));
 	/* Pots someone could use instead, for this method. */
 	let swappable = $derived(equipmentList.filter((item) => item.standIns?.length));
@@ -181,28 +192,54 @@
 	}
 </script>
 
+{#snippet findStep(use, name)}
+	<button
+		class="find-step"
+		class:is-on={found?.key === use.key}
+		type="button"
+		aria-pressed={found?.key === use.key}
+		aria-label="Find {name} in step {use.step}"
+		onclick={() => findInSteps(use)}
+	>
+		step {use.step}
+	</button>
+{/snippet}
+
+{#snippet letter(use)}
+	<span class="ingredient-row__letter">
+		{#if use?.letter}
+			<span class="bowl-letter tone-{use.tone}"><span class="visually-hidden">Bowl </span>{use.letter}</span>
+		{/if}
+	</span>
+{/snippet}
+
 {#snippet ingredient(line)}
 	{@const uses = getUses(line, currentPreparation, bowls)}
-	{@const divided = uses.length > 1 && uses.some((use) => use.letter)}
-	{@const only = !divided && uses.find((use) => use.letter)}
-	<li class:ingredient-line--choice={line.options.length > 1} class:has-letter={only}>
-		{#if only}
-			<span class="bowl-letter tone-{only.tone}"><span class="visually-hidden">Bowl </span>{only.letter}</span>
-		{/if}
-		{#if line.options.length > 1}
-			<IngredientChoice {line} tone={only ? only.tone : undefined} onSelect={(option) => setChoice(line.id, option)} />
-		{:else}
-			<span class={only ? `mark tone-${only.tone}` : ''}>{line.display}</span>
-		{/if}
+	{@const divided = uses.length > 1 && uses.some((use) => use.letter || use.text)}
+	{@const only = divided ? undefined : uses.find((use) => use.letter)}
+	<li class:ingredient-line--choice={line.options.length > 1}>
+		<div class="ingredient-row">
+			<div class="ingredient-row__steps">
+				{#if !divided}
+					{#each uses as use (use.key)}{@render findStep(use, line.display)}{/each}
+				{/if}
+			</div>
+			{@render letter(only)}
+			<div>
+				{#if line.options.length > 1}
+					<IngredientChoice {line} tone={only?.tone} onSelect={(option) => setChoice(line.id, option)} />
+				{:else}
+					<span class={only ? `mark tone-${only.tone}` : ''}>{line.display}</span>
+				{/if}
+			</div>
+		</div>
 		{#if divided}
 			<ul class="divided">
-				{#each uses as use}
-					<li>
-						{#if use.letter}
-							<span class="bowl-letter tone-{use.tone}"><span class="visually-hidden">Bowl </span>{use.letter}</span>
-						{/if}
-						<span class={use.letter ? `mark tone-${use.tone}` : ''}>{use.text || 'some'}</span>
-						<span class="divided__step">step {use.step}</span>
+				{#each uses as use (use.key)}
+					<li class="ingredient-row">
+						<div class="ingredient-row__steps">{@render findStep(use, line.display)}</div>
+						{@render letter(use)}
+						<span><span class={use.letter ? `mark tone-${use.tone}` : ''}>{use.text || 'some'}</span></span>
 					</li>
 				{/each}
 			</ul>
@@ -512,10 +549,14 @@
 								<h3>{section.title}</h3>
 							{/if}
 							<ol class="method">
-								{#each section.steps as step}
-									<li>
+								{#each section.steps as step, index}
+									{@const number = section.first + index}
+									<li
+										id="step-{number}"
+										class:is-found={found?.step === number && !step.some((part) => part.keys?.includes(found.key))}
+									>
 										<!-- Kept on one line so no stray spaces land in the text. -->
-										{#each step as part}{#if part.letter}<span class="mark tone-{part.tone}">{part.text}<span class="mark__letter"><span class="visually-hidden"> bowl </span>{part.letter}</span></span>{:else if part.named}<strong class="named">{part.text}</strong>{:else}{part.text}{/if}{/each}
+										{#each step as part}{#if part.letter}<span class="mark tone-{part.tone}" class:is-found={part.keys.includes(found?.key)}>{part.text}<span class="mark__letter"><span class="visually-hidden"> bowl </span>{part.letter}</span></span>{:else if part.named}<strong class="mark mark--alone" class:is-found={part.keys.includes(found?.key)}>{part.text}</strong>{:else}{part.text}{/if}{/each}
 									</li>
 								{/each}
 							</ol>
@@ -1078,56 +1119,70 @@
 		}
 	}
 
-	/* Letters sit in the left margin, one column all the way down. */
-	.ingredient-list .bowl-letter {
-		position: absolute;
-		left: 0;
-		top: 0.82em;
+	/* Three straight columns: step, bowl letter, ingredient. */
+	.ingredient-row {
+		display: grid;
+		grid-template-columns: 52px 24px minmax(0, 1fr);
+		align-items: start;
+		column-gap: var(--space-2);
+	}
+
+	.ingredient-row__steps {
+		display: grid;
+		gap: var(--space-1);
 	}
 
 	.ingredient-list > li {
-		padding-left: 36px;
+		padding-left: 0;
 	}
 
-	.ingredient-list > li::before {
-		left: 9px;
-	}
-
-	.ingredient-list > li.has-letter::before {
+	.ingredient-list > li::before,
+	.ingredient-list .divided li::before {
 		display: none;
 	}
 
 	.divided {
 		display: grid;
 		gap: 6px;
-		margin: var(--space-2) 0 0 -36px;
+		margin: var(--space-2) 0 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.ingredient-list .divided li {
-		position: relative;
-		min-height: 24px;
-		padding: 0 0 0 36px;
+		padding: 0;
 		border: 0;
 		font-size: var(--text-sm);
 	}
 
-	.ingredient-list .divided li::before {
-		display: none;
+	.find-step {
+		padding: 6px 0;
+		border: 1px solid var(--line-strong);
+		border-radius: 999px;
+		background: var(--paper-raised);
+		color: var(--ink-soft);
+		font: 600 var(--text-xs) / 1 var(--font-body);
+		white-space: nowrap;
+		cursor: pointer;
 	}
 
-	.ingredient-list .divided .bowl-letter {
-		top: 0;
+	.find-step:hover,
+	.find-step.is-on {
+		border-color: var(--ink);
+		background: var(--ink);
+		color: var(--paper-raised);
 	}
 
-	.divided__step {
-		margin-left: var(--space-2);
-		color: var(--ink-faint);
-	}
-
-	.named {
+	/* Goes in on its own, so it gets gray instead of a bowl color. */
+	.mark--alone {
+		--tone: #d9ddd5;
 		font-weight: 600;
+	}
+
+	.method .is-found {
+		outline: 3px solid var(--tomato);
+		outline-offset: 2px;
+		border-radius: 3px;
 	}
 
 	.mark__letter {

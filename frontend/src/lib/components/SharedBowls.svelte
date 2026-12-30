@@ -6,7 +6,7 @@
 <details class="bowls" open>
 	<summary>Fewer dishes: what can share a bowl</summary>
 	{#if bowls.length > 0}
-		<p>Each color goes in at the same moment, so measure it together. Look for the same color in the list and the steps.</p>
+		<p>Each color goes in at the same moment, so measure it together. Look for the same color in the list and the steps. Gray in the steps means it goes in on its own.</p>
 		<ul>
 			{#each bowls as bowl (bowl.letter)}
 				<li>

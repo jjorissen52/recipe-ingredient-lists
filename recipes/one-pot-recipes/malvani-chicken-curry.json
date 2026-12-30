@@ -709,7 +709,9 @@
 							"add": [
 								{
 									"from": "grinder",
-									"portion": "1 tsp"
+									"portion": "1 tsp",
+									"as": "grinder",
+									"said": "1 teaspoon of Malvani spice blend"
 								},
 								{
 									"ingredient": "garlic-powder",
@@ -880,7 +882,9 @@
 							"add": [
 								{
 									"from": "grinder",
-									"portion": "rest"
+									"portion": "rest",
+									"as": "grinder-2",
+									"said": "remaining Malvani spice mix"
 								}
 							]
 						},
@@ -897,7 +901,8 @@
 									"said": "remaining salt"
 								},
 								{
-									"from": "blender"
+									"from": "blender",
+									"said": "blended onion coconut vatan sauce"
 								}
 							]
 						}
@@ -1107,7 +1112,9 @@
 							"add": [
 								{
 									"from": "grinder",
-									"portion": "1 tsp"
+									"portion": "1 tsp",
+									"as": "grinder",
+									"said": "1 teaspoon of Malvani spice blend"
 								},
 								{
 									"ingredient": "garlic-powder",
@@ -1271,7 +1278,9 @@
 							"add": [
 								{
 									"from": "grinder",
-									"portion": "rest"
+									"portion": "rest",
+									"as": "grinder-2",
+									"said": "remaining Malvani spice mix"
 								}
 							]
 						},
@@ -1288,7 +1297,8 @@
 									"said": "remaining salt"
 								},
 								{
-									"from": "blender"
+									"from": "blender",
+									"said": "blended onion coconut vatan sauce"
 								}
 							]
 						}

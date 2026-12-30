@@ -61,8 +61,8 @@ export function validateRecipe(r) {
 			if (!s.text) add(`${where}: no text`);
 			for (const p of s.scales ?? []) if (!s.text.includes(p)) add(`${where}: scales "${p}", which is not in the text`);
 			for (const t of s.adds.flatMap((a) => a.add)) {
-				if (!t.ingredient) continue;
-				if (t.said === undefined) add(`${where}: "${t.ingredient}" needs "said", the words that name it (or null)`);
+				if (t.as && !r.ingredients.some((x) => x.id === t.as)) add(`${where}: "${t.as}" is not an ingredient`);
+				if (t.ingredient && t.said === undefined) add(`${where}: "${t.ingredient}" needs "said", the words that name it (or null)`);
 				for (const words of [t.said ?? []].flat()) if (findWords(s.text, words)[0] < 0) add(`${where}: "${words}" is not in the text`);
 			}
 			for (const { into, add: things, apart = [] } of s.adds) {

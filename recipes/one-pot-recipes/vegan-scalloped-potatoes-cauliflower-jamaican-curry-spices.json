@@ -728,7 +728,9 @@
 							"into": "skillet",
 							"add": [
 								{
-									"from": "bowl"
+									"from": "bowl",
+									"as": "bowl",
+									"said": "spice blend"
 								}
 							]
 						}

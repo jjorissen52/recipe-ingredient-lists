@@ -293,3 +293,21 @@ test('a divided ingredient shows each part and its bowl', () => {
 	const uses = getUses(lines.find((l) => l.id === 'salt'), prep, getSharedBowls(prep, lines));
 	assert.deepEqual(uses.map((u) => [u.text, u.letter]), [['1/4 tsp salt', 'C'], ['1/4 tsp salt', 'D']]);
 });
+
+test('every ingredient can be found from the list', () => {
+	const nowhere = [];
+	for (const recipe of recipes) for (const prep of getRecipePreparations(recipe)) {
+		const lines = resolveIngredients(recipe, { prepId: prep.id });
+		const bowls = getSharedBowls(prep, lines);
+		const steps = markSteps(prep, bowls, lines, 1).flatMap((s) => s.steps);
+		for (const line of lines) {
+			const uses = getUses(line, prep, bowls);
+			if (!uses.length) nowhere.push(`${recipe.slug} ${prep.id} ${line.id}`);
+			for (const use of uses) {
+				const said = prep.moments[Number(use.key.split('/')[0])].add.find((a) => a.id === line.id).said;
+				assert.equal(steps[use.step - 1].some((p) => p.keys?.includes(use.key)), Boolean(said), `${recipe.slug} ${prep.id} ${use.key}`);
+			}
+		}
+	}
+	assert.deepEqual(nowhere, []);
+});

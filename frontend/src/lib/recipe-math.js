@@ -342,7 +342,7 @@ export function getSharedBowls(preparation, lines) {
 			const part = portion?.match(/^(\d+)\/(\d+)$/);
 			if (portion && !part) return portion === 'rest' ? measured.map((x) => ({ id, text: `the rest of the ${itemName({ ...x, amount: null })}` })) : [];
 			// The recipe's own words say how to prepare it: "1 cup finely chopped onion".
-			if (!part && line.options.length < 2 && measured.length === line.items.length) return [{ id, text: line.display }];
+			if (!part && measured.length && line.options.length < 2 && measured.length === line.items.length) return [{ id, text: line.display }];
 			return measured.map((x) => ({ id, text: describe(part ? scaleItem(x, part[1] / part[2]) : x) }));
 		});
 		if (new Set(items.map((item) => item.id)).size < 2) return [];
@@ -806,7 +806,7 @@ export function getUses(line, preparation, bowls) {
 			const bowl = bowls.find((b) => b.moment === moment && b.items.some((x) => x.id === line.id));
 			const part = portion?.match(/^(\d+)\/(\d+)$/);
 			const text = part && item ? describe(scaleItem(item, part[1] / part[2])) : portion === 'rest' ? 'the rest' : portion || '';
-			return { step, text, letter: bowl?.letter || '', tone: bowl?.tone };
+			return { key: `${moment}/${line.id}`, step, text, letter: bowl?.letter || '', tone: bowl?.tone };
 		})
 	);
 	return uses;
@@ -818,6 +818,7 @@ export function markSteps(preparation, bowls, lines, factor) {
 	let n = 0;
 	return preparation.steps.map((section) => ({
 		...section,
+		first: n + 1,
 		steps: section.steps.map((raw) => {
 			n += 1;
 			const { text, scales = [] } = typeof raw === 'string' ? { text: raw } : raw;
@@ -827,12 +828,13 @@ export function markSteps(preparation, bowls, lines, factor) {
 				if (step !== n) return;
 				const bowl = bowls.find((b) => b.moment === moment);
 				for (const { id, said } of add) {
-					if (!said || !present.has(id)) continue;
+					if (!said || (id && !present.has(id))) continue;
 					const mine = bowl?.items.some((item) => item.id === id) ? bowl : null;
 					for (const words of [said].flat()) {
 						const [start, end] = findWords(text, words);
 						if (start < 0) continue;
-						const span = spans.get(start) || { start, end, bowls: new Set() };
+						const span = spans.get(start) || { start, end, bowls: new Set(), keys: [] };
+						span.keys.push(`${moment}/${id}`);
 						if (mine) span.bowls.add(mine);
 						spans.set(start, span);
 					}
@@ -845,7 +847,7 @@ export function markSteps(preparation, bowls, lines, factor) {
 				const end = scaled.at(span.end, true);
 				if (start > at) parts.push({ text: scaled.text.slice(at, start) });
 				const marks = [...span.bowls];
-				parts.push({ text: scaled.text.slice(start, end), named: true, letter: marks.map((b) => b.letter).join(''), tone: marks[0]?.tone });
+				parts.push({ text: scaled.text.slice(start, end), named: true, keys: span.keys, letter: marks.map((b) => b.letter).join(''), tone: marks[0]?.tone });
 				at = end;
 			}
 			if (at < scaled.text.length) parts.push({ text: scaled.text.slice(at) });

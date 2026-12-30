@@ -50,6 +50,8 @@ An entry's `tip` is one short line that makes sharing easier. When `into` is a b
 
 Every ingredient in `adds` has `said`: the exact words in that step that name it, so the site can highlight them in the bowl's color. Include the amount and preparation when they're right beside it (`"1/4 teaspoon of the salt"`). Several ingredients can share a phrase (`"all the spices"`). Use `"salt#2"` for the second time the step says it, a list for two places, and `null` if the step never names it. The build fails if the words aren't in the step.
 
+A mix made earlier (`from`) can have `said` too. If the ingredient list has its own line for it ("1/2 of the rara masala from above"), put that line's id in `as`. The same works on an ingredient with a second line of its own ("3 tbsp of pesto from above").
+
 ### Pots that can stand in
 
 A piece of equipment can have `standIns`: a `label`, a `kind` and a `note` on what to do differently in this dish. Sizes assume the household's 5 quart Dutch oven and 9x11 dish.

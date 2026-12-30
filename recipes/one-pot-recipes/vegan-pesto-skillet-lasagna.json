@@ -670,7 +670,8 @@
 								{
 									"ingredient": "pesto",
 									"portion": "3 tbsp",
-									"said": "3 to 4 tablespoons of pesto"
+									"said": "3 to 4 tablespoons of pesto",
+									"as": "pesto-reserved"
 								}
 							]
 						},

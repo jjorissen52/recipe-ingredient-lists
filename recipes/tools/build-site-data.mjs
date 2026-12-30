@@ -28,12 +28,13 @@ function moments(r, m) {
 	return m.steps.flatMap((s, i) => s.adds.map((a) => ({
 		step: i + 1, into: vessels.get(a.into).label, kind: vessels.get(a.into).kind, ...pick(a, ['tip', 'straight']),
 		...keepApart(a, separate),
-		add: a.add.filter((t) => t.ingredient).map((t) => ({ id: t.ingredient, ...(t.portion ? { portion: t.portion } : {}), ...(t.said ? { said: t.said } : {}) }))
+		add: a.add.flatMap((t) => t.ingredient && t.as ? [{ ...t, as: undefined }, { as: t.as, said: t.said }] : [t])
+			.filter((t) => t.ingredient || t.said).map((t) => ({ ...(t.ingredient || t.as ? { id: t.ingredient ?? t.as } : {}), ...(t.portion ? { portion: t.portion } : {}), ...(t.said ? { said: t.said } : {}) }))
 	}))).filter((a) => a.add.length || a.tip);
 }
 
 function keepApart(a, separate) {
-	const ids = [...new Set([...(a.apart ?? []), ...a.add.map((t) => t.ingredient).filter((id) => separate.has(id))])];
+	const ids = [...new Set([...(a.apart ?? []), ...a.add.map((t) => t.ingredient ?? t.as).filter((id) => separate.has(id))])];
 	return ids.length ? { apart: ids } : {};
 }
 
