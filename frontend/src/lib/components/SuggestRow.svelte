@@ -4,7 +4,7 @@
 	import PreviewToggle from './PreviewToggle.svelte';
 
 	/* One recipe someone might add: a line about why, a button, and the rest behind the arrow. */
-	let { recipe, id, open = false, onToggle, onAdd, why, children } = $props();
+	let { recipe, id, open = false, added = false, onToggle, onAdd, why, children } = $props();
 	const image = $derived(getRecipeImage(recipe.listName, recipe.slug));
 	const title = $derived(recipe.title.replace(/\s*\(.*$/s, ''));
 </script>
@@ -20,7 +20,16 @@
 				<span class="suggest__why">{@render why()}</span>
 			</span>
 		</a>
-		<button class="btn btn--secondary suggest__add" type="button" onclick={onAdd} aria-label="Add {title} to the list">Add</button>
+		<button
+			class="btn btn--secondary suggest__add"
+			class:is-added={added}
+			type="button"
+			aria-pressed={added}
+			aria-label="{added ? 'Added' : 'Add'}: {title}"
+			onclick={onAdd}
+		>
+			{added ? 'Added' : 'Add'}
+		</button>
 		<PreviewToggle {open} controls={id} {title} onclick={onToggle} />
 	</div>
 	{#if open}
@@ -91,6 +100,17 @@
 	.suggest__add {
 		min-height: 40px;
 		padding-inline: var(--space-3);
+	}
+
+	/* Same width either way, so the row doesn't shift when it's tapped. */
+	.suggest__add {
+		min-width: 70px;
+	}
+
+	.suggest__add.is-added {
+		border-color: var(--green);
+		background: var(--green);
+		color: var(--paper-raised);
 	}
 
 	.suggest__more {

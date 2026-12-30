@@ -205,10 +205,13 @@
 		document.getElementById(`chip-remove-${idx}`)?.focus({ preventScroll: true });
 	}
 
-	async function addFromHave(idx, variantId, prepId) {
-		mode = 'overlap';
-		await addRecipe(idx, variantId, prepId);
+	/* Stays on this list, so several can be added in a row. Tapping again takes it off. */
+	function toggleFromHave(idx, variantId, prepId) {
+		selected = selectedSet.has(idx)
+			? selected.filter((entry) => entry.idx !== idx)
+			: [...selected, makeSelectionEntry(idx, variantId, prepId)];
 	}
+
 
 	async function removeRecipe(idx) {
 		selected = selected.filter((entry) => entry.idx !== idx);
@@ -806,12 +809,12 @@
 							</div>
 						{:else}
 							<div class="have-results__head">
-								<div>
-									<h2>
-										{haveSearch.results.length}
-										{haveSearch.results.length === 1 ? 'recipe' : 'recipes'}
-									</h2>
-								</div>
+								<h2>{haveSearch.results.length} {haveSearch.results.length === 1 ? 'recipe' : 'recipes'}</h2>
+								{#if selected.length > 0}
+									<button class="btn btn--quiet btn--small" type="button" onclick={() => (mode = 'overlap')}>
+										{selected.length} on your list
+									</button>
+								{/if}
 							</div>
 
 							<ol class="suggest-list">
@@ -821,7 +824,8 @@
 										id="have-preview-{result.recipe.idx}"
 										open={openHavePreview === result.recipe.idx}
 										onToggle={() => togglePreview('have', result.recipe.idx)}
-										onAdd={() => addFromHave(result.recipe.idx, result.variantId, result.preparationId)}
+										added={selectedSet.has(result.recipe.idx)}
+										onAdd={() => toggleFromHave(result.recipe.idx, result.variantId, result.preparationId)}
 									>
 										{#snippet why()}
 											{#each result.matched as match}
@@ -835,11 +839,10 @@
 												<span>Variant</span>
 												<select
 													value={result.variantId}
-													onchange={(event) =>
-														(haveVariantChoices = {
-															...haveVariantChoices,
-															[result.recipe.idx]: event.currentTarget.value
-														})}
+													onchange={(event) => {
+														haveVariantChoices = { ...haveVariantChoices, [result.recipe.idx]: event.currentTarget.value };
+														setVariant(result.recipe.idx, event.currentTarget.value); // if it's already on the list
+													}}
 												>
 													{#each result.recipe.variants as variant}
 														<option value={variant.id}>{variant.label}</option>
@@ -852,11 +855,10 @@
 												<span>Preparation</span>
 												<select
 													value={result.preparationId}
-													onchange={(event) =>
-														(havePrepChoices = {
-															...havePrepChoices,
-															[result.recipe.idx]: event.currentTarget.value
-														})}
+													onchange={(event) => {
+														havePrepChoices = { ...havePrepChoices, [result.recipe.idx]: event.currentTarget.value };
+														setPreparation(result.recipe.idx, event.currentTarget.value); // if it's already on the list
+													}}
 												>
 													{#each result.recipe.preparations as preparation}
 														<option value={preparation.id}>{preparation.label}</option>
@@ -1247,6 +1249,11 @@
 	}
 
 	.have-results__head {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		box-sizing: content-box;
+		min-height: 44px;
 		padding-bottom: var(--space-4);
 		border-bottom: 2px solid var(--ink);
 	}
