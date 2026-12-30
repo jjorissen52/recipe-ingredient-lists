@@ -37,7 +37,7 @@
 		{
 			"id": "tofu",
 			"section": "For the tofu",
-			"text": "7 ounces firm or extra firm tofu , (pressed at least for 15 minutes and then cubed or cut into whatever shapes you like)",
+			"text": "7 ounces firm or extra firm tofu, (pressed at least for 15 minutes and then cubed or cut into whatever shapes you like)",
 			"choices": [
 				[
 					{
@@ -177,7 +177,8 @@
 		{
 			"id": "peanut-butter",
 			"section": "For the noodles",
-			"text": "4 tablespoons smooth peanut butter (, 1 tablespoon more for drizzling)",
+			"text": "4 tablespoons smooth peanut butter (1 tablespoon more for drizzling)",
+			"original": "4 tablespoons smooth peanut butter (, 1 tablespoon more for drizzling)",
 			"choices": [
 				[
 					{
@@ -210,12 +211,20 @@
 					}
 				]
 			],
-			"note": "1 tablespoon more for drizzling"
+			"note": "1 tablespoon more for drizzling",
+			"alsoScale": [
+				"1 tablespoon"
+			],
+			"choiceNotes": {
+				"1": "If you’re avoiding peanuts, skip the peanut garnish too.",
+				"2": "If you’re avoiding peanuts, skip the peanut garnish too."
+			}
 		},
 		{
 			"id": "soy-sauce",
 			"section": "For the noodles",
-			"text": "1 tablespoon soy sauce (, tamari for Glutenfree)",
+			"text": "1 tablespoon soy sauce (tamari for gluten-free)",
+			"original": "1 tablespoon soy sauce (, tamari for Glutenfree)",
 			"choices": [
 				[
 					{
@@ -415,7 +424,8 @@
 		{
 			"id": "peanut-butter-2",
 			"section": "for garnish",
-			"text": "optional peanut butter for garnish",
+			"text": "1 tablespoon peanut butter for garnish (optional)",
+			"original": "optional peanut butter for garnish",
 			"choices": [
 				[
 					{
@@ -546,6 +556,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1 cup"
 					]
 				},
 				{
@@ -601,6 +614,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1 cup"
 					]
 				},
 				{
@@ -769,6 +785,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/2 cup"
 					]
 				},
 				{
@@ -837,5 +856,9 @@
 			"ingredient": "green-onion",
 			"question": "The stovetop version never mentions the green onion whites. I add them with the garlic and ginger."
 		}
-	]
+	],
+	"bigBatch": {
+		"oven": "Use two 9x11 dishes, so the tofu crisps and the water doesn’t slosh over.",
+		"stovetop": "Use two skillets, or a wide pot and brown the tofu in batches."
+	}
 }

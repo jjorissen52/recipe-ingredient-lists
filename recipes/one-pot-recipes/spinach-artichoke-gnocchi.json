@@ -128,7 +128,8 @@
 		{
 			"id": "miso",
 			"section": "For the Cream Sauce",
-			"text": "1 teaspoon miso ((use chickpea miso for soyfree))",
+			"text": "1 teaspoon miso (use chickpea miso for soy-free)",
+			"original": "1 teaspoon miso ((use chickpea miso for soyfree))",
 			"choices": [
 				[
 					{
@@ -141,7 +142,10 @@
 					}
 				]
 			],
-			"note": "(use chickpea miso for soyfree)"
+			"note": "(use chickpea miso for soyfree)",
+			"choiceNotes": {
+				"0": "Some miso is made with barley. Check the label if you need gluten-free."
+			}
 		},
 		{
 			"id": "dried-basil",
@@ -289,7 +293,7 @@
 							"max": 1
 						},
 						"unit": "cup",
-						"buy": "red onion"
+						"buy": "red or white onion"
 					}
 				]
 			]
@@ -324,7 +328,7 @@
 							"max": 7
 						},
 						"unit": "oz",
-						"buy": "marinated artichoke hearts"
+						"buy": "marinated artichoke hearts (drained weight)"
 					}
 				]
 			],
@@ -431,7 +435,7 @@
 							"min": 1,
 							"max": 1
 						},
-						"unit": "pinch"
+						"unit": "dash"
 					}
 				]
 			]
@@ -546,11 +550,14 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"2 teaspoons"
 					]
 				},
 				{
 					"section": "Make the spinach artichoke gnocchi",
-					"text": "Once the onions are translucent, add the gnocchi and the remaining teaspoon of olive oil. Cook 2 to 4 minutes until the gnocchi starts turning toasty and golden. Fold the artichokes and cream sauce into the skillet and mix well. Rinse out the blender with about ½ cup of water, then pour that into the skillet. Mix everything well, then reduce the heat to medium-low.",
+					"text": "Once the onions are translucent, add the gnocchi and the remaining olive oil. Cook 2 to 4 minutes until the gnocchi starts turning toasty and golden. Fold the artichokes and cream sauce into the skillet and mix well. Rinse out the blender with about ½ cup of water, then pour that into the skillet. Mix everything well, then reduce the heat to medium-low.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -591,7 +598,11 @@
 								}
 							]
 						}
-					]
+					],
+					"scales": [
+						"½ cup"
+					],
+					"original": "Once the onions are translucent, add the gnocchi and the remaining teaspoon of olive oil. Cook 2 to 4 minutes until the gnocchi starts turning toasty and golden. Fold the artichokes and cream sauce into the skillet and mix well. Rinse out the blender with about ½ cup of water, then pour that into the skillet. Mix everything well, then reduce the heat to medium-low."
 				},
 				{
 					"section": "Make the spinach artichoke gnocchi",
@@ -668,5 +679,6 @@
 			]
 		}
 	],
-	"notes": "For a crispy topping, you can add breadcrumbs along with the mozzarella before broiling. If your skillet isn’t heat-proof, toast the breadcrumbs separately in a small pan with olive oil until golden, then sprinkle on top just before serving. To make this nut-free, replace the cashews with hemp seeds and make sure your cheese is nut-free. For soy-free, replace the tofu with an extra ¼ cup cashews or hemp seeds and make sure that you are using soy-free vegan cheese. For a gluten-free version, use gluten-free gnocchi. For the best texture, toast the gnocchi before adding any liquid to the pan. It improves the flavor and makes it soft and pillowy instead of chewy. You can also mix in other greens, like chopped Swiss chard, mustard greens, amaranth greens, or any leafy greens you like."
+	"notes": "For a crispy topping, you can add breadcrumbs along with the mozzarella before broiling. If your skillet isn’t heat-proof, toast the breadcrumbs separately in a small pan with olive oil until golden, then sprinkle on top just before serving. To make this nut-free, replace the cashews with hemp seeds and make sure your cheese is nut-free. For soy-free, replace the tofu with an extra ¼ cup cashews or hemp seeds and make sure that you are using soy-free vegan cheese. For a gluten-free version, use gluten-free gnocchi. For the best texture, toast the gnocchi before adding any liquid to the pan. It improves the flavor and makes it soft and pillowy instead of chewy. You can also mix in other greens, like chopped Swiss chard, mustard greens, amaranth greens, or any leafy greens you like.",
+	"bigBatch": "Toast the gnocchi in batches or it goes soft."
 }

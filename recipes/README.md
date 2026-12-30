@@ -16,6 +16,9 @@ One JSON file per recipe, at `<list>/<slug>.json`. These files are the only plac
 - `amount`: `{min, max}`, equal unless the source gives a range. `null` means "to taste" or "for garnish".
 - `unit`: `oz` is always weight and `fl oz` is always volume. The website labels weights for you, so leave `text` alone. When a source just says "oz", assume weight unless something else in the line contradicts it, and then record a question.
 - `choiceNotes`: what changes in the method if that choice (by position) is used.
+- `choiceDrops`: ingredients to leave out when that choice (by position) is used.
+- `alsoScale`: other amounts in `text` that must grow with the servings, like the "3 cups" in "2 cups water (3 cups for saucier)".
+- `can`: the can's size in oz, on an item the recipe measures by the can. The shopping list then counts cans.
 - `madeFrom`: measured or mixed earlier in the same recipe, so nothing extra to buy.
 - `fromSteps`: only mentioned in the steps, not in the source's ingredient list. Not yet shown on the website.
 - `optional`: safe to leave off.
@@ -26,6 +29,10 @@ One JSON file per recipe, at `<list>/<slug>.json`. These files are the only plac
 A swap that only changes what you buy is a choice on the ingredient. A swap that also changes the cooking (brown rice needs an hour, not 25 minutes) gets its own method.
 
 Each way of cooking the recipe has its own equipment and steps. The first is the default. `overrides` changes or omits an ingredient for that method.
+
+A step's `scales` lists the amounts in its text, word for word, that grow with the servings. Leave out ones that don't, like "add a splash" or a pan size. `original` keeps the source's wording when a step was reworded.
+
+A recipe's `bigBatch` and `smallBatch` are advice shown when making a lot more or less: one text, or one per method id.
 
 A step's `adds` lists what goes in, one entry per moment, in order. `into` is a piece of equipment; `add` holds ingredients, or `from` for the contents of other equipment. `portion` is a fraction or a short description when something is divided.
 

@@ -29,7 +29,8 @@
 							"min": 0.5,
 							"max": 0.5
 						},
-						"unit": "cup"
+						"unit": "cup",
+						"buy": "raw walnuts"
 					}
 				],
 				[
@@ -93,7 +94,8 @@
 							"min": 3,
 							"max": 3
 						},
-						"unit": "tbsp"
+						"unit": "tbsp",
+						"buy": "sun-dried tomatoes in oil"
 					}
 				],
 				[
@@ -266,7 +268,8 @@
 		{
 			"id": "cashews",
 			"section": "For the Cashew Queso",
-			"text": "¾ cup of raw cashews soaked in hot water for at least 15 minutes",
+			"text": "¾ cup of raw cashews (soaked in hot water for at least 15 minutes)",
+			"original": "¾ cup of raw cashews soaked in hot water for at least 15 minutes",
 			"choices": [
 				[
 					{
@@ -744,6 +747,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"half a cup"
 					]
 				},
 				{
@@ -824,6 +830,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"2 cups"
 					]
 				},
 				{
@@ -884,5 +893,6 @@
 			]
 		}
 	],
-	"notes": "For Glutenfree:, use Glutenfree pasta. For Nutfree: Use Silke. Tofu for the queso or use my flour based Nutfree queso To sub walnuts, use other nuts like cashews or pecans or use pumpkin seeds instead of walnuts for no nut. If you don't have miso paste, add more nutritional yeast •"
+	"notes": "For Glutenfree:, use Glutenfree pasta. For Nutfree: Use Silke. Tofu for the queso or use my flour based Nutfree queso To sub walnuts, use other nuts like cashews or pecans or use pumpkin seeds instead of walnuts for no nut. If you don't have miso paste, add more nutritional yeast •",
+	"bigBatch": "Use two 8x10 dishes. One won’t hold it."
 }

@@ -371,7 +371,8 @@
 		{
 			"id": "green-chili",
 			"section": "For the Rara Curry Sauce",
-			"text": "1/2 a hot green chili (such as serrano or Indian, finely chopped)",
+			"text": "1/2 hot green chili (such as serrano or Indian, finely chopped)",
+			"original": "1/2 a hot green chili (such as serrano or Indian, finely chopped)",
 			"choices": [
 				[
 					{
@@ -667,6 +668,10 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"12 ounces",
+						"2 ounces"
 					]
 				},
 				{
@@ -706,7 +711,7 @@
 				},
 				{
 					"section": "Make the tofu",
-					"text": "Crisp a tofu in a skillet: Heat a large skillet over medium high heat, and add 1 teaspoon oil. Once the oil is hot, add the tofu to the skillet. Spread it evenly, cook for 2 to 3 minutes, then flip the tofu and cook for another 2 to 3 minutes. Now, toss the skillet a couple of times, so the tofu gets mostly golden on the edges. Remove the tofu from the skillet, and set it aside. To bake the tofu instead: spread the coated tofu on a parchment lined baking sheet, drizzle the teaspoon of oil over the pieces, and then bake at 400° F (205° C) for 20 minutes, or until golden.",
+					"text": "Crisp a tofu in a skillet: Heat a large skillet over medium high heat, and add 1 teaspoon oil. Once the oil is hot, add the tofu to the skillet. Spread it evenly, cook for 2 to 3 minutes, then flip the tofu and cook for another 2 to 3 minutes. Now, toss the skillet a couple of times, so the tofu gets mostly golden on the edges. Remove the tofu from the skillet, and set it aside. To bake the tofu instead: spread the coated tofu on a parchment lined baking sheet, drizzle 1 teaspoon of oil over the pieces, and then bake at 400° F (205° C) for 20 minutes, or until golden.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -732,7 +737,11 @@
 								}
 							]
 						}
-					]
+					],
+					"scales": [
+						"1 teaspoon"
+					],
+					"original": "Crisp a tofu in a skillet: Heat a large skillet over medium high heat, and add 1 teaspoon oil. Once the oil is hot, add the tofu to the skillet. Spread it evenly, cook for 2 to 3 minutes, then flip the tofu and cook for another 2 to 3 minutes. Now, toss the skillet a couple of times, so the tofu gets mostly golden on the edges. Remove the tofu from the skillet, and set it aside. To bake the tofu instead: spread the coated tofu on a parchment lined baking sheet, drizzle the teaspoon of oil over the pieces, and then bake at 400° F (205° C) for 20 minutes, or until golden."
 				},
 				{
 					"section": "Make the sauce",
@@ -777,11 +786,15 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"a teaspoon",
+						"1/4 teaspoon"
 					]
 				},
 				{
 					"section": "Make the sauce",
-					"text": "Once they’re browned, add in another splash of water and add the ground spices, green chili, and ginger garlic paste. Mix in and cook for a minute. If you're using minced ginger and garlic, cook for an extra minute, so that the garlic cooks . Then, mix in the tomato puree, water, and the crumbled up tofu. Cover with the lid, and let the tomato puree cook and thicken for 6 to 8 minutes.",
+					"text": "Once they’re browned, add in another splash of water and add the ground spices, the rest of the rara masala and salt, the green chili, and ginger garlic paste. Mix in and cook for a minute. If you're using minced ginger and garlic, cook for an extra minute, so that the garlic cooks . Then, mix in the tomato puree, water, and the crumbled up tofu. Cover with the lid, and let the tomato puree cook and thicken for 6 to 8 minutes.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -822,7 +835,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Once they’re browned, add in another splash of water and add the ground spices, green chili, and ginger garlic paste. Mix in and cook for a minute. If you're using minced ginger and garlic, cook for an extra minute, so that the garlic cooks . Then, mix in the tomato puree, water, and the crumbled up tofu. Cover with the lid, and let the tomato puree cook and thicken for 6 to 8 minutes."
 				},
 				{
 					"section": "Make the sauce",
@@ -852,6 +866,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/2 to 1 cup"
 					]
 				}
 			]
@@ -987,6 +1004,10 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"12 ounces",
+						"2 ounces"
 					]
 				},
 				{
@@ -1026,7 +1047,7 @@
 				},
 				{
 					"section": "",
-					"text": "Spread the coated tofu on a parchment lined baking sheet, drizzle the teaspoon of oil over the pieces, and then bake at 400° F (205° C) for 20 minutes, or until golden.",
+					"text": "Spread the coated tofu on a parchment lined baking sheet, drizzle 1 teaspoon of oil over the pieces, and then bake at 400° F (205° C) for 20 minutes, or until golden.",
 					"adds": [
 						{
 							"into": "sheet",
@@ -1044,11 +1065,15 @@
 								}
 							]
 						}
+					],
+					"original": "Spread the coated tofu on a parchment lined baking sheet, drizzle the teaspoon of oil over the pieces, and then bake at 400° F (205° C) for 20 minutes, or until golden.",
+					"scales": [
+						"1 teaspoon"
 					]
 				},
 				{
 					"section": "Make the sauce",
-					"text": "To the same skillet, add a teaspoon of oil over medium-high heat. Once the oil is hot, add the cumin seeds and wait for them to change color significantly and darken and get fragrant. This can take anywhere from 1 to 3 minutes. Mix in the black cardamom and cinnamon stick for a few seconds, then add the onion and 1/4 teaspoon of the salt. Mix well, and cook the onion for 6 to 9 minutes, or until evenly golden. (Add splashes of water in between to help the onion brown onions brown evenly. After about 5 minutes of cooking the onion, reduce the heat to medium.)",
+					"text": "To a large skillet, add a teaspoon of oil over medium-high heat. Once the oil is hot, add the cumin seeds and wait for them to change color significantly and darken and get fragrant. This can take anywhere from 1 to 3 minutes. Mix in the black cardamom and cinnamon stick for a few seconds, then add the onion and 1/4 teaspoon of the salt. Mix well, and cook the onion for 6 to 9 minutes, or until evenly golden. (Add splashes of water in between to help the onion brown onions brown evenly. After about 5 minutes of cooking the onion, reduce the heat to medium.)",
 					"adds": [
 						{
 							"into": "skillet",
@@ -1089,11 +1114,16 @@
 								}
 							]
 						}
-					]
+					],
+					"scales": [
+						"a teaspoon",
+						"1/4 teaspoon"
+					],
+					"original": "To the same skillet, add a teaspoon of oil over medium-high heat. Once the oil is hot, add the cumin seeds and wait for them to change color significantly and darken and get fragrant. This can take anywhere from 1 to 3 minutes. Mix in the black cardamom and cinnamon stick for a few seconds, then add the onion and 1/4 teaspoon of the salt. Mix well, and cook the onion for 6 to 9 minutes, or until evenly golden. (Add splashes of water in between to help the onion brown onions brown evenly. After about 5 minutes of cooking the onion, reduce the heat to medium.)"
 				},
 				{
 					"section": "Make the sauce",
-					"text": "Once they’re browned, add in another splash of water and add the ground spices, green chili, and ginger garlic paste. Mix in and cook for a minute. If you're using minced ginger and garlic, cook for an extra minute, so that the garlic cooks . Then, mix in the tomato puree, water, and the crumbled up tofu. Cover with the lid, and let the tomato puree cook and thicken for 6 to 8 minutes.",
+					"text": "Once they’re browned, add in another splash of water and add the ground spices, the rest of the rara masala and salt, the green chili, and ginger garlic paste. Mix in and cook for a minute. If you're using minced ginger and garlic, cook for an extra minute, so that the garlic cooks . Then, mix in the tomato puree, water, and the crumbled up tofu. Cover with the lid, and let the tomato puree cook and thicken for 6 to 8 minutes.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -1134,7 +1164,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Once they’re browned, add in another splash of water and add the ground spices, green chili, and ginger garlic paste. Mix in and cook for a minute. If you're using minced ginger and garlic, cook for an extra minute, so that the garlic cooks . Then, mix in the tomato puree, water, and the crumbled up tofu. Cover with the lid, and let the tomato puree cook and thicken for 6 to 8 minutes."
 				},
 				{
 					"section": "Make the sauce",
@@ -1164,11 +1195,18 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/2 to 1 cup"
 					]
 				}
 			]
 		}
 	],
 	"variants": [],
-	"notes": "Rara chicken curry is naturally gluten-free and nut-free. To make it soy-free, use chickpea tofu, pumpkin seed tofu, seitan,, chickpeas, or other beans of choice. For the chickpeas and beans, you don’t need to coat them with spices and toast them. Add them directly to the sauce. In place of the crumbled tofu, which is giving you a minced meat texture, use some veggie grounds, cooked lentils, or chopped walnuts to make up the mince. To make this with soy curls, soak them in hot broth, then drain and squeeze out the excess the liquid. Toss with the same cornstarch and spices as the tofu, then either bake them or crisp them up on the skillet. Add them to the sauce where you add the tofu. For more protein: serve this with whole grain flatbread/roti or quinoa. Garnish with hemp seeds or my crispy lentils. Storage: this curry can be made ahead and refrigerated for upto 3 days. Freeze in an airtight container for upto 3 months. Reheat in the microwave or in a skillet.."
+	"notes": "Rara chicken curry is naturally gluten-free and nut-free. To make it soy-free, use chickpea tofu, pumpkin seed tofu, seitan,, chickpeas, or other beans of choice. For the chickpeas and beans, you don’t need to coat them with spices and toast them. Add them directly to the sauce. In place of the crumbled tofu, which is giving you a minced meat texture, use some veggie grounds, cooked lentils, or chopped walnuts to make up the mince. To make this with soy curls, soak them in hot broth, then drain and squeeze out the excess the liquid. Toss with the same cornstarch and spices as the tofu, then either bake them or crisp them up on the skillet. Add them to the sauce where you add the tofu. For more protein: serve this with whole grain flatbread/roti or quinoa. Garnish with hemp seeds or my crispy lentils. Storage: this curry can be made ahead and refrigerated for upto 3 days. Freeze in an airtight container for upto 3 months. Reheat in the microwave or in a skillet..",
+	"bigBatch": {
+		"pan-fried": "Fry the tofu in two batches so it crisps.",
+		"baked": "Bake the tofu on two sheets so it crisps."
+	}
 }

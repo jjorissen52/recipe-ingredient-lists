@@ -39,7 +39,8 @@
 		{
 			"id": "eggplant",
 			"section": "For the tofu and the eggplant",
-			"text": "2 cups sliced eggplant ((baby eggplant preferred))",
+			"text": "2 cups sliced eggplant (baby or Japanese eggplant preferred)",
+			"original": "2 cups sliced eggplant ((baby eggplant preferred))",
 			"choices": [
 				[
 					{
@@ -48,7 +49,8 @@
 							"min": 2,
 							"max": 2
 						},
-						"unit": "cup"
+						"unit": "cup",
+						"buy": "Japanese or baby eggplant"
 					}
 				]
 			],
@@ -306,7 +308,8 @@
 							"min": 1.5,
 							"max": 1.5
 						},
-						"unit": "cup"
+						"unit": "cup",
+						"buy": "red onion"
 					}
 				]
 			],
@@ -366,7 +369,8 @@
 		{
 			"id": "ginger-garlic-paste-2",
 			"section": "For the sauce",
-			"text": "2 tablespoons ginger-garlic paste (, or 5 cloves of garlic minced, 1 inch ginger minced)",
+			"text": "2 tablespoons ginger-garlic paste (or 5 cloves of garlic minced, 1 inch ginger minced)",
+			"original": "2 tablespoons ginger-garlic paste (, or 5 cloves of garlic minced, 1 inch ginger minced)",
 			"choices": [
 				[
 					{
@@ -563,7 +567,7 @@
 				},
 				{
 					"section": "",
-					"text": "Add the tofu and eggplant to a bowl, then add the ginger-garlic paste and toss to coat. If you’re using minced ginger and garlic, add that and also add in 1/2 a teaspoon or more of lime juice to help wet the tofu and eggplant. Then mix the spices and cornstarch in a small bowl and sprinkle that all over. toss well to coat.",
+					"text": "Add the tofu and eggplant to a bowl, then add the ginger-garlic paste and toss to coat. If you’re using minced ginger and garlic, add that and also add in 1/2 teaspoon or more of lime juice to help wet the tofu and eggplant. Then mix the spices and cornstarch in a small bowl and sprinkle that all over. toss well to coat.",
 					"adds": [
 						{
 							"into": "bowl",
@@ -606,6 +610,10 @@
 								}
 							]
 						}
+					],
+					"original": "Add the tofu and eggplant to a bowl, then add the ginger-garlic paste and toss to coat. If you’re using minced ginger and garlic, add that and also add in 1/2 a teaspoon or more of lime juice to help wet the tofu and eggplant. Then mix the spices and cornstarch in a small bowl and sprinkle that all over. toss well to coat.",
+					"scales": [
+						"1/2 teaspoon"
 					]
 				},
 				{
@@ -672,6 +680,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"another teaspoon"
 					]
 				},
 				{
@@ -784,5 +795,7 @@
 		}
 	],
 	"variants": [],
-	"notes": "Japanese eggplant or baby eggplant works best in this recipe. Eggplant and tofu curry is naturally gluten-free. To make this nut-free, omit the almond flour and use a nut-free nondairy yogurt. To make this soy-free use chickpea tofu, pumpkin seed tofu, soy-free tempeh, or cooked chickpeas instead and use a soy-free non-dairy yogurt."
+	"notes": "Japanese eggplant or baby eggplant works best in this recipe. Eggplant and tofu curry is naturally gluten-free. To make this nut-free, omit the almond flour and use a nut-free nondairy yogurt. To make this soy-free use chickpea tofu, pumpkin seed tofu, soy-free tempeh, or cooked chickpeas instead and use a soy-free non-dairy yogurt.",
+	"bigBatch": "Fry the tofu and eggplant in two batches so they crisp.",
+	"smallBatch": "Keep at least 1 teaspoon of oil for crisping the tofu and eggplant."
 }

@@ -186,7 +186,8 @@
 		{
 			"id": "dried-fenugreek-leaves",
 			"section": "",
-			"text": "1/2 tsp dried fenugreek leaves ((optional))",
+			"text": "1/2 tsp dried fenugreek leaves (optional)",
+			"original": "1/2 tsp dried fenugreek leaves ((optional))",
 			"choices": [
 				[
 					{
@@ -205,7 +206,8 @@
 		{
 			"id": "mushroom",
 			"section": "",
-			"text": "2 cups chopped mushrooms (or about 4-5 oz. You can also use soy curls here, see notes for details)",
+			"text": "2 cups chopped mushrooms (or about 4-5 oz). You can also use soy curls",
+			"original": "2 cups chopped mushrooms (or about 4-5 oz. You can also use soy curls here, see notes for details)",
 			"choices": [
 				[
 					{
@@ -231,12 +233,16 @@
 			"note": "or about 4-5 oz. You can also use soy curls here, see notes for details",
 			"choiceNotes": {
 				"1": "Soak in vegetable broth, squeeze out the liquid, and add with the onions."
-			}
+			},
+			"alsoScale": [
+				"4-5 oz"
+			]
 		},
 		{
 			"id": "tomato-puree",
 			"section": "For the Sauce",
-			"text": "16 oz can tomato puree ((also can be called tomato sauce, use unseasoned))",
+			"text": "16 oz can tomato puree (also can be called tomato sauce, use unseasoned)",
+			"original": "16 oz can tomato puree ((also can be called tomato sauce, use unseasoned))",
 			"choices": [
 				[
 					{
@@ -245,7 +251,8 @@
 							"min": 16,
 							"max": 16
 						},
-						"unit": "oz"
+						"unit": "oz",
+						"can": 16
 					}
 				]
 			],
@@ -263,7 +270,8 @@
 							"min": 14,
 							"max": 14
 						},
-						"unit": "oz"
+						"unit": "oz",
+						"can": 14
 					}
 				],
 				[
@@ -721,5 +729,9 @@
 			]
 		}
 	],
-	"notes": "You can also make this with pasta. Use 2 cups of dried pasta such as farfalle, and mix in and bake. • this is a saucy lasagna. Add 1-2 more lasagna sheets for less saucy, esp if not using Soycurls. • To add some soy curls, soak 2-3 oz of soy curls in vegetable broth, then squeeze a bit to remove some excess broth, and add to the baking dish along with the onions. You can add some mushrooms with it, or use soy curls instead of the mushrooms, and bake. The soy curls will get golden, and then you can continue with the step of adding the tomato puree, and so on. •"
+	"notes": "You can also make this with pasta. Use 2 cups of dried pasta such as farfalle, and mix in and bake. • this is a saucy lasagna. Add 1-2 more lasagna sheets for less saucy, esp if not using Soycurls. • To add some soy curls, soak 2-3 oz of soy curls in vegetable broth, then squeeze a bit to remove some excess broth, and add to the baking dish along with the onions. You can add some mushrooms with it, or use soy curls instead of the mushrooms, and bake. The soy curls will get golden, and then you can continue with the step of adding the tomato puree, and so on. •",
+	"bigBatch": {
+		"oven": "Use two 9x12 dishes. One won’t hold it.",
+		"skillet": "Use two skillets. One won’t hold it."
+	}
 }

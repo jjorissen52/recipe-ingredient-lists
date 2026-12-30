@@ -211,7 +211,8 @@
 		{
 			"id": "ginger",
 			"section": "For the Sauce",
-			"text": "1 ” ginger (finely chopped, or 2 tablespoons ginger-garlic paste in place of the ginger and garlic)",
+			"text": "1 inch ginger (finely chopped, or 2 tablespoons ginger-garlic paste in place of the ginger and garlic)",
+			"original": "1 ” ginger (finely chopped, or 2 tablespoons ginger-garlic paste in place of the ginger and garlic)",
 			"choices": [
 				[
 					{
@@ -237,6 +238,11 @@
 			"note": "finely chopped, or 2 tablespoons ginger-garlic paste in place of the ginger and garlic",
 			"choiceNotes": {
 				"1": "Replaces the garlic too."
+			},
+			"choiceDrops": {
+				"1": [
+					"garlic"
+				]
 			}
 		},
 		{
@@ -307,7 +313,8 @@
 		{
 			"id": "tomato",
 			"section": "For the Sauce",
-			"text": "1 large tomato (chopped, about  1 cup)",
+			"text": "1 large tomato (chopped, about 1 cup)",
+			"original": "1 large tomato (chopped, about  1 cup)",
 			"choices": [
 				[
 					{
@@ -320,7 +327,10 @@
 					}
 				]
 			],
-			"note": "chopped, about 1 cup"
+			"note": "chopped, about 1 cup",
+			"alsoScale": [
+				"1 cup"
+			]
 		},
 		{
 			"id": "coconut-milk",
@@ -515,7 +525,7 @@
 			"steps": [
 				{
 					"section": "Crisp up the tofu",
-					"text": "If it hasn’t been pressed, press the tofu for at least 15 minutes, then tear it into bite-sized pieces. Heat the teaspoon of oil in a large skillet over medium heat. Once the oil is hot, add the tofu, garam masala, and cinnamon. Mix everything really well, so the tofu is evenly coated with the spices and oil. Continue to cook, until the tofu is golden on most edges, about 4 to 6 minutes. Remove the tofu from the skillet and set it aside.",
+					"text": "If it hasn’t been pressed, press the tofu for at least 15 minutes, then tear it into bite-sized pieces. Heat 1 teaspoon of oil in a large skillet over medium heat. Once the oil is hot, add the tofu, garam masala, and cinnamon. Mix everything really well, so the tofu is evenly coated with the spices and oil. Continue to cook, until the tofu is golden on most edges, about 4 to 6 minutes. Remove the tofu from the skillet and set it aside.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -547,11 +557,15 @@
 								}
 							]
 						}
+					],
+					"original": "If it hasn’t been pressed, press the tofu for at least 15 minutes, then tear it into bite-sized pieces. Heat the teaspoon of oil in a large skillet over medium heat. Once the oil is hot, add the tofu, garam masala, and cinnamon. Mix everything really well, so the tofu is evenly coated with the spices and oil. Continue to cook, until the tofu is golden on most edges, about 4 to 6 minutes. Remove the tofu from the skillet and set it aside.",
+					"scales": [
+						"1 teaspoon"
 					]
 				},
 				{
 					"section": "Make the curry",
-					"text": "In the same skillet, heat another teaspoon of oil over medium heat. Add the cumin seeds, coriander seeds and fennel seeds. Cook for a few seconds, then add the onion and a good pinch of salt. Cook the onion until it starts to turn translucent. Add the ginger and garlic, mix well, and continue cooking until the onion becomes golden, about 7 to 9 minutes total.",
+					"text": "In the same skillet, heat another teaspoon of oil over medium heat. Add the cumin seeds, coriander seeds, fennel seeds and whole cloves. Cook for a few seconds, then add the onion and a good pinch of salt. Cook the onion until it starts to turn translucent. Add the ginger and garlic, mix well, and continue cooking until the onion becomes golden, about 7 to 9 minutes total.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -601,6 +615,10 @@
 								}
 							]
 						}
+					],
+					"original": "In the same skillet, heat another teaspoon of oil over medium heat. Add the cumin seeds, coriander seeds and fennel seeds. Cook for a few seconds, then add the onion and a good pinch of salt. Cook the onion until it starts to turn translucent. Add the ginger and garlic, mix well, and continue cooking until the onion becomes golden, about 7 to 9 minutes total.",
+					"scales": [
+						"another teaspoon"
 					]
 				},
 				{
@@ -636,6 +654,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/2 teaspoon"
 					]
 				},
 				{
@@ -698,5 +719,6 @@
 			"ingredient": "whole-cloves",
 			"question": "The method never says when to add the whole clove. I add it with the other whole spices."
 		}
-	]
+	],
+	"bigBatch": "Brown the tofu in two batches so it turns golden."
 }

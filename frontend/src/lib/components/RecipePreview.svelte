@@ -5,14 +5,13 @@
 	import {
 		getRecipePreparations,
 		getRecipeVariants,
-		labelWeight,
-		resolveIngredientLines
-	} from '$lib/ingredients.js';
+		resolveIngredients
+	} from '$lib/recipe-math.js';
 
 	let { recipe, id = undefined } = $props();
 
 	const image = getRecipeImage(recipe.listName, recipe.slug);
-	const previewIngredients = resolveIngredientLines(recipe.ingredients);
+	const previewIngredients = resolveIngredients(recipe);
 	const variants = getRecipeVariants(recipe);
 	const preparations = getRecipePreparations(recipe);
 	const primaryPreparation = preparations[0];
@@ -107,7 +106,7 @@
 				<p class="recipe-preview__label">Ingredients</p>
 				<ul>
 					{#each previewIngredients.slice(0, 5) as ingredient}
-						<li>{labelWeight(ingredient)}</li>
+						<li>{ingredient.display}</li>
 					{/each}
 				</ul>
 				{#if previewIngredients.length > 5}

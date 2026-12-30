@@ -128,7 +128,8 @@
 		{
 			"id": "dried-fenugreek-leaves",
 			"section": "For the Tofu Chicken",
-			"text": "1 teaspoon dried fenugreek leaves ((kasoori methi))",
+			"text": "1 teaspoon dried fenugreek leaves (kasoori methi)",
+			"original": "1 teaspoon dried fenugreek leaves ((kasoori methi))",
 			"choices": [
 				[
 					{
@@ -448,7 +449,8 @@
 		{
 			"id": "tomato-puree",
 			"section": "For the Butter Chicken Sauce",
-			"text": "10 ounces canned tomato puree ((or unseasoned tomato sauce/ passata))",
+			"text": "10 ounces canned tomato puree (or unseasoned tomato sauce/passata)",
+			"original": "10 ounces canned tomato puree ((or unseasoned tomato sauce/ passata))",
 			"choices": [
 				[
 					{
@@ -615,7 +617,7 @@
 		{
 			"id": "cilantro",
 			"section": "For Garnish",
-			"text": "chopped cilantro, lemon juice, chopped green chili such as Serrano,  cayenne or pepper flakes",
+			"text": "chopped cilantro, lemon juice, chopped green chili such as Serrano, cayenne or pepper flakes",
 			"choices": [
 				[
 					{
@@ -717,7 +719,7 @@
 			"steps": [
 				{
 					"section": "Make the tandoori tofu chicken",
-					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the non-dairy yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat. Now, you can pan fry, bake, or air fry the tofu.",
+					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the non-dairy yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat.",
 					"adds": [
 						{
 							"into": "bowl",
@@ -769,7 +771,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the non-dairy yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat. Now, you can pan fry, bake, or air fry the tofu."
 				},
 				{
 					"section": "Make the tandoori tofu chicken",
@@ -890,6 +893,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/4 teaspoon"
 					]
 				},
 				{
@@ -907,6 +913,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"a cup"
 					]
 				},
 				{
@@ -973,6 +982,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/4 to 1/2 teaspoon"
 					]
 				}
 			]
@@ -1034,7 +1046,7 @@
 			"steps": [
 				{
 					"section": "Make the tandoori tofu chicken",
-					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the non-dairy yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat. Now, you can pan fry, bake, or air fry the tofu.",
+					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the non-dairy yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat.",
 					"adds": [
 						{
 							"into": "bowl",
@@ -1086,7 +1098,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the non-dairy yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat. Now, you can pan fry, bake, or air fry the tofu."
 				},
 				{
 					"section": "Make the tandoori tofu chicken",
@@ -1112,7 +1125,7 @@
 				},
 				{
 					"section": "Make the sauce",
-					"text": "Reduce the heat to medium, and add the oil to the same pan you used for the tofu. Once oil is hot, add the cumin seeds and coriander seeds and mix, and let the cumin seeds start to change color significantly and get fragrant. This will take anywhere from 30 seconds to 2 minutes, depending on your pan.",
+					"text": "Heat the oil in a large skillet over medium heat. Once oil is hot, add the cumin seeds and coriander seeds and mix, and let the cumin seeds start to change color significantly and get fragrant. This will take anywhere from 30 seconds to 2 minutes, depending on your pan.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -1133,7 +1146,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Reduce the heat to medium, and add the oil to the same pan you used for the tofu. Once oil is hot, add the cumin seeds and coriander seeds and mix, and let the cumin seeds start to change color significantly and get fragrant. This will take anywhere from 30 seconds to 2 minutes, depending on your pan."
 				},
 				{
 					"section": "Make the sauce",
@@ -1199,6 +1213,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/4 teaspoon"
 					]
 				},
 				{
@@ -1216,6 +1233,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"a cup"
 					]
 				},
 				{
@@ -1282,6 +1302,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/4 to 1/2 teaspoon"
 					]
 				}
 			]
@@ -1336,7 +1359,7 @@
 			"steps": [
 				{
 					"section": "Make the tandoori tofu chicken",
-					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the non-dairy yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat. Now, you can pan fry, bake, or air fry the tofu.",
+					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the non-dairy yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat.",
 					"adds": [
 						{
 							"into": "bowl",
@@ -1388,7 +1411,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the non-dairy yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat. Now, you can pan fry, bake, or air fry the tofu."
 				},
 				{
 					"section": "Make the tandoori tofu chicken",
@@ -1414,7 +1438,7 @@
 				},
 				{
 					"section": "Make the sauce",
-					"text": "Reduce the heat to medium, and add the oil to the same pan you used for the tofu. Once oil is hot, add the cumin seeds and coriander seeds and mix, and let the cumin seeds start to change color significantly and get fragrant. This will take anywhere from 30 seconds to 2 minutes, depending on your pan.",
+					"text": "Heat the oil in a large skillet over medium heat. Once oil is hot, add the cumin seeds and coriander seeds and mix, and let the cumin seeds start to change color significantly and get fragrant. This will take anywhere from 30 seconds to 2 minutes, depending on your pan.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -1435,7 +1459,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Reduce the heat to medium, and add the oil to the same pan you used for the tofu. Once oil is hot, add the cumin seeds and coriander seeds and mix, and let the cumin seeds start to change color significantly and get fragrant. This will take anywhere from 30 seconds to 2 minutes, depending on your pan."
 				},
 				{
 					"section": "Make the sauce",
@@ -1501,6 +1526,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/4 teaspoon"
 					]
 				},
 				{
@@ -1518,6 +1546,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"a cup"
 					]
 				},
 				{
@@ -1584,11 +1615,19 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/4 to 1/2 teaspoon"
 					]
 				}
 			]
 		}
 	],
 	"variants": [],
-	"notes": "For truly a restaurant flavor, smoke the butter chicken sauce before serving. To smoke the sauce, use a small, food grade charcoal and heat it on a flame until it is red hot, then place it in a small, heat-proof bowl. Add 2 teaspoons of oil over the charcoal and immediately nestle the bowl into your sauce and cover the pan with a lid. Let this smoke for 5 minutes or so, and then remove the bowl from your butter chicken. If you don’t have charcoal, you can use a cinnamon stick to smoke the butter chicken instead. See my chicken angara recipe for photos and more details on this method for smoking the sauce. For Dhaba style or food truck style butter chicken, follow all of the steps until adding the tomato puree. When you do that, also mix in 1/2 cup chopped tomato, and cook this mixture for 4 to 5 minutes, until the tomatoes are cooked through. Mash the large pieces of tomato. Meanwhile, blend the cashews with the coconut milk until smooth. Blend for 1 minute, let it sit for 5 minutes, repeating this until the cashews are completely blended in. Add this blended cashew mixture to the skillet and mix well. Rinse your blender with 1/4 cup of water, and mix that into the skillet, as well. Bring that to a boil, then reduce the heat to medium low, and continue to simmer for another 5 minutes. Taste and adjust the flavor, then fold in the tofu. Continue with step 4 to make the spiced oil, and pour that over before serving. This recipe is naturally gluten-free. To make it nut-free, use nut-free non-dairy yogurt and vegan butter, omit the cashews, and use more coconut milk or use a mix of hemp seeds and pumpkin seeds instead. To make this soy-free use a soy-free non-dairy yogurt and vegan butter as well as a soy-free vegan chicken substitute, like chickpea tofu, pumpkin seed tofu, or seitan."
+	"notes": "For truly a restaurant flavor, smoke the butter chicken sauce before serving. To smoke the sauce, use a small, food grade charcoal and heat it on a flame until it is red hot, then place it in a small, heat-proof bowl. Add 2 teaspoons of oil over the charcoal and immediately nestle the bowl into your sauce and cover the pan with a lid. Let this smoke for 5 minutes or so, and then remove the bowl from your butter chicken. If you don’t have charcoal, you can use a cinnamon stick to smoke the butter chicken instead. See my chicken angara recipe for photos and more details on this method for smoking the sauce. For Dhaba style or food truck style butter chicken, follow all of the steps until adding the tomato puree. When you do that, also mix in 1/2 cup chopped tomato, and cook this mixture for 4 to 5 minutes, until the tomatoes are cooked through. Mash the large pieces of tomato. Meanwhile, blend the cashews with the coconut milk until smooth. Blend for 1 minute, let it sit for 5 minutes, repeating this until the cashews are completely blended in. Add this blended cashew mixture to the skillet and mix well. Rinse your blender with 1/4 cup of water, and mix that into the skillet, as well. Bring that to a boil, then reduce the heat to medium low, and continue to simmer for another 5 minutes. Taste and adjust the flavor, then fold in the tofu. Continue with step 4 to make the spiced oil, and pour that over before serving. This recipe is naturally gluten-free. To make it nut-free, use nut-free non-dairy yogurt and vegan butter, omit the cashews, and use more coconut milk or use a mix of hemp seeds and pumpkin seeds instead. To make this soy-free use a soy-free non-dairy yogurt and vegan butter as well as a soy-free vegan chicken substitute, like chickpea tofu, pumpkin seed tofu, or seitan.",
+	"bigBatch": {
+		"pan-fried": "Fry the tofu in two batches so it crisps, and blend the sauce in two batches.",
+		"baked": "Bake the tofu on two sheets, and blend the sauce in two batches.",
+		"air-fryer": "Air fry the tofu in batches, one layer at a time, and blend the sauce in two batches."
+	}
 }

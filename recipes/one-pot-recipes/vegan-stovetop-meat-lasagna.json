@@ -106,7 +106,7 @@
 		{
 			"id": "dried-basil",
 			"section": "For the Meat Sauce",
-			"text": "1 teasoon dried basil",
+			"text": "1 teaspoon dried basil",
 			"choices": [
 				[
 					{
@@ -123,7 +123,8 @@
 		{
 			"id": "veggie-grounds",
 			"section": "For the Meat Sauce",
-			"text": "1 cup veggie crumbles (or other veggie meats of choice, ot chopped up vegan sausage, or use a mix of 3/4 cup of cooked brown lentils and 1/4 cup of coarsely crushed walnuts)",
+			"text": "1 cup veggie crumbles (or other veggie meats of choice, or chopped up vegan sausage, or use a mix of 3/4 cup of cooked brown lentils and 1/4 cup of coarsely crushed walnuts, plus 1 tsp Italian seasoning)",
+			"original": "1 cup veggie crumbles (or other veggie meats of choice, or chopped up vegan sausage, or use a mix of 3/4 cup of cooked brown lentils and 1/4 cup of coarsely crushed walnuts)",
 			"choices": [
 				[
 					{
@@ -152,7 +153,8 @@
 							"min": 0.75,
 							"max": 0.75
 						},
-						"unit": "cup"
+						"unit": "cup",
+						"buy": "cooked brown lentils"
 					},
 					{
 						"item": "walnuts",
@@ -172,7 +174,7 @@
 					}
 				]
 			],
-			"note": "or other veggie meats of choice, ot chopped up vegan sausage, or use a mix of 3/4 cup of cooked brown lentils and 1/4 cup of coarsely crushed walnuts"
+			"note": "or other veggie meats of choice, or chopped up vegan sausage, or use a mix of 3/4 cup of cooked brown lentils and 1/4 cup of coarsely crushed walnuts"
 		},
 		{
 			"id": "fennel-seeds",
@@ -315,7 +317,10 @@
 					}
 				]
 			],
-			"note": "2 1/2 cups for saucier"
+			"note": "2 1/2 cups for saucier",
+			"alsoScale": [
+				"2 1/2 cups"
+			]
 		},
 		{
 			"id": "salt-2",
@@ -421,7 +426,7 @@
 			"steps": [
 				{
 					"section": "",
-					"text": "Heat a large skillet** over medium heat, add oil, then add in the onion, garlic, mix in, and cook until the onion is translucent, then add in the herbs, crumbles, fennel seeds, balsamic and salt, and mix in.",
+					"text": "Heat a large skillet (at least 12 inches, thick-bottomed and nonstick) over medium heat, add oil, then add in the onion, garlic, mix in, and cook until the onion is translucent, then add in the herbs, crumbles, fennel seeds, balsamic and salt, and mix in.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -468,7 +473,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Heat a large skillet** over medium heat, add oil, then add in the onion, garlic, mix in, and cook until the onion is translucent, then add in the herbs, crumbles, fennel seeds, balsamic and salt, and mix in."
 				},
 				{
 					"section": "",
@@ -592,7 +598,7 @@
 			"swaps": [
 				{
 					"ingredient": "veggie-grounds",
-					"text": "1 cup gluten-free veggie crumbles (or 3/4 cup cooked brown lentils and 1/4 cup coarsely crushed walnuts)",
+					"text": "1 cup gluten-free veggie crumbles (or 3/4 cup cooked brown lentils, 1/4 cup coarsely crushed walnuts and 1 tsp Italian seasoning)",
 					"items": [
 						{
 							"item": "gluten-free veggie grounds",
@@ -621,5 +627,7 @@
 			]
 		}
 	],
-	"notes": "** Use atleast a 12 inch skillet, thick bottom and a good nonstick • For a different veggie meat, use 3/4 cup of cooked lentils, mixed with a 1/4 cup of coarsely crushed walnuts, and add a tsp more italian herbs to the mixture. • This can easily be made Gluten-Free with Gluten-Free lasagna noodles. • Use my cashew mozzarella on top for variation • Noodles sticking to pan: this could happen because of either of below: uneven heating stove( coils), thicker pasta sauce, faster evaporation or cooking (stoves and pans vary). Check midway and stir well. Check again after 15 mins and stir and add more water if needed. •"
+	"notes": "** Use atleast a 12 inch skillet, thick bottom and a good nonstick • For a different veggie meat, use 3/4 cup of cooked lentils, mixed with a 1/4 cup of coarsely crushed walnuts, and add a tsp more italian herbs to the mixture. • This can easily be made Gluten-Free with Gluten-Free lasagna noodles. • Use my cashew mozzarella on top for variation • Noodles sticking to pan: this could happen because of either of below: uneven heating stove( coils), thicker pasta sauce, faster evaporation or cooking (stoves and pans vary). Check midway and stir well. Check again after 15 mins and stir and add more water if needed. •",
+	"bigBatch": "Use two 12-inch skillets or a wide Dutch oven so the noodles cook evenly.",
+	"smallBatch": "Use a smaller skillet and keep extra water or broth handy, since it can boil dry."
 }

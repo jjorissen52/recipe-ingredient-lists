@@ -47,6 +47,11 @@
 			],
 			"choiceNotes": {
 				"1": "Press and cube it, and leave the water out of the marinade."
+			},
+			"choiceDrops": {
+				"1": [
+					"water"
+				]
 			}
 		},
 		{
@@ -394,7 +399,7 @@
 		{
 			"id": "dried-fenugreek-leaves",
 			"section": "For the sauce",
-			"text": "2 teaspoons dried fenugreek leaves ((Kasuri methi))",
+			"text": "2 teaspoons dried fenugreek leaves (Kasuri methi)",
 			"choices": [
 				[
 					{
@@ -422,7 +427,8 @@
 							"max": 15
 						},
 						"unit": "oz",
-						"buy": "full fat coconut milk"
+						"buy": "full fat coconut milk",
+						"can": 15
 					}
 				]
 			]
@@ -676,6 +682,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/4 teaspoon"
 					]
 				},
 				{
@@ -852,6 +861,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1 teaspoon"
 					]
 				},
 				{
@@ -912,11 +924,15 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/4 teaspoon",
+						"2 teaspoons"
 					]
 				},
 				{
 					"section": "",
-					"text": "Add the milk, yogurt, water, remaining salt and spinach and mix in. Add the soy curls back.",
+					"text": "Add the coconut milk, yogurt, water, sugar, remaining salt and spinach and mix in. Add the soy curls back.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -950,7 +966,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Add the milk, yogurt, water, remaining salt and spinach and mix in. Add the soy curls back."
 				},
 				{
 					"section": "",
@@ -977,5 +994,9 @@
 			"ingredient": "non-dairy-yogurt",
 			"question": "The source just says \"yogurt\". I treated it as non-dairy because the recipe is vegan."
 		}
-	]
+	],
+	"bigBatch": {
+		"oven": "Use two 10x15 dishes. The soy curls and onion won’t brown if crowded, and the spinach won’t fit.",
+		"stovetop": "Brown the soy curls in two batches and use a large pot."
+	}
 }

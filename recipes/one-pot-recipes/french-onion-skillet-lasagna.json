@@ -251,7 +251,8 @@
 		{
 			"id": "italian-herbs",
 			"section": "White Sauce",
-			"text": "1 tsp italian seasoning - I use a mix of oregano (thyme, sage and rosemary)",
+			"text": "1 tsp italian seasoning (I use a mix of oregano, thyme, sage and rosemary)",
+			"original": "1 tsp italian seasoning - I use a mix of oregano (thyme, sage and rosemary)",
 			"choices": [
 				[
 					{
@@ -320,7 +321,8 @@
 		{
 			"id": "lasagna-sheets",
 			"section": "For the lasagna",
-			"text": "5 lasagna pasta sheets ((5 regular or 7 no boil) broken into pieces, or use 4-5 oz any other flat pasta shape)",
+			"text": "5 lasagna pasta sheets (5 regular or 7 no boil), broken into pieces, or use 4-5 oz any other flat pasta shape",
+			"original": "5 lasagna pasta sheets ((5 regular or 7 no boil) broken into pieces, or use 4-5 oz any other flat pasta shape)",
 			"choices": [
 				[
 					{
@@ -349,7 +351,8 @@
 							"min": 4,
 							"max": 5
 						},
-						"unit": "oz"
+						"unit": "oz",
+						"buy": "flat pasta"
 					}
 				]
 			],
@@ -368,7 +371,8 @@
 							"min": 1,
 							"max": 2
 						},
-						"unit": "cup"
+						"unit": "cup",
+						"buy": "spinach, firmly packed"
 					}
 				]
 			],
@@ -597,6 +601,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"2 cups"
 					]
 				},
 				{
@@ -666,5 +673,6 @@
 			]
 		}
 	],
-	"notes": "To make the pasta nut-free, you can use my nut-free Alfredo. or use silken tofu like my Spinach Artichoke Pasta Bake. Use 4-5 oz firm or silken tofu instead of cashews. • soyfree, use chickpea miso • To make the sauce without nuts and soy: use my pumpkin seed alfredo and use that sauce. • To make this Glutenfree, use Glutenfree lasagna or pasta •"
+	"notes": "To make the pasta nut-free, you can use my nut-free Alfredo. or use silken tofu like my Spinach Artichoke Pasta Bake. Use 4-5 oz firm or silken tofu instead of cashews. • soyfree, use chickpea miso • To make the sauce without nuts and soy: use my pumpkin seed alfredo and use that sauce. • To make this Glutenfree, use Glutenfree lasagna or pasta •",
+	"bigBatch": "Use two skillets, or a Dutch oven. In a Dutch oven, hold back about 1 cup of the broth and add it only if needed."
 }

@@ -246,7 +246,8 @@
 		{
 			"id": "tofu",
 			"section": "Hoisin Marinade Sauce",
-			"text": "10 oz firm Tofu (cubed ( 3/4 of the 14 oz slab))",
+			"text": "10 oz firm Tofu (cubed)",
+			"original": "10 oz firm Tofu (cubed ( 3/4 of the 14 oz slab))",
 			"choices": [
 				[
 					{
@@ -274,7 +275,8 @@
 							"min": 6,
 							"max": 6
 						},
-						"unit": "oz"
+						"unit": "oz",
+						"buy": "brown rice noodles (pad thai style)"
 					}
 				]
 			],
@@ -344,7 +346,8 @@
 							"min": 2,
 							"max": 2
 						},
-						"unit": "tbsp"
+						"unit": "tbsp",
+						"buy": "roasted peanuts"
 					}
 				],
 				[
@@ -354,7 +357,8 @@
 							"min": 2,
 							"max": 2
 						},
-						"unit": "tbsp"
+						"unit": "tbsp",
+						"buy": "roasted cashews"
 					}
 				]
 			],
@@ -364,7 +368,8 @@
 		{
 			"id": "mixed-vegetables",
 			"section": "For the veggies and noodles",
-			"text": "1/2 cup Other veggies of choice",
+			"text": "1/2 cup other veggies of choice",
+			"original": "1/2 cup Other veggies of choice",
 			"choices": [
 				[
 					{
@@ -373,7 +378,8 @@
 							"min": 0.5,
 							"max": 0.5
 						},
-						"unit": "cup"
+						"unit": "cup",
+						"buy": "other veggies you like"
 					}
 				]
 			],
@@ -651,5 +657,6 @@
 			"ingredient": "mixed-vegetables",
 			"question": "The method never says when to add the other veggies. I add them with the carrots."
 		}
-	]
+	],
+	"bigBatch": "Cook the tofu in two pans or two batches, and toss everything in a wide pot."
 }

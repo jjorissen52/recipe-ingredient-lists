@@ -20,7 +20,8 @@
 		{
 			"id": "pesto",
 			"section": "",
-			"text": "1/3 to 1/2 cup pesto of choice (divided, you can make my pesto or get a store-bought one (for the recipe see notes))",
+			"text": "1/3 to 1/2 cup pesto of choice (divided; homemade or store-bought)",
+			"original": "1/3 to 1/2 cup pesto of choice (divided, you can make my pesto or get a store-bought one (for the recipe see notes))",
 			"choices": [
 				[
 					{
@@ -422,7 +423,10 @@
 			"id": "pesto-reserved",
 			"section": "For the sauce",
 			"text": "3 tbsp of pesto from above",
-			"madeFrom": "pesto"
+			"madeFrom": "pesto",
+			"alsoScale": [
+				"3 tbsp"
+			]
 		},
 		{
 			"id": "vegan-parmesan",
@@ -662,6 +666,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"3 to 4 tablespoons"
 					]
 				},
 				{
@@ -702,5 +709,7 @@
 			"ingredient": "mushroom",
 			"question": "The source says 16 oz and \"2 cups or more\". That fits 16 fluid ounces, which is 2 cups, or about 5 oz by weight. We use 8 oz by weight, about 3 cups sliced."
 		}
-	]
+	],
+	"bigBatch": "Use two skillets or a wide Dutch oven so the noodles cook evenly.",
+	"smallBatch": "Use a smaller skillet and keep extra broth handy, since it can boil dry."
 }

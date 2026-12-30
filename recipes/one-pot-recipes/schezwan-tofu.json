@@ -101,7 +101,7 @@
 		{
 			"id": "cornstarch",
 			"section": "For the tofu",
-			"text": "2 tablespoons cornstarch (or other starch such  as tapioca or arrowroot)",
+			"text": "2 tablespoons cornstarch (or other starch such as tapioca or arrowroot)",
 			"choices": [
 				[
 					{
@@ -281,7 +281,8 @@
 		{
 			"id": "schezwan-sauce",
 			"section": "For the Schezwan sauce",
-			"text": "4 to 5 tablespoons Schezwan sauce (or schezwan chutney  ( see recipe notes for a quick recipe))",
+			"text": "4 to 5 tablespoons Schezwan sauce (or schezwan chutney, or mix your own)",
+			"original": "4 to 5 tablespoons Schezwan sauce (or schezwan chutney  ( see recipe notes for a quick recipe))",
 			"choices": [
 				[
 					{
@@ -348,7 +349,10 @@
 			"choiceNotes": {
 				"0": "Check the label if you need gluten-free.",
 				"1": "Mix with a dash of salt and black pepper and 1 tablespoon water."
-			}
+			},
+			"alsoScale": [
+				"1 tablespoon"
+			]
 		},
 		{
 			"id": "maple-syrup",
@@ -387,7 +391,8 @@
 		{
 			"id": "cornstarch-2",
 			"section": "For the Schezwan sauce",
-			"text": "1 teaspoon cornstarch (mixed with 1/2 cup of water)",
+			"text": "1 teaspoon cornstarch (mixed with the water below)",
+			"original": "1 teaspoon cornstarch (mixed with 1/2 cup of water)",
 			"choices": [
 				[
 					{
@@ -557,6 +562,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"a teaspoon"
 					]
 				},
 				{
@@ -593,6 +601,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"another teaspoon"
 					]
 				},
 				{
@@ -717,5 +728,6 @@
 			]
 		}
 	],
-	"notes": "Quick Schezwan sauce: mix 2 tablespoons ginger garlic paste, 2 teaspoons Kashmiri chili power, 1 teaspoon sesame oil, 1 teaspoon tomato paste, 1 teaspoon white vinegar, 2 teaspoons Sambal oelek or any chili sauce, generous dash of salt and black pepper and 1 tablespoon water. This is a nut-free and gluten-free recipe, as long as you use tamari instead of soy sauce for gluten-free. Soyfree-: use chickpea tofu, seitan, or chickpeas instead. Also omit the soy sauce and make sure that the Schezwan sauce is soy-free and use more of it for flavor in place of the soy sauce."
+	"notes": "Quick Schezwan sauce: mix 2 tablespoons ginger garlic paste, 2 teaspoons Kashmiri chili power, 1 teaspoon sesame oil, 1 teaspoon tomato paste, 1 teaspoon white vinegar, 2 teaspoons Sambal oelek or any chili sauce, generous dash of salt and black pepper and 1 tablespoon water. This is a nut-free and gluten-free recipe, as long as you use tamari instead of soy sauce for gluten-free. Soyfree-: use chickpea tofu, seitan, or chickpeas instead. Also omit the soy sauce and make sure that the Schezwan sauce is soy-free and use more of it for flavor in place of the soy sauce.",
+	"bigBatch": "Crisp the tofu in two batches."
 }

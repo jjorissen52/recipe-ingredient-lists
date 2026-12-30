@@ -8,14 +8,12 @@
 	import { formatDuration, formatListName } from '$lib/format.js';
 	import { getRecipeImage } from '$lib/recipe-images.js';
 	import {
-		applyIngredientOverrides,
 		getRecipePreparations,
 		getRecipeVariants,
-		labelWeight,
-		parseIngredientChoice,
 		parseServingCount,
-		scaleIngredientLine
-	} from '$lib/ingredients.js';
+		resolveIngredients,
+		scaleSteps
+	} from '$lib/recipe-math.js';
 
 	let { data } = $props();
 	const { recipe } = data;
@@ -37,35 +35,45 @@
 		preparations.find((preparation) => preparation.id === selectedPreparationId) ||
 			preparations[0]
 	);
-	let currentIngredients = $derived(
-		applyIngredientOverrides(
-			currentVariant.ingredients,
-			currentPreparation.ingredientOverrides
-		)
-	);
-	let sections = $derived(currentPreparation.steps || []);
-	let stepCount = $derived(
-		sections.reduce((count, section) => count + section.steps.length, 0)
-	);
 	let equipmentList = $derived(currentPreparation.equipment || []);
 	let scaleFactor = $derived(
 		baseServings && Number(desiredServings) > 0 ? Number(desiredServings) / baseServings : 1
 	);
-	let displayLines = $derived(
-		currentIngredients.map((line, index) => {
-			const choice = parseIngredientChoice(line);
-			const selected =
-				choice && Number.isInteger(choiceSelections[index]) ? choiceSelections[index] : 0;
-			const resolved = choice ? (choice.options[selected] || choice.options[0]).line : line;
-			return {
-				index,
-				choice,
-				selected,
-				display: labelWeight(scaleIngredientLine(resolved, scaleFactor))
-			};
+	let sections = $derived(scaleSteps(currentPreparation.steps, scaleFactor));
+	let stepCount = $derived(
+		sections.reduce((count, section) => count + section.steps.length, 0)
+	);
+	let lines = $derived(
+		resolveIngredients(recipe, {
+			variantId: selectedVariantId,
+			prepId: selectedPreparationId,
+			choices: choiceSelections,
+			scale: scaleFactor
 		})
 	);
-	let ingredientsText = $derived(displayLines.map((item) => item.display).join('\n'));
+	let lineGroups = $derived.by(() => {
+		const groups = [];
+		for (const line of lines.filter((item) => !item.fromSteps)) {
+			if (groups.at(-1)?.title !== line.section) groups.push({ title: line.section, lines: [] });
+			groups.at(-1).lines.push(line);
+		}
+		return groups;
+	});
+	const forMethod = (note) => (note && typeof note === 'object' ? note[currentPreparation.id] : note) || '';
+	let batchNote = $derived(
+		scaleFactor >= 1.5
+			? forMethod(recipe.bigBatch)
+			: scaleFactor <= 0.6
+				? forMethod(recipe.smallBatch)
+				: ''
+	);
+	let stepLines = $derived(lines.filter((line) => line.fromSteps));
+	let ingredientsText = $derived(
+		lines
+			.filter((line) => !line.madeFrom)
+			.map((line) => line.text)
+			.join('\n')
+	);
 	let assistantPromptText = $derived(
 		`Please use this ingredient list to create a Google Keep shopping list for me:\n\n${recipe.title || recipe.slug}\n\n${ingredientsText}`
 	);
@@ -84,7 +92,7 @@
 			([, optionIndex]) => Number(optionIndex) > 0
 		);
 		if (chosenOptions.length > 0) {
-			href += `&choices=${encodeURIComponent(chosenOptions.map(([line, option]) => `${line}:${option}`).join(','))}`;
+			href += `&choices=${encodeURIComponent(chosenOptions.map(([id, option]) => `${id}:${option}`).join(','))}`;
 		}
 		return href;
 	});
@@ -102,16 +110,14 @@
 
 	function setVariantChoice(value) {
 		selectedVariantId = value;
-		choiceSelections = {};
 	}
 
 	function setPreparationChoice(value) {
 		selectedPreparationId = value;
-		choiceSelections = {};
 	}
 
-	function setChoice(index, optionIndex) {
-		choiceSelections = { ...choiceSelections, [index]: optionIndex };
+	function setChoice(id, optionIndex) {
+		choiceSelections = { ...choiceSelections, [id]: optionIndex };
 	}
 
 	function adjustServings(delta) {
@@ -160,6 +166,16 @@
 	}
 </script>
 
+{#snippet ingredient(line)}
+	<li class:ingredient-line--choice={line.options.length > 1}>
+		{#if line.options.length > 1}
+			<IngredientChoice {line} onSelect={(option) => setChoice(line.id, option)} />
+		{:else}
+			{line.display}
+		{/if}
+	</li>
+{/snippet}
+
 <SiteHeader />
 
 <main class="detail container">
@@ -182,7 +198,7 @@
 			<span class="eyebrow">{recipe.group || formatListName(recipe.listName)}</span>
 			<h1>{recipe.title || recipe.slug}</h1>
 			<p class="detail__meta">
-				<span>{displayLines.length} ingredients</span>
+				<span>{lines.length} ingredients</span>
 				<span aria-hidden="true">·</span>
 				<span>{formatListName(recipe.listName)}</span>
 			</p>
@@ -395,26 +411,28 @@
 			<header class="ingredients__head">
 				<h2 id="ingredients-title">Ingredients</h2>
 				<p>
-					{displayLines.length} items{#if scaleFactor !== 1}
+					{lines.length} items{#if scaleFactor !== 1}
 						· scaled for {desiredServings}{/if}
 				</p>
 			</header>
-			<ul class="ingredient-list">
-				{#each displayLines as item (item.index)}
-					<li class:ingredient-line--choice={item.choice}>
-						{#if item.choice}
-							<IngredientChoice
-								choice={item.choice}
-								selected={item.selected}
-								scale={scaleFactor}
-								onSelect={(optionIndex) => setChoice(item.index, optionIndex)}
-							/>
-						{:else}
-							{item.display}
-						{/if}
-					</li>
-				{/each}
-			</ul>
+			{#each lineGroups as group}
+				{#if group.title}
+					<h3 class="ingredients__section">{group.title}</h3>
+				{/if}
+				<ul class="ingredient-list">
+					{#each group.lines as line (line.id)}
+						{@render ingredient(line)}
+					{/each}
+				</ul>
+			{/each}
+			{#if stepLines.length > 0}
+				<h3 class="ingredients__section">Also used in the steps</h3>
+				<ul class="ingredient-list">
+					{#each stepLines as line (line.id)}
+						{@render ingredient(line)}
+					{/each}
+				</ul>
+			{/if}
 		</section>
 
 		<section class="instructions" aria-labelledby="instructions-title">
@@ -422,6 +440,11 @@
 				<h2 id="instructions-title">Method</h2>
 				<p>{stepCount} {stepCount === 1 ? 'step' : 'steps'}</p>
 			</header>
+			{#if scaleFactor !== 1}
+				<p class="instructions__scaled">
+					Amounts in the steps match your servings. Pan sizes and times are still for {baseServings}. {batchNote}
+				</p>
+			{/if}
 			{#if sections.length > 0}
 				<div class="method-sections">
 					{#each sections as section}
@@ -759,6 +782,16 @@
 		padding: 0;
 	}
 
+	.ingredients__section {
+		margin-top: var(--space-5);
+		color: var(--tomato);
+		font-family: var(--font-body);
+		font-size: var(--text-xs);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
 	.ingredient-list li {
 		position: relative;
 		padding: var(--space-3) 0 var(--space-3) var(--space-5);
@@ -777,6 +810,15 @@
 		height: 5px;
 		border-radius: 50%;
 		background: var(--tomato);
+	}
+
+	.instructions__scaled {
+		margin-top: var(--space-4);
+		padding: var(--space-3) var(--space-4);
+		border-left: 3px solid var(--tomato);
+		background: var(--green-tint);
+		font-size: var(--text-sm);
+		line-height: 1.5;
 	}
 
 	.method-sections {

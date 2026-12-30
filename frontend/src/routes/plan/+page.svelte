@@ -8,22 +8,21 @@
 	import RecipePreview from '$lib/components/RecipePreview.svelte';
 	import { getRecipeImage } from '$lib/recipe-images.js';
 	import {
-		applyIngredientOverrides,
-		buildIngredientTerms,
 		buildRecipeIndex,
 		buildShoppingSummary,
+		buildTerms,
 		formatTermLabel,
 		getMatches,
 		getRecipeImpact,
 		getSharedGroups,
 		PANTRY_DESCRIPTION,
-		parseIngredientChoice,
 		parseServingCount,
-		resolveIngredientLines,
-		labelWeight,
-		scaleIngredientLine,
-		searchRecipesByHave
-	} from '$lib/ingredients.js';
+		resolveIngredients,
+		searchRecipesByHave,
+		shoppingText
+	} from '$lib/recipe-math.js';
+
+	const SAVED_KEY = 'recipe-index:plan:v1';
 
 	let { data } = $props();
 
@@ -83,62 +82,75 @@
 			.join(' · ');
 	}
 
-	function recipeChoices(recipe) {
-		return (recipe.choiceSource || [])
-			.map((line, index) => ({ index, choice: parseIngredientChoice(line) }))
-			.filter((item) => item.choice);
-	}
-
 	function togglePreview(kind, idx) {
 		if (kind === 'picker') openPickerPreview = openPickerPreview === idx ? null : idx;
 		if (kind === 'match') openMatchPreview = openMatchPreview === idx ? null : idx;
 		if (kind === 'have') openHavePreview = openHavePreview === idx ? null : idx;
 	}
 
+	const clampServings = (value) => Math.max(1, Math.min(24, Math.round(value)));
+
+	/* Swaps are saved by ingredient name, so editing a recipe can't move them to another line. */
+	function restoreEntry(saved) {
+		const recipe = byId.get(saved?.id);
+		if (!recipe) return null;
+		const entry = makeSelectionEntry(recipe.idx, saved.variantId, saved.prepId);
+		if (Number(saved.servings) > 0) entry.servings = clampServings(Number(saved.servings));
+		for (const [id, option] of Object.entries(saved.choices || {})) {
+			const source = recipe.ingredients.find((item) => item.id === id);
+			if (source?.choices?.[option]) entry.choices[id] = Number(option);
+		}
+		return entry;
+	}
+
+	function loadSaved() {
+		try {
+			const saved = JSON.parse(window.localStorage.getItem(SAVED_KEY));
+			return Array.isArray(saved) ? saved.map(restoreEntry).filter(Boolean) : [];
+		} catch {
+			return []; // Storage can be blocked; the planner still works without it.
+		}
+	}
+
 	onMount(() => {
 		const hash = window.location.hash.startsWith('#/') ? window.location.hash : '';
-		const hashQuery = hash.includes('?') ? hash.slice(hash.indexOf('?') + 1) : '';
-		const searchParams = new URLSearchParams(window.location.search);
-		const hashParams = new URLSearchParams(hashQuery);
-		const requested = searchParams.get('with') || hashParams.get('with');
-		const requestedVariant = searchParams.get('variant') || hashParams.get('variant');
-		const requestedPrep = searchParams.get('prep') || hashParams.get('prep');
-		const requestedServings =
-			Number(searchParams.get('servings') || hashParams.get('servings')) || null;
-		const requestedChoices = searchParams.get('choices') || hashParams.get('choices');
-		if (requested) {
-			const ids = requested
-				.split(',')
-				.map((value) => value.trim())
-				.filter(Boolean);
-			const found = [];
-			for (const id of ids) {
-				const recipe = byId.get(id);
-				if (recipe && !found.some((entry) => entry.idx === recipe.idx)) {
-					const entry = makeSelectionEntry(
-						recipe.idx,
-						ids.length === 1 ? requestedVariant : null,
-						ids.length === 1 ? requestedPrep : null
-					);
-					if (ids.length === 1 && requestedServings) {
-						entry.servings = Math.max(1, Math.min(24, Math.round(requestedServings)));
-					}
-					if (ids.length === 1 && requestedChoices) {
-						const choices = {};
-						for (const pair of requestedChoices.split(',')) {
-							const [lineIndex, optionIndex] = pair.split(':').map(Number);
-							if (Number.isInteger(lineIndex) && Number.isInteger(optionIndex) && optionIndex >= 0) {
-								choices[lineIndex] = optionIndex;
-							}
-						}
-						entry.choices = choices;
-					}
-					found.push(entry);
-				}
-			}
-			if (found.length) selected = found;
+		const hashParams = new URLSearchParams(hash.includes('?') ? hash.slice(hash.indexOf('?') + 1) : '');
+		const params = new URLSearchParams(window.location.search);
+		const param = (name) => params.get(name) || hashParams.get(name);
+		const ids = (param('with') || '').split(',').map((id) => id.trim()).filter(Boolean);
+		const only = ids.length === 1;
+		const pairs = (param('choices') || '').split(',').filter(Boolean).map((pair) => pair.split(':'));
+		const added = ids
+			.map((id) =>
+				restoreEntry({
+					id,
+					variantId: only ? param('variant') : null,
+					prepId: only ? param('prep') : null,
+					servings: only ? param('servings') : null,
+					choices: only ? Object.fromEntries(pairs) : {}
+				})
+			)
+			.filter(Boolean);
+
+		// A recipe arriving by link joins the saved list and replaces its older entry.
+		const entries = new Map(loadSaved().map((entry) => [entry.idx, entry]));
+		for (const entry of added) entries.set(entry.idx, entry);
+		selected = [...entries.values()];
+		// Drop the link's settings, or a refresh would undo later changes.
+		if (params.has('with')) {
+			window.history.replaceState(window.history.state, '', window.location.pathname);
 		}
 		ready = true;
+	});
+
+	$effect(() => {
+		if (!ready) return;
+		const saved = selected.map(({ idx, ...entry }) => ({ id: index[idx].id, ...entry }));
+		try {
+			window.localStorage.setItem(SAVED_KEY, JSON.stringify(saved));
+		} catch {
+			// Keep the in-memory list if storage is blocked.
+		}
 	});
 
 	let selectedRecipes = $derived(
@@ -152,15 +164,15 @@
 				const preparation =
 					baseRecipe.preparations.find((option) => option.id === entry.prepId) ||
 					baseRecipe.preparations[0];
-				const baseIngredients = applyIngredientOverrides(
-					variant.ingredients,
-					preparation.ingredientOverrides
-				);
-				const ingredients = resolveIngredientLines(baseIngredients, entry.choices || {});
-				const terms = buildIngredientTerms(ingredients);
 				const baseServings = parseServingCount(baseRecipe.servings);
 				const servings = Number(entry.servings) || baseServings || 1;
 				const scale = baseServings && servings ? servings / baseServings : 1;
+				const lines = resolveIngredients(baseRecipe, {
+					variantId: variant.id,
+					prepId: preparation.id,
+					choices: entry.choices,
+					scale
+				});
 				return {
 					...baseRecipe,
 					variantId: variant.id,
@@ -174,10 +186,8 @@
 					baseServings,
 					servings,
 					scale,
-					terms,
-					ingredients,
-					choiceSource: baseIngredients,
-					choiceSelections: entry.choices || {}
+					lines,
+					terms: buildTerms(lines)
 				};
 			})
 			.filter(Boolean)
@@ -199,18 +209,17 @@
 
 	let matchViews = $derived.by(() =>
 		matches.map((match) => {
-			const confirmed = match.confirmedKeys.slice(0, 4);
+			const confirmed = match.coveredKeys.slice(0, 4);
 			const possible = match.possibleKeys.slice(0, Math.max(0, 4 - confirmed.length));
-			const newLines = match.newKeys.flatMap((key) => {
-				const term = match.recipe.terms.get(key);
-				return term?.occurrences.map((occurrence) => occurrence.line) || [];
-			});
+			const newLines = [
+				...new Set(match.newKeys.flatMap((key) => match.recipe.terms.get(key).uses.map((use) => use.text)))
+			];
 			return {
 				...match,
 				previewConfirmed: confirmed,
 				previewPossible: possible,
 				newLines,
-				moreCount: match.confirmedKeys.length + match.possibleKeys.length - confirmed.length - possible.length
+				moreCount: match.coveredKeys.length + match.possibleKeys.length - confirmed.length - possible.length
 			};
 		})
 	);
@@ -273,22 +282,22 @@
 
 	function setVariant(idx, variantId) {
 		selected = selected.map((entry) =>
-			entry.idx === idx ? { ...entry, variantId, choices: {} } : entry
+			entry.idx === idx ? { ...entry, variantId } : entry
 		);
 	}
 
 	function setPreparation(idx, prepId) {
 		selected = selected.map((entry) =>
-			entry.idx === idx ? { ...entry, prepId, choices: {} } : entry
+			entry.idx === idx ? { ...entry, prepId } : entry
 		);
 	}
 
-	function setIngredientChoice(idx, lineIndex, optionIndex) {
+	function setIngredientChoice(idx, id, optionIndex) {
 		selected = selected.map((entry) =>
 			entry.idx === idx
 				? {
 						...entry,
-						choices: { ...(entry.choices || {}), [lineIndex]: optionIndex }
+						choices: { ...(entry.choices || {}), [id]: optionIndex }
 					}
 				: entry
 		);
@@ -322,6 +331,21 @@
 		searchInput?.focus();
 	}
 
+	let copyStatus = $state('idle');
+	let copyTimer;
+
+	async function copyList() {
+		const names = selectedRecipes.map((recipe) => `${recipe.title} (serves ${recipe.servings})`);
+		try {
+			await navigator.clipboard.writeText(`${names.join('\n')}\n\n${shoppingText(shopping)}`);
+			copyStatus = 'copied';
+		} catch {
+			copyStatus = 'error';
+		}
+		clearTimeout(copyTimer);
+		copyTimer = setTimeout(() => (copyStatus = 'idle'), 2200);
+	}
+
 	function printSelection() {
 		if (typeof window !== 'undefined') window.print();
 	}
@@ -333,10 +357,7 @@
 			const status = row.presence[position];
 			if (status === 'no') return;
 			const term = recipe.terms.get(row.key);
-			const scale = recipe.scale || 1;
-			const lines = (term?.occurrences || [])
-				.map((occurrence) => labelWeight(scaleIngredientLine(occurrence.line, scale)))
-				.join('; ');
+			const lines = (term?.uses || []).map((use) => use.text).join('; ');
 			const entry = lines ? `${recipe.title}: ${lines}` : recipe.title;
 			if (status === 'yes') included.push(entry);
 			else maybe.push(entry);
@@ -416,7 +437,7 @@
 				{#if selected.length > 0}
 					<ul class="selection-recipes" aria-label="Selected recipes">
 						{#each selectedRecipes as recipe (recipe.id)}
-							{@const choices = recipeChoices(recipe)}
+							{@const choices = recipe.lines.filter((line) => line.options.length > 1)}
 							<li class="selection-recipe">
 								<div class="selection-recipe__main">
 									<span class="selection-recipe__title">{recipe.title}</span>
@@ -495,16 +516,11 @@
 												Ingredient choices <span>{choices.length}</span>
 											</summary>
 											<ul class="selection-choices__list">
-												{#each choices as item (item.index)}
+												{#each choices as line (line.id)}
 													<li>
 														<IngredientChoice
-															choice={item.choice}
-															selected={Number.isInteger(recipe.choiceSelections[item.index])
-																? recipe.choiceSelections[item.index]
-																: 0}
-															scale={recipe.scale}
-															onSelect={(optionIndex) =>
-																setIngredientChoice(recipe.idx, item.index, optionIndex)}
+															{line}
+															onSelect={(option) => setIngredientChoice(recipe.idx, line.id, option)}
 														/>
 													</li>
 												{/each}
@@ -549,20 +565,39 @@
 								<p class="shopping__meta">
 									{shopping.total} {shopping.total === 1 ? 'ingredient' : 'ingredients'} for
 									{selected.length} {selected.length === 1 ? 'recipe' : 'recipes'} · quantities
-									combined where units match{#if shopping.possibleCount > 0}
+									added up across recipes{#if shopping.possibleCount > 0}
 										· {shopping.possibleCount} possible
 										{shopping.possibleCount === 1 ? 'swap' : 'swaps'} not included{/if}
 								</p>
 							</div>
-							<button
-								class="shopping__toggle"
-								type="button"
-								aria-expanded={showSelectionList}
-								aria-controls="selection-shopping"
-								onclick={() => (showSelectionList = !showSelectionList)}
-							>
-								{showSelectionList ? 'Hide list' : 'Show list'}
-							</button>
+							<div class="shopping__actions">
+								<button class="shopping__toggle" type="button" onclick={copyList}>
+									{copyStatus === 'copied'
+										? 'Copied'
+										: copyStatus === 'error'
+											? 'Copy failed'
+											: 'Copy list'}
+								</button>
+								<button class="shopping__toggle" type="button" onclick={printSelection}>
+									Print list
+								</button>
+								<button
+									class="shopping__toggle"
+									type="button"
+									aria-expanded={showSelectionList}
+									aria-controls="selection-shopping"
+									onclick={() => (showSelectionList = !showSelectionList)}
+								>
+									{showSelectionList ? 'Hide list' : 'Show list'}
+								</button>
+								<span class="visually-hidden" aria-live="polite">
+									{copyStatus === 'copied'
+										? 'Shopping list copied.'
+										: copyStatus === 'error'
+											? 'Could not copy the shopping list.'
+											: ''}
+								</span>
+							</div>
 						</div>
 
 						{#if showSelectionList}
@@ -582,11 +617,13 @@
 										<ul class="shopping-rows">
 											{#each shopping.main as item (item.key)}
 												<li class="shopping-row">
-													<span class="shopping-row__qty">{item.amount || '—'}</span>
-													<span class="shopping-row__name">{item.label}</span>
-													{#if item.raw.length > 0}
+													<span class="shopping-row__qty">{item.amount}</span>
+													<span class="shopping-row__name">
+														{item.label}{#if item.optional}&nbsp;(optional){/if}
+													</span>
+													{#if item.about || item.detail.length > 0}
 														<span class="shopping-row__raw">
-															As written: {item.raw.join('; ')}
+															{[item.about, ...item.detail].filter(Boolean).join(' · ')}
 														</span>
 													{/if}
 												</li>
@@ -603,11 +640,13 @@
 										<ul class="shopping-rows">
 											{#each shopping.pantry as item (item.key)}
 												<li class="shopping-row">
-													<span class="shopping-row__qty">{item.amount || '—'}</span>
-													<span class="shopping-row__name">{item.label}</span>
-													{#if item.raw.length > 0}
+													<span class="shopping-row__qty">{item.amount}</span>
+													<span class="shopping-row__name">
+														{item.label}{#if item.optional}&nbsp;(optional){/if}
+													</span>
+													{#if item.about || item.detail.length > 0}
 														<span class="shopping-row__raw">
-															As written: {item.raw.join('; ')}
+															{[item.about, ...item.detail].filter(Boolean).join(' · ')}
 														</span>
 													{/if}
 												</li>
@@ -617,8 +656,8 @@
 								{/if}
 
 								<p class="shopping__note">
-									Ranges and alternatives stay as written. Possible swaps are left out until
-									they’re clear.
+									“About” is a rough total for things recipes measure in different ways. Swaps you
+									haven’t picked are left out.
 								</p>
 							</div>
 						{/if}
@@ -734,7 +773,7 @@
 											<span class="picker-row__body">
 												<span class="picker-row__title">{recipe.title}</span>
 												<span class="picker-row__meta">
-													{recipe.group || 'Recipe'} · {recipe.ingredients.length} ingredients
+													{recipe.group || 'Recipe'} · {recipe.lines.length} ingredients
 												</span>
 												{#if requiredEquipmentLabels(recipe.equipment)}
 													<span class="picker-row__equipment">
@@ -852,7 +891,7 @@
 														{match.recipe.title}
 													</a>
 													<p class="match-row__meta">
-														{match.recipe.group || match.recipe.listName} · {match.recipe.ingredients.length}
+														{match.recipe.group || match.recipe.listName} · {match.recipe.lines.length}
 														ingredients
 													</p>
 													{#if requiredEquipmentLabels(match.recipe.equipment) || match.recipe.preparations.length > 1}
@@ -888,9 +927,9 @@
 																{match.newCount === 1 ? 'ingredient' : 'ingredients'}
 															</span>
 														{/if}
-														{#if match.confirmedCount > 0}
+														{#if match.coveredCount > 0}
 															<span class="impact__note">
-																Uses {match.confirmedCount} you already need
+																Uses {match.coveredCount} you already need
 															</span>
 														{/if}
 														{#if match.possibleCount > 0}
@@ -904,11 +943,11 @@
 															<p class="new-block__title">New to your list</p>
 															<ul class="new-lines">
 																{#each match.newLines as line}
-																	<li>{labelWeight(line)}</li>
+																	<li>{line}</li>
 																{/each}
 															</ul>
 														</div>
-													{:else if match.confirmedCount > 0}
+													{:else if match.coveredCount > 0}
 														<p class="match-row__new match-row__new--clear">
 															Adds nothing new beyond your current selection.
 														</p>
@@ -1082,7 +1121,7 @@
 						<span class="eyebrow">Use what you have</span>
 						<h2 id="have-title">What do you need to use?</h2>
 					</div>
-					<p class="panel__count">Ingredient names only — no quantities needed</p>
+					<p class="panel__count">One per line. Amounts are optional, like “16 oz mushrooms”</p>
 				</header>
 
 				<div class="have-grid">
@@ -1094,11 +1133,11 @@
 							rows="8"
 							bind:value={haveInput}
 							oninput={() => (showAllHave = false)}
-							placeholder={'spinach\ngarlic\nonion\ntofu'}
+							placeholder={'16 oz mushrooms\nspinach\n2 cups broth\ntofu'}
 						></textarea>
 						<p class="have-entry__hint">
-							One ingredient per line. Amounts aren’t needed — we’ll show how much each recipe
-							uses.
+							One ingredient per line. Add an amount, like “16 oz mushrooms”, to see what would be
+							left over.
 						</p>
 
 						{#if haveSearch.items.length > 0 || haveSearch.unmatched.length > 0}
@@ -1277,7 +1316,7 @@
 												<li class="usage-row">
 													<div class="usage-row__head">
 														<span class="usage-row__ingredient">{match.label}</span>
-														<span class="usage-row__text">{labelWeight(match.text)}</span>
+														<span class="usage-row__text">{match.text}</span>
 													</div>
 												</li>
 											{/each}
@@ -1335,10 +1374,7 @@
 					{#each shopping.main as item}
 						<li>
 							<strong>{item.label}</strong>
-							{#if item.amount}<span>{item.amount}</span>{/if}
-							{#if item.raw.length > 0}
-								<span>As written: {item.raw.join('; ')}</span>
-							{/if}
+							<span>{[item.amount, item.about, ...item.detail].filter(Boolean).join(' · ')}</span>
 						</li>
 					{/each}
 				</ul>
@@ -1349,10 +1385,7 @@
 					{#each shopping.pantry as item}
 						<li>
 							<strong>{item.label}</strong>
-							{#if item.amount}<span>{item.amount}</span>{/if}
-							{#if item.raw.length > 0}
-								<span>As written: {item.raw.join('; ')}</span>
-							{/if}
+							<span>{[item.amount, item.about, ...item.detail].filter(Boolean).join(' · ')}</span>
 						</li>
 					{/each}
 				</ul>
@@ -1704,6 +1737,12 @@
 		color: var(--ink-faint);
 		font-size: var(--text-xs);
 		line-height: 1.5;
+	}
+
+	.shopping__actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
 	}
 
 	.shopping__toggle {

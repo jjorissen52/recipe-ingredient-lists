@@ -197,7 +197,8 @@
 		{
 			"id": "italian-herbs",
 			"section": "For the alfredo sauce",
-			"text": "1 tsp Italian herbs such as thyme (oregano, basil)",
+			"text": "1 tsp Italian herbs such as thyme, oregano, basil",
+			"original": "1 tsp Italian herbs such as thyme (oregano, basil)",
 			"choices": [
 				[
 					{
@@ -735,5 +736,6 @@
 			]
 		}
 	],
-	"notes": "To make the pasta nut-free, you can use my nut-free Alfredo (pumpkin seeds or cauliflower). or use 7 oz silken or firm tofu instead of cashews, like my Spinach Artichoke Pasta Bake • Miso substitute: and to make soyfree, use chickpea miso or 1 tablespoon more nutritional yeast. • To make this Glutenfree, use Glutenfree lasagna or pasta • For cheesier blend in 1/4 vegan cheese of choice with the cashew blend •"
+	"notes": "To make the pasta nut-free, you can use my nut-free Alfredo (pumpkin seeds or cauliflower). or use 7 oz silken or firm tofu instead of cashews, like my Spinach Artichoke Pasta Bake • Miso substitute: and to make soyfree, use chickpea miso or 1 tablespoon more nutritional yeast. • To make this Glutenfree, use Glutenfree lasagna or pasta • For cheesier blend in 1/4 vegan cheese of choice with the cashew blend •",
+	"bigBatch": "Use two skillets or a big Dutch oven. In one wide pot, hold back some of the water, since it won’t boil off twice as fast."
 }

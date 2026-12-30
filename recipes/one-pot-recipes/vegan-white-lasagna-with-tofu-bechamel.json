@@ -92,7 +92,8 @@
 							"min": 15,
 							"max": 20
 						},
-						"unit": null
+						"unit": null,
+						"buy": "baby bella mushrooms"
 					}
 				]
 			]
@@ -324,7 +325,8 @@
 		{
 			"id": "tofu",
 			"section": "For the sauce and noodles",
-			"text": "5 ounces firm tofu ((see notes for substitute))",
+			"text": "5 ounces firm tofu",
+			"original": "5 ounces firm tofu ((see notes for substitute))",
 			"choices": [
 				[
 					{
@@ -343,7 +345,7 @@
 		{
 			"id": "non-dairy-milk",
 			"section": "For the sauce and noodles",
-			"text": "1/2 cup non-dairy milk (unsweetened almond , soy, oat or cashew milk)",
+			"text": "1/2 cup non-dairy milk (unsweetened almond, soy, oat or cashew milk)",
 			"choices": [
 				[
 					{
@@ -647,6 +649,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/4 cup"
 					]
 				},
 				{
@@ -720,5 +725,7 @@
 			]
 		}
 	],
-	"notes": "For gluten-free, use gluten-free pasta and cornstarch instead of flour for thickening. Tofu substitutes : use my nut-free Cauliflower Alfredo or Pumpkin seed Alfredo instead of this tofu bechamel sauce. You might need a double serving. Use my cashew alfredo like my skillet alfredo lasagna, if you’re ok with nuts, so blend 3/4 cup cashews with the 2 cups broth.. Also blend in the 1/2 cup non dairy milk, sal and flour at the same time and add to the skillet with the noodles. •"
+	"notes": "For gluten-free, use gluten-free pasta and cornstarch instead of flour for thickening. Tofu substitutes : use my nut-free Cauliflower Alfredo or Pumpkin seed Alfredo instead of this tofu bechamel sauce. You might need a double serving. Use my cashew alfredo like my skillet alfredo lasagna, if you’re ok with nuts, so blend 3/4 cup cashews with the 2 cups broth.. Also blend in the 1/2 cup non dairy milk, sal and flour at the same time and add to the skillet with the noodles. •",
+	"bigBatch": "Use two skillets or a wide Dutch oven.",
+	"smallBatch": "Use a smaller skillet and keep extra broth handy, since it can boil dry."
 }

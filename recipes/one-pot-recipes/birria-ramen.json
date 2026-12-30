@@ -241,7 +241,7 @@
 		{
 			"id": "ginger-garlic-paste",
 			"section": "For the birria ramen broth",
-			"text": "2 tablespoons ginger-garlic paste (or use 3 cloves garlic , 1/2 inch ginger minced)",
+			"text": "2 tablespoons ginger-garlic paste (or use 3 cloves garlic, 1/2 inch ginger minced)",
 			"choices": [
 				[
 					{
@@ -330,7 +330,8 @@
 		{
 			"id": "water",
 			"section": "For the birria ramen broth",
-			"text": "4 1/2 cups water or vegetable stock ((3 cups for less brothy, 5 cups for brothier with udon. This amount also depends on your noodles. Ramen absorbs less broth))",
+			"text": "4 1/2 cups water or vegetable stock (3 cups for less brothy, 5 cups for brothier with udon. This amount also depends on your noodles. Ramen absorbs less broth)",
+			"original": "4 1/2 cups water or vegetable stock ((3 cups for less brothy, 5 cups for brothier with udon. This amount also depends on your noodles. Ramen absorbs less broth))",
 			"choices": [
 				[
 					{
@@ -353,7 +354,11 @@
 					}
 				]
 			],
-			"note": "(3 cups for less brothy, 5 cups for brothier with udon. This amount also depends on your noodles. Ramen absorbs less broth)"
+			"note": "(3 cups for less brothy, 5 cups for brothier with udon. This amount also depends on your noodles. Ramen absorbs less broth)",
+			"alsoScale": [
+				"3 cups",
+				"5 cups"
+			]
 		},
 		{
 			"id": "orange-juice",
@@ -421,7 +426,8 @@
 							"min": 6,
 							"max": 6
 						},
-						"unit": "oz"
+						"unit": "oz",
+						"buy": "thin udon noodles"
 					}
 				],
 				[
@@ -567,6 +573,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1 teaspoon"
 					]
 				},
 				{
@@ -609,6 +618,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/2 cup"
 					]
 				},
 				{
@@ -697,5 +709,6 @@
 			]
 		}
 	],
-	"notes": "This recipe is naturally nut-free. To make this recipe soy-free, omit the tofu and use more mushrooms or you can use vegan chicken substitute orChickpea flour Tofu To make it gluten-free, use gluten-free noodles, glutenfree blend, and gluten-free vegan protein of choice. For additional flavor, lightly dry toast 2 guajillo peppers on a small pan until it changes color. Then blend the chilies, 1 clove of garlic and a pinch of allspice with the stock and use that . Make ahead/cook noodles separately: Most noodles can absorb lot of the liquid when stored. So make noodles separately for making ahead. Cook noodles according to instructions on package. For the ramen, use 2-3 cups water depending on how brothy you want the ramen. Bring to a boil, simmer for 3-4 mins and store or serve with the noodles"
+	"notes": "This recipe is naturally nut-free. To make this recipe soy-free, omit the tofu and use more mushrooms or you can use vegan chicken substitute orChickpea flour Tofu To make it gluten-free, use gluten-free noodles, glutenfree blend, and gluten-free vegan protein of choice. For additional flavor, lightly dry toast 2 guajillo peppers on a small pan until it changes color. Then blend the chilies, 1 clove of garlic and a pinch of allspice with the stock and use that . Make ahead/cook noodles separately: Most noodles can absorb lot of the liquid when stored. So make noodles separately for making ahead. Cook noodles according to instructions on package. For the ramen, use 2-3 cups water depending on how brothy you want the ramen. Bring to a boil, simmer for 3-4 mins and store or serve with the noodles",
+	"bigBatch": "Use a large soup pot, 6 quarts or more, and brown the tofu and vegetables in two rounds."
 }

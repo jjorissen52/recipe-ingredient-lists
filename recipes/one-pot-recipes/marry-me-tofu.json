@@ -34,7 +34,10 @@
 					}
 				]
 			],
-			"note": "pressed for at least 15 minutes and sliced into 12 or more slices"
+			"note": "pressed for at least 15 minutes and sliced into 12 or more slices",
+			"alsoScale": [
+				"12 or more"
+			]
 		},
 		{
 			"id": "cashews",
@@ -165,7 +168,7 @@
 							"max": 8
 						},
 						"unit": "oz",
-						"buy": "frozen spinach"
+						"buy": "frozen spinach (weigh after thawing and squeezing, so buy about half again as much)"
 					}
 				]
 			],
@@ -544,6 +547,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/2 cup"
 					]
 				},
 				{
@@ -743,5 +749,6 @@
 			]
 		}
 	],
-	"notes": "If you have sauce left after adding the dollops on top, rinse out the blender with 1-2 tbsp water, pour it around the sides of the baking dish. To make this gluten-free, omit the breadcrumbs or use gluten-free breadcrumbs. For a nut-free version, use hemp seeds or a mix of hemp and pumpkin seeds for the sauce, and make sure that your vegan cheese is nut-free. For soy-free, use cooked lasagna sheets or chickpea tofu instead of tofu and make sure the vegan cheese is soy-free. When omitting the tofu in the filling, replace it with more vegan cheese or chickpea flour tofu. When you omit the tofu in the sauce, add 1 more tablespoon of cashews for extra creaminess. Add Pasta or lasagna: you can add cooked pasta or lasagna along with tofu or instead of tofu. Depending on the volume, double the sauce, add a bit more water to the sauce to make a thinner sauce with pasta, layer and bake. Store: Assemble and refrigerate for upto 3 days and bake when needed. You can also refrigerate the baked dish for upto 3 days. Reheat in the oven for 10 mins or microwave. Freeze baking dish after assembly without breadcrumbs. Cover tightly with foil or parchment or other wrap. Bake from the freezer for 40 minutes or longer. Deeper dish will take longer to bake from frozen."
+	"notes": "If you have sauce left after adding the dollops on top, rinse out the blender with 1-2 tbsp water, pour it around the sides of the baking dish. To make this gluten-free, omit the breadcrumbs or use gluten-free breadcrumbs. For a nut-free version, use hemp seeds or a mix of hemp and pumpkin seeds for the sauce, and make sure that your vegan cheese is nut-free. For soy-free, use cooked lasagna sheets or chickpea tofu instead of tofu and make sure the vegan cheese is soy-free. When omitting the tofu in the filling, replace it with more vegan cheese or chickpea flour tofu. When you omit the tofu in the sauce, add 1 more tablespoon of cashews for extra creaminess. Add Pasta or lasagna: you can add cooked pasta or lasagna along with tofu or instead of tofu. Depending on the volume, double the sauce, add a bit more water to the sauce to make a thinner sauce with pasta, layer and bake. Store: Assemble and refrigerate for upto 3 days and bake when needed. You can also refrigerate the baked dish for upto 3 days. Reheat in the oven for 10 mins or microwave. Freeze baking dish after assembly without breadcrumbs. Cover tightly with foil or parchment or other wrap. Bake from the freezer for 40 minutes or longer. Deeper dish will take longer to bake from frozen.",
+	"bigBatch": "Use two 8x10 dishes, or one 9x13. If the layers are deeper, it needs longer in the oven."
 }

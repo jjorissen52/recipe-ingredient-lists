@@ -254,7 +254,7 @@
 												<span class="recipe-row__main">
 													<span class="recipe-row__title">{recipe.title || recipe.slug}</span>
 													<span class="recipe-row__meta">
-														{recipe.ingredients.length} ingredients{#if recipe.totalTime}
+														{recipe.ingredients.filter((x) => !x.fromSteps).length} ingredients{#if recipe.totalTime}
 															· {formatDuration(recipe.totalTime)}{/if}
 													</span>
 													{#if tags.length > 0}

@@ -81,7 +81,8 @@
 							"min": 0.5,
 							"max": 0.5
 						},
-						"unit": null
+						"unit": null,
+						"buy": "large zucchini"
 					}
 				]
 			],
@@ -560,6 +561,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"2 cups"
 					]
 				},
 				{
@@ -611,5 +615,6 @@
 			]
 		}
 	],
-	"notes": "To make this without nuts, just omit the walnuts. You can also add in 2 tablespoons of dried split red lentils instead of walnuts for some texture. • If you don’t have Italian seasoning, you can use 1 teaspoon oregano, 1/2 teaspoon thyme, and a generous dash of rosemary, basil, and parsley. • Use Glutenfree pasta to make it Glutenfree • Other veggies you can add: chopped eggplant, carrots, yellow squash, artichoke hearts, celery, fennel • Doubling: when increasing the serving size, use a bit less liquid to begin with. •"
+	"notes": "To make this without nuts, just omit the walnuts. You can also add in 2 tablespoons of dried split red lentils instead of walnuts for some texture. • If you don’t have Italian seasoning, you can use 1 teaspoon oregano, 1/2 teaspoon thyme, and a generous dash of rosemary, basil, and parsley. • Use Glutenfree pasta to make it Glutenfree • Other veggies you can add: chopped eggplant, carrots, yellow squash, artichoke hearts, celery, fennel • Doubling: when increasing the serving size, use a bit less liquid to begin with. •",
+	"bigBatch": "Start with a little less water than listed (the author’s advice when making more), and add the rest only if the pasta needs it."
 }

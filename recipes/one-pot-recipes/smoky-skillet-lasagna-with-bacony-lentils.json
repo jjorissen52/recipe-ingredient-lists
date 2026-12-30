@@ -29,7 +29,8 @@
 							"min": 0.75,
 							"max": 0.75
 						},
-						"unit": "cup"
+						"unit": "cup",
+						"buy": "cooked brown lentils (or canned, drained)"
 					}
 				]
 			],
@@ -369,7 +370,8 @@
 							"max": 15
 						},
 						"unit": "oz",
-						"buy": "full fat coconut milk"
+						"buy": "full fat coconut milk",
+						"can": 15
 					}
 				]
 			]
@@ -394,7 +396,7 @@
 		{
 			"id": "no-boil-lasagna-sheets",
 			"section": "For the pasta",
-			"text": "7 no-boil lasagna sheets, (or Use 5 regular lasagna sheets, broken up.   Or use about 5 ounces of pasta of choice.)",
+			"text": "7 no-boil lasagna sheets, (or Use 5 regular lasagna sheets, broken up. Or use about 5 ounces of pasta of choice.)",
 			"choices": [
 				[
 					{
@@ -502,7 +504,8 @@
 					{
 						"item": "herbs",
 						"amount": null,
-						"unit": null
+						"unit": null,
+						"buy": "fresh basil or oregano"
 					}
 				]
 			],
@@ -628,7 +631,7 @@
 				},
 				{
 					"section": "Make the pasta",
-					"text": "Add the teaspoon of oil to the same skillet over medium-high heat. Add the onion, mushroom, and 1/4 teaspoon salt. Mix well, and continue cook until the onion starts to turn translucent. 3-4 mins. Then, add in all of the dry spices and herbs and the flour and mix, then cook for a minute, then mix in the soy sauce, balsamic vinegar, and half the water. Mix really well, so that all of the flour mixes in and there are no lumps. Then, add in the coconut milk, nutritional yeast, and the remaining 1/4 teaspoon of salt. Mix in and bring to a boil.",
+					"text": "Add 1 teaspoon of oil to the same skillet over medium-high heat. Add the onion, mushroom, and 1/4 teaspoon salt. Mix well, and continue cook until the onion starts to turn translucent. 3-4 mins. Then, add in all of the dry spices and herbs and the flour and mix, then cook for a minute, then mix in the soy sauce, balsamic vinegar, and half the water. Mix really well, so that all of the flour mixes in and there are no lumps. Then, add in the coconut milk, nutritional yeast, and the remaining 1/4 teaspoon of salt. Mix in and bring to a boil.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -703,7 +706,12 @@
 								}
 							]
 						}
-					]
+					],
+					"scales": [
+						"1/4 teaspoon",
+						"1 teaspoon"
+					],
+					"original": "Add the teaspoon of oil to the same skillet over medium-high heat. Add the onion, mushroom, and 1/4 teaspoon salt. Mix well, and continue cook until the onion starts to turn translucent. 3-4 mins. Then, add in all of the dry spices and herbs and the flour and mix, then cook for a minute, then mix in the soy sauce, balsamic vinegar, and half the water. Mix really well, so that all of the flour mixes in and there are no lumps. Then, add in the coconut milk, nutritional yeast, and the remaining 1/4 teaspoon of salt. Mix in and bring to a boil."
 				},
 				{
 					"section": "Make the pasta",
@@ -726,7 +734,10 @@
 				{
 					"section": "Make the pasta",
 					"text": "Cover the pan with a lid, and cook for 15 to 18 minutes. Stir once in between to make sure that the sheets are not sticking to the bottom. If the pasta needs more liquid, then add in another 1/2 to 1 cup of hot water.",
-					"adds": []
+					"adds": [],
+					"scales": [
+						"1/2 to 1 cup"
+					]
 				},
 				{
 					"section": "Make the pasta",
@@ -838,5 +849,6 @@
 			]
 		}
 	],
-	"notes": "This recipe is nut-free. Coconut-free: use other non-dairy cream. I like to use cashew cream, which makes it super creamy: blend 1/2 cup of cashews with 3/4 cups of water and use. Add 2 cups water/broth to cook the pasta and add cashew cream once the pasta is cooked, along with parm and spinach. Mix and bring to boil. Glutenfree: use gluten-free lasagna noodles or other gluten-free pasta, tamari instead of soy sauce, and gluten-free flour. To make this recipe soy-free, omit the soy sauce and use coconut aminos"
+	"notes": "This recipe is nut-free. Coconut-free: use other non-dairy cream. I like to use cashew cream, which makes it super creamy: blend 1/2 cup of cashews with 3/4 cups of water and use. Add 2 cups water/broth to cook the pasta and add cashew cream once the pasta is cooked, along with parm and spinach. Mix and bring to boil. Glutenfree: use gluten-free lasagna noodles or other gluten-free pasta, tamari instead of soy sauce, and gluten-free flour. To make this recipe soy-free, omit the soy sauce and use coconut aminos",
+	"bigBatch": "Use two skillets or a wide Dutch oven, and crisp the lentils in batches."
 }

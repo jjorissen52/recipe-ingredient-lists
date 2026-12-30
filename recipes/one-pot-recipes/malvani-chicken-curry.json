@@ -212,7 +212,7 @@
 		{
 			"id": "poppy-seeds",
 			"section": "For The Malvani Masala Blend",
-			"text": "1/2 teaspoon poppyseeds (, white or black)",
+			"text": "1/2 teaspoon poppyseeds (white or black)",
 			"choices": [
 				[
 					{
@@ -250,7 +250,10 @@
 			"id": "grinder",
 			"section": "For the Tofu",
 			"text": "1 teaspoon Malvani masala blend from above",
-			"madeFrom": "grinder"
+			"madeFrom": "grinder",
+			"alsoScale": [
+				"1 teaspoon"
+			]
 		},
 		{
 			"id": "garlic-powder",
@@ -358,7 +361,8 @@
 		{
 			"id": "green-chili",
 			"section": "For The Vatan sauce",
-			"text": "1/2 of a green chili (such as serrano, or Indian. chopped or omit for less heat)",
+			"text": "1/2 green chili (such as serrano, or Indian; chopped, or omit for less heat)",
+			"original": "1/2 of a green chili (such as serrano, or Indian. chopped or omit for less heat)",
 			"choices": [
 				[
 					{
@@ -485,7 +489,11 @@
 			"section": "For the Curry",
 			"text": "remaining malvani masala blend from above (or 1 1/2 tablespoons premade Malvani garam masala mixed with 2 teaspoons Kashmiri chili powder)",
 			"madeFrom": "grinder",
-			"note": "or 1 1/2 tablespoons premade Malvani garam masala mixed with 2 teaspoons Kashmiri chili powder"
+			"note": "or 1 1/2 tablespoons premade Malvani garam masala mixed with 2 teaspoons Kashmiri chili powder",
+			"alsoScale": [
+				"1 1/2 tablespoons",
+				"2 teaspoons"
+			]
 		},
 		{
 			"id": "water",
@@ -667,7 +675,7 @@
 				},
 				{
 					"section": "Make the tofu",
-					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. In a small bowl, mix the 1 teaspoon of Malvani spice blend with the garlic, salt, and cornstarch really well, then sprinkle it all over the tofu, tossing well to coat. Now, you can either pan fry or bake the tofu.",
+					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. In a small bowl, mix 1 teaspoon of Malvani spice blend with the garlic, salt, and cornstarch really well, then sprinkle it all over the tofu, tossing well to coat.",
 					"adds": [
 						{
 							"into": "bowl",
@@ -703,11 +711,15 @@
 								}
 							]
 						}
+					],
+					"original": "Press and tear the tofu, if you haven't already, and add to a bowl. In a small bowl, mix the 1 teaspoon of Malvani spice blend with the garlic, salt, and cornstarch really well, then sprinkle it all over the tofu, tossing well to coat. Now, you can either pan fry or bake the tofu.",
+					"scales": [
+						"1 teaspoon"
 					]
 				},
 				{
 					"section": "Make the tofu",
-					"text": "To pan fry, add the teaspoon of oil to a skillet over medium-high heat. Once hot, transfer the tofu to the skillet and cook, let sit for 2 mins then flip and repeat stirring occasionally and flipping it around until most of the edges of the tofu are golden, and then remove from the skillet, 5 to 7 minutes.",
+					"text": "To pan fry, add 1 teaspoon of oil to a skillet over medium-high heat. Once hot, transfer the tofu to the skillet and cook, let sit for 2 mins then flip and repeat stirring occasionally and flipping it around until most of the edges of the tofu are golden, and then remove from the skillet, 5 to 7 minutes.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -733,6 +745,10 @@
 								}
 							]
 						}
+					],
+					"original": "To pan fry, add the teaspoon of oil to a skillet over medium-high heat. Once hot, transfer the tofu to the skillet and cook, let sit for 2 mins then flip and repeat stirring occasionally and flipping it around until most of the edges of the tofu are golden, and then remove from the skillet, 5 to 7 minutes.",
+					"scales": [
+						"1 teaspoon"
 					]
 				},
 				{
@@ -769,6 +785,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"a teaspoon"
 					]
 				},
 				{
@@ -786,6 +805,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/2 cup"
 					]
 				},
 				{
@@ -844,11 +866,14 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/4 teaspoon"
 					]
 				},
 				{
 					"section": "Make the curry",
-					"text": "Rinse out the blender with a few tablespoons of water and add to pan. Bring to a good boil, stirring frequently so the sauce doesn’t burn, 3 to 5 minutes, depending on the amount of water you used for blending and your stove, etc. Once the sauce has thickened a little bit, mix in the water, and then bring to a boil again.Alternatively, rinse out the blender with the cup of water and mix and bring to a boil, simmer for 3 to 5 mins, stirring occasionally, then proceed .",
+					"text": "Rinse out the blender with a few tablespoons of water and add to pan. Bring to a good boil, stirring frequently so the sauce doesn’t burn, 3 to 5 minutes, depending on the amount of water you used for blending and your stove, etc. Once the sauce has thickened a little bit, mix in the water, and then bring to a boil again.Alternatively, rinse out the blender with the water and mix and bring to a boil, simmer for 3 to 5 mins, stirring occasionally, then proceed .",
 					"adds": [
 						{
 							"into": "blender",
@@ -866,7 +891,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Rinse out the blender with a few tablespoons of water and add to pan. Bring to a good boil, stirring frequently so the sauce doesn’t burn, 3 to 5 minutes, depending on the amount of water you used for blending and your stove, etc. Once the sauce has thickened a little bit, mix in the water, and then bring to a boil again.Alternatively, rinse out the blender with the cup of water and mix and bring to a boil, simmer for 3 to 5 mins, stirring occasionally, then proceed ."
 				},
 				{
 					"section": "Make the curry",
@@ -1003,7 +1029,7 @@
 				},
 				{
 					"section": "Make the tofu",
-					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. In a small bowl, mix the 1 teaspoon of Malvani spice blend with the garlic, salt, and cornstarch really well, then sprinkle it all over the tofu, tossing well to coat. Now, you can either pan fry or bake the tofu.",
+					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. In a small bowl, mix 1 teaspoon of Malvani spice blend with the garlic, salt, and cornstarch really well, then sprinkle it all over the tofu, tossing well to coat.",
 					"adds": [
 						{
 							"into": "bowl",
@@ -1039,11 +1065,15 @@
 								}
 							]
 						}
+					],
+					"original": "Press and tear the tofu, if you haven't already, and add to a bowl. In a small bowl, mix the 1 teaspoon of Malvani spice blend with the garlic, salt, and cornstarch really well, then sprinkle it all over the tofu, tossing well to coat. Now, you can either pan fry or bake the tofu.",
+					"scales": [
+						"1 teaspoon"
 					]
 				},
 				{
 					"section": "Make the tofu",
-					"text": "To bake, spread the tofu on a parchment-lined baking sheet, and drizzle the teaspoon or so of oil over the tofu pieces. Bake at 400° F (205° C) for 20 to 25 minutes, or until golden on most of the edges.",
+					"text": "To bake, spread the tofu on a parchment-lined baking sheet, and drizzle 1 teaspoon or so of oil over the tofu pieces. Bake at 400° F (205° C) for 20 to 25 minutes, or until golden on most of the edges.",
 					"adds": [
 						{
 							"into": "sheet",
@@ -1061,11 +1091,15 @@
 								}
 							]
 						}
+					],
+					"original": "To bake, spread the tofu on a parchment-lined baking sheet, and drizzle the teaspoon or so of oil over the tofu pieces. Bake at 400° F (205° C) for 20 to 25 minutes, or until golden on most of the edges.",
+					"scales": [
+						"1 teaspoon"
 					]
 				},
 				{
 					"section": "Meanwhile, make the wet sauce (vatan)",
-					"text": "Add a teaspoon of oil to the same skillet over medium high heat. Once the oil is hot, mix in the onion and green chili along with a good pinch of salt, and cook until the onion is golden. Add splashes of water to help the onions brown evenly. 6-8 mins. Once the onions are starting to get golden, add in the coconut. Mix well, and continue to cook for 2 minutes, or until the coconut is golden as well.",
+					"text": "Add a teaspoon of oil to a large skillet over medium high heat. Once the oil is hot, mix in the onion and green chili along with a good pinch of salt, and cook until the onion is golden. Add splashes of water to help the onions brown evenly. 6-8 mins. Once the onions are starting to get golden, add in the coconut. Mix well, and continue to cook for 2 minutes, or until the coconut is golden as well.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -1097,6 +1131,10 @@
 								}
 							]
 						}
+					],
+					"original": "Add a teaspoon of oil to the same skillet over medium high heat. Once the oil is hot, mix in the onion and green chili along with a good pinch of salt, and cook until the onion is golden. Add splashes of water to help the onions brown evenly. 6-8 mins. Once the onions are starting to get golden, add in the coconut. Mix well, and continue to cook for 2 minutes, or until the coconut is golden as well.",
+					"scales": [
+						"a teaspoon"
 					]
 				},
 				{
@@ -1114,6 +1152,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/2 cup"
 					]
 				},
 				{
@@ -1172,11 +1213,14 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/4 teaspoon"
 					]
 				},
 				{
 					"section": "Make the curry",
-					"text": "Rinse out the blender with a few tablespoons of water and add to pan. Bring to a good boil, stirring frequently so the sauce doesn’t burn, 3 to 5 minutes, depending on the amount of water you used for blending and your stove, etc. Once the sauce has thickened a little bit, mix in the water, and then bring to a boil again.Alternatively, rinse out the blender with the cup of water and mix and bring to a boil, simmer for 3 to 5 mins, stirring occasionally, then proceed .",
+					"text": "Rinse out the blender with a few tablespoons of water and add to pan. Bring to a good boil, stirring frequently so the sauce doesn’t burn, 3 to 5 minutes, depending on the amount of water you used for blending and your stove, etc. Once the sauce has thickened a little bit, mix in the water, and then bring to a boil again.Alternatively, rinse out the blender with the water and mix and bring to a boil, simmer for 3 to 5 mins, stirring occasionally, then proceed .",
 					"adds": [
 						{
 							"into": "blender",
@@ -1194,7 +1238,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Rinse out the blender with a few tablespoons of water and add to pan. Bring to a good boil, stirring frequently so the sauce doesn’t burn, 3 to 5 minutes, depending on the amount of water you used for blending and your stove, etc. Once the sauce has thickened a little bit, mix in the water, and then bring to a boil again.Alternatively, rinse out the blender with the cup of water and mix and bring to a boil, simmer for 3 to 5 mins, stirring occasionally, then proceed ."
 				},
 				{
 					"section": "Make the curry",
@@ -1225,5 +1270,9 @@
 		}
 	],
 	"variants": [],
-	"notes": "This recipe is naturally gluten-free and nut-free. To make it soy-free, use chickpea tofu, pumpkin seed tofu, cooked chickpeas, cooked white beans, seitan, or roasted veggies in place of the tofu. Reduce steps : You can simplify this recipe by not cooking the tofu before adding it to the sauce. Instead, simmer it for a bit longer after adding to the sauce , so that it picks up all of the flavors. Baking or pan frying does give you the best texture, but it’s also an extra step, so you can skip it to save time, if needed. This recipe has a lot of spices in the spice blend, if you’re planning to make it from scratch, so if you are missing a spice or two it’s fine. Your meal will still turn out absolutely delicious."
+	"notes": "This recipe is naturally gluten-free and nut-free. To make it soy-free, use chickpea tofu, pumpkin seed tofu, cooked chickpeas, cooked white beans, seitan, or roasted veggies in place of the tofu. Reduce steps : You can simplify this recipe by not cooking the tofu before adding it to the sauce. Instead, simmer it for a bit longer after adding to the sauce , so that it picks up all of the flavors. Baking or pan frying does give you the best texture, but it’s also an extra step, so you can skip it to save time, if needed. This recipe has a lot of spices in the spice blend, if you’re planning to make it from scratch, so if you are missing a spice or two it’s fine. Your meal will still turn out absolutely delicious.",
+	"bigBatch": {
+		"pan-fried": "Fry the tofu in two batches so it crisps.",
+		"baked": "Bake the tofu on two sheets so it crisps."
+	}
 }

@@ -10,6 +10,7 @@ function checkItems(items, where, problems) {
 		if (!UNITS.includes(x.unit)) problems.push(`${where}: unknown unit "${x.unit}"`);
 		if (x.amount && !(x.amount.min > 0 && x.amount.max >= x.amount.min)) problems.push(`${where}: bad amount`);
 		if (x.unit && !x.amount) problems.push(`${where}: unit without an amount`);
+		if (x.can && !(x.can > 0 && x.unit === 'oz')) problems.push(`${where}: a can needs its size in oz`);
 	}
 }
 
@@ -37,6 +38,9 @@ export function validateRecipe(r) {
 	if (!byId.size) add('no ingredients');
 
 	if (!r.methods?.length) add('no methods');
+	for (const key of ['bigBatch', 'smallBatch'])
+		if (r[key] && typeof r[key] === 'object')
+			for (const id of Object.keys(r[key])) if (!r.methods?.some((m) => m.id === id)) add(`${key}: no method "${id}"`);
 	for (const m of r.methods ?? []) {
 		const at = `method ${m.id}`;
 		const vessels = new Map(m.equipment.map((e) => [e.id, e]));
@@ -50,6 +54,7 @@ export function validateRecipe(r) {
 		m.steps.forEach((s, i) => {
 			const where = `${at} step ${i + 1}`;
 			if (!s.text) add(`${where}: no text`);
+			for (const p of s.scales ?? []) if (!s.text.includes(p)) add(`${where}: scales "${p}", which is not in the text`);
 			for (const { into, add: things } of s.adds) {
 				if (!vessels.has(into)) add(`${where}: no equipment "${into}"`);
 				for (const t of things) {
@@ -94,6 +99,13 @@ export function validateRecipe(r) {
 		}
 	}
 
+	for (const [id, x] of byId) {
+		for (const p of x.alsoScale ?? []) if (![x.text, ...Object.values(x.choiceNotes ?? {})].some((t) => t.includes(p))) add(`${id}: alsoScale "${p}" is not in the text`);
+		for (const [n, ids] of Object.entries(x.choiceDrops ?? {})) {
+			if (!x.choices?.[n]) add(`${id}: choiceDrops for a choice that does not exist`);
+			for (const other of ids) if (!byId.has(other)) add(`${id}: choiceDrops unknown ingredient ${other}`);
+		}
+	}
 	for (const [id, x] of byId) if (x.fromSteps && !usedAnywhere.has(id)) add(`${id} is never used in any method`);
 
 	for (const v of r.variants ?? []) for (const s of v.swaps) {

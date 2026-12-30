@@ -450,7 +450,7 @@
 				},
 				{
 					"section": "Make the tofu and mushrooms",
-					"text": "Grease a 9x11” or similar-sized baking dish with the oil. Or line with parchment. Add the sliced mushrooms on one side and torn tofu to the other side of the baking dish. Then drizzle 1 teaspoon of the sesame oil and toss the mushrooms in it, then drizzle the other teaspoon of the sesame oil on the tofu and toss to coat well.",
+					"text": "Grease a 9x11” or similar-sized baking dish with the oil. Or line with parchment. Add the sliced mushrooms on one side and torn tofu to the other side of the baking dish. Then drizzle 1 teaspoon of the sesame oil and toss the mushrooms in it, then drizzle the rest of the sesame oil on the tofu and toss to coat well.",
 					"adds": [
 						{
 							"into": "dish",
@@ -494,7 +494,11 @@
 								}
 							]
 						}
-					]
+					],
+					"scales": [
+						"1 teaspoon"
+					],
+					"original": "Grease a 9x11” or similar-sized baking dish with the oil. Or line with parchment. Add the sliced mushrooms on one side and torn tofu to the other side of the baking dish. Then drizzle 1 teaspoon of the sesame oil and toss the mushrooms in it, then drizzle the other teaspoon of the sesame oil on the tofu and toss to coat well."
 				},
 				{
 					"section": "Make the tofu and mushrooms",
@@ -532,6 +536,10 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1 1/2 to 2 tablespoons",
+						"another tablespoon"
 					]
 				},
 				{
@@ -628,5 +636,6 @@
 			]
 		}
 	],
-	"notes": "This is a nut-free recipe. For gluten-free, use tamari instead of soy sauce. To make this soy-free, use chickpea tofu or pumpkin seed tofu, and use coconut aminos instead of soy sauce. Also add a little bit of chickpea miso to the sauce for that additional umami flavor."
+	"notes": "This is a nut-free recipe. For gluten-free, use tamari instead of soy sauce. To make this soy-free, use chickpea tofu or pumpkin seed tofu, and use coconut aminos instead of soy sauce. Also add a little bit of chickpea miso to the sauce for that additional umami flavor.",
+	"bigBatch": "Use two dishes. The mushrooms and tofu need a single layer to crisp."
 }

@@ -1,6 +1,4 @@
 <script>
-	import { labelWeight, scaleIngredientLine } from '$lib/ingredients.js';
-
 	let { row, recipes } = $props();
 </script>
 
@@ -38,8 +36,8 @@
 						{/if}
 					</div>
 					<ul class="presence__lines">
-						{#each term?.occurrences || [] as occurrence}
-							<li>{labelWeight(scaleIngredientLine(occurrence.line, recipe.scale || 1))}</li>
+						{#each term?.uses || [] as use}
+							<li>{use.text}</li>
 						{/each}
 					</ul>
 				</li>

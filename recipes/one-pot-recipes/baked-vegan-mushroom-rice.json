@@ -37,7 +37,7 @@
 		{
 			"id": "mushroom",
 			"section": "",
-			"text": "14 ounces mushrooms (such as white cremini portabella oyster shittake , sliced into 1/4 inch thick slices,)",
+			"text": "14 ounces mushrooms (such as white cremini portabella oyster shittake, sliced into 1/4 inch thick slices)",
 			"choices": [
 				[
 					{
@@ -125,7 +125,7 @@
 		{
 			"id": "miso",
 			"section": "",
-			"text": "2 teaspoons mellow miso (,use chickpea miso to keep it soy free)",
+			"text": "2 teaspoons mellow miso (use chickpea miso to keep it soy free)",
 			"choices": [
 				[
 					{
@@ -134,7 +134,8 @@
 							"min": 2,
 							"max": 2
 						},
-						"unit": "tsp"
+						"unit": "tsp",
+						"buy": "mellow (white or yellow) miso"
 					}
 				]
 			],
@@ -470,7 +471,7 @@
 			"steps": [
 				{
 					"section": "",
-					"text": "Sauté the mushrooms for 6–8 minutes over medium heat. Add the herbs and sauces and sauté for another minute.",
+					"text": "Heat the oil and sauté the mushrooms, onion and garlic with a pinch of salt for 6–8 minutes over medium heat. Add the herbs and sauces and sauté for another minute.",
 					"adds": [
 						{
 							"into": "pot",
@@ -511,11 +512,12 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Sauté the mushrooms for 6–8 minutes over medium heat. Add the herbs and sauces and sauté for another minute."
 				},
 				{
 					"section": "",
-					"text": "Add the drained rice and broth, mix, and reduce the heat to low-medium. Partially cover and cook for 16–18 minutes, depending on the rice.",
+					"text": "Add the drained rice, broth and the rest of the salt, mix, and reduce the heat to low-medium. Partially cover and cook for 16–18 minutes, depending on the rice.",
 					"adds": [
 						{
 							"into": "soak",
@@ -539,7 +541,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Add the drained rice and broth, mix, and reduce the heat to low-medium. Partially cover and cook for 16–18 minutes, depending on the rice."
 				},
 				{
 					"section": "",
@@ -566,5 +569,9 @@
 			"ingredient": "onion",
 			"question": "The stovetop version never mentions the onion or garlic. I cook them with the mushrooms."
 		}
-	]
+	],
+	"bigBatch": {
+		"oven": "Use two 8x10 dishes. In one, the mushrooms steam instead of browning and the rice cooks unevenly.",
+		"stovetop": "Use a wide pot and brown the mushrooms in two batches."
+	}
 }

@@ -132,7 +132,7 @@
 		{
 			"id": "dried-thyme",
 			"section": "",
-			"text": "1/2 teaspoon thyme or 1 spring fresh thyme",
+			"text": "1/2 teaspoon thyme or 1 sprig fresh thyme",
 			"choices": [
 				[
 					{
@@ -363,8 +363,19 @@
 			"note": "1/2 cup raw cashews blended with 3/4 cup water or use any other thick non dairy cream or you can also use 1/3 cup vegan cream cheese",
 			"choiceNotes": {
 				"1": "Goes straight into the pot, so no blender or extra water.",
-				"2": "Goes straight into the pot, so no blender or extra water.",
-				"3": "Blend with a little water until creamy."
+				"2": "Goes straight into the pot. Add a bit more broth as needed.",
+				"3": "Blend with a splash of water until creamy."
+			},
+			"choiceDrops": {
+				"1": [
+					"water"
+				],
+				"2": [
+					"water"
+				],
+				"3": [
+					"water"
+				]
 			}
 		},
 		{
@@ -545,6 +556,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1 cup"
 					]
 				},
 				{
@@ -629,5 +643,6 @@
 			]
 		}
 	],
-	"notes": "Soyfree: use coconut aminos instead of Worcestershire sauce • To make this glutenfree: use 2 teaspoons cornstarch instead of flour. Use tamari instead of worchestershire sauce • Nutfree: use blended firm or silken tofu. Blend 3/4 cup tofu with a bit of water until creamy and add to the chowder instead of cashews l, or use 1/3 cup vegan cream cheese and add a bit more broth as needed. • Storage : Store leftover soup in the refrigerator for up to 4 days, stored covered. Or freeze for upto 2 months . • To make this more of vegan seafood clam chowder, add in a bit of old bay seasoning and some kelp seasoning to taste •"
+	"notes": "Soyfree: use coconut aminos instead of Worcestershire sauce • To make this glutenfree: use 2 teaspoons cornstarch instead of flour. Use tamari instead of worchestershire sauce • Nutfree: use blended firm or silken tofu. Blend 3/4 cup tofu with a bit of water until creamy and add to the chowder instead of cashews l, or use 1/3 cup vegan cream cheese and add a bit more broth as needed. • Storage : Store leftover soup in the refrigerator for up to 4 days, stored covered. Or freeze for upto 2 months . • To make this more of vegan seafood clam chowder, add in a bit of old bay seasoning and some kelp seasoning to taste •",
+	"bigBatch": "Brown the mushrooms in two batches, or they will steam."
 }

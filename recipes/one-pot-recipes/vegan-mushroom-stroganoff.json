@@ -50,7 +50,10 @@
 					}
 				]
 			],
-			"note": "finely chopped, about 3/4 cup"
+			"note": "finely chopped, about 3/4 cup",
+			"alsoScale": [
+				"3/4 cup"
+			]
 		},
 		{
 			"id": "garlic",
@@ -256,7 +259,8 @@
 		{
 			"id": "cashews",
 			"section": "",
-			"text": "1/4 cup cashew cream (which is 1/4 cup cashews blended with 1/4 cup water)",
+			"text": "1/4 cup cashew cream (which is 1/4 cup cashews blended with 1/4 cup water; soak the cashews an hour, or boil 5 minutes, unless your blender is very strong)",
+			"original": "1/4 cup cashew cream (which is 1/4 cup cashews blended with 1/4 cup water)",
 			"choices": [
 				[
 					{
@@ -416,7 +420,7 @@
 				},
 				{
 					"section": "",
-					"text": "Once the mushrooms are golden brown, remove half of the mushrooms to use as a garnish later. (see notes to make just stroganoff without pasta)",
+					"text": "Once the mushrooms are golden brown, remove half of the mushrooms to use as a garnish later.",
 					"adds": [
 						{
 							"into": "rest",
@@ -427,11 +431,12 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Once the mushrooms are golden brown, remove half of the mushrooms to use as a garnish later. (see notes to make just stroganoff without pasta)"
 				},
 				{
 					"section": "",
-					"text": "Add in the sauces, herbs, stock, and mix in, and add in the rest of the salt, pasta, and mix in. If the stock doesn't cover the pasta, add in 1/4 cup more stock.",
+					"text": "Add in the sauces, white wine, herbs, stock, and mix in, and add in the rest of the salt, pasta, and mix in. If the stock doesn't cover the pasta, add in 1/4 cup more stock.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -468,6 +473,10 @@
 								}
 							]
 						}
+					],
+					"original": "Add in the sauces, herbs, stock, and mix in, and add in the rest of the salt, pasta, and mix in. If the stock doesn't cover the pasta, add in 1/4 cup more stock.",
+					"scales": [
+						"1/4 cup"
 					]
 				},
 				{
@@ -568,7 +577,7 @@
 						"max": 0.3333
 					},
 					"unit": "cup",
-					"text": "1/3 cup cashews"
+					"text": "1/3 cup raw cashews (soak an hour, or boil 5 minutes, unless your blender is very strong)"
 				}
 			},
 			"steps": [
@@ -611,7 +620,7 @@
 				},
 				{
 					"section": "",
-					"text": "Once the mushrooms are golden brown, remove half of the mushrooms to use as a garnish later. (see notes to make just stroganoff without pasta)",
+					"text": "Once the mushrooms are golden brown, remove half of the mushrooms to use as a garnish later.",
 					"adds": [
 						{
 							"into": "rest",
@@ -622,11 +631,12 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Once the mushrooms are golden brown, remove half of the mushrooms to use as a garnish later. (see notes to make just stroganoff without pasta)"
 				},
 				{
 					"section": "",
-					"text": "Blend the cashews with the stock and 2 teaspoons of cornstarch or flour until very smooth.",
+					"text": "Blend the cashews with the stock and 2 teaspoons of cornstarch (or flour, if you don’t need gluten-free) until very smooth.",
 					"adds": [
 						{
 							"into": "blender",
@@ -642,11 +652,15 @@
 								}
 							]
 						}
-					]
+					],
+					"scales": [
+						"2 teaspoons"
+					],
+					"original": "Blend the cashews with the stock and 2 teaspoons of cornstarch or flour until very smooth."
 				},
 				{
 					"section": "",
-					"text": "Add the sauces and herbs to the skillet with the rest of the salt, then the blended mix. Bring to a boil and cook for 2–3 more minutes to thicken.",
+					"text": "Add the sauces, white wine and herbs to the skillet with the rest of the salt, then the blended mix. Bring to a boil and cook for 2–3 more minutes to thicken.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -680,7 +694,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Add the sauces and herbs to the skillet with the rest of the salt, then the blended mix. Bring to a boil and cook for 2–3 more minutes to thicken."
 				},
 				{
 					"section": "",
@@ -749,6 +764,20 @@
 							"unit": "tbsp"
 						}
 					]
+				},
+				{
+					"ingredient": "cornstarch",
+					"text": "2 teaspoons cornstarch, to thicken",
+					"items": [
+						{
+							"item": "cornstarch",
+							"amount": {
+								"min": 2,
+								"max": 2
+							},
+							"unit": "tsp"
+						}
+					]
 				}
 			]
 		}
@@ -760,5 +789,9 @@
 			"ingredient": "broth",
 			"question": "The no-pasta note doesn't say whether its 1 cup of stock replaces the usual 2.5 cups. I assumed it does, since otherwise it would be soup."
 		}
-	]
+	],
+	"bigBatch": {
+		"with-pasta": "Brown the mushrooms in two batches, and use a large wide pot or two skillets for the pasta.",
+		"no-pasta": "Brown the mushrooms in two batches, or they will steam."
+	}
 }

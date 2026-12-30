@@ -37,7 +37,8 @@
 		{
 			"id": "whole-cloves",
 			"section": "",
-			"text": "2 whole cloves ((laung))",
+			"text": "2 whole cloves (laung)",
+			"original": "2 whole cloves ((laung))",
 			"choices": [
 				[
 					{
@@ -55,7 +56,8 @@
 		{
 			"id": "bay-leaf",
 			"section": "",
-			"text": "1 bay leaf ((tej patta))",
+			"text": "1 bay leaf (tej patta)",
+			"original": "1 bay leaf ((tej patta))",
 			"choices": [
 				[
 					{
@@ -73,7 +75,8 @@
 		{
 			"id": "cardamom-pods",
 			"section": "",
-			"text": "2 green cardamom pods (partially opened, (hari elaichi))",
+			"text": "2 green cardamom pods (partially opened; hari elaichi)",
+			"original": "2 green cardamom pods (partially opened, (hari elaichi))",
 			"choices": [
 				[
 					{
@@ -91,7 +94,8 @@
 		{
 			"id": "cinnamon-stick",
 			"section": "",
-			"text": "2 inch cinnamon stick ((dal chini))",
+			"text": "2 inch cinnamon stick (dal chini)",
+			"original": "2 inch cinnamon stick ((dal chini))",
 			"choices": [
 				[
 					{
@@ -109,7 +113,8 @@
 		{
 			"id": "black-pepper",
 			"section": "",
-			"text": "1 1/2 teaspoons freshly ground black pepper ((kali mirch))",
+			"text": "1 1/2 teaspoons freshly ground black pepper (kali mirch)",
+			"original": "1 1/2 teaspoons freshly ground black pepper ((kali mirch))",
 			"choices": [
 				[
 					{
@@ -127,7 +132,8 @@
 		{
 			"id": "dried-fenugreek-leaves",
 			"section": "",
-			"text": "1 teaspoon dried fenugreek leaves ((kasoori methi))",
+			"text": "1 teaspoon dried fenugreek leaves (kasoori methi)",
+			"original": "1 teaspoon dried fenugreek leaves ((kasoori methi))",
 			"choices": [
 				[
 					{
@@ -266,7 +272,10 @@
 					}
 				]
 			],
-			"note": "or non-dairy cream or 1 to 1 1/2 cups of thick non-dairy milk"
+			"note": "or non-dairy cream or 1 to 1 1/2 cups of thick non-dairy milk",
+			"choiceNotes": {
+				"2": "Hold back the water and add only as much as you need."
+			}
 		},
 		{
 			"id": "spinach",
@@ -338,7 +347,8 @@
 							"min": 15,
 							"max": 15
 						},
-						"unit": "oz"
+						"unit": "oz",
+						"can": 15
 					}
 				],
 				[
@@ -467,6 +477,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/4 teaspoon"
 					]
 				},
 				{
@@ -521,6 +534,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/4 teaspoon"
 					]
 				},
 				{
@@ -532,5 +548,6 @@
 		}
 	],
 	"variants": [],
-	"notes": "This recipe is naturally gluten-free. It’s soy-free and nut-free as long as you use soy-free and/or nut-free non-dairy yogurt and vegan parmesan. Use other proteins, if you prefer, like other types of beans, chickpeas, chickpea tofu, crisped up or baked tofu, seitan, soy curls, or other vegan chicken substitutes that you like. If you’re using tofu or any other larger protein, marinate it in about 1/2 teaspoon of black pepper and some salt, garlic, and oil, then bake or pan fry it before adding to the sauce."
+	"notes": "This recipe is naturally gluten-free. It’s soy-free and nut-free as long as you use soy-free and/or nut-free non-dairy yogurt and vegan parmesan. Use other proteins, if you prefer, like other types of beans, chickpeas, chickpea tofu, crisped up or baked tofu, seitan, soy curls, or other vegan chicken substitutes that you like. If you’re using tofu or any other larger protein, marinate it in about 1/2 teaspoon of black pepper and some salt, garlic, and oil, then bake or pan fry it before adding to the sauce.",
+	"bigBatch": "Use a large, wide pan so the sauce still thickens in time."
 }

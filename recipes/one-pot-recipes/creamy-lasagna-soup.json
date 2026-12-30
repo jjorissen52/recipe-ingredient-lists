@@ -72,7 +72,7 @@
 		{
 			"id": "mushroom",
 			"section": "For the Soup",
-			"text": "2 ounces sliced mushrooms (or more to taste.  Use white, cremini, baby portobello, or any other type that you like.)",
+			"text": "2 ounces sliced mushrooms (or more to taste. Use white, cremini, baby portobello, or any other type that you like.)",
 			"choices": [
 				[
 					{
@@ -239,7 +239,8 @@
 		{
 			"id": "nutritional-yeast",
 			"section": "For the Soup",
-			"text": "1 tablespoon nutritional yeast ((optional))",
+			"text": "1 tablespoon nutritional yeast (optional)",
+			"original": "1 tablespoon nutritional yeast ((optional))",
 			"choices": [
 				[
 					{
@@ -443,7 +444,7 @@
 		{
 			"id": "tajin-seasoning",
 			"section": "For Topping",
-			"text": "1/2 teaspoon Tajin seasoning (or Cajun spice or  pepper flakes)",
+			"text": "1/2 teaspoon Tajin seasoning (or Cajun spice or pepper flakes)",
 			"choices": [
 				[
 					{
@@ -871,5 +872,6 @@
 			]
 		}
 	],
-	"notes": "Veggie ground substitutes: use lentils or chopped up vegan chicken.. To make this gluten-free, use gluten-free lasagna noodles. This recipe is soy-free and nut-free, as long as you use soy-free and/or nut-free veggie grounds or vegan meat substitute, vegan parmesan, and vegan cream. You can adjust the consistency of the soup when you add the cream and tomato puree. If you want the soup to be brothier, add another cup of stock and bring to a boil. You can use other pastas instead of lasagna sheets, if you don’t have lasagna sheets."
+	"notes": "Veggie ground substitutes: use lentils or chopped up vegan chicken.. To make this gluten-free, use gluten-free lasagna noodles. This recipe is soy-free and nut-free, as long as you use soy-free and/or nut-free veggie grounds or vegan meat substitute, vegan parmesan, and vegan cream. You can adjust the consistency of the soup when you add the cream and tomato puree. If you want the soup to be brothier, add another cup of stock and bring to a boil. You can use other pastas instead of lasagna sheets, if you don’t have lasagna sheets.",
+	"bigBatch": "Use a pot of 6 quarts or more."
 }

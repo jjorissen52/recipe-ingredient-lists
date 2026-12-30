@@ -1,0 +1,205 @@
+// Runs the site's math over every recipe, in every version, not just a sample.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { toSite } from './build-site-data.mjs';
+import {
+	buildRecipeIndex, buildShoppingSummary, buildTerms, findAmounts, getMatches, getRecipeImpact, getSharedGroups,
+	labelWeight, readAmount, resolveIngredients, scaleSteps, scaleText, searchRecipesByHave, shoppingText
+} from '../../frontend/src/lib/recipe-math.js';
+
+const dir = path.join(import.meta.dirname, '../one-pot-recipes');
+const source = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+const recipes = source.map(toSite);
+const index = buildRecipeIndex(recipes);
+const versions = source.flatMap((raw, i) =>
+	raw.methods.flatMap((method) => [{ id: 'vegan', swaps: [] }, ...raw.variants].map((variant) => ({
+		raw, recipe: recipes[i], method, variant, name: `${raw.slug} / ${method.id} / ${variant.id}`,
+		at: (extra) => resolveIngredients(recipes[i], { variantId: variant.id, prepId: method.id, ...extra })
+	}))));
+const pick = (slug, options) => {
+	const recipe = index.find((r) => r.slug === slug);
+	return { ...recipe, terms: buildTerms(resolveIngredients(recipe, options)) };
+};
+const shop = (...selected) => {
+	const { main, pantry } = buildShoppingSummary(selected);
+	return Object.fromEntries([...main, ...pantry].map((x) => [x.key, x]));
+};
+
+test('every ingredient a version uses reaches the shopping list, and nothing else does', () => {
+	for (const v of versions) {
+		const used = new Set(v.method.steps.flatMap((s) => s.adds.flatMap((a) => a.add.map((t) => t.ingredient))));
+		const expected = new Set();
+		for (const x of v.raw.ingredients) {
+			if (x.madeFrom || v.method.overrides?.[x.id]?.omit || (x.fromSteps && !used.has(x.id))) continue;
+			const swap = v.variant.swaps.find((s) => s.ingredient === x.id);
+			for (const i of swap ? swap.items : x.choices[0]) if (i.item !== 'water') expected.add(i.item);
+		}
+		const got = shop({ title: 'x', terms: buildTerms(v.at()) });
+		assert.deepEqual(Object.keys(got).sort(), [...expected].sort(), v.name);
+	}
+});
+
+test('doubling servings doubles every amount in every version and choice', () => {
+	for (const v of versions) {
+		const once = v.at();
+		const twice = v.at({ scale: 2 });
+		once.forEach((line, n) => line.options.forEach((items, c) => items.forEach((x, i) => {
+			const y = twice[n].options[c][i];
+			assert.equal(y.amount?.min, x.amount ? x.amount.min * 2 : undefined, `${v.name} ${line.id}`);
+			assert.equal(y.amount?.max, x.amount ? x.amount.max * 2 : undefined, `${v.name} ${line.id}`);
+		})));
+	}
+});
+
+test('the amounts we add up are the amounts the recipe says', () => {
+	const silent = [];
+	for (const v of versions) for (const line of v.at()) {
+		const items = line.items.filter((x) => x.amount);
+		if (!items.length || line.madeFrom) continue;
+		const text = v.method.overrides?.[line.id]?.text
+			?? v.variant.swaps.find((s) => s.ingredient === line.id)?.text
+			?? v.raw.ingredients.find((x) => x.id === line.id).text;
+		const found = findAmounts(text, items).map((f) => f.item);
+		for (const x of items) if (!found.some((y) => y.unit === x.unit && y.amount.min === x.amount.min && y.amount.max === x.amount.max)) silent.push(`${v.raw.slug} ${line.id}: ${text}`);
+	}
+	assert.deepEqual([...new Set(silent)], []);
+});
+
+test('scaling changes the words on every line that has an amount', () => {
+	for (const v of versions) {
+		const once = v.at();
+		v.at({ scale: 3 }).forEach((line, i) => {
+			if (!line.items.some((x) => x.amount)) return;
+			assert.notEqual(line.display, once[i].display, `${v.name}: ${line.display}`);
+			assert.doesNotMatch(line.display, /NaN|undefined|null|Infinity/, v.name);
+		});
+	}
+});
+
+test('no list entry anywhere is garbled', () => {
+	for (const scale of [1, 0.5, 1.5, 3]) for (const v of versions) {
+		const text = shoppingText(buildShoppingSummary([{ title: 'x', terms: buildTerms(v.at({ scale })) }]));
+		assert.doesNotMatch(text, /NaN|undefined|null|Infinity|\[object|: $|\d\.\d{2,}/m, `${v.name}\n${text}`);
+	}
+});
+
+test('cooking everything at once buys the sum of each recipe', () => {
+	const totals = new Map();
+	for (const { terms } of index) for (const [key, term] of terms) if (term.confirmed) for (const { item } of term.uses)
+		if (item.unit === 'oz' && !item.can) totals.set(key, (totals.get(key) || 0) + item.amount.max);
+	const all = shop(...index);
+	for (const [key, oz] of totals) {
+		const shown = Number(all[key].amount.match(/([\d.]+) oz/)[1]);
+		assert.ok(Math.abs(shown - oz) < 0.11, `${key}: ${all[key].amount} should be ${oz}`);
+	}
+});
+
+test('scaling leaves pan, slice and time numbers alone', () => {
+	const tofu = [{ item: 'tofu', amount: { min: 14, max: 14 }, unit: 'oz' }];
+	assert.equal(scaleText('14 ounces tofu (pressed for 15 minutes, cut into 1/4 inch slices)', tofu, 2), '28 oz tofu (pressed for 15 minutes, cut into 1/4 inch slices)');
+	const beans = [{ item: 'chickpeas', amount: { min: 15, max: 15 }, unit: 'oz' }, { item: 'chickpeas', amount: { min: 1.25, max: 1.25 }, unit: 'cup' }];
+	assert.equal(scaleText('15 ounce can chickpeas (or 1 1/4 cup cooked)', beans, 2), '2 × 15 ounce can chickpeas (or 2 1/2 cups cooked)');
+	assert.equal(scaleText('a generous pinch of salt', [{ item: 'salt', amount: { min: 1, max: 1 }, unit: 'pinch' }], 2), '2 pinches of salt');
+	assert.equal(scaleText('4 garlic cloves', [{ item: 'garlic', amount: { min: 4, max: 4 }, unit: 'clove' }], 1.5), '6 garlic cloves');
+});
+
+test('scaled spoons become measures you can scoop', () => {
+	const tsp = (n) => scaleText('1 teaspoon cumin', [{ item: 'cumin', amount: { min: 1, max: 1 }, unit: 'tsp' }], n);
+	assert.equal(tsp(3), '1 tbsp cumin');
+	assert.equal(tsp(6), '2 tbsp cumin');
+	assert.equal(tsp(12), '1/4 cup cumin');
+	assert.equal(tsp(15), '1/4 cup + 1 tbsp cumin');
+	assert.equal(tsp(0.5), '1/2 tsp cumin');
+	assert.equal(tsp(48), '1 cup cumin');
+});
+
+test('plain ounces are weight, fluid ounces are volume', () => {
+	assert.equal(labelWeight('8 oz thinly sliced mushrooms'), '8 oz (weight) thinly sliced mushrooms');
+	assert.equal(labelWeight('2 cups mushrooms (or about 4-5 oz.)'), '2 cups mushrooms (or about 4-5 oz by weight)');
+	for (const line of ['15 ounce can chickpeas', '16 fl oz stock', '8 oz (weight) tofu']) assert.equal(labelWeight(line), line);
+	const of = (unit) => shop({ title: 'x', terms: buildTerms([{ id: 'a', text: '', selected: 0, items: [{ item: 'broth', amount: { min: 16, max: 16 }, unit }], options: [] }]) }).broth.amount;
+	assert.equal(of('fl oz'), '2 cups');
+	assert.equal(of('oz'), '16 oz (weight)');
+});
+
+test('choices, swaps and methods change the list together', () => {
+	const soup = 'creamy-tortellini-soup';
+	assert.equal(shop(pick(soup))['pasta sauce'].amount, '8 oz (weight)');
+	const puree = shop(pick(soup, { choices: { 'tomato-puree': 1 }, scale: 2 }));
+	assert.equal(puree['tomato puree'].amount, '16 oz (weight)');
+	assert.equal(puree['pasta sauce'], undefined);
+	const stroganoff = shop(pick('vegan-mushroom-stroganoff', { prepId: 'no-pasta', variantId: 'gluten-free' }));
+	assert.equal(stroganoff.broth.amount, '1 cup');
+	assert.ok(!Object.keys(stroganoff).some((key) => /pasta/.test(key)));
+	assert.ok(stroganoff.tamari && !stroganoff['soy sauce']);
+});
+
+test('two recipes add up and overlap', () => {
+	const pair = [pick('creamy-tortellini-soup'), pick('vegan-pesto-skillet-lasagna')];
+	const garlic = pair.flatMap((r) => r.terms.get('garlic').uses).reduce((n, u) => n + u.item.amount.max, 0);
+	assert.equal(shop(...pair).garlic.amount, `${garlic} cloves`);
+	assert.ok(getSharedGroups(pair).all.some((row) => row.key === 'garlic'));
+	for (const match of getMatches(index, pair)) {
+		const now = Object.keys(shop(...pair)).filter((k) => !['salt', 'oil', 'black pepper', 'sugar'].includes(k)).length;
+		const then = Object.keys(shop(...pair, match.recipe)).filter((k) => !['salt', 'oil', 'black pepper', 'sugar'].includes(k)).length;
+		assert.equal(then - now, getRecipeImpact(match.recipe, pair).newCount, match.recipe.slug);
+	}
+});
+
+test('using up what you have', () => {
+	const find = (text) => searchRecipesByHave(index, text);
+	const mushrooms = find('16 oz baby bella mushrooms');
+	assert.equal(mushrooms.items[0].label, 'Mushrooms');
+	const lasagna = mushrooms.results.find((r) => r.recipe.slug === 'vegan-pesto-skillet-lasagna');
+	assert.equal(lasagna.matched[0].text, 'Uses 8 oz (weight) · leaves 8 oz (weight)');
+	const line = (text, slug) => find(text).results.find((r) => r.recipe.slug === slug).matched[0].text;
+	assert.match(line('4 oz mushrooms', 'vegan-pesto-skillet-lasagna'), /need 4 oz \(weight\) more/);
+	assert.match(line('8 oz mushrooms', 'vegan-pesto-skillet-lasagna'), /uses it all/);
+	assert.match(line('2 cups mushrooms', 'vegan-pesto-skillet-lasagna'), /need about 3 oz/);
+	const names = { scallions: 'green onion', 'leftover vegetable stock': 'broth', carrots: 'carrot', potatoes: 'potato', 'bay leaves': 'bay leaf', 'red onion': 'onion', 'cherry tomatoes': 'tomato', 'kasoori methi': 'dried fenugreek leaves', rice: 'basmati rice', jalapeño: 'jalapeno', cashews: 'cashews' };
+	for (const [typed, key] of Object.entries(names)) assert.deepEqual(find(typed).items[0]?.keys, [key], typed);
+	assert.deepEqual(find('motor oil change').items, []);
+	assert.ok(find('vinegar').items[0].keys.length > 1);
+});
+
+test('every ingredient can be found by its own name', () => {
+	for (const recipe of index) for (const key of recipe.terms.keys())
+		assert.deepEqual(searchRecipesByHave(index, key).items[0]?.keys, [key], key);
+});
+
+test('every number marked to scale does, in lines and in steps', () => {
+	for (const v of versions) {
+		for (const x of v.raw.ingredients) for (const phrase of x.alsoScale ?? []) {
+			const all = [x.text, ...Object.values(x.choiceNotes ?? {})].join(' ');
+			assert.notEqual(scaleText(all, [readAmount(phrase)], 2), all, `${v.name} ${x.id} ${phrase}`);
+		}
+		v.method.steps.forEach((s, i) => (s.scales ?? []).forEach((phrase) =>
+			assert.notEqual(scaleText(s.text, [readAmount(phrase)], 2), s.text, `${v.name} step ${i + 1} ${phrase}`)));
+	}
+});
+
+test('linked amounts, dropped ingredients and cans', () => {
+	const line = (slug, id, options) => resolveIngredients(recipes.find((r) => r.slug === slug), options).find((l) => l.id === id);
+	assert.match(line('birria-ramen', 'water', { scale: 2 }).display, /^9 cups .*\(6 cups for less brothy, 10 cups/);
+	assert.match(line('hemp-tofu-in-rich-creamy-gravy-vegan', 'tomato', { scale: 2 }).display, /^2 large tomatoes \(chopped, about 2 cups\)/);
+	assert.equal(line('hemp-tofu-in-rich-creamy-gravy-vegan', 'garlic', { choices: { ginger: 1 } }), undefined);
+	assert.equal(line('vegan-malai-palak-chicken', 'water', { choices: { 'soy-curls': 1 } }), undefined);
+	assert.equal(line('malvani-chicken-curry', 'bay-leaf', { scale: 0.5 })?.items[0].amount.min ?? 1, 1);
+	assert.equal(shop(pick('kali-mirch-beans', { scale: 2 }))['white beans'].amount, '2 × 15 oz cans');
+	const taco = pick('vegan-mac-and-cheese-taco-bake-mac-taco-casserole', { scale: 2 });
+	assert.equal(shop(taco).chickpeas.about, 'about 1 × 15 oz can');
+	const steps = scaleSteps(taco.instructions, 2).flatMap((s) => s.steps).join(' ');
+	assert.match(steps, /pour 4 cups of water/);
+	assert.match(steps, /blender along with 1 cup of water/);
+});
+
+test('wording a person would use at other sizes', () => {
+	const line = (slug, id, options) => resolveIngredients(recipes.find((r) => r.slug === slug), options).find((l) => l.id === id);
+	const scalloped = 'vegan-scalloped-potatoes-cauliflower-jamaican-curry-spices';
+	assert.match(line(scalloped, 'cauliflower', { scale: 2 }).display, /^1 small head of cauliflower/);
+	assert.match(line('tofu-brown-rice-noodles-hoisin-sauce', 'green-chili', { scale: 2 }).display, /^1–2 hot green or red chili peppers/);
+	assert.match(line('marry-me-tofu', 'tofu', { scale: 2 }).display, /sliced into 24 or more slices/);
+	assert.equal(shop(pick('hemp-tofu-in-rich-creamy-gravy-vegan', { scale: 2 }))['coconut milk'].about.includes('1 1/2') || /2 ×/.test(shop(pick('hemp-tofu-in-rich-creamy-gravy-vegan', { scale: 2 }))['coconut milk'].about), true);
+});

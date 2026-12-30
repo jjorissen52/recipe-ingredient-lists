@@ -241,7 +241,7 @@
 		{
 			"id": "tomato-puree",
 			"section": "For the Rest of the Bake",
-			"text": "8 ounces tomato puree (or passata or unseasoned tomato sauce , not paste)",
+			"text": "8 ounces tomato puree (or passata or unseasoned tomato sauce, not paste)",
 			"choices": [
 				[
 					{
@@ -259,7 +259,7 @@
 		{
 			"id": "ginger-garlic-paste",
 			"section": "For the Rest of the Bake",
-			"text": "1 tablespoon ginger garlic paste (or use 1/2” ginger, minced, and 4 cloves  of garlic, minced)",
+			"text": "1 tablespoon ginger garlic paste (or use 1/2” ginger, minced, and 4 cloves of garlic, minced)",
 			"choices": [
 				[
 					{
@@ -574,6 +574,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/2 teaspoon"
 					]
 				},
 				{
@@ -658,5 +661,6 @@
 		}
 	],
 	"variants": [],
-	"notes": "Heat: Depending on the spices and on the green chili you used, tikka masala rice can get spicy, so you can adjust the heat by using less of the green chili or just omit the green chili to manage the spice level. You can also use a little less of the Kashmiri chili and cayenne, if needed. Serve with: I really like to serve this with the side of plain non-dairy yogurt or raita dip. Pickled onions also go really well with tikka masala. Brown rice: brown rice takes much longer to cook and will need an hour or so bake time. Add hot boiling broth and bake, check at 50 minutes. Or parboil the brown rice for 20 minutes, then add to the casserole dish, use 1/2 cup water or coconut milk instead of 1.5 cups, continue recipe as written Allergy info: This recipe is naturally gluten-free and nut-free, as long as you use nut-free non-dairy yogurt. For soy-free, make sure your yogurt is soy-free and replace the tofu with chickpea tofu, fava bean tofu, or pumpkin seed tofu, or just use a drained can of chickpeas instead of the tofu. To make raita dip: mix 1/4 cup non dairy yogurt with 2-3 tablespoons water, 1/4 each teaspoon cumin, salt, sugar and cayenne. Then add 1/2 cup or more grated cucumber or finely chopped onion or tomato. Mix in, garnish with cilantro and ground cumin."
+	"notes": "Heat: Depending on the spices and on the green chili you used, tikka masala rice can get spicy, so you can adjust the heat by using less of the green chili or just omit the green chili to manage the spice level. You can also use a little less of the Kashmiri chili and cayenne, if needed. Serve with: I really like to serve this with the side of plain non-dairy yogurt or raita dip. Pickled onions also go really well with tikka masala. Brown rice: brown rice takes much longer to cook and will need an hour or so bake time. Add hot boiling broth and bake, check at 50 minutes. Or parboil the brown rice for 20 minutes, then add to the casserole dish, use 1/2 cup water or coconut milk instead of 1.5 cups, continue recipe as written Allergy info: This recipe is naturally gluten-free and nut-free, as long as you use nut-free non-dairy yogurt. For soy-free, make sure your yogurt is soy-free and replace the tofu with chickpea tofu, fava bean tofu, or pumpkin seed tofu, or just use a drained can of chickpeas instead of the tofu. To make raita dip: mix 1/4 cup non dairy yogurt with 2-3 tablespoons water, 1/4 each teaspoon cumin, salt, sugar and cayenne. Then add 1/2 cup or more grated cucumber or finely chopped onion or tomato. Mix in, garnish with cilantro and ground cumin.",
+	"bigBatch": "Use two 9x11 dishes. In one, the tofu steams and the deeper rice won’t cook in time."
 }

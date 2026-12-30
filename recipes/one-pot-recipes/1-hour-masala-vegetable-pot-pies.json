@@ -20,7 +20,8 @@
 		{
 			"id": "non-dairy-milk",
 			"section": "For the Masala Sauce",
-			"text": "1 3/4 cups non dairy milk (such as unsweetened plain almond milk, oat milk, coconut milk or cashew milk . Use 2 cups for more sauce)",
+			"text": "1 3/4 cups non dairy milk (such as unsweetened plain almond milk, oat milk, coconut milk or cashew milk. Use 2 cups for more sauce)",
+			"original": "1 3/4 cups non dairy milk (such as unsweetened plain almond milk, oat milk, coconut milk or cashew milk . Use 2 cups for more sauce)",
 			"choices": [
 				[
 					{
@@ -33,7 +34,10 @@
 					}
 				]
 			],
-			"note": "such as unsweetened plain almond milk, oat milk, coconut milk or cashew milk . Use 2 cups for more sauce"
+			"note": "such as unsweetened plain almond milk, oat milk, coconut milk or cashew milk . Use 2 cups for more sauce",
+			"alsoScale": [
+				"2 cups"
+			]
 		},
 		{
 			"id": "flour",
@@ -842,12 +846,26 @@
 				},
 				{
 					"ingredient": "puff-pastry",
-					"text": "gluten-free biscuit dough, or leave the topping off",
+					"text": "gluten-free biscuit dough, or leave the topping off and bake 40 minutes in all",
 					"items": [
 						{
 							"item": "gluten-free biscuit dough",
 							"amount": null,
 							"unit": null
+						}
+					]
+				},
+				{
+					"ingredient": "cashews",
+					"text": "2 tablespoons cashews (or use 1 tablespoon rice flour)",
+					"items": [
+						{
+							"item": "cashews",
+							"amount": {
+								"min": 2,
+								"max": 2
+							},
+							"unit": "tbsp"
 						}
 					]
 				}
@@ -866,5 +884,9 @@
 			"ingredient": "salt-2",
 			"question": "The method never says when to add this salt and pepper. I put it in with the vegetables."
 		}
-	]
+	],
+	"bigBatch": {
+		"oven": "Use two 8x10 dishes. One won’t hold the filling.",
+		"stovetop": "Use a large pot or two skillets."
+	}
 }

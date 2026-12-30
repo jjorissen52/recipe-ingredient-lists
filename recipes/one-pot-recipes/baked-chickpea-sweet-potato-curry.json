@@ -249,7 +249,8 @@
 		{
 			"id": "diced-tomatoes",
 			"section": "",
-			"text": "15 ounce diced tomatoes with their juices (or 1 cup chopped and 1 cup pureed)",
+			"text": "15 ounce can diced tomatoes with their juices (or 1 cup chopped and 1 cup pureed)",
+			"original": "15 ounce diced tomatoes with their juices (or 1 cup chopped and 1 cup pureed)",
 			"choices": [
 				[
 					{
@@ -258,7 +259,9 @@
 							"min": 15,
 							"max": 15
 						},
-						"unit": "oz"
+						"unit": "oz",
+						"can": 15,
+						"buy": "canned diced tomatoes"
 					}
 				],
 				[
@@ -268,10 +271,12 @@
 							"min": 1,
 							"max": 1
 						},
-						"unit": "cup"
+						"unit": "cup",
+						"buy": "fresh tomatoes, chopped"
 					},
 					{
-						"item": "tomato puree",
+						"item": "tomato",
+						"buy": "fresh tomatoes, pureed",
 						"amount": {
 							"min": 1,
 							"max": 1
@@ -295,7 +300,8 @@
 							"min": 15,
 							"max": 15
 						},
-						"unit": "oz"
+						"unit": "oz",
+						"can": 15
 					}
 				],
 				[
@@ -315,7 +321,8 @@
 		{
 			"id": "sweet-potato",
 			"section": "",
-			"text": "10 ounces cubed sweet potatoes or about 2 1/2 cups (, use other veggies such as potatoes, cauliflower, butternut squash, zucchini or a combination for variation)",
+			"text": "10 ounces cubed sweet potatoes or about 2 1/2 cups (use other veggies such as potatoes, cauliflower, butternut squash, zucchini or a combination for variation)",
+			"original": "10 ounces cubed sweet potatoes or about 2 1/2 cups (, use other veggies such as potatoes, cauliflower, butternut squash, zucchini or a combination for variation)",
 			"choices": [
 				[
 					{
@@ -368,12 +375,16 @@
 					}
 				]
 			],
-			"note": "use other veggies such as potatoes, cauliflower, butternut squash, zucchini or a combination for variation"
+			"note": "use other veggies such as potatoes, cauliflower, butternut squash, zucchini or a combination for variation",
+			"alsoScale": [
+				"2 1/2 cups"
+			]
 		},
 		{
 			"id": "coconut-milk",
 			"section": "",
-			"text": "1 cup coconut milk ((use the whole 14 oz can for saucier) , see notes for subs)",
+			"text": "1 cup coconut milk (for saucier, use a whole 14 oz can for each cup)",
+			"original": "1 cup coconut milk ((use the whole 14 oz can for saucier) , see notes for subs)",
 			"choices": [
 				[
 					{
@@ -406,7 +417,11 @@
 					}
 				]
 			],
-			"note": "(use the whole 14 oz can for saucier) , see notes for subs"
+			"note": "(use the whole 14 oz can for saucier) , see notes for subs",
+			"choiceNotes": {
+				"1": "Thinner than coconut milk. Stir in a little more nut butter if you want it thicker.",
+				"2": "Thinner than coconut milk. Stir in a little more nut butter if you want it thicker."
+			}
 		},
 		{
 			"id": "peanut-butter",
@@ -484,7 +499,7 @@
 				[
 					{
 						"item": "spinach",
-						"buy": "fresh baby spinach",
+						"buy": "fresh baby spinach, well packed",
 						"amount": {
 							"min": 2,
 							"max": 2
@@ -856,5 +871,9 @@
 		}
 	],
 	"variants": [],
-	"notes": "To make this nut-free, you can use some sunflower seed butter. You can also use 3 tablespoons of split red lentils (masoor dal) instead. Just add them with the chickpeas. They will cook and thicken the sauce. Coconut milk substitute: Use cashew milk or oat milk or other creamy non dairy milk. You can add more nut butter to thicken the sauce if needed Veggie subs: use other veggies such as potatoes, cauliflower, butternut squash, zucchini or a combination for variation Use white beans or lentils instead of chickpeas Oilfree: Omit the oil and use generous splashes of broth. The onion and spices will brown faster so check at 10 minutes and stir. Stovetop: Sauté the onion,garlic,ginger and spices in oil or broth until translucent. Then add the rest of the ingredients except water. Mix the peanut butter in well then cover and simmer until sweet potatoes or veggies are cooked. Garnish and serve"
+	"notes": "To make this nut-free, you can use some sunflower seed butter. You can also use 3 tablespoons of split red lentils (masoor dal) instead. Just add them with the chickpeas. They will cook and thicken the sauce. Coconut milk substitute: Use cashew milk or oat milk or other creamy non dairy milk. You can add more nut butter to thicken the sauce if needed Veggie subs: use other veggies such as potatoes, cauliflower, butternut squash, zucchini or a combination for variation Use white beans or lentils instead of chickpeas Oilfree: Omit the oil and use generous splashes of broth. The onion and spices will brown faster so check at 10 minutes and stir. Stovetop: Sauté the onion,garlic,ginger and spices in oil or broth until translucent. Then add the rest of the ingredients except water. Mix the peanut butter in well then cover and simmer until sweet potatoes or veggies are cooked. Garnish and serve",
+	"bigBatch": {
+		"oven": "Use two 9x11 dishes. One won’t hold it, and the vegetables would steam.",
+		"stovetop": "Use a large, wide pot."
+	}
 }

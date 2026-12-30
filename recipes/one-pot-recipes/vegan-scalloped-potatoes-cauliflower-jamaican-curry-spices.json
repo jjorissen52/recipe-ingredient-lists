@@ -104,13 +104,18 @@
 		{
 			"id": "bowl",
 			"section": "Gratin",
-			"text": "1 Tbsp Jamaican Curry Powder: Recipe below",
-			"madeFrom": "bowl"
+			"text": "1 Tbsp Jamaican Curry Powder (recipe below)",
+			"original": "1 Tbsp Jamaican Curry Powder: Recipe below",
+			"madeFrom": "bowl",
+			"alsoScale": [
+				"1 Tbsp"
+			]
 		},
 		{
 			"id": "non-dairy-milk",
 			"section": "Gratin",
-			"text": "2 cups unsweetened non dairy milk such as almond milk. Use coconut (soy for nut-free, cashew milk for richer sauce)",
+			"text": "2 cups unsweetened non dairy milk such as almond milk. Use coconut or soy for nut-free, cashew milk for richer sauce",
+			"original": "2 cups unsweetened non dairy milk such as almond milk. Use coconut (soy for nut-free, cashew milk for richer sauce)",
 			"choices": [
 				[
 					{
@@ -155,7 +160,8 @@
 							"min": 0.5,
 							"max": 0.5
 						},
-						"unit": null
+						"unit": null,
+						"buy": "small head of cauliflower"
 					}
 				]
 			]
@@ -208,7 +214,7 @@
 		{
 			"id": "breadcrumbs",
 			"section": "Breadcrumb topping: Optional",
-			"text": "1/3 cup breadcrumbs ((gluten-free if necessary))",
+			"text": "1/3 cup breadcrumbs (gluten-free if necessary)",
 			"choices": [
 				[
 					{
@@ -470,11 +476,54 @@
 		{
 			"id": "cinnamon",
 			"section": "Jamaican Curry Powder",
-			"text": "a good dash of cinnamon (ground nutmeg or clove, ground ginger)",
+			"text": "a good dash each of cinnamon, ground nutmeg (or clove) and ground ginger",
+			"original": "a good dash of cinnamon (ground nutmeg or clove, ground ginger)",
 			"choices": [
 				[
 					{
 						"item": "cinnamon",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "dash"
+					},
+					{
+						"item": "nutmeg",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "dash"
+					},
+					{
+						"item": "ground ginger",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "dash"
+					}
+				],
+				[
+					{
+						"item": "cinnamon",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "dash"
+					},
+					{
+						"item": "ground cloves",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "dash"
+					},
+					{
+						"item": "ground ginger",
 						"amount": {
 							"min": 1,
 							"max": 1
@@ -497,7 +546,8 @@
 							"min": 0.25,
 							"max": 0.25
 						},
-						"unit": "tsp"
+						"unit": "tsp",
+						"buy": "lime zest (1 lime)"
 					}
 				],
 				[
@@ -698,7 +748,7 @@
 				},
 				{
 					"section": "",
-					"text": "Add a layer of potatoes. Spread the reserved sauce all over. Pour a 1/4 cup water/broth on the edges.",
+					"text": "Add a layer of potatoes. Spread the reserved sauce all over. Pour 1/4 cup water/broth on the edges.",
 					"adds": [
 						{
 							"into": "dish",
@@ -725,6 +775,10 @@
 								}
 							]
 						}
+					],
+					"original": "Add a layer of potatoes. Spread the reserved sauce all over. Pour a 1/4 cup water/broth on the edges.",
+					"scales": [
+						"1/4 cup"
 					]
 				},
 				{
@@ -814,5 +868,6 @@
 			]
 		}
 	],
-	"notes": "For a super quick Jamaican Curry Blend, mix 1.5 tsp curry powder of choice and generous dashes of thyme, parsley, allspice, nutmeg and 1/4 tsp lime zest. To make this oil-free: Dry toast the flour and dry spices on a dry skillet for 2-3 mins, and keep them ready. Water saute the onion, garlic, then add the toasted spices + flour and lime zest. Cook for a minute, add non dairy milk and continue. Nutritional values based on one serving"
+	"notes": "For a super quick Jamaican Curry Blend, mix 1.5 tsp curry powder of choice and generous dashes of thyme, parsley, allspice, nutmeg and 1/4 tsp lime zest. To make this oil-free: Dry toast the flour and dry spices on a dry skillet for 2-3 mins, and keep them ready. Water saute the onion, garlic, then add the toasted spices + flour and lime zest. Cook for a minute, add non dairy milk and continue. Nutritional values based on one serving",
+	"bigBatch": "Use two dishes. In one bigger dish the layers get thicker and take longer."
 }

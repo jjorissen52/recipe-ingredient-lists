@@ -477,7 +477,10 @@
 			"note": "or non-dairy cream, or a mix of non-dairy cream cheese and non-dairy yogurt",
 			"choiceNotes": {
 				"2": "Soak 10 minutes, drain, and blend with 1/2 cup water."
-			}
+			},
+			"alsoScale": [
+				"1/2 cup"
+			]
 		},
 		{
 			"id": "spinach",
@@ -670,7 +673,7 @@
 				},
 				{
 					"section": "Make the soup",
-					"text": "Add in the onion, carrot, celery, and half of the salt. Cook for 3 to 5 minutes, adding splashes of water as needed so the vegetables cook evenly. Mix in the flour, then add the tomato purée and remaining salt. Cook for 3 to 4 minutes to deepen the flavor and to mix in the flour.",
+					"text": "Add in the onion, carrot, celery, and half of the salt. Cook for 3 to 5 minutes, adding splashes of water as needed so the vegetables cook evenly. Mix in the flour, then add the spaghetti sauce (or tomato purée) and remaining salt. Cook for 3 to 4 minutes to deepen the flavor and to mix in the flour.",
 					"adds": [
 						{
 							"into": "pot",
@@ -710,7 +713,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Add in the onion, carrot, celery, and half of the salt. Cook for 3 to 5 minutes, adding splashes of water as needed so the vegetables cook evenly. Mix in the flour, then add the tomato purée and remaining salt. Cook for 3 to 4 minutes to deepen the flavor and to mix in the flour."
 				},
 				{
 					"section": "Make the soup",
@@ -777,6 +781,9 @@
 								}
 							]
 						}
+					],
+					"scales": [
+						"1/4 to 1/2 cup"
 					]
 				}
 			]
@@ -833,5 +840,6 @@
 			]
 		}
 	],
-	"notes": "Store refrigerated up-to three days, reheat in microwave or a skillet. To use pasta instead of tortellini Use 4-5 oz of Pasta. • Cook your pasta al-dente separately • Add it to the soup • Flavor Variations: Add 2 tablespoons chopped sun-dried tomato and fresh basil. • Instead of store-bought non-dairy cream, make cashew cream: soak 1/3 cup cashews in warm water 10 minutes, drain, then blend with 1/2 cup water until smooth, and use. • This recipe is nut-free and soy-free if you use nut-free and/or soy-free protein, yogurt, cream, tortellini, and parmesan. To make it gluten-free, use gluten-free protein, tortellini and gluten-free flour"
+	"notes": "Store refrigerated up-to three days, reheat in microwave or a skillet. To use pasta instead of tortellini Use 4-5 oz of Pasta. • Cook your pasta al-dente separately • Add it to the soup • Flavor Variations: Add 2 tablespoons chopped sun-dried tomato and fresh basil. • Instead of store-bought non-dairy cream, make cashew cream: soak 1/3 cup cashews in warm water 10 minutes, drain, then blend with 1/2 cup water until smooth, and use. • This recipe is nut-free and soy-free if you use nut-free and/or soy-free protein, yogurt, cream, tortellini, and parmesan. To make it gluten-free, use gluten-free protein, tortellini and gluten-free flour",
+	"bigBatch": "Use a pot of 6 quarts or more."
 }
