@@ -1,23 +1,19 @@
 <script>
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import { base } from '$app/paths';
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import ShoppingChecklist from '$lib/components/ShoppingChecklist.svelte';
 	import IngredientChoice from '$lib/components/IngredientChoice.svelte';
 	import ShareList from '$lib/components/ShareList.svelte';
-	import PreviewToggle from '$lib/components/PreviewToggle.svelte';
 	import SuggestRow from '$lib/components/SuggestRow.svelte';
 	import RecipePreview from '$lib/components/RecipePreview.svelte';
-	import { getRecipeImage } from '$lib/recipe-images.js';
 	import {
 		buildRecipeIndex,
 		buildShoppingSummary,
 		describeIncrease,
 		getBestVersions,
-		getMatches,
 		isGlutenFree,
-		PANTRY_DESCRIPTION,
 		searchRecipesByHave,
 		shoppingText
 	} from '$lib/recipe-math.js';
@@ -58,18 +54,17 @@
 	let activeCategory = $state('all');
 	let diet = $state('any');
 	let ticks = $state({});
-	let showAllMatches = $state(false);
+	let showAllRecipes = $state(false);
+	let order = $state([]);
 	// On a phone, the long parts start folded up.
 	const wide = typeof window === 'undefined' || window.matchMedia('(min-width: 721px)').matches;
 	let showSelectionList = $state(wide);
 	let ready = $state(false);
-	let searchInput = $state(null);
 	let haveInput = $state('');
 	let haveVariantChoices = $state({});
 	let havePrepChoices = $state({});
 	let showAllHave = $state(false);
-	let openPickerPreview = $state(null);
-	let openMatchPreview = $state(null);
+	let openPreview = $state(null);
 	let openHavePreview = $state(null);
 
 	/* Recipes start in the version that suits the diet setting. */
@@ -84,16 +79,8 @@
 	/* "Uses 4 oz (weight) · leaves 12 oz (weight)" is a lot to read in a small row. */
 	const usesText = (text) => (text[0].toLowerCase() + text.slice(1)).replaceAll(' (weight)', '').replace(' · ', ', ');
 
-	function requiredEquipmentLabels(equipment) {
-		return (equipment || [])
-			.filter((item) => item.required)
-			.map((item) => item.label)
-			.join(' · ');
-	}
-
 	function togglePreview(kind, idx) {
-		if (kind === 'picker') openPickerPreview = openPickerPreview === idx ? null : idx;
-		if (kind === 'match') openMatchPreview = openMatchPreview === idx ? null : idx;
+		if (kind === 'add') openPreview = openPreview === idx ? null : idx;
 		if (kind === 'have') openHavePreview = openHavePreview === idx ? null : idx;
 	}
 
@@ -146,37 +133,57 @@
 	let selectedSet = $derived(new Set(selected.map((entry) => entry.idx)));
 	let shopping = $derived(buildShoppingSummary(selectedRecipes));
 	let tickedCount = $derived([...shopping.main, ...shopping.pantry].filter((item) => isTicked(ticks, item)).length);
-	let matches = $derived(getMatches(index, selectedRecipes, diet));
 
+	/* How well every other recipe fits the list, in the version that adds the least. */
 	let impacts = $derived(
 		new Map(selected.length ? getBestVersions(index, selectedRecipes, diet).map((match) => [match.recipe.idx, match]) : [])
 	);
 
-	let matchViews = $derived(
-		matches.map((match) => ({
-			...match,
-			newLines: [...new Set(match.newKeys.flatMap((key) => match.recipe.terms.get(key).uses.map((use) => use.text)))],
-			// A few more cloves of garlic matter more than another pinch of paprika.
-			increases: describeIncrease(match, selectedRecipes).sort(
-				(a, b) => (aisleFor(a.key) === 'Spices') - (aisleFor(b.key) === 'Spices')
-			)
-		}))
-	);
-
-	let visibleMatches = $derived(showAllMatches ? matchViews : matchViews.slice(0, 5));
-
 	let filteredRecipes = $derived.by(() => {
-		const tokens = query
-			.trim()
-			.toLowerCase()
-			.split(/\s+/)
-			.filter(Boolean);
+		const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
 		return index.filter((recipe) => {
-			const category = recipe.group || 'Other';
-			if (activeCategory !== 'all' && category !== activeCategory) return false;
+			if (activeCategory !== 'all' && (recipe.group || 'Other') !== activeCategory) return false;
+			if (diet === 'gluten-free' && !recipe.variants.some((variant) => isGlutenFree(recipe, variant.id))) return false;
 			return tokens.every((token) => recipe.searchText.includes(token));
 		});
 	});
+
+	/* Best fit first: shares something, then fewest new ingredients. Ones already on the list go last. */
+	let bestOrder = $derived.by(() => {
+		if (!selected.length) return index.map((recipe) => recipe.idx);
+		const rank = (idx) => {
+			const fit = impacts.get(idx);
+			if (!fit) return [2, 0, 0];
+			return [fit.coveredCount || fit.possibleCount ? 0 : 1, fit.newCount, -fit.coveredCount];
+		};
+		return index
+			.map((recipe) => ({ idx: recipe.idx, by: rank(recipe.idx) }))
+			.sort((a, b) => a.by[0] - b.by[0] || a.by[1] - b.by[1] || a.by[2] - b.by[2])
+			.map(({ idx }) => idx);
+	});
+
+	/* The order holds still while recipes are being added, so rows don't move under a thumb. */
+	$effect(() => {
+		if (!ready) return;
+		void [query, activeCategory, diet, mode];
+		untrack(sortByFit);
+	});
+	function sortByFit() {
+		order = bestOrder;
+	}
+
+	let shownIn = $derived(new Map(order.map((idx, place) => [idx, place])));
+	let addable = $derived(filteredRecipes.toSorted((a, b) => (shownIn.get(a.idx) ?? 0) - (shownIn.get(b.idx) ?? 0)));
+	let visibleRecipes = $derived(showAllRecipes || query.trim() ? addable : addable.slice(0, 8));
+	let outOfOrder = $derived.by(() => {
+		const open = (idx) => !selectedSet.has(idx);
+		return selected.length > 0 && order.filter(open).join() !== bestOrder.filter(open).join();
+	});
+
+	const newLines = (fit) => [...new Set(fit.newKeys.flatMap((key) => fit.recipe.terms.get(key).uses.map((use) => use.text)))];
+	// A few more cloves of garlic matter more than another pinch of paprika.
+	const moreOf = (fit) =>
+		describeIncrease(fit, selectedRecipes).sort((a, b) => (aisleFor(a.key) === 'Spices') - (aisleFor(b.key) === 'Spices'));
 
 	let haveSearch = $derived(
 		searchRecipesByHave(
@@ -190,20 +197,16 @@
 		showAllHave ? haveSearch.results : haveSearch.results.slice(0, 6)
 	);
 
-	function toggleFromPicker(idx, checked) {
-		showAllMatches = false;
-		if (checked) {
-			if (!selectedSet.has(idx)) selected = [...selected, makeSelectionEntry(idx)];
-		} else {
-			selected = selected.filter((entry) => entry.idx !== idx);
-		}
-	}
-
-	async function addRecipe(idx, variantId, prepId) {
-		if (selectedSet.has(idx)) return;
-		selected = [...selected, makeSelectionEntry(idx, variantId, prepId)];
+	/* The list above grows as recipes are added. Keep the tapped row where it was. */
+	async function toggleRecipe(event, idx, variantId) {
+		const button = event.currentTarget;
+		const root = document.documentElement;
+		const before = button.getBoundingClientRect().top;
+		root.style.overflowAnchor = 'none';
+		selected = selectedSet.has(idx) ? selected.filter((entry) => entry.idx !== idx) : [...selected, makeSelectionEntry(idx, variantId)];
 		await tick();
-		document.getElementById(`chip-remove-${idx}`)?.focus({ preventScroll: true });
+		window.scrollBy({ top: button.getBoundingClientRect().top - before, behavior: 'instant' });
+		requestAnimationFrame(() => (root.style.overflowAnchor = ''));
 	}
 
 	/* Stays on this list, so several can be added in a row. Tapping again takes it off. */
@@ -216,11 +219,8 @@
 
 	async function removeRecipe(idx) {
 		selected = selected.filter((entry) => entry.idx !== idx);
-		showAllMatches = false;
 		await tick();
-		const picker = document.getElementById(`pick-${idx}`);
-		if (picker && picker.offsetParent !== null) picker.focus();
-		else searchInput?.focus();
+		document.querySelector('.selection-recipe__remove, #picker-title')?.focus({ preventScroll: true });
 	}
 
 	function setVariant(idx, variantId) {
@@ -267,15 +267,12 @@
 
 	async function clearSelection() {
 		selected = [];
-		showAllMatches = false;
 		await tick();
-		searchInput?.focus();
 	}
 
 	async function clearQuery() {
 		query = '';
 		await tick();
-		searchInput?.focus();
 	}
 
 	let copyStatus = $state('idle');
@@ -552,7 +549,7 @@
 				<aside class="panel picker" aria-labelledby="picker-title">
 					<header class="panel__head">
 						<div>
-							<h2 id="picker-title">Choose recipes</h2>
+							<h2 id="picker-title" tabindex="-1">Add recipes</h2>
 						</div>
 					</header>
 
@@ -592,22 +589,20 @@
 					</label>
 
 					<div class="picker__search">
-						<label class="field-label" for="recipe-search">Search recipes or ingredients</label>
+						<label class="visually-hidden" for="recipe-search">Search recipes or ingredients</label>
 						<input
 							id="recipe-search"
 							class="search-input"
 							type="search"
-							bind:this={searchInput}
 							bind:value={query}
-							placeholder="Tofu, spinach, soup…"
+							placeholder="Search recipes or ingredients"
 							autocomplete="off"
 						/>
-						<p class="picker__status" aria-live="polite">
-							{filteredRecipes.length} of {index.length} recipes
-							{#if activeCategory !== 'all'}· {activeCategory}{/if}
-						</p>
 					</div>
 
+				</aside>
+
+				<div class="results">
 					{#if filteredRecipes.length === 0}
 						<div class="empty empty--picker">
 							<p>
@@ -633,146 +628,67 @@
 							</div>
 						</div>
 					{:else}
-						<ul class="picker-list" aria-label="Recipes">
-							{#each filteredRecipes as recipe (recipe.id)}
-								{@const impact =
-									selected.length > 0 && !selectedSet.has(recipe.idx)
-										? impacts.get(recipe.idx)
-										: null}
-								{@const image = getRecipeImage(recipe.listName, recipe.slug)}
-								<li class="picker-item">
-									<div class="picker-entry">
-										<label class="picker-row" class:is-selected={selectedSet.has(recipe.idx)}>
-											<input
-												id="pick-{recipe.idx}"
-												type="checkbox"
-												checked={selectedSet.has(recipe.idx)}
-												onchange={(event) => toggleFromPicker(recipe.idx, event.currentTarget.checked)}
-											/>
-											{#if image}
-												<span class="picker-row__media">
-													<img
-														src={image.src}
-														alt=""
-														width={image.width}
-														height={image.height}
-														loading="lazy"
-														decoding="async"
-													/>
-												</span>
-											{/if}
-											<span class="picker-row__body">
-												<span class="picker-row__title">{recipe.title}</span>
-												<span class="picker-row__meta">
-													{recipe.group || 'Recipe'} · {recipe.ingredients.filter((x) => !x.fromSteps).length} ingredients
-												</span>
-												{#if requiredEquipmentLabels(recipe.equipment)}
-													<span class="picker-row__equipment">
-														Needs: {requiredEquipmentLabels(recipe.equipment)}
-													</span>
-												{/if}
-												{#if impact}
-													<span class="picker-row__impact" class:is-clear={impact.newCount === 0}>
-														{impact.newCount === 0
-															? 'No new ingredients'
-															: `+${impact.newCount} new ${impact.newCount === 1 ? 'ingredient' : 'ingredients'}`}
-													</span>
-												{/if}
-											</span>
-										</label>
-										<PreviewToggle
-											open={openPickerPreview === recipe.idx}
-											controls="picker-preview-{recipe.idx}"
-											title={recipe.title}
-											onclick={() => togglePreview('picker', recipe.idx)}
-										/>
-									</div>
-									{#if openPickerPreview === recipe.idx}
-										<div class="picker-item__preview">
-											<RecipePreview recipe={recipe} id="picker-preview-{recipe.idx}" compact />
-										</div>
-									{/if}
-								</li>
-							{/each}
-						</ul>
-					{/if}
-				</aside>
-
-				<div class="results">
-					{#if selected.length === 0}
-						<div class="empty-state">
-							<p>Tick a recipe to start your list.</p>
-						</div>
-					{:else}
-						<section class="panel suggestions" aria-labelledby="suggestions-title">
-							<header class="panel__head">
-								<div>
-									<h2 id="suggestions-title">More recipes for your list</h2>
-								</div>
-								<p class="panel__count">
-									{matches.length}
-									{matches.length === 1 ? 'recipe shares' : 'recipes share'} an ingredient
-								</p>
-							</header>
-							<p class="suggestions__hint">
-								Fewest new ingredients first. Not counting {PANTRY_DESCRIPTION}.
-							</p>
-
-							{#if matchViews.length === 0}
-								<div class="empty">
-									<p>No other recipe shares an ingredient with your list yet.</p>
-								</div>
-							{:else}
-								<ol class="suggest-list">
-									{#each visibleMatches as match (match.recipe.id)}
-										<SuggestRow
-											recipe={match.recipe}
-											id="match-preview-{match.recipe.idx}"
-											open={openMatchPreview === match.recipe.idx}
-											onToggle={() => togglePreview('match', match.recipe.idx)}
-											onAdd={() => addRecipe(match.recipe.idx, match.recipe.variantId)}
-										>
-											{#snippet why()}
-												<strong>{match.newCount === 0 ? 'Nothing new to buy' : `${match.newCount} new`}</strong>{#if match.coveredCount > 0}, uses {match.coveredCount} on your list{/if}{#if match.recipe.variantId !== match.recipe.variants[0].id}<br />{match.recipe.variantLabel} version{/if}
-											{/snippet}
-											{#if match.newLines.length > 0}
-												<div class="new-block">
-													<p class="new-block__title">New to your list</p>
-													<ul class="new-lines">
-														{#each match.newLines as line}
-															<li>{line}</li>
-														{/each}
-													</ul>
-												</div>
-											{/if}
-											{#if match.increases.length > 0}
-												<div class="more-block">
-													<p class="more-block__title">More of what you’re already buying</p>
-													{@render increases(match.increases)}
-												</div>
-											{/if}
-											{#if match.possibleCount > 0}
-												<p class="more-block">A swap would use {match.possibleCount} more from your list.</p>
-											{/if}
-										</SuggestRow>
-									{/each}
-								</ol>
-
-								{#if matchViews.length > 5}
-									<button
-										class="btn btn--quiet show-all"
-										type="button"
-										onclick={() => (showAllMatches = !showAllMatches)}
-										aria-expanded={showAllMatches}
-									>
-										{showAllMatches
-											? 'Show fewer matches'
-											: `Show all ${matchViews.length} matches`}
-									</button>
-								{/if}
+						<p class="results__status">
+							<span aria-live="polite">{addable.length} {addable.length === 1 ? 'recipe' : 'recipes'}</span>
+							{#if outOfOrder}
+								<button class="btn btn--quiet btn--small" type="button" onclick={sortByFit}>Sort by best fit</button>
+							{:else if selected.length > 0}
+								<span>Best fit for your list first</span>
 							{/if}
-						</section>
-
+						</p>
+						<ol class="suggest-list" aria-label="Recipes">
+							{#each visibleRecipes as recipe (recipe.id)}
+								{@const added = selectedSet.has(recipe.idx)}
+								{@const fit = impacts.get(recipe.idx)}
+								<SuggestRow
+									recipe={fit?.recipe || recipe}
+									id="add-preview-{recipe.idx}"
+									{added}
+									open={openPreview === recipe.idx}
+									onToggle={() => togglePreview('add', recipe.idx)}
+									onAdd={(event) => toggleRecipe(event, recipe.idx, fit?.recipe.variantId)}
+								>
+									{#snippet why()}
+										{#if added}
+											On your list
+										{:else if fit}
+											<strong>{fit.newCount === 0 ? 'Nothing new to buy' : `${fit.newCount} new`}</strong>{#if fit.coveredCount > 0}, uses {fit.coveredCount} on your list{/if}{#if fit.recipe.variantId !== recipe.variants[0].id}<br />{fit.recipe.variantLabel} version{/if}
+										{:else}
+											{recipe.group || 'Recipe'} · {recipe.ingredients.filter((x) => !x.fromSteps).length} ingredients
+										{/if}
+									{/snippet}
+									{#if fit}
+										{@const fresh = newLines(fit)}
+										{@const more = moreOf(fit)}
+										{#if fresh.length > 0}
+											<div class="new-block">
+												<p class="new-block__title">New to your list</p>
+												<ul class="new-lines">
+													{#each fresh as line}
+														<li>{line}</li>
+													{/each}
+												</ul>
+											</div>
+										{/if}
+										{#if more.length > 0}
+											<details class="more-block">
+												<summary>More of what you’re already buying</summary>
+												{@render increases(more)}
+											</details>
+										{/if}
+										{#if fit.possibleCount > 0}
+											<p class="more-block">A swap would use {fit.possibleCount} more from your list.</p>
+										{/if}
+									{/if}
+									<RecipePreview recipe={fit?.recipe || recipe} compact />
+								</SuggestRow>
+							{/each}
+						</ol>
+						{#if !query.trim() && addable.length > 8}
+							<button class="btn btn--quiet show-all" type="button" onclick={() => (showAllRecipes = !showAllRecipes)} aria-expanded={showAllRecipes}>
+								{showAllRecipes ? 'Show fewer recipes' : `Show all ${addable.length} recipes`}
+							</button>
+						{/if}
 					{/if}
 				</div>
 			</div>
@@ -1308,13 +1224,6 @@
 		font-size: var(--text-2xl);
 	}
 
-	.panel__count {
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-		text-align: right;
-		max-width: 16ch;
-	}
-
 	.field-label {
 		display: block;
 		margin-bottom: var(--space-2);
@@ -1405,129 +1314,6 @@
 		border-color: var(--green);
 	}
 
-	.picker__status {
-		margin-top: var(--space-2);
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-		font-variant-numeric: tabular-nums;
-	}
-
-	.picker-list {
-		list-style: none;
-		padding: 0;
-		margin: var(--space-2) 0 0;
-		max-height: 500px;
-		overflow-y: auto;
-		border-top: 1px solid var(--line-strong);
-		overscroll-behavior: contain;
-	}
-
-	.picker-list li + li {
-		border-top: 1px solid var(--line);
-	}
-
-	.picker-entry {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		gap: var(--space-2);
-		align-items: start;
-	}
-
-	.picker-item__preview {
-		padding: 0 var(--space-2) var(--space-2);
-	}
-
-	.picker-row {
-		display: flex;
-		align-items: flex-start;
-		gap: var(--space-3);
-		min-height: 58px;
-		padding: var(--space-2);
-		cursor: pointer;
-		transition: background-color var(--duration) var(--ease-out);
-	}
-
-	.picker-row:hover {
-		background: var(--green-tint);
-	}
-
-	.picker-row.is-selected {
-		background: var(--green-tint);
-	}
-
-	.picker-row input {
-		flex: 0 0 auto;
-		width: 20px;
-		height: 20px;
-		margin: 2px 0 0;
-		accent-color: var(--green);
-		cursor: pointer;
-	}
-
-	.picker-row__media {
-		flex: 0 0 auto;
-		width: 44px;
-		height: 56px;
-		border: 1px solid var(--line);
-		background: var(--paper);
-		overflow: hidden;
-	}
-
-	.picker-row__media img {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-
-	.picker-row__body {
-		display: flex;
-		flex-direction: column;
-		gap: 2px;
-		min-width: 0;
-	}
-
-	.picker-row__title {
-		font-family: var(--font-display);
-		font-size: 1.12rem;
-		font-weight: 500;
-		line-height: 1.22;
-		letter-spacing: -0.008em;
-		text-wrap: pretty;
-	}
-
-	.picker-row__meta {
-		color: var(--ink-faint);
-		font-size: var(--text-xs);
-		line-height: 1.4;
-	}
-
-	.picker-row__equipment {
-		color: var(--ink-soft);
-		font-size: var(--text-xs);
-		line-height: 1.4;
-		overflow-wrap: anywhere;
-	}
-
-	.picker-row__impact {
-		color: var(--amber);
-		font-size: var(--text-xs);
-		font-weight: 600;
-		line-height: 1.4;
-	}
-
-	.picker-row__impact.is-clear {
-		color: var(--green-deep);
-	}
-
-	.suggestions__hint {
-		max-width: 72ch;
-		margin-top: var(--space-2);
-		color: var(--ink-soft);
-		font-size: var(--text-sm);
-		line-height: 1.5;
-	}
-
 	.new-block {
 		margin-top: var(--space-3);
 		padding: var(--space-3);
@@ -1616,9 +1402,6 @@
 			gap: var(--space-6);
 		}
 
-		.picker-list {
-			max-height: 360px;
-		}
 	}
 
 	@media (max-width: 600px) {
@@ -1628,10 +1411,6 @@
 
 		.panel__head {
 			align-items: start;
-		}
-
-		.panel__count {
-			padding-top: 4px;
 		}
 
 		.planner-grid {
@@ -1678,11 +1457,6 @@
 		color: var(--ink-soft);
 		font-size: var(--text-sm);
 		line-height: 1.5;
-	}
-
-	.more-block__title {
-		color: var(--green-deep);
-		font-weight: 700;
 	}
 
 	.increase-list {
@@ -1824,8 +1598,7 @@
 			margin-top: var(--space-2);
 		}
 
-		.category-filter .field-label,
-		.picker-row__equipment {
+		.category-filter .field-label {
 			display: none;
 		}
 
@@ -1933,5 +1706,25 @@
 	a.selection-recipe__title:hover {
 		color: var(--green-deep);
 		text-decoration-color: currentColor;
+	}
+
+	.results__status {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		min-height: 44px;
+		color: var(--ink-soft);
+		font-size: var(--text-sm);
+	}
+
+	.results .suggest-list {
+		margin-top: 0;
+	}
+
+	.more-block summary {
+		min-height: 32px;
+		color: var(--green);
+		font-weight: 600;
+		cursor: pointer;
 	}
 </style>
