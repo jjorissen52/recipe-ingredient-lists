@@ -20,6 +20,7 @@
 		parseIngredientChoice,
 		parseServingCount,
 		resolveIngredientLines,
+		labelWeight,
 		scaleIngredientLine,
 		searchRecipesByHave
 	} from '$lib/ingredients.js';
@@ -334,7 +335,7 @@
 			const term = recipe.terms.get(row.key);
 			const scale = recipe.scale || 1;
 			const lines = (term?.occurrences || [])
-				.map((occurrence) => scaleIngredientLine(occurrence.line, scale))
+				.map((occurrence) => labelWeight(scaleIngredientLine(occurrence.line, scale)))
 				.join('; ');
 			const entry = lines ? `${recipe.title}: ${lines}` : recipe.title;
 			if (status === 'yes') included.push(entry);
@@ -903,7 +904,7 @@
 															<p class="new-block__title">New to your list</p>
 															<ul class="new-lines">
 																{#each match.newLines as line}
-																	<li>{line}</li>
+																	<li>{labelWeight(line)}</li>
 																{/each}
 															</ul>
 														</div>
@@ -1276,7 +1277,7 @@
 												<li class="usage-row">
 													<div class="usage-row__head">
 														<span class="usage-row__ingredient">{match.label}</span>
-														<span class="usage-row__text">{match.text}</span>
+														<span class="usage-row__text">{labelWeight(match.text)}</span>
 													</div>
 												</li>
 											{/each}

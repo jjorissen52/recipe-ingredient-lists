@@ -695,5 +695,12 @@
 			]
 		}
 	],
-	"notes": "Pesto recipe here • Glutenfree ; use gluten-free lasagna noodles or pasta. • Use about 5 oz. of pasta as a sub. • Nutfree : Use a mix of pumpkin seeds and hemp seeds to make the pesto • To make it creamier, add vegan cream like 1/2 cup of cashew cream or 1/4 cup of vegan yogurt and vegan mozzarella and bring it to a good simmer until it thickens. • Onion garlic free: Use zucchini or more mushrooms instead of onion. omit onion powder. Use 1 teaspoon miso and 1 teaspoons dried oregano in the pesto instead of garlic. • Tomato free: Omit the ketchup •"
+	"notes": "Pesto recipe here • Glutenfree ; use gluten-free lasagna noodles or pasta. • Use about 5 oz. of pasta as a sub. • Nutfree : Use a mix of pumpkin seeds and hemp seeds to make the pesto • To make it creamier, add vegan cream like 1/2 cup of cashew cream or 1/4 cup of vegan yogurt and vegan mozzarella and bring it to a good simmer until it thickens. • Onion garlic free: Use zucchini or more mushrooms instead of onion. omit onion powder. Use 1 teaspoon miso and 1 teaspoons dried oregano in the pesto instead of garlic. • Tomato free: Omit the ketchup •",
+	"questions": [
+		{
+			"method": "default",
+			"ingredient": "mushroom",
+			"question": "The source says 16 oz and \"2 cups or more\". That fits 16 fluid ounces, which is 2 cups, or about 5 oz by weight. We use 8 oz by weight, about 3 cups sliced."
+		}
+	]
 }

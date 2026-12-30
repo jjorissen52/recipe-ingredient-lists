@@ -5,6 +5,7 @@
 	import {
 		getRecipePreparations,
 		getRecipeVariants,
+		labelWeight,
 		resolveIngredientLines
 	} from '$lib/ingredients.js';
 
@@ -106,7 +107,7 @@
 				<p class="recipe-preview__label">Ingredients</p>
 				<ul>
 					{#each previewIngredients.slice(0, 5) as ingredient}
-						<li>{ingredient}</li>
+						<li>{labelWeight(ingredient)}</li>
 					{/each}
 				</ul>
 				{#if previewIngredients.length > 5}

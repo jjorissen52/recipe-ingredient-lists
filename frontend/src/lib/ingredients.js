@@ -850,6 +850,7 @@ const UNIT_PATTERNS = [
 	{ re: /^cups?\b\.?\s*/i, unit: 'cup', kind: 'volume', factor: 48 },
 	{ re: /^(?:quarts?)\b\.?\s*/i, unit: 'quart', kind: 'volume', factor: 192 },
 	{ re: /^(?:pints?)\b\.?\s*/i, unit: 'pint', kind: 'volume', factor: 96 },
+	{ re: /^(?:fl(?:uid)?\b\.?\s*(?:ounces?|oz))\b\.?\s*/i, unit: 'fl oz', kind: 'volume', factor: 6 },
 	{ re: /^(?:ounces?|oz)\b\.?\s*/i, unit: 'oz', kind: 'weight', factor: 1 },
 	{ re: /^(?:pounds?|lbs?)\b\.?\s*/i, unit: 'oz', kind: 'weight', factor: 16 },
 	{ re: /^(?:grams?|g)\b\.?\s*/i, unit: 'oz', kind: 'weight', factor: 0.03527396 },
@@ -1073,8 +1074,9 @@ export function buildShoppingSummary(selectedRecipes) {
 			amount: buckets
 				.map(([name, bucket]) => formatBucket(name, bucket))
 				.filter(Boolean)
+				.map(labelWeight)
 				.join(' + '),
-			raw: [...entry.raw]
+			raw: [...entry.raw].map(labelWeight)
 		};
 	});
 
@@ -1097,6 +1099,20 @@ export function parseServingCount(value) {
 	if (!match) return null;
 	const count = Number(match[0]);
 	return count > 0 ? count : null;
+}
+
+const WEIGHT_OUNCES_RE = /([\d¼½¾⅓⅔⅛⅜⅝⅞]\s*-?)(ounces?|oz)\b\.?(?!\s*(?:\(?weight|by weight|cans?\b))/gi;
+
+/**
+ * Say that plain ounces are a weight, so they can't be mistaken for fluid
+ * ounces. Display only: parse and scale the original line, then label it.
+ */
+export function labelWeight(text) {
+	return String(text || '').replace(WEIGHT_OUNCES_RE, (match, amount, unit, offset, whole) => {
+		const before = whole.slice(0, offset);
+		const nested = before.split('(').length > before.split(')').length;
+		return `${amount}${unit}${nested ? ' by weight' : ' (weight)'}`;
+	});
 }
 
 const SCALE_LINE_RE = new RegExp(

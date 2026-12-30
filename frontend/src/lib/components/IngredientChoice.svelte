@@ -1,14 +1,16 @@
 <script>
-	import { scaleIngredientLine } from '$lib/ingredients.js';
+	import { labelWeight, scaleIngredientLine } from '$lib/ingredients.js';
 
 	let { choice, selected = 0, scale = 1, onSelect } = $props();
 
 	let prefixText = $derived(
-		choice.prefix ? scaleIngredientLine(`${choice.prefix} x`, scale).replace(/ x$/, '') : ''
+		choice.prefix
+			? labelWeight(scaleIngredientLine(`${choice.prefix} x`, scale).replace(/ x$/, ''))
+			: ''
 	);
 
 	function optionLabel(option) {
-		if (choice.kind === 'separate') return scaleIngredientLine(option.line, scale);
+		if (choice.kind === 'separate') return labelWeight(scaleIngredientLine(option.line, scale));
 		return option.text;
 	}
 </script>

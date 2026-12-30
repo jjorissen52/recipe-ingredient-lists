@@ -11,6 +11,7 @@
 		applyIngredientOverrides,
 		getRecipePreparations,
 		getRecipeVariants,
+		labelWeight,
 		parseIngredientChoice,
 		parseServingCount,
 		scaleIngredientLine
@@ -60,7 +61,7 @@
 				index,
 				choice,
 				selected,
-				display: scaleFactor === 1 ? resolved : scaleIngredientLine(resolved, scaleFactor)
+				display: labelWeight(scaleIngredientLine(resolved, scaleFactor))
 			};
 		})
 	);
