@@ -433,7 +433,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Onions brown more slowly behind tall sides, so allow extra time. Use all the broth so the sheets stay covered, and stir once or twice. If it's thin at the end, uncover briefly."
+						}
+					]
 				},
 				{
 					"id": "blender",
@@ -574,7 +581,8 @@
 								{
 									"ingredient": "black-pepper-2"
 								}
-							]
+							],
+							"tip": "Drain the soaked cashews first."
 						},
 						{
 							"into": "skillet",

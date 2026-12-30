@@ -10,7 +10,7 @@ const order = JSON.parse(fs.readFileSync(path.join(root, 'order.json'), 'utf8'))
 
 const chips = (method) => method.equipment
 	.filter((e) => e.kind !== 'bowl')
-	.map(({ label, required, specialty }) => ({ label, required, specialty }));
+	.map(({ label, required, specialty, standIns }) => ({ label, required, specialty, ...(standIns ? { standIns } : {}) }));
 
 function sections(steps) {
 	const groups = [];
@@ -19,6 +19,16 @@ function sections(steps) {
 		groups.at(-1).steps.push(scales ? { text, scales } : text);
 	}
 	return groups;
+}
+
+/* What goes in together, step by step, for working out shared bowls. */
+function moments(r, m) {
+	const apart = new Set(r.ingredients.filter((x) => x.keepSeparate).map((x) => x.id));
+	const vessels = new Map(m.equipment.map((e) => [e.id, e]));
+	return m.steps.flatMap((s, i) => s.adds.map((a) => ({
+		step: i + 1, into: vessels.get(a.into).label, kind: vessels.get(a.into).kind, ...pick(a, ['apart', 'tip', 'straight']),
+		add: a.add.filter((t) => t.ingredient && !apart.has(t.ingredient)).map((t) => ({ id: t.ingredient, ...(t.portion ? { portion: t.portion } : {}) }))
+	}))).filter((a) => a.add.length > 1 || a.tip);
 }
 
 const pick = (x, keys) => Object.fromEntries(keys.filter((k) => x[k] !== undefined).map((k) => [k, x[k]]));
@@ -42,6 +52,7 @@ export function toSite(r) {
 			return {
 				id: m.id, label: m.label, equipment: chips(m), ...(m.note ? { note: m.note } : {}),
 				overrides: { ...Object.fromEntries(absent), ...m.overrides },
+				moments: moments(r, m),
 				...(i ? { steps: sections(m.steps) } : {})
 			};
 		})

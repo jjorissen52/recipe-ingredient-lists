@@ -363,7 +363,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Take the lid off for the last few minutes so the mushroom liquid boils away and they brown. The stock sits deeper over the pasta, so you likely won't need extra; stir from the bottom."
+						}
+					]
 				},
 				{
 					"id": "blender",
@@ -409,6 +416,9 @@
 									"ingredient": "salt",
 									"portion": "1/2"
 								}
+							],
+							"apart": [
+								"salt"
 							]
 						}
 					]
@@ -502,7 +512,8 @@
 								{
 									"ingredient": "water"
 								}
-							]
+							],
+							"tip": "Soak or boil the cashews first unless your blender is very strong."
 						},
 						{
 							"into": "skillet",
@@ -542,7 +553,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Take the lid off for the last few minutes so the mushroom liquid boils away and they brown. Stir across the bottom as the sauce thickens so it does not catch."
+						}
+					]
 				},
 				{
 					"id": "blender",
@@ -609,6 +627,9 @@
 									"ingredient": "salt",
 									"portion": "1/2"
 								}
+							],
+							"apart": [
+								"salt"
 							]
 						}
 					]
@@ -650,7 +671,8 @@
 								{
 									"ingredient": "cornstarch"
 								}
-							]
+							],
+							"tip": "Soak or boil the cashews first unless your blender is very strong."
 						}
 					],
 					"scales": [

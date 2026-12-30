@@ -45,7 +45,10 @@ export function validateRecipe(r) {
 		const at = `method ${m.id}`;
 		const vessels = new Map(m.equipment.map((e) => [e.id, e]));
 		if (vessels.size !== m.equipment.length) add(`${at}: duplicate equipment id`);
-		for (const e of m.equipment) if (!KINDS.includes(e.kind)) add(`${at}: unknown equipment kind ${e.kind}`);
+		for (const e of m.equipment) {
+			if (!KINDS.includes(e.kind)) add(`${at}: unknown equipment kind ${e.kind}`);
+			for (const x of e.standIns ?? []) if (!x.label || !x.note || !KINDS.includes(x.kind)) add(`${at}: ${e.id} stand-in needs a label, kind and note`);
+		}
 		for (const id of Object.keys(m.overrides ?? {})) if (!byId.has(id)) add(`${at}: override for unknown ingredient ${id}`);
 		const filled = new Set();
 		const touched = new Set();
@@ -55,7 +58,8 @@ export function validateRecipe(r) {
 			const where = `${at} step ${i + 1}`;
 			if (!s.text) add(`${where}: no text`);
 			for (const p of s.scales ?? []) if (!s.text.includes(p)) add(`${where}: scales "${p}", which is not in the text`);
-			for (const { into, add: things } of s.adds) {
+			for (const { into, add: things, apart = [] } of s.adds) {
+				for (const id of apart) if (!things.some((t) => t.ingredient === id)) add(`${where}: keeps "${id}" apart, but it isn't added there`);
 				if (!vessels.has(into)) add(`${where}: no equipment "${into}"`);
 				for (const t of things) {
 					if (t.from) {

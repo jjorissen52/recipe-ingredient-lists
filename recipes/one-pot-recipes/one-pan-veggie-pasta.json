@@ -428,7 +428,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Give the vegetables a little longer to cook down, since they sit deeper. Hold back 1/4 cup of the water and add it only if the pasta looks dry."
+						}
+					]
 				}
 			],
 			"steps": [

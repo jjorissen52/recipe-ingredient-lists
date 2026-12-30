@@ -538,7 +538,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Spread the lentils thin and allow extra time, since tall sides trap steam. Once the lasagna sheets are in, keep the heat gentle and stir twice to prevent sticking."
+						}
+					]
 				},
 				{
 					"id": "strainer",
@@ -617,7 +624,12 @@
 								{
 									"ingredient": "liquid-smoke"
 								}
-							]
+							],
+							"apart": [
+								"soy-sauce",
+								"maple-syrup"
+							],
+							"tip": "Spoon the soy sauce and maple syrup straight into the pan."
 						},
 						{
 							"into": "rest",
@@ -755,7 +767,8 @@
 								{
 									"ingredient": "spinach"
 								}
-							]
+							],
+							"tip": "Squeeze the thawed spinach dry first so the parmesan doesn't clump."
 						}
 					]
 				},

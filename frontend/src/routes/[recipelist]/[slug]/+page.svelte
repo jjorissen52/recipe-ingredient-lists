@@ -4,12 +4,15 @@
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import FavoriteButton from '$lib/components/FavoriteButton.svelte';
 	import IngredientChoice from '$lib/components/IngredientChoice.svelte';
+	import SharedBowls from '$lib/components/SharedBowls.svelte';
 	import RecipeTags from '$lib/components/RecipeTags.svelte';
 	import { formatDuration, formatListName } from '$lib/format.js';
 	import { getRecipeImage } from '$lib/recipe-images.js';
 	import {
+		getLooseTips,
 		getRecipePreparations,
 		getRecipeVariants,
+		getSharedBowls,
 		parseServingCount,
 		resolveIngredients,
 		scaleSteps
@@ -27,6 +30,7 @@
 	let selectedPreparationId = $state(preparations[0].id);
 	let desiredServings = $state(baseServings);
 	let choiceSelections = $state({});
+	let potChoices = $state({});
 
 	let currentVariant = $derived(
 		recipeVariants.find((variant) => variant.id === selectedVariantId) || recipeVariants[0]
@@ -51,6 +55,25 @@
 			scale: scaleFactor
 		})
 	);
+	let bowls = $derived(getSharedBowls(currentPreparation, lines));
+	let looseTips = $derived(getLooseTips(currentPreparation, bowls));
+	/* The bowl letters an ingredient belongs to; something divided can be in two. */
+	let bowlLetters = $derived.by(() => {
+		const letters = new Map();
+		for (const bowl of bowls.filter((item) => !item.direct))
+			for (const id of new Set(bowl.items.map((item) => item.id))) letters.set(id, [...(letters.get(id) || []), bowl.letter]);
+		return letters;
+	});
+	/* Pots someone could use instead, for this method. */
+	let swappable = $derived(equipmentList.filter((item) => item.standIns?.length));
+	const potKey = (item) => `${currentPreparation.id}/${item.label}`;
+	const chosenPot = (item) => item.standIns?.find((pot) => pot.label === potChoices[potKey(item)]);
+	function choosePot(item, label) {
+		// There's only one of each, so using it here frees it from anywhere else.
+		const others = Object.entries(potChoices).filter(([, chosen]) => chosen !== label);
+		potChoices = { ...Object.fromEntries(others), [potKey(item)]: label };
+	}
+	let potNotes = $derived(swappable.map(chosenPot).filter(Boolean));
 	let lineGroups = $derived.by(() => {
 		const groups = [];
 		for (const line of lines.filter((item) => !item.fromSteps)) {
@@ -172,6 +195,12 @@
 			<IngredientChoice {line} onSelect={(option) => setChoice(line.id, option)} />
 		{:else}
 			{line.display}
+		{/if}
+		{#if bowlLetters.has(line.id)}
+			<span class="bowl-letters">
+				<span class="visually-hidden">Bowl</span>
+				{#each bowlLetters.get(line.id) as letter}<span class="bowl-letter">{letter}</span>{/each}
+			</span>
 		{/if}
 	</li>
 {/snippet}
@@ -391,7 +420,7 @@
 			</span>
 			<ul class="equipment-list">
 				{#each equipmentList.filter((item) => item.required) as item}
-					<li class="equipment-chip" class:is-specialty={item.specialty}>{item.label}</li>
+					<li class="equipment-chip" class:is-specialty={item.specialty}>{chosenPot(item)?.label || item.label}</li>
 				{/each}
 				{#each equipmentList.filter((item) => !item.required) as item}
 					<li class="equipment-chip is-optional">
@@ -403,6 +432,25 @@
 			{#if currentPreparation.note}
 				<p class="detail__variant-note">{currentPreparation.note}</p>
 			{/if}
+			{#each swappable as item (potKey(item))}
+				<div class="setting">
+					<span class="setting__label">Cook it in</span>
+					<div class="segmented" role="group" aria-label="Use instead of {item.label}">
+						{#each [{ label: item.label }, ...item.standIns] as pot}
+							{@const isChosen = (chosenPot(item)?.label || item.label) === pot.label}
+							<button
+								class="segmented__option"
+								class:is-selected={isChosen}
+								type="button"
+								aria-pressed={isChosen}
+								onclick={() => choosePot(item, pot.label)}
+							>
+								{pot.label}
+							</button>
+						{/each}
+					</div>
+				</div>
+			{/each}
 		</div>
 	{/if}
 
@@ -444,6 +492,12 @@
 				<p class="instructions__scaled">
 					Amounts in the steps match your servings. Pan sizes and times are still for {baseServings}. {batchNote}
 				</p>
+			{/if}
+			{#each potNotes as pot (pot.label + pot.note)}
+				<p class="instructions__scaled"><strong>Using the {pot.label}{scaleFactor === 1 ? '' : ` (written for ${baseServings} servings)`}:</strong> {pot.note}</p>
+			{/each}
+			{#if bowls.length > 0 || looseTips.length > 0}
+				<SharedBowls {bowls} tips={looseTips} />
 			{/if}
 			{#if sections.length > 0}
 				<div class="method-sections">
@@ -1014,5 +1068,25 @@
 		.method li {
 			padding-left: 38px;
 		}
+	}
+
+	.bowl-letters {
+		display: inline-flex;
+		gap: 3px;
+		margin-left: var(--space-2);
+		vertical-align: middle;
+	}
+
+	.bowl-letter {
+		display: inline-grid;
+		place-items: center;
+		width: 18px;
+		height: 18px;
+		border-radius: 50%;
+		background: var(--green);
+		color: var(--paper-raised);
+		font-size: 0.6875rem;
+		font-weight: 700;
+		line-height: 1;
 	}
 </style>

@@ -413,7 +413,14 @@
 					"label": "Large skillet with lid (at least 12 inch)",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "The noodles sit deeper, so stir more often to keep them from sticking together. Start with 1 3/4 cups water and add the rest if it thickens too much."
+						}
+					]
 				},
 				{
 					"id": "rest",

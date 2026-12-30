@@ -178,7 +178,7 @@ function itemName(x) {
 	const name = x.can ? (x.buy || x.item).replace(/^canned /, '') : x.buy || STORE[x.item] || x.item;
 	// "1 cup red onion", but "1 cup mushrooms"
 	const mass = /onion|pepper|chili/.test(x.item);
-	const many = !x.amount || (VOLUME[x.unit] || WEIGHT[x.unit] ? !mass : x.amount.max > 1.001);
+	const many = x.unit !== 'inch' && (!x.amount || (VOLUME[x.unit] || WEIGHT[x.unit] ? !mass : x.amount.max > 1.001));
 	if (!many) return proper(name.replace(/\b(clove|pod)s$/, '$1'));
 	if (!COUNTABLE[x.item] || !name.endsWith(x.item)) return proper(name);
 	return proper(name.slice(0, name.length - x.item.length) + COUNTABLE[x.item]);
@@ -303,6 +303,31 @@ export function scaleSteps(sections, factor) {
 		...section,
 		steps: section.steps.map((step) => (typeof step === 'string' ? step : scaleText(step.text, step.scales.map(readAmount), factor)))
 	}));
+}
+
+/* Mixed in one of these anyway, so there's nothing to pre-measure into. */
+const MIXES_IN = new Set(['bowl', 'blender', 'grinder']);
+
+/**
+ * Ingredients that go into the same place at the same moment, so they can share a container.
+ * `direct` ones are measured straight into the bowl or blender the step uses.
+ */
+export function getSharedBowls(preparation, lines) {
+	const byId = new Map(lines.map((line) => [line.id, line]));
+	let letter = 0;
+	return (preparation.moments || []).flatMap(({ step, into, kind, add, apart = [], tip, straight }) => {
+		const items = add.flatMap(({ id, portion }) => {
+			const line = byId.get(id);
+			if (!line || apart.includes(id)) return [];
+			const measured = line.items.filter((x) => x.amount && !x.can); // a can gets poured, not measured
+			const part = portion?.match(/^(\d+)\/(\d+)$/);
+			if (portion && !part) return portion === 'rest' ? measured.map((x) => ({ id, text: `the rest of the ${itemName({ ...x, amount: null })}` })) : [];
+			return measured.map((x) => ({ id, text: describe(part ? scaleItem(x, part[1] / part[2]) : x) }));
+		});
+		if (new Set(items.map((item) => item.id)).size < 2) return [];
+		const direct = Boolean(straight) || MIXES_IN.has(kind);
+		return [{ step, into, direct, letter: direct ? '' : String.fromCharCode(65 + letter++), items, tip: tip || '' }];
+	});
 }
 
 /* -------------------------------------- One recipe, with everything chosen --- */
@@ -742,4 +767,11 @@ export function searchRecipesByHave(index, input, variantChoices = {}, prepChoic
 	}
 	results.sort((a, b) => b.matchedCount - a.matchedCount || b.swapCount - a.swapCount || a.recipe.title.localeCompare(b.recipe.title));
 	return { items, unmatched, results };
+}
+
+/* Tips for moments where nothing shares a bowl, so they'd otherwise go unseen. */
+export function getLooseTips(preparation, bowls) {
+	return (preparation?.moments || [])
+		.filter(({ step, tip }) => tip && !bowls.some((bowl) => bowl.step === step && bowl.tip === tip))
+		.map(({ step, tip }) => ({ step, tip }));
 }

@@ -584,7 +584,14 @@
 					"label": "Skillet",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Lower the heat before the flour and spices go in, because the heavy pot stays hot and can scorch them. Whisk into the corners as the milk thickens."
+						}
+					]
 				},
 				{
 					"id": "dish",
@@ -595,6 +602,18 @@
 					"sizeInches": [
 						9,
 						9
+					],
+					"standIns": [
+						{
+							"kind": "baking-dish",
+							"label": "9x11 baking dish",
+							"note": "About a fifth more area, so slice extra potato to fill the layer and spread the sauce thinner. Start checking the potatoes 5 minutes early."
+						},
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Nearly the same area. Make the sauce in it, scoop half into a bowl, then layer. Use the lid instead of foil. The crumbs may brown more slowly."
+						}
 					]
 				},
 				{

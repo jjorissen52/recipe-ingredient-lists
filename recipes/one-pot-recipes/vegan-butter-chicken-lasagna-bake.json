@@ -443,6 +443,13 @@
 					"sizeInches": [
 						9,
 						12
+					],
+					"standIns": [
+						{
+							"kind": "baking-dish",
+							"label": "9x11 baking dish",
+							"note": "Only slightly smaller, so the sauce sits a little deeper. Push the lasagna pieces under the sauce, and check the ones in the middle are tender before you stop baking."
+						}
 					]
 				},
 				{
@@ -499,7 +506,11 @@
 								{
 									"ingredient": "salt-2"
 								}
-							]
+							],
+							"apart": [
+								"salt-2"
+							],
+							"tip": "Save some of the pinch of salt for the mushrooms."
 						}
 					]
 				},
@@ -541,7 +552,8 @@
 								{
 									"ingredient": "water"
 								}
-							]
+							],
+							"tip": "Glass or ceramic dish: warm puree, coconut milk, water and salt together before pouring."
 						},
 						{
 							"into": "dish",
@@ -591,7 +603,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Everything fits easily. Lower the heat a little for the spices so they don't scorch. Stir from the bottom once the lasagna pieces are in, since they sink and stick."
+						}
+					]
 				}
 			],
 			"steps": [
@@ -654,6 +673,9 @@
 								{
 									"ingredient": "salt-2"
 								}
+							],
+							"apart": [
+								"salt-2"
 							]
 						}
 					]
@@ -677,7 +699,8 @@
 								{
 									"ingredient": "salt"
 								}
-							]
+							],
+							"tip": "Pour both cans straight into the skillet; measure only the water and salt."
 						},
 						{
 							"into": "skillet",

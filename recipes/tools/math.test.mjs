@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { toSite } from './build-site-data.mjs';
 import {
-	buildRecipeIndex, buildShoppingSummary, buildTerms, findAmounts, describeIncrease, getMatches, getRecipeImpact, isGlutenFree,
+	buildRecipeIndex, buildShoppingSummary, buildTerms, findAmounts, describeIncrease, getLooseTips, getMatches, getRecipeImpact, getSharedBowls, isGlutenFree,
 	labelWeight, readAmount, resolveIngredients, scaleSteps, scaleText, searchRecipesByHave, shoppingText
 } from '../../frontend/src/lib/recipe-math.js';
 import { aisleFor, OTHER_AISLE } from '../../frontend/src/lib/aisles.js';
@@ -229,5 +229,38 @@ test('increases add up to what the list would say', () => {
 	const list = [index.find((r) => r.slug === 'creamy-tortellini-soup')];
 	for (const match of getMatches(index, list)) for (const row of describeIncrease(match, list)) {
 		assert.equal(row.total, shop(...list, match.recipe)[row.key].amount, `${match.recipe.slug} ${row.key}`);
+	}
+});
+
+test('shared bowls only hold things that go in together', () => {
+	for (const v of versions) {
+		const prep = v.recipe.preparations.find((p) => p.id === v.method.id);
+		const lines = resolveIngredients(v.recipe, { prepId: v.method.id });
+		for (const bowl of getSharedBowls(prep, lines)) {
+			const ids = new Set(bowl.items.map((item) => item.id));
+			assert.ok(ids.size > 1, v.name);
+			const together = v.method.steps[bowl.step - 1].adds.some((a) =>
+				[...ids].every((id) => a.add.some((t) => t.ingredient === id) && !a.apart?.includes(id)));
+			assert.ok(together, `${v.name} step ${bowl.step}`);
+			for (const id of ids) assert.ok(!v.raw.ingredients.find((x) => x.id === id).keepSeparate, `${v.name} ${id}`);
+			assert.ok(!bowl.items.some((item) => /undefined|NaN/.test(item.text)), v.name);
+		}
+	}
+});
+
+test('shared bowls follow servings and split amounts', () => {
+	const beans = recipes.find((r) => r.slug === 'kali-mirch-beans');
+	const bowls = (scale) => getSharedBowls(beans.preparations[0], resolveIngredients(beans, { scale }));
+	assert.ok(bowls(1).some((b) => b.items.some((i) => i.text === '1/4 tsp salt')));
+	assert.ok(bowls(2).some((b) => b.items.some((i) => i.text === '1/2 tsp salt')));
+});
+
+test('every tip written in a recipe reaches the page', () => {
+	for (const v of versions) {
+		const prep = v.recipe.preparations.find((p) => p.id === v.method.id);
+		const bowls = getSharedBowls(prep, v.at());
+		const shown = [...bowls, ...getLooseTips(prep, bowls)].map((b) => `${b.step} ${b.tip}`);
+		v.method.steps.forEach((step, i) => (step.adds || []).forEach((a) =>
+			assert.ok(!a.tip || shown.includes(`${i + 1} ${a.tip}`), `${v.name} step ${i + 1}: ${a.tip}`)));
 	}
 });

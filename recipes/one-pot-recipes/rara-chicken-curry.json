@@ -567,7 +567,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Crisp the tofu in two batches with a little extra oil. Lower the heat before the ground spices go in. Finish with 1/2 cup water, adding more only if needed."
+						}
+					]
 				},
 				{
 					"id": "pan",
@@ -903,7 +910,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Lower the heat before the ground spices go in, because the pot stays hot. Finish with 1/2 cup water, adding more only if the sauce is too thick."
+						}
+					]
 				},
 				{
 					"id": "pan",

@@ -472,7 +472,14 @@
 					"label": "Large thick-bottomed skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Spread the mushrooms out and give them a few extra minutes to brown before adding the 1/4 cup broth. Hold back 1/4 cup of the broth, since the tall sides trap steam, and add it only if the noodles look dry."
+						}
+					]
 				},
 				{
 					"id": "rest",
@@ -540,7 +547,11 @@
 								{
 									"ingredient": "red-pepper-flakes"
 								}
-							]
+							],
+							"apart": [
+								"salt"
+							],
+							"tip": "Salt the mushrooms once they're in the pan."
 						}
 					]
 				},

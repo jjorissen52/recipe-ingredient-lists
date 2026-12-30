@@ -341,6 +341,13 @@
 					"sizeInches": [
 						8.5,
 						6
+					],
+					"standIns": [
+						{
+							"kind": "baking-dish",
+							"label": "9x11 baking dish",
+							"note": "It has nearly twice the room, so the mushrooms brown better. Keep them fairly close together so the thin layer of sauce doesn't scorch, and check both bakes early."
+						}
 					]
 				},
 				{
@@ -440,7 +447,8 @@
 								{
 									"ingredient": "water"
 								}
-							]
+							],
+							"tip": "Stir again just before pouring, because the cornstarch settles."
 						},
 						{
 							"into": "dish",
@@ -543,7 +551,8 @@
 								{
 									"ingredient": "water-2"
 								}
-							]
+							],
+							"straight": true
 						}
 					],
 					"scales": [
@@ -568,7 +577,8 @@
 								{
 									"ingredient": "water"
 								}
-							]
+							],
+							"tip": "Stir again just before pouring, because the cornstarch settles."
 						},
 						{
 							"into": "cooker",

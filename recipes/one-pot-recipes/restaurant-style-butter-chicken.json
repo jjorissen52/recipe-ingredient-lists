@@ -692,7 +692,14 @@
 					"label": "Large skillet",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Crisp the tofu in two batches with a little extra oil. Let the pot cool slightly before the seeds go in. Tall sides help contain sauce splatter."
+						}
+					]
 				},
 				{
 					"id": "blender",
@@ -825,7 +832,8 @@
 								{
 									"ingredient": "coriander-seeds"
 								}
-							]
+							],
+							"tip": "Using ground coriander instead of seeds? Put it with the garam masala."
 						}
 					]
 				},
@@ -948,7 +956,8 @@
 								{
 									"ingredient": "dried-fenugreek-leaves-3"
 								}
-							]
+							],
+							"tip": "Save a pinch of the fenugreek to crush over the finished dish."
 						},
 						{
 							"into": "skillet",
@@ -1019,7 +1028,14 @@
 					"label": "Large skillet",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Lower the heat before the ground spices go in, because the pot stays hot. Let the sauce cool a little longer before blending. Tall sides help contain splatter."
+						}
+					]
 				},
 				{
 					"id": "blender",
@@ -1144,7 +1160,8 @@
 								{
 									"ingredient": "coriander-seeds"
 								}
-							]
+							],
+							"tip": "Using ground coriander instead of seeds? Put it with the garam masala."
 						}
 					],
 					"original": "Reduce the heat to medium, and add the oil to the same pan you used for the tofu. Once oil is hot, add the cumin seeds and coriander seeds and mix, and let the cumin seeds start to change color significantly and get fragrant. This will take anywhere from 30 seconds to 2 minutes, depending on your pan."
@@ -1268,7 +1285,8 @@
 								{
 									"ingredient": "dried-fenugreek-leaves-3"
 								}
-							]
+							],
+							"tip": "Save a pinch of the fenugreek to crush over the finished dish."
 						},
 						{
 							"into": "skillet",
@@ -1332,7 +1350,14 @@
 					"label": "Large skillet",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Lower the heat before the ground spices go in, because the pot stays hot. Let the sauce cool a little longer before blending. Tall sides help contain splatter."
+						}
+					]
 				},
 				{
 					"id": "blender",
@@ -1457,7 +1482,8 @@
 								{
 									"ingredient": "coriander-seeds"
 								}
-							]
+							],
+							"tip": "Using ground coriander instead of seeds? Put it with the garam masala."
 						}
 					],
 					"original": "Reduce the heat to medium, and add the oil to the same pan you used for the tofu. Once oil is hot, add the cumin seeds and coriander seeds and mix, and let the cumin seeds start to change color significantly and get fragrant. This will take anywhere from 30 seconds to 2 minutes, depending on your pan."
@@ -1581,7 +1607,8 @@
 								{
 									"ingredient": "dried-fenugreek-leaves-3"
 								}
-							]
+							],
+							"tip": "Save a pinch of the fenugreek to crush over the finished dish."
 						},
 						{
 							"into": "skillet",

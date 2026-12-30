@@ -528,7 +528,8 @@
 								{
 									"ingredient": "black-pepper"
 								}
-							]
+							],
+							"straight": true
 						}
 					]
 				},
@@ -546,7 +547,11 @@
 									"ingredient": "water",
 									"portion": "1/2"
 								}
-							]
+							],
+							"apart": [
+								"water"
+							],
+							"tip": "Add the water hot, just as the dish comes out of the oven."
 						},
 						{
 							"into": "dish",
@@ -612,7 +617,8 @@
 									"ingredient": "water",
 									"portion": "1/2"
 								}
-							]
+							],
+							"tip": "Use warm water; the dish is still hot."
 						}
 					],
 					"scales": [
@@ -677,14 +683,28 @@
 					"label": "Large pot",
 					"kind": "pot",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Plenty of room for 4 ounces of noodles. Drain them into a colander, and you can use the same pot for the tofu and sauce."
+						}
+					]
 				},
 				{
 					"id": "skillet",
 					"label": "Large skillet",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Dry the pot and spread the tofu in one layer to brown. Turn the heat down once the peanut butter goes in, and stir the bottom so it doesn't catch."
+						}
+					]
 				}
 			],
 			"overrides": {
@@ -731,6 +751,10 @@
 								{
 									"ingredient": "black-pepper"
 								}
+							],
+							"apart": [
+								"oil",
+								"salt"
 							]
 						},
 						{
@@ -783,7 +807,8 @@
 								{
 									"ingredient": "water"
 								}
-							]
+							],
+							"tip": "Stir the peanut butter smooth with the liquids before adding the peppers."
 						}
 					],
 					"scales": [

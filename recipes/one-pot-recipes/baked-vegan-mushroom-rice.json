@@ -292,6 +292,18 @@
 					"sizeInches": [
 						8,
 						10
+					],
+					"standIns": [
+						{
+							"kind": "baking-dish",
+							"label": "9x11 baking dish",
+							"note": "The mushrooms brown faster, so check them early. The rice layer is thinner and can dry out: push it all under the broth, cover snugly, and check it early."
+						},
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Roast the mushrooms uncovered, stirring once. Use the lid instead of foil for the rice. It seals tighter, so hold back 1/4 cup of broth and add only if needed."
+						}
 					]
 				},
 				{
@@ -350,7 +362,12 @@
 								{
 									"ingredient": "salt-2"
 								}
-							]
+							],
+							"apart": [
+								"salt-2"
+							],
+							"tip": "Add the pinch of salt just before baking.",
+							"straight": true
 						}
 					]
 				},
@@ -390,7 +407,8 @@
 								{
 									"ingredient": "broth"
 								}
-							]
+							],
+							"tip": "Whisk the miso smooth in the broth before adding."
 						}
 					]
 				},
@@ -458,7 +476,14 @@
 					"label": "Saucepan with lid",
 					"kind": "pot",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "The wide base browns the mushrooms better but spreads the rice thin. Turn the heat to low once it simmers and keep it mostly covered so the broth stays in."
+						}
+					]
 				},
 				{
 					"id": "soak",

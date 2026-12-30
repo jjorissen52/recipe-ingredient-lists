@@ -612,7 +612,8 @@
 								{
 									"ingredient": "salt-2"
 								}
-							]
+							],
+							"tip": "Glass or ceramic dish? Use room-temperature sauce and warm water; cold can crack it."
 						},
 						{
 							"into": "dish",

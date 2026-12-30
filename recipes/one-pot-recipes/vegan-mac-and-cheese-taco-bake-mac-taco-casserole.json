@@ -592,6 +592,18 @@
 					"sizeInches": [
 						8,
 						10
+					],
+					"standIns": [
+						{
+							"kind": "baking-dish",
+							"label": "9x11 baking dish",
+							"note": "The layer is thinner, so spread the pasta evenly and add a splash more water if any pokes out. Seal the foil tightly and start checking 5 minutes early."
+						},
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "The base is about the same area, so layer it the same way. Use the lid, not foil. The heavy pot heats slowly, so allow a little longer."
+						}
 					]
 				},
 				{
@@ -685,7 +697,8 @@
 								{
 									"ingredient": "oregano"
 								}
-							]
+							],
+							"tip": "Grind the walnuts first, then measure these in on top."
 						}
 					]
 				},

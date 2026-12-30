@@ -415,7 +415,14 @@
 					"label": "Large skillet or wok with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Tall sides trap steam, so bubble the sauce uncovered a little longer until it glazes the tofu. If you boiled the noodles in this pot, dry it first."
+						}
+					]
 				},
 				{
 					"id": "bowl",
@@ -429,7 +436,14 @@
 					"label": "Large pot",
 					"kind": "pot",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Plenty of room for noodles and broccoli, but slow to boil, so start the water early. Cook the tofu in a skillet, or drain the noodles, rinse them cold so they don't clump, and reuse the pot."
+						}
+					]
 				},
 				{
 					"id": "colander",

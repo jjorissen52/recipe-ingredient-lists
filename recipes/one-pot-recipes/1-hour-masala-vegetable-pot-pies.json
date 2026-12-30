@@ -547,6 +547,18 @@
 					"sizeInches": [
 						8,
 						10
+					],
+					"standIns": [
+						{
+							"kind": "baking-dish",
+							"label": "9x11 baking dish",
+							"note": "The layer is thinner, so use the full 2 cups of milk for enough sauce. Start checking the pastry a few minutes early, and expect gaps between the circles."
+						},
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "The base is about the same size as the dish. Leave the lid off once the pastry is on. The tall sides slow browning, so it may need extra minutes."
+						}
 					]
 				},
 				{
@@ -643,7 +655,8 @@
 								{
 									"ingredient": "salt-2"
 								}
-							]
+							],
+							"straight": true
 						},
 						{
 							"into": "dish",
@@ -714,7 +727,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "The vegetables sit deeper, so stir now and then to keep the floury sauce from sticking. If the sauce is thin, take the lid off for the last few minutes."
+						}
+					]
 				}
 			],
 			"overrides": {

@@ -572,6 +572,13 @@
 					"sizeInches": [
 						10,
 						15
+					],
+					"standIns": [
+						{
+							"kind": "baking-dish",
+							"label": "9x11 baking dish",
+							"note": "Much smaller, so bake the soy curls on a separate sheet pan or they'll steam. Use thawed frozen spinach, or wilt fresh spinach first, so everything fits."
+						}
 					]
 				},
 				{
@@ -724,7 +731,8 @@
 								{
 									"ingredient": "water-2"
 								}
-							]
+							],
+							"tip": "Glass or ceramic dish: warm the coconut milk, stir these in, then pour."
 						},
 						{
 							"into": "dish",
@@ -767,7 +775,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Brown the soy curls in two batches, since the base is smaller. Lower the heat before the spices go in. The tall sides hold all the spinach easily."
+						}
+					]
 				},
 				{
 					"id": "bowl",
@@ -956,6 +971,9 @@
 								{
 									"ingredient": "spinach"
 								}
+							],
+							"apart": [
+								"spinach"
 							]
 						},
 						{

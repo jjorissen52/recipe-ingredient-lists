@@ -689,7 +689,8 @@
 								{
 									"ingredient": "peanut-butter"
 								}
-							]
+							],
+							"tip": "Stir the peanut butter into the coconut milk before you add them."
 						}
 					]
 				},
@@ -761,7 +762,14 @@
 					"label": "Large skillet or saucepan with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Keep the heat gentle while the spices cook with the onions, since the pot holds heat. Less sauce boils off, so uncover near the end if it looks thin."
+						}
+					]
 				}
 			],
 			"overrides": {
@@ -841,7 +849,8 @@
 								{
 									"ingredient": "peanut-butter"
 								}
-							]
+							],
+							"tip": "Stir the peanut butter into the coconut milk first, then add the rest."
 						},
 						{
 							"into": "pot",

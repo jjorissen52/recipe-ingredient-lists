@@ -418,7 +418,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "It holds heat, so turn it down a little before the pepper, fenugreek and garam masala go in. Start with 3/4 cup water; less will simmer off."
+						}
+					]
 				}
 			],
 			"steps": [
@@ -516,7 +523,11 @@
 								{
 									"ingredient": "water"
 								}
-							]
+							],
+							"apart": [
+								"spinach"
+							],
+							"tip": "Whisk the yogurt and water smooth so they pour in without lumps."
 						},
 						{
 							"into": "skillet",

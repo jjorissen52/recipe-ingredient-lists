@@ -482,7 +482,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "The narrower base stacks the lasagna pieces, so push them under the liquid and stir two or three times. Hold back 1/4 cup water; add it if it gets thick."
+						}
+					]
 				},
 				{
 					"id": "blender",

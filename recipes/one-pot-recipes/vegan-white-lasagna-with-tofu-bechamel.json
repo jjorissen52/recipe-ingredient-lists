@@ -473,7 +473,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Spread the mushrooms out and give them a few extra minutes to brown before covering. Hold back 1/4 cup broth, adding it if the noodles look dry. Lower the heat for the tofu sauce and keep stirring the bottom."
+						}
+					]
 				},
 				{
 					"id": "blender",
@@ -534,7 +541,11 @@
 								{
 									"ingredient": "salt"
 								}
-							]
+							],
+							"apart": [
+								"salt"
+							],
+							"tip": "Salt the mushrooms once they're in the pan."
 						}
 					]
 				},

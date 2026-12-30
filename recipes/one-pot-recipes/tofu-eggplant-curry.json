@@ -542,7 +542,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Brown the tofu and eggplant in two batches, with a little extra oil for the second. Lower the heat before the cumin seeds and almond flour; the pot stays hot."
+						}
+					]
 				},
 				{
 					"id": "bowl",

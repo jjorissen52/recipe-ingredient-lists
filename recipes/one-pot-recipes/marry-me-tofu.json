@@ -487,6 +487,18 @@
 					"sizeInches": [
 						8,
 						10
+					],
+					"standIns": [
+						{
+							"kind": "baking-dish",
+							"label": "9x11 baking dish",
+							"note": "About a quarter more room, so expect fewer, thinner layers. Spread the sauce thin enough to cover each one, and start checking 5 minutes early."
+						},
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Nearly the same area, but round, so cut some tofu slices to fit. Bake without the lid so the breadcrumbs brown. Scoop portions out instead of slicing."
+						}
 					]
 				},
 				{
@@ -545,7 +557,8 @@
 								{
 									"ingredient": "water"
 								}
-							]
+							],
+							"tip": "Soak and drain the cashews before they go into the blender."
 						}
 					],
 					"scales": [

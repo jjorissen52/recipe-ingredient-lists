@@ -511,7 +511,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Brown the tofu in two batches. Lower the heat before the ground spices, which burn fast in a heavy pot. Simmer uncovered at the end if the sauce is thin."
+						}
+					]
 				},
 				{
 					"id": "blender",
@@ -738,7 +745,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Lower the heat before the ground spices, which burn fast in a heavy pot. Tall sides hold steam, so simmer uncovered at the end if the sauce is thin."
+						}
+					]
 				},
 				{
 					"id": "blender",
@@ -763,7 +777,8 @@
 									"ingredient": "oil",
 									"portion": "1/2"
 								}
-							]
+							],
+							"straight": true
 						}
 					],
 					"original": "Bake the pressed and cubed tofu at 400 deg F (205 c) for 20 mins."

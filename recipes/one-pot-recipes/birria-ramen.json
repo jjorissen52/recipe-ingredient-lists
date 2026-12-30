@@ -485,7 +485,14 @@
 					"label": "Deep skillet or large saucepan",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Lower the heat before the tomato paste, spices and flour go in, since they scorch easily. Noodles keep softening in the hot pot, so stop slightly early and serve immediately."
+						}
+					]
 				},
 				{
 					"id": "bowl",

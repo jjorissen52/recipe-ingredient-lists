@@ -407,7 +407,14 @@
 					"label": "Baking dish for cheesy toast",
 					"kind": "baking-dish",
 					"required": false,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "baking-dish",
+							"label": "9x11 baking dish",
+							"note": "Lay the bread in one layer. Broil in it only if yours is metal; glass and most ceramic can crack under a broiler, so use a sheet pan instead."
+						}
+					]
 				}
 			],
 			"steps": [
@@ -484,7 +491,8 @@
 									"ingredient": "broth",
 									"portion": "1/6"
 								}
-							]
+							],
+							"tip": "Stir again right before pouring; the flour settles."
 						},
 						{
 							"into": "cooker",
@@ -606,14 +614,28 @@
 					"label": "Large skillet",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Caramelize the onions here, then build the soup in it and skip the saucepan. Tall sides trap steam, so keep the lid off unless the onions start drying out."
+						}
+					]
 				},
 				{
 					"id": "pot",
 					"label": "Large saucepan",
 					"kind": "pot",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Plenty of room for this small batch. The wide base boils broth away faster than a saucepan, so simmer gently and add broth if it gets too thick."
+						}
+					]
 				},
 				{
 					"id": "cup",
@@ -641,7 +663,14 @@
 					"label": "Baking dish for cheesy toast",
 					"kind": "baking-dish",
 					"required": false,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "baking-dish",
+							"label": "9x11 baking dish",
+							"note": "Lay the bread in one layer. Broil in it only if yours is metal; glass and most ceramic can crack under a broiler, so use a sheet pan instead."
+						}
+					]
 				}
 			],
 			"steps": [
@@ -722,7 +751,8 @@
 									"ingredient": "broth",
 									"portion": "1/6"
 								}
-							]
+							],
+							"tip": "Stir again right before pouring; the flour settles."
 						},
 						{
 							"into": "pot",

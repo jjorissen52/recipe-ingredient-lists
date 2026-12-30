@@ -597,7 +597,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Fry the tofu in two batches with a little extra oil. Lower the heat before the masala goes in, and hold back 1/4 cup of the final water."
+						}
+					]
 				},
 				{
 					"id": "blender",
@@ -951,7 +958,14 @@
 					"label": "Large skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "It holds heat, so turn it down before the masala goes in or the chili will scorch. Hold back 1/4 cup of the final water."
+						}
+					]
 				},
 				{
 					"id": "blender",

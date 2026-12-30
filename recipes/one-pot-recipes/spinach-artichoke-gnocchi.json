@@ -451,7 +451,14 @@
 					"label": "Large oven-safe skillet with lid",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Spread the gnocchi out among the onions and leave it alone between stirs so it browns. The spinach fits more easily. Melt the cheese under the lid; tall sides shield it from the broiler."
+						}
+					]
 				},
 				{
 					"id": "blender",

@@ -505,7 +505,14 @@
 					"label": "Large skillet",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Brown the tofu in two batches with a little extra oil. Start with half the water and simmer uncovered, since the sauce thickens more slowly in a deep pot."
+						}
+					]
 				},
 				{
 					"id": "blender",

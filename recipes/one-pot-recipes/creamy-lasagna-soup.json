@@ -522,7 +522,19 @@
 					"label": "Oven-proof bowls or baking dish",
 					"kind": "baking-dish",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "baking-dish",
+							"label": "9x11 baking dish",
+							"note": "All the soup fits in a shallow layer, so spread the toppings thinly. Use it only if it's marked broiler-safe; glass can shatter under a broiler."
+						},
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Cook the soup in it and skip the transfer. The cheese sits well below the rim, so it may need longer under the broiler to turn golden."
+						}
+					]
 				}
 			],
 			"steps": [
@@ -593,6 +605,9 @@
 								{
 									"ingredient": "nutritional-yeast"
 								}
+							],
+							"apart": [
+								"water"
 							]
 						},
 						{
@@ -750,6 +765,9 @@
 								{
 									"ingredient": "nutritional-yeast"
 								}
+							],
+							"apart": [
+								"water"
 							]
 						},
 						{

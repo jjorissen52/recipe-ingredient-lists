@@ -479,7 +479,14 @@
 					"label": "Large skillet",
 					"kind": "skillet",
 					"required": true,
-					"specialty": false
+					"specialty": false,
+					"standIns": [
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "Brown the tofu in two batches with a little extra oil. Have the vegetables ready: once the garlic smells fragrant, add them right away and turn the heat up."
+						}
+					]
 				},
 				{
 					"id": "bowl",
@@ -625,7 +632,11 @@
 								{
 									"ingredient": "salt-2"
 								}
-							]
+							],
+							"apart": [
+								"salt-2"
+							],
+							"tip": "Add the pinch of salt once the vegetables are in the pan."
 						}
 					]
 				},
@@ -668,7 +679,8 @@
 								{
 									"ingredient": "water"
 								}
-							]
+							],
+							"tip": "Stir again just before pouring, because the cornstarch settles."
 						},
 						{
 							"into": "skillet",

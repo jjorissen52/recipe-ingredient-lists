@@ -42,6 +42,13 @@ Ingredients in the same `adds` entry go into the same vessel at the same moment,
 
 - anything with `amount: null` (garnishes and to-taste items)
 - anything with `keepSeparate`
+- anything listed in that entry's `apart`
+
+An entry's `tip` is one short line that makes sharing easier. When `into` is a bowl, blender or grinder, the site says to measure straight into it. Set `straight` when a pan or dish is still cold and empty, for the same reason. Whole cans are left out, since they get poured and not measured.
+
+### Pots that can stand in
+
+A piece of equipment can have `standIns`: a `label`, a `kind` and a `note` on what to do differently in this dish. Sizes assume the household's 5 quart Dutch oven and 9x11 dish.
 
 ## Gluten-free
 
