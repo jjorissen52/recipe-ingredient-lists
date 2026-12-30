@@ -80,26 +80,54 @@ async function exportRecipes() {
       }
     }
 
-    // Merge the data
-    const finalData = exportData.map((recipe) => {
-      const key = `${recipe.listName}-${recipe.slug}`;
-      const extra = listsWithGroups.get(key) || {};
-      const title = titlesMap.get(key);
-      return {
-        ...recipe,
-        group: extra.group,
-        url: extra.url,
-        title,
-      };
-    });
-
-    // Write to frontend/static directory (SvelteKit convention)
+    // The database stores ingredients and PDF paths; recipe steps and timing
+    // are carried forward from the existing frontend export when available.
     const outputPath = path.join(
       __dirname,
       "frontend",
       "static",
       "recipes.json",
     );
+    const existingDetails = new Map();
+    if (fs.existsSync(outputPath)) {
+      try {
+        const existingRecipes = JSON.parse(fs.readFileSync(outputPath, "utf8"));
+        for (const existing of existingRecipes) {
+          if (existing.instructions?.length) {
+            existingDetails.set(`${existing.listName}/${existing.slug}`, {
+              description: existing.description,
+              prepTime: existing.prepTime,
+              cookTime: existing.cookTime,
+              totalTime: existing.totalTime,
+              servings: existing.servings,
+              instructions: existing.instructions,
+              variants: existing.variants,
+              equipment: existing.equipment,
+              preparations: existing.preparations,
+            });
+          }
+        }
+      } catch (error) {
+        console.warn("Warning: could not read existing recipe details:", error.message);
+      }
+    }
+
+    // Merge the data
+    const finalData = exportData.map((recipe) => {
+      const key = `${recipe.listName}-${recipe.slug}`;
+      const extra = listsWithGroups.get(key) || {};
+      const title = titlesMap.get(key);
+      const details = existingDetails.get(`${recipe.listName}/${recipe.slug}`) || {};
+      return {
+        ...recipe,
+        group: extra.group,
+        url: extra.url,
+        title,
+        ...details,
+      };
+    });
+
+    // Write to frontend/static directory (SvelteKit convention)
     const outputDir = path.dirname(outputPath);
 
     if (!fs.existsSync(outputDir)) {

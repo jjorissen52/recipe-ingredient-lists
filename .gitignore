@@ -45,3 +45,11 @@ test-results/
 # Frontend build
 frontend/dist/
 frontend/public/recipes.json
+
+# Generated standalone design preview (npm run preview:build)
+/index.html
+*.artifact.json
+
+# Design tool scratch files
+/.od-frames/
+/screenshot-*.png

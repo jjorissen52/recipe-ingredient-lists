@@ -30,7 +30,68 @@
     "hasPdf": true,
     "group": "Soups",
     "url": "https://www.veganricha.com/creamy-tortellini-soup/",
-    "title": "Creamy Tortellini Soup"
+    "title": "Creamy Tortellini Soup",
+    "description": "Pillowy tortellini and a velvety tomato-cream broth, enriched with my easy homemade sausage spice mix. Bursting with bold Italian flavors and ready in just 30 minutes, it’s your new favorite irresistible soup.",
+    "prepTime": "PT10M",
+    "cookTime": "PT20M",
+    "totalTime": "PT30M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "Make the spice mix.",
+        "steps": [
+          "Grind the spices with a mortar and pestle into a coarse mixture. If you don’t have one, pulse in a spice grinder or coffee grinder. We need a coarse mixture of spices for bursts of flavor. Set this aside."
+        ]
+      },
+      {
+        "title": "Make the soup.",
+        "steps": [
+          "Chop all your vegetables and proteins, if you haven’t already. If using a mix of proteins, like walnuts, pecans, chickpeas, sausage patties, etc., chop them together into a coarse mixture. Set these aside.",
+          "Heat a large skillet or saucepan over medium heat, and add the olive oil. Once the oil is hot, add the garlic and cook for a few seconds. Then, mix in the protein mixture, cook for a minute, then add 3/4 of the spice mix. Stir well, and cook another minute to toast the spices and the protein.",
+          "Add in the onion, carrot, celery, and half of the salt. Cook for 3 to 5 minutes, adding splashes of water as needed so the vegetables cook evenly. Mix in the flour, then add the tomato purée and remaining salt. Cook for 3 to 4 minutes to deepen the flavor and to mix in the flour.",
+          "Mix in the stock and Italian herbs, bring to a boil, then mix in the tortellini. Cook for 3 to 4 minutes. Add 1/4 to 1/2 cup water or stock to cool the mixture slightly, then fold in the non-dairy cream/yogurt and the spinach. Mix well, and bring to a boil again. Taste and adjust salt, flavor, and herbs. Top with the vegan parmesan and fresh basil, and ladle it into your serving bowls. Sprinkle some of the remaining spice mix over the bowls. For extra heat, add crushed red pepper flakes, as well. Serve with toasted bakery bread or garlic bread."
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gluten-free",
+        "label": "Gluten-free",
+        "ingredients": [
+          "1 teaspoon smoked paprika",
+          "1/2 teaspoon garlic powder",
+          "1/2 teaspoon black pepper",
+          "1 teaspoon oregano",
+          "1/2 teaspoon pepper flakes",
+          "1/2 teaspoon fennel seeds",
+          "2 teaspoons extra virgin olive oil",
+          "4 garlic cloves (minced)",
+          "3/4 cup chopped vegan sausage (or other protein, like lentils, walnuts, pecans, chickpeas, sausage patties, vegan sausages, seitan, soy curls, or a combination of these)",
+          "1/2 to 3/4 cup chopped yellow or red onion",
+          "1 celery stalk (chopped)",
+          "3/4 cup chopped carrots (chopped small)",
+          "1/2 teaspoon salt (divided)",
+          "1 tablespoon gluten-free flour",
+          "8 ounces tomato purée (or tomato sauce)",
+          "4 cups vegetable stock",
+          "1 teaspoon Italian herbs (or a mix of basil, thyme, and sage)",
+          "9 ounces gluten-free vegan tortellini",
+          "1/3 to 1/2 cup non-dairy yogurt (or non-dairy cream, or a mix of non-dairy cream cheese and non-dairy yogurt)",
+          "2 ounces fresh spinach (or other baby greens. Or more, to taste.)",
+          "vegan parmesan (as needed for topping)",
+          "fresh basil (for topping)",
+          "crushed red pepper flakes (optional, for topping)"
+        ],
+        "note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients."
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Large saucepan or Dutch oven",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -61,7 +122,71 @@
     "hasPdf": true,
     "group": "Soups",
     "url": "https://www.veganricha.com/creamy-lasagna-soup/",
-    "title": "Creamy Lasagna Soup"
+    "title": "Creamy Lasagna Soup",
+    "description": "Easy creamy lasagna soup with a tomato-cream base is absolutely delicious and total comfort food. Lasagna but all cooked in 1 pot with a delicious creamy tomato base! No need to precook the pasta. Options for gluten-free Soyfree Nutfree",
+    "prepTime": "PT10M",
+    "cookTime": "PT30M",
+    "totalTime": "PT40M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Heat a large saucepan or somewhat deep skillet over medium heat. Add the olive oil, and once the oil is hot, add the onion and garlic and a good pinch of salt. Cook until the onion is starting to turn golden, adding splashes of water in between to help the onion cook evenly, 4 to 8 minutes.",
+          "Then, mix in the mushrooms and balsamic vinegar and another pinch of salt, and cook for a minute. Now, mix in the water or stock, dried herbs and spices, pepper flakes, salt, pepper, and nutritional yeast. Bring to a boil, then add the broken lasagna sheets. Mix well, then partially cover the pan, and cook for 14 to 18 minutes, or until the lasagna sheets are al dente",
+          "Mix in the tomato puree, vegan parmesan, and non-dairy sour cream. Bring to a boil again, then taste and adjust flavor and also check that the lasagna sheets are cooked. If they’re not done to your preference, cover the pan and continue to cook for another few minutes.",
+          "You can do this next step either with the soup in an ovenproof dish or ladled into individual, oven-safe bowls. Top the soup with the vegan mozzarella, basil, Tajin, and veggie crumbles, and put it under the broiler for 2 to 4 minutes for the cheese to melt and start to get a little golden, then serve. If you don’t want to put the pan into the oven, then cook your veggie grounds on a skillet for a few minutes with a pinch of salt and the Tajin or pepper flakes and dried basil. Mix and cook until the veggie grounds are crisp to your preference, then sprinkle over the hot soup in the pot. Top it with the vegan mozzarella, and cover it with the lid. Do this while the soup is still hot, and you have just switched off the heat, so that the cheese will melt on top.",
+          "Serve with garlic bread, sourdough, or any other bread that you like.To store: refrigerate in a closed container for upto 3 days. Reheat in a saucepan or microwave with additional stock as the soup would have thickened. Add some fresh toppings"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gluten-free",
+        "label": "Gluten-free",
+        "ingredients": [
+          "2 teaspoon extra virgin olive oil",
+          "1/2 cup chopped onion",
+          "3 cloves garlic (minced)",
+          "2 ounces sliced mushrooms (or more to taste.  Use white, cremini, baby portobello, or any other type that you like.)",
+          "1 teaspoon balsamic vinegar",
+          "4 cups water (or stock)",
+          "1 teaspoon Italian herb blend",
+          "1 teaspoon dried basil",
+          "1 teaspoon onion powder",
+          "1/4 teaspoon pepper flakes",
+          "1/2 teaspoon salt (or to taste)",
+          "1/2 teaspoon black pepper",
+          "1 tablespoon nutritional yeast ((optional))",
+          "6 gluten-free lasagna sheets (broken into pieces)",
+          "5 ounces canned tomato puree (or tomato sauce)",
+          "1/4 cup vegan parmesan",
+          "1/3 cup non-dairy sour cream (or non-dairy yogurt, or use a 1/2 cup of cashew cream. You can use more for creamier.)",
+          "1/4 cup vegan mozzarella (or more, to taste)",
+          "2 ounces veggie grounds (or use lentils or chopped vegan meat sub or finely chopped walnuts)",
+          "1/2 teaspoon dried basil",
+          "1/2 teaspoon Tajin seasoning (or Cajun spice or  pepper flakes)"
+        ],
+        "note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients."
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Large saucepan or Dutch oven",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Oven",
+        "required": false,
+        "specialty": false
+      },
+      {
+        "label": "Oven-proof bowls",
+        "required": false,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -87,7 +212,123 @@
     "hasPdf": true,
     "group": "Soups",
     "url": "https://www.veganricha.com/vegan-french-onion-soup/",
-    "title": "French Onion Soup"
+    "title": "French Onion Soup",
+    "description": "Learn how to make Vegan French Onion Soup in the Instant Pot. The easiest and most hands-off way of making this French Bistro Classic without compromising one the flavor! No standing around sautéing for hours! Stove top option in notes.",
+    "prepTime": "PT20M",
+    "cookTime": "PT80M",
+    "totalTime": "PT100M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Make the caramelized onions in Instant pot- see recipe notes for stove top instructions. Add 3.5 cups(for 6 qt) to 4 cups(for 8 qt) of water to your inner pot. Add the yellow onion to a large flat inset pan (steel, see pictures). Use a size so that the onion isn’t more than 2-3 layers thick otherwise the onions won’t caramelize well.",
+          "Add the rest of the ingredients and toss to coat the onions really well. If some onions are still dry add a teaspoon more vegan melted butter or oil. Close the inner pan with either foil or the lid that comes with it.",
+          "Then use a long handle trivet and lower it into the inner pot. The water should touch the bottom of the pan. This will ensure better heat transfer. Close the instant pot lid and pressure cook on bean mode (preferred) or pressure cook mode for 1 hour.",
+          "Let the pressure release naturally for 10 minutes then quick release. Open the lid and check on the onions. They should be cooked and somewhat caramelized( for more caramelization, pressure cook another 10 mins or sauté for a few mins on a skillet). Remove the pan and the trivet and empty the instant pot.",
+          "Mix the flour into 1/2 cup of the broth and then add it to the instant pot. Add rest of the broth and the rest of the ingredients as well as the caramelized onions.(you can also use saucepan for the soup at this point)",
+          "Start saute mode and bring to a good boil. Taste and adjust salt and flavor and continue to cook for at least 5-8 minutes to slightly thicken the sauce and for the flavors to meld. Switch off saute mode.",
+          "You can serve the soup with some garlic bread on the side or make some cheesy sourdough or baguette. Or make individual bowls with the slices if you are serving the soup immediately.For individual bowls: add the soup to oven-proof soup bowls or dishes and then place the sourdough bread (toast it lightly if you like) on top of the soup, top the bread with some vegan mozzarella. Broil it for 3-5 minutes or until the mozzarella is melty and slightly browned. Serve immediately.Only do this if you are planning to serve the soup immediately because the bread will get soggy if it sits too long in the soups.",
+          "To serve with cheese topped sourdough on the side, Place the sliced sourdough or baguette in a baking dish, brush some oil or melted vegan butter on it, top it with some vegan mozzarella cheese and herbs such as thyme or oregano, and then broil it for 3-4 minutes or until the mozzarella is melty and slightly browned. Then serve them on the side with the French onion soup.",
+          "Store the soup without the bread refrigerated in a closed container for upto 3 days. Reheat in a saucepan and serve with sides of choice"
+        ]
+      }
+    ],
+    "preparations": [
+      {
+        "id": "instant-pot",
+        "label": "Instant Pot pot-in-pot",
+        "equipment": [
+          {
+            "label": "Instant Pot (6 or 8 qt)",
+            "required": true,
+            "specialty": true
+          },
+          {
+            "label": "Pot-in-pot kit: long-handled trivet + flat inset pan",
+            "required": true,
+            "specialty": true
+          },
+          {
+            "label": "Oven",
+            "required": false,
+            "specialty": false
+          },
+          {
+            "label": "Oven-proof soup bowls or baking dish",
+            "required": false,
+            "specialty": false
+          }
+        ]
+      },
+      {
+        "id": "stovetop",
+        "label": "Stovetop",
+        "equipment": [
+          {
+            "label": "Large skillet",
+            "required": true,
+            "specialty": false
+          },
+          {
+            "label": "Large saucepan",
+            "required": true,
+            "specialty": false
+          },
+          {
+            "label": "Oven",
+            "required": false,
+            "specialty": false
+          },
+          {
+            "label": "Oven-proof soup bowls or baking dish",
+            "required": false,
+            "specialty": false
+          }
+        ],
+        "note": "Based on the stovetop instructions in the recipe notes.",
+        "steps": [
+          {
+            "title": "Caramelize the onions",
+            "steps": [
+              "Add the onion, salt, sugar and vegan butter to a large skillet and cook over medium heat for 14–16 minutes. Stir occasionally and deglaze with splashes of broth if needed.",
+              "Add the garlic, thyme, bay leaves and black pepper. Continue to cook, stirring occasionally, until the onions are caramelized to your preference, another 10–25 minutes. If they keep drying out, partially cover the pan; stir well occasionally to avoid burning.",
+              "Transfer the caramelized onions to a large saucepan."
+            ]
+          },
+          {
+            "title": "Finish the soup",
+            "steps": [
+              "Mix the flour into 1/2 cup of the broth, then add it to the saucepan with the rest of the broth, the balsamic vinegar and the remaining soup ingredients.",
+              "Bring to a good boil, taste and adjust salt and flavor, and simmer for at least 5–8 minutes to thicken slightly and let the flavors meld.",
+              "Serve with garlic bread, or top individual bowls with sourdough and vegan mozzarella and broil for 3–5 minutes. Store leftovers without the bread for up to 3 days."
+            ]
+          }
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Instant Pot (6 or 8 qt)",
+        "required": true,
+        "specialty": true
+      },
+      {
+        "label": "Pot-in-pot kit: long-handled trivet + flat inset pan",
+        "required": true,
+        "specialty": true
+      },
+      {
+        "label": "Oven",
+        "required": false,
+        "specialty": false
+      },
+      {
+        "label": "Oven-proof soup bowls or baking dish",
+        "required": false,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -114,7 +355,32 @@
     "hasPdf": true,
     "group": "Soups",
     "url": "https://www.veganricha.com/vegan-mushroom-chowder/",
-    "title": "Mushroom Chowder"
+    "title": "Mushroom Chowder",
+    "description": "Vegan Mushroom Chowder - forget the canned stuff! This vegan mushroom soup is dairy-free thanks to cashew cream and so easy to make! Glutenfree , Nutfree option",
+    "prepTime": "PT15M",
+    "cookTime": "PT25M",
+    "totalTime": "PT40M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Heat the oil or vegan butter over high-medium heat in a large sauce pan. Once hot, add the garlic, onion, and celery, and a good pinch of salt and cook until the onion is starting to turn golden. 6-9 mins",
+          "Then add in the mushrooms and another good pinch of salt and cook until the mushrooms are starting to sear on some edges. 4-8 mins",
+          "Then add in the bay leaves, thyme, sage, onion powder, black pepper, and the flour and mix in for a few seconds",
+          "Then add in the broth. Add 1 cup broth and mix so the flour doesn’t get lumpy, then slowly add the rest. Add potatoes, vegan worcestershire sauce, and salt and mix in. Cook partially covered for 15 minutes or until the potatoes are cooked well.",
+          "Mash some of the potatoes. Add in the cashew cream and bring to a good boil. Taste and adjust salt and flavor.",
+          "If the chowder has thickened too much, add in more water or broth if needed and bring to a boil. Taste and adjust salt and flavor. Take off heat, remove the bay leaves and serve garnished with black pepper and green onions."
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Large saucepan or Dutch oven",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -144,7 +410,60 @@
     "hasPdf": true,
     "group": "Soups",
     "url": "https://www.veganricha.com/birria-ramen/",
-    "title": "Birria Ramen"
+    "title": "Birria Ramen",
+    "description": "Birria ramen is a scrumptious fusion recipe with Mexican inspired birria broth with tex-mex spices. I add some udon or ramen noodles to the mix along with crisped tofu This is a one-pot recipe that is ready in 30 minutes.",
+    "prepTime": "PT10M",
+    "cookTime": "PT30M",
+    "totalTime": "PT40M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Combine all the spices in a small bowl and set aside.",
+          "Heat a deep skillet or a saucepan over medium heat. Add the oil and once the oil is hot, add the onion, bell peppers, mushrooms, and tofu and cook until the tofu is golden around some of the edges. 3-4 mins. Then add 1 teaspoon or more of the mixed spices from above and toss well to coat. Continue to cook until the onion is golden. 3-5 mins",
+          "Remove half or more of this tofu/mushroom mixture to use as a topping later on. To the remaining mixture, add the ginger-garlic paste, tomato paste, the remaining spice mixture, and flour, and mix really well. Add 1/2 cup of broth and mix in so that the flour dissolves and there are no lumps.",
+          "Continue to cook for a minute to cook the flour. Then add in the salt, broth, and orange juice and mix really well. Bring the mixture to a rolling boil and add the noodles and mix them in. Continue to cook until the noodles are cooked to your preference. This can take anywhere from 3-7 minutes. Check the noodles in between to see if they are done. Carefully taste the broth and adjust salt and tang as needed. Switch off the heat.",
+          "To serve use a ladle and add some of the broth to your serving bowl, transfer some of the noodles and top it with the reserved mushroom/tofu mixture, and then add the garnishes and serve."
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gluten-free",
+        "label": "Gluten-free",
+        "ingredients": [
+          "2 teaspoons of your favorite chili powder blend",
+          "1 teaspoon chipotle chili powder (or flakes)",
+          "1.5 teaspoon smoked paprika",
+          "1/2 teaspoon onion powder",
+          "1/2 teaspoon ground cumin",
+          "1 teaspoon Mexican oregano",
+          "1/2 teaspoon black pepper",
+          "2 teaspoons oil",
+          "1/2 cup sliced red onion",
+          "1/2 bell pepper (sliced (red or green or mixed bell peppers))",
+          "2 oz mushrooms (sliced)",
+          "7 oz firm or extra firm tofu, (pressed and cubed)",
+          "2 tablespoons ginger-garlic paste (or use 3 cloves garlic , 1/2 inch ginger minced)",
+          "2 tablespoons tomato paste",
+          "2 teaspoons gluten-free flour blend",
+          "1/2 teaspoon salt",
+          "4 1/2 cups water or vegetable stock ((3 cups for less brothy, 5 cups for brothier with udon. This amount also depends on your noodles. Ramen absorbs less broth))",
+          "1/2 cup orange juice (or use more broth and add 1 tablespoon rice vinegar or lime juice)",
+          "6 oz gluten-free ramen noodles",
+          "cilantro, green onion, red onion, lime wedges"
+        ],
+        "note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients."
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Large saucepan or Dutch oven",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -175,7 +494,72 @@
     "hasPdf": true,
     "group": "Bakes",
     "url": "https://www.veganricha.com/marry-me-tofu/",
-    "title": "Marry Me Tofu Bake"
+    "title": "Marry Me Tofu Bake",
+    "description": "Marry me tofu bake is like a high protein plant-based lasagna style bake. Tofu, creamy smoky sauce, spinach sun-dried tomato tofu ricotta, and no pasta! It is a layered tofu bake like my tofu parmigiana. Easy to make all in one baking dish!",
+    "prepTime": "PT15M",
+    "cookTime": "PT25M",
+    "totalTime": "PT40M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Press and slice the tofu if you haven't already. The tofu for the sauce and spinach filling don’t need to be pressed. Just slice and set aside. Slice up your vegetables or mushrooms, if using, and set them aside.",
+          "To make the creamy sauce, add all sauce ingredients to a blender with 1/2 cup of water. Blend for 1 minute, let sit for 2–3 minutes, then blend again for 30 seconds until, repeating until creamy. If the sauce is too thick, add 2 to 3 more tablespoons of water at a time and blend again. Set aside.",
+          "To make the filling, add the spinach to a bowl and crumble the tofu into it. Add the remaining filling ingredients and mix well, pressing slightly to combine. Set aside.",
+          "Preheat the oven to 400°F (205°C). In an 8x10” or similar-sized baking dish, spread some of the creamy pasta sauce at the bottom using a spatula. Layer in some vegetables, if using. Add a layer of tofu slices, spacing them about 1/2”, so the the filling can get between the tofu slices. Top with the spinach ricotta mixture, then add another layer of creamy sauce, followed by more mushrooms or vegetables, another tofu layer, and more spinach ricotta mixture topped with dollops of any remaining sauce. Depending on the size of your baking dish, you make get 1, 2, or 3 layers of the tofu, so do one more layer of sauce, tofu, and spinach ricotta mixture, if you have more. Add a few spoons of the smoky sauce on top.",
+          "Sprinkle the breadcrumbs on top along with some black pepper, red pepper flakes, if you like, and the optional vegan parmesan. Drizzle with olive oil. Bake for 25 to 30 minutes. After 15 minutes, place a piece of parchment paper over the dish, so the top doesn’t get overly golden or dry out.",
+          "Remove the pan from the oven, and let sit for 5 minutes. Then, slice and serve this hot and delicious marry me tofu as is or garnished with fresh basil, and serve with toasted sourdough, over pasta, or however you like."
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gluten-free",
+        "label": "Gluten-free",
+        "ingredients": [
+          "15 ounces firm or extra-firm tofu (pressed for at least 15 minutes and sliced into 12 or more slices)",
+          "3 tablespoons raw cashews (soaked for 10 minutes, or use hemp seeds for nutfree)",
+          "2 ounces firm tofu",
+          "10 ounces pasta sauce (or marinara sauce)",
+          "1/4 teaspoon salt",
+          "1 teaspoon smoked paprika",
+          "1 to 2 tablespoons nutritional yeast",
+          "8 ounces frozen spinach (thawed, lightly squeezed, and then weighed)",
+          "2 ounces firm tofu",
+          "1/2 cup vegan mozzarella",
+          "2 teaspoons Italian seasoning",
+          "2 tablespoons chopped sun-dried tomato",
+          "1 teaspoon garlic powder",
+          "1 teaspoon onion powder",
+          "1/2 teaspoon red pepper flakes",
+          "1/2 teaspoon salt",
+          "1/2 teaspoon black pepper",
+          "2 to 3 tablespoons gluten-free breadcrumbs",
+          "vegan parmesan, or mozzarella (optional)",
+          "1 teaspoon olive oil (for drizzling)",
+          "4 ounces sliced mushrooms (or thinly sliced vegetables such as peppers or zucchini)"
+        ],
+        "note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients."
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Oven",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "9x11 baking dish",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Blender",
+        "required": true,
+        "specialty": true
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -205,7 +589,40 @@
     "hasPdf": true,
     "group": "Bakes",
     "url": "https://www.veganricha.com/tikka-masala-rice-bake/",
-    "title": "Tikka Masala Rice Bake"
+    "title": "Tikka Masala Rice Bake",
+    "description": "Tikka masala rice bake with crispy tofu is a super quick, one-pan meal using a simple tikka masala sauce for an easy dinner that’s full of flavor. Even the rice cooks right in the one baking dish!",
+    "prepTime": "PT10M",
+    "cookTime": "PT40M",
+    "totalTime": "PT50M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Chop all the veggies, and press the tofu and tear it into pieces, if you haven't already. Use 1/2 teaspoon of the oil to grease a 9x11” or similar-sized baking dish, and preheat your oven to 400° F (205° C). Add the chopped onion, green chili, and bell pepper to one side of the baking dish. Add the torn tofu to the other side of the baking dish, then drizzle the remaining oil on the onion and tofu. In a small bowl, mix all of the spices together, then sprinkle half of them on the onion side, and half on the tofu. Toss the spices into the onion and tofu, making sure not to mix the onion and tofu together. Keep them on their same sides of the baking dish.",
+          "Bake for about 14 to 18 minutes, or until the tofu is a little crisp, and the onion is starting to turn golden. You can stir the tofu or the onions, if needed in between, if they're scorching on any one side.",
+          "Remove the baking dish from the oven, and transfer the tofu out of the baking dish into a bowl. Add the tomato puree, ginger garlic paste, non-dairy yogurt, and salt, and mix really well. Then, mix in the water, and then mix in the rice and the veggies. Even everything out with a spatula. At this point, you can add some of the tofu back on top, or you can leave the tofu out to add to the baked rice later, depending on the texture that you like. The tofu will soften a little bit if you put it back in, because of the water boiling underneath. If you want to keep it crispier, add it on top just before serving. If it's not crisped up to preference, you can just put the oven safe bowl of tofu back into the oven to crisp up more on its own while the rice is baking. Lightly cover the baking dish with a piece of parchment paper, and bake for 25 minutes or until the rice is cooked to preference. It might take an extra 5 minutes for the rice to completely cook, , depending on your pan and your oven.",
+          "Remove the baking dish from the oven, and let it sit for a minute or two, then use a large fork or spatula to fluff the rice really well, top it with the crisped up tofu, and garish with cilantro, lime juice, and pepper flakes. You can also drizzle on some non-dairy yogurt, if you like. Serve with raita dip(see recipe notes for recipe), pickled onion or mango chutney."
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Oven",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "9x11 baking dish",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Parchment paper",
+        "required": false,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -234,7 +651,71 @@
     "hasPdf": true,
     "group": "Bakes",
     "url": "https://www.veganricha.com/baked-mushroom-tofu-stir-fry/",
-    "title": "Baked Mushroom Tofu Stir Fry"
+    "title": "Baked Mushroom Tofu Stir Fry",
+    "description": "Why stand over the stove to make a stir fry when you can bake this sticky, gingery tofu mushroom stir fry in the oven? In just 1 pan and 2 steps! It is absolutely delicious served over rice or noodles or as the filling for lettuce wraps!",
+    "prepTime": "PT10M",
+    "cookTime": "PT40M",
+    "totalTime": "PT50M",
+    "servings": "3",
+    "instructions": [
+      {
+        "title": "Make the tofu and mushrooms.",
+        "steps": [
+          "Preheat the oven to 400° F (205° C).",
+          "Grease a 9x11” or similar-sized baking dish with the oil. Or line with parchment. Add the sliced mushrooms on one side and torn tofu to the other side of the baking dish. Then drizzle 1 teaspoon of the sesame oil and toss the mushrooms in it, then drizzle the other teaspoon of the sesame oil on the tofu and toss to coat well.",
+          "In a bowl, mix the cornstarch, salt, and pepper, and then sprinkle 1 1/2 to 2 tablespoons of the cornstarch mixture onto the mushrooms, tossing well to coat. Sprinkle another tablespoon of the cornstarch mixture onto the tofu, and toss well to coat.",
+          "Spread the tofu and mushrooms evenly in the baking dish, and bake for 25 to 30 minutes, or until the tofu is crisp and the mushrooms are cooked to about al dente. Then, take the baking dish out of the oven."
+        ]
+      },
+      {
+        "title": "Make the sauce and finish the oven stir fry.",
+        "steps": [
+          "Add all of the sauce ingredients to a small bowl or directly into the middle of the baking dish. Mix really well, and then toss the tofu and mushrooms in the sauce mixture.",
+          "Cover the pan with parchment paper, and put it back in the oven for about 12 to 15 more minutes, or until the sauce is boiling and thickening.",
+          "Take the baking dish out of the oven, garnish with fresh green onion and sesame seeds, and serve over rice or noodles or in lettuce cups."
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gluten-free",
+        "label": "Gluten-free",
+        "ingredients": [
+          "1 to 2 teaspoons oil",
+          "12 ounces mushrooms (sliced slightly thicker than 1/8”)",
+          "7 ounces firm or extra firm tofu (pressed really well and torn into bite-sized pieces)",
+          "2 teaspoons sesame oil",
+          "3 tablespoons cornstarch",
+          "1/8 teaspoon salt",
+          "1/4 teaspoon black pepper",
+          "2 tablespoons ginger garlic paste (or 5 cloves of garlic minced and 1 inch ginger minced)",
+          "1/2 green chili (like Serrano or Indian chili, minced or use a tablespoon chopped green bell pepper)",
+          "1/4 cup chopped bell pepper, (green or red or both)",
+          "1 tablespoon sambal oelek (or other Asian chili garlic sauce or use gochujang)",
+          "1/4 cup tamari",
+          "1 tablespoon ketchup",
+          "1 tablespoon white vinegar",
+          "1 tablespoon maple syrup",
+          "1/4 teaspoon salt",
+          "1/2 cup water",
+          "1/2 teaspoon cornstarch",
+          "green onion and sesame seeds"
+        ],
+        "note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients."
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Oven",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Baking dish",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -263,7 +744,45 @@
     "hasPdf": true,
     "group": "Bakes",
     "url": "https://www.veganricha.com/1-hour-masala-vegetable-pot-pies/",
-    "title": "Masala Vegetable Pot Pie"
+    "title": "Masala Vegetable Pot Pie",
+    "description": "This deeply seasoned vegetable pot pie has an amazing flavor from garam masala and other Indian spices! Topped with crispy, puff pastry rounds, this is a total comfort food casserole.",
+    "prepTime": "PT10M",
+    "cookTime": "PT50M",
+    "totalTime": "PT60M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Pre-heat the oven to 425° F (220º C).",
+          "In a blender, add all the masala sauce ingredients. Blend well. Taste and adjust salt and spice, if needed. Do not add too much, as the spices and flavors get stronger while baking.",
+          "Add all of the baby greens and veggies to your baking dish (8x10 inch or similar size ceramic, glass or stoneware) , then pour on the sauce, and mix well to combine. Cover the dish loosely with parchment paper or foil and bake for 25 minutes. Remove the foil or parchment carefully. Meanwhile, roll out your puff pastry, if using, so it's about 2\" wider than it originally was. Cut it into circles or whatever shapes you like.",
+          "If using puff pastry, arrange the puff pastry cutouts over the top of the casserole. Then quickly Mix the maple syrup and non-dairy milk, and brush it onto the tops of the puff pastry(optional). Immediately Put dish back in the oven, Bake for 17 to 19 minutes until golden. If using biscuit dough that is not already in biscuit shape, pat down into 3/4 inch thick rectangle, use cookie cutter to cut biscuits, place biscuit dough in the casserole over the veggies. Put the dish back in the oven for 18 minutes or until golden. Cool for a few minutes, add a dash of cayenne and serve."
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Oven",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Skillet",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Blender",
+        "required": true,
+        "specialty": true
+      },
+      {
+        "label": "4 ramekins or small pie dishes",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -285,7 +804,89 @@
     "hasPdf": true,
     "group": "Bakes",
     "url": "https://www.veganricha.com/baked-vegan-mushroom-rice/",
-    "title": "Baked Mushroom Rice"
+    "title": "Baked Mushroom Rice",
+    "description": "This Baked Mushroom Rice comes together quickly and easily in one casserole dish. Everything is baked in the oven to fluffy, flavorful perfection. No standing around sautéeing. Glutenfree Nutfree. Soyfree option",
+    "prepTime": "PT15M",
+    "cookTime": "PT65M",
+    "totalTime": "PT80M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "In a 8x10 or similar sized baking dish, add oil. Then add the mushroom, onion, garlic and generous pinch of salt, thyme and bay leaves and toss really well.",
+          "Put the baking dish in oven to bake at 400ºF (205ºC) for 20-30 minutes or Until mushrooms are starting to turn golden. Depending on your baking dish size, the oven and thickness of the mushrooms, this can take anywhere from 20 to 35 minutes.",
+          "Once mushrooms are golden, or golden to preference, take the baking dish out of the oven. Remove some of the mushrooms for garnish.",
+          "Add in miso, molasses and stock and mix in. Mix well so that miso mixes in, by pressing the miso with a spatula.",
+          "Add in the rice and salt. Mix in to even out. Cover the dish lightly with foil or parchment then put back in baking dish, bake about 30 minutes.",
+          "Check if the rice is done at 25 mins mark, else continue to bake. Take dish out of oven. Let sit for 5 minutes.",
+          "Then remove the cover, fluff really well. Garnish with the rest of mushrooms, green onions and serve immediately.",
+          "This baked mushroom rice is a great side to serve on any festive occasion. You can serve it with vegan meatloaf, and some mushroom gravy.Store in the fridge in a closed container for upto 3 days. Reheat in the microwave or oven. Sprinkle some water or broth, cover and reheat"
+        ]
+      }
+    ],
+    "preparations": [
+      {
+        "id": "oven",
+        "label": "Oven-baked",
+        "equipment": [
+          {
+            "label": "Oven",
+            "required": true,
+            "specialty": false
+          },
+          {
+            "label": "8x10 baking dish",
+            "required": true,
+            "specialty": false
+          },
+          {
+            "label": "Foil or parchment",
+            "required": true,
+            "specialty": false
+          }
+        ]
+      },
+      {
+        "id": "stovetop",
+        "label": "Stovetop",
+        "equipment": [
+          {
+            "label": "Saucepan with lid",
+            "required": true,
+            "specialty": false
+          }
+        ],
+        "note": "Based on the stovetop instructions in the recipe notes.",
+        "steps": [
+          {
+            "title": "",
+            "steps": [
+              "Sauté the mushrooms for 6–8 minutes over medium heat. Add the herbs and sauces and sauté for another minute.",
+              "Add the drained rice and broth, mix, and reduce the heat to low-medium. Partially cover and cook for 16–18 minutes, depending on the rice.",
+              "Let sit for a few minutes, fluff, garnish and serve."
+            ]
+          }
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Oven",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "8x10 baking dish",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Foil or parchment",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -309,7 +910,61 @@
     "hasPdf": true,
     "group": "Bakes",
     "url": "https://www.veganricha.com/vegan-tofu-parmesan-bake/",
-    "title": "Baked Tofu Parmesan"
+    "title": "Baked Tofu Parmesan",
+    "description": "This Tofu Parmesan Bake has layers of pressed tofu with spinach, cheese and marinara sauce for the perfect comfort food dinner. Vegan Parmigiana Nutfree. Gluten-free option",
+    "prepTime": "PT20M",
+    "cookTime": "PT25M",
+    "totalTime": "PT45M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Press and slice the tofu if you haven’t already and set aside. (Variation: bake this tofu for 15 mins or so for firmer tofu layer)",
+          "Make the spinach cheese filling by mixing all of the ingredients that are listed under filling until mixed well.",
+          "Start layering your parmesan bake. Use a small baking dish because this makes a small serving. I used a 8.5 by 6.5-inch baking dish. Brush it with olive oil then add 2 to 3 tablespoons of the pasta sauce and spread evenly. then top it with tofu slices.",
+          "Top the tofu with more pasta sauce then add a third or half of the spinach mixture and even it out then add another layer of tofu, some more pasta sauce and repeat.",
+          "I make 2 layers but you can also make 3. After adding the spinach cheese mixture on top layer, add some of the leftover pasta sauce in small spoonfuls all over. Then top this with breadcrumbs, fresh basil and pepper flakes. Then drizzle with olive oil and bake at 425F(220c) for 25 minutes or until the top is starting to get golden and is bubbly.",
+          "Broil for one to two minutes until the top is even more golden. Remove from oven, and let it sit for a few minutes then slice and serve. Serve with warm garlic bread or over spaghetti.",
+          "Store refrigerated for upto 3 days. Freeze for upto a month"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gluten-free",
+        "label": "Gluten-free",
+        "ingredients": [
+          "14 ounces of firm or extra firm tofu (pressed for at least 15 minutes and then sliced into 1/8 inch slices)",
+          "2 teaspoons olive oil (for greasing the dish)",
+          "10-14 ounces of marinara sauce or pasta sauce or pizza sauce, (thin out the sauce with 1-2 tablespoon or so water if its too thick)",
+          "6 to 8 ounces of frozen spinach, (thawed and lightly pressed to remove excess moisture)",
+          "1 cup vegan cheese shreds. (I use mozzarella or mozzarella plus Parmesan cheese and usually use a mix of 2 brand such as violife , Chao original mix, daiya, good planet parm)",
+          "2 teaspoons Italian seasoning",
+          "1 teaspoon garlic powder",
+          "1 teaspoon onion powder",
+          "1/2 teaspoon red pepper flakes",
+          "1/2 teaspoon salt",
+          "1/2 teaspoon black pepper",
+          "1/4 cup gluten-free breadcrumbs",
+          "1 teaspoon olive oil",
+          "Vegan parmesan, Pepper flakes and fresh basil torn into small pieces for garnish"
+        ],
+        "note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients."
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Oven",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Baking dish",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -338,7 +993,91 @@
     "hasPdf": true,
     "group": "Bakes",
     "url": "https://www.veganricha.com/baked-chickpea-sweet-potato-curry/",
-    "title": "Baked Chickpea Sweet Potato Curry"
+    "title": "Baked Chickpea Sweet Potato Curry",
+    "description": "Baked Chickpea Sweet Potato Curry - a one-pot wonder made in one casserole dish. So easy to make, so perfect for a quick weeknight dinner. No standing around and sautéing needed. Glutenfree, soy-free, nut-free option.",
+    "prepTime": "PT15M",
+    "cookTime": "PT45M",
+    "totalTime": "PT60M",
+    "servings": "6",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "In a 9x11 or a similar size baking dish, add the oil and spread evenly. Preheat the oven to 400 deg F(205 c)",
+          "Then add the onion, garlic, and ginger on one side and the sweet potato on the other side.",
+          "Mix all the spices except salt in a bowl. Mix well and sprinkle all over.",
+          "Mix the onions a little bit and mix sweet potatoes to coat the spices but keep the onions and sweet potatoes separate. Sprinkle some splashes of water if needed while mixing, to help the spices stick.",
+          "Bake at 400 degrees Fahrenheit(206 c) for 15-16 minutes or until the onions are golden.",
+          "Then remove the baking dish from the oven then add in the coconut milk and peanut butter and mix in. Mix the peanut butter into the coconut milk until it's mixed in otherwise, it will just stay in one corner of the dish.",
+          "Then add in the tomato, chickpeas, salt, water, and mix really well.",
+          "Put the dish back in the oven and bake for 20-30 minutes or until the sweet potato is cooked to preference and the sauce has thickened. (If the sweet potatoes aren’t tender at 20 min, cover the dish with parchment and check in another 10-15 mins)",
+          "Remove from the oven and immediately add in the spinach and mix in. The spinach will wilt with the heat of the sauce.",
+          "Taste and adjust salt and flavor then garnish with cilantro, red pepper flakes, and lime juice and serve with rice, cauliflower rice or flatbread."
+        ]
+      }
+    ],
+    "preparations": [
+      {
+        "id": "oven",
+        "label": "Oven-baked",
+        "equipment": [
+          {
+            "label": "Oven",
+            "required": true,
+            "specialty": false
+          },
+          {
+            "label": "9x11 baking dish",
+            "required": true,
+            "specialty": false
+          },
+          {
+            "label": "Parchment paper",
+            "required": false,
+            "specialty": false
+          }
+        ]
+      },
+      {
+        "id": "stovetop",
+        "label": "Stovetop",
+        "equipment": [
+          {
+            "label": "Large skillet or saucepan with lid",
+            "required": true,
+            "specialty": false
+          }
+        ],
+        "note": "Based on the stovetop instructions in the recipe notes.",
+        "steps": [
+          {
+            "title": "",
+            "steps": [
+              "Sauté the onion, garlic, ginger and spices in oil or broth until translucent.",
+              "Add the rest of the ingredients except the water. Mix the peanut butter in well, then cover and simmer until the sweet potatoes or vegetables are cooked.",
+              "Garnish and serve."
+            ]
+          }
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Oven",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "9x11 baking dish",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Parchment paper",
+        "required": false,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -368,7 +1107,98 @@
     "hasPdf": true,
     "group": "Bakes",
     "url": "https://www.veganricha.com/vegan-peanut-butter-noodle-casserole/",
-    "title": "Baked Peanut Butter Noodles Casserole"
+    "title": "Baked Peanut Butter Noodles Casserole",
+    "description": "This Thai-inspired peanut butter noodle casserole with tofu and a sweet and spicy creamy peanut butter sauce makes for the perfect easy one pot weeknight dinner. Gluten-free.",
+    "prepTime": "PT15M",
+    "cookTime": "PT35M",
+    "totalTime": "PT50M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Add the oil to your baking dish (9 by 11 inch or similar size) and add in the tofu, green onions, garlic, ginger, salt, and pepper. Toss well to coat so that the tofu is coated well with oil, and spread it around. Bake at 400 degrees Fahrenheit (205 c ) for 10 minutes or until the tofu is crisp to preference(depending on the tofu and pan this can take upto 20 mins)",
+          "Then remove the baking dish from the oven. Mix peanut butter in 1 cup warm-hot water until well combined then pour that in slowly.(it’s essential to use warm hot water here, 1 to mix the nut butter,2, you are adding it to a hot dish and pouring in cold mix might crack it.)",
+          "Add in the carrots, bell pepper, soy sauce, lime juice, maple syrup, sambal oelek, sesame oil, and mix well.",
+          "Distribute the noodles all over and drizzle the rest of the 1 cup of the water over the noodles.",
+          "Then put the dish back in the oven to bake. Cover the dish with parchment paper and bake for 20-25 minutes.",
+          "Check after 20 minutes if the noodles are done or al dente and then remove the dish because the noodles will continue to cook in the hot sauce after you take it out and you don't want to overcook the noodles.",
+          "Add in the cabbage and toss well so that the cabbage softens a little bit with the heat of the noodles and the sauce.",
+          "Taste and adjust salt and flavor by adding more salt or soy sauce and mix in. Add in some lime juice. Let sit for 2 minutes for the noodles to absorb more sauce then serve. Garnish with peanuts and green onion. Add a drizzle of softened peanut butter for additional peanut flavor if you like."
+        ]
+      }
+    ],
+    "preparations": [
+      {
+        "id": "oven",
+        "label": "Oven-baked",
+        "equipment": [
+          {
+            "label": "Oven",
+            "required": true,
+            "specialty": false
+          },
+          {
+            "label": "9x11 baking dish",
+            "required": true,
+            "specialty": false
+          },
+          {
+            "label": "Parchment paper",
+            "required": true,
+            "specialty": false
+          }
+        ]
+      },
+      {
+        "id": "stovetop",
+        "label": "Stovetop",
+        "equipment": [
+          {
+            "label": "Large pot",
+            "required": true,
+            "specialty": false
+          },
+          {
+            "label": "Large skillet",
+            "required": true,
+            "specialty": false
+          }
+        ],
+        "note": "Based on the stovetop instructions in the recipe notes.",
+        "ingredientOverrides": {
+          "16": "1/2 cup water"
+        },
+        "steps": [
+          {
+            "title": "",
+            "steps": [
+              "Cook the noodles according to package directions and set aside.",
+              "In a skillet, add the oil, tofu, salt and pepper and cook over medium-high until golden. Add the ginger, garlic and carrots and cook for 2–3 minutes.",
+              "Add the peppers, sauce ingredients and only 1/2 cup water. Mix well and bring to a boil.",
+              "Add the cooked noodles and cabbage and toss well to coat. Take off the heat, taste and adjust, garnish and serve."
+            ]
+          }
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Oven",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "9x11 baking dish",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Parchment paper",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -395,7 +1225,43 @@
     "hasPdf": true,
     "group": "Bakes",
     "url": "https://www.veganricha.com/vegan-butter-chicken-lasagna-bake/",
-    "title": "Butter Chicken Lasagna Bake"
+    "title": "Butter Chicken Lasagna Bake",
+    "description": "Vegan Butter Chicken Lasagna Bake - an easy Indian Italian Fusion recipe the whole family will love! This easy vegan lasagna bake is made in one pan with simple pantry ingredients. Can be made in the skillet, too.",
+    "prepTime": "PT10M",
+    "cookTime": "PT55M",
+    "totalTime": "PT65M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "In a 9x12 or similar size baking dish, add the oil and spread all over. Add in the onion, garlic, chili on one side, and sprinkle the spices on, and a good dash of salt and mix well.",
+          "Add the mushrooms on the other side of the baking dish, add a dash of salt, and toss well to coat with the oil, and even it out. If either the mushrooms or onions are not coated enough, add a few sprinkles of water and mix so the spices and oil are evenly distributed",
+          "Put the baking dish in the oven at 400 degrees F (205 c) for 15 minutes, or until the onion and mushrooms are golden.",
+          "Remove the baking dish from the oven, then add in the tomato puree, coconut milk/cashew milk, salt, water, and mix well. Then break your lasagna sheets, and distribute all over so they aren't clumped up together.",
+          "Put the dish back in the oven, and bake for 35-40 minutes. Cover the dish with parchment after 20 mins, so the sauce doesn't burn on the edges.",
+          "Check if your lasagna sheets are done, then remove the dish from the oven. Garnish with some vegan cheese shreds if you like. They'll melt with the heat from the dish. Then add some cilantro and serve.",
+          "Make it in a skillet:Pour oil into a skillet over medium heat, and add the onion, garlic, green chili, and spices and mix well. Cook for 4 minutes, or until the onion is translucent.Add in the mushroom, and toss well. Sprinkle in a good pinch of salt, and continue to cook until mushrooms are golden on some edges. This will take a while on the skillet, about 10-12 minutes.Add in the tomato puree, coconut milk, water, and salt, and mix well. Toss in your lasagna sheets, or pasta, and mix well so that they're not clumped up together, and cover the skillet with a lid. Cook for 12-15 minutes, or until the pasta is cooked to preference. Garnish and serve"
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Oven",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Skillet",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "9x13 baking dish",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -432,7 +1298,57 @@
     "hasPdf": true,
     "group": "Bakes",
     "url": "https://www.veganricha.com/vegan-mac-and-cheese-taco-bake-mac-taco-casserole/",
-    "title": "Taco Mac and Cheese Bake"
+    "title": "Taco Mac and Cheese Bake",
+    "description": "Vegan Mac and Cheese Taco Bake with Walnut Taco Meat and Vegan Cashew Queso combines two family favorites into one epic vegan casserole that comes together quickly! Make it tonight.",
+    "prepTime": "PT10M",
+    "cookTime": "PT45M",
+    "totalTime": "PT55M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "To make the walnut chickpea taco meat:",
+        "steps": [
+          "Add the walnuts to a food processor, and process until the mixture resembles bread crumbs.",
+          "Add in the rest of the ingredients and process until the mixture is homogeneously combined and there are no whole chickpeas remaining, but it still has texture.",
+          "Transfer the mixture to a bowl, and taste and adjust flavor. If the mixture is too dry add in a tsp or so of oil, or lime juice, and mix in."
+        ]
+      },
+      {
+        "title": "To make the Cashew Queso:",
+        "steps": [
+          "Drain the cashews, and add to a blender along with half a cup of water and the rest of the ingredients until really really smooth and set aside."
+        ]
+      },
+      {
+        "title": "To assemble:",
+        "steps": [
+          "Grease a baking dish, about 8 by 10 inch baking dish, or similar size, really well. Add your pasta , and spread all over.",
+          "Scoop the walnut taco meat mixture using a cookie scoop or spoon, and place it on top of the elbows.",
+          "And some tomato or salsa, you can also add in the pickled Jalapenos if you like.",
+          "Drizzle your cashew queso and sprinkle some salt all over. Then pour 2 cups of water. all of the mixture should be evenly covered.",
+          "Cover the dish with foil and bake at 400 degrees Fahrenheit for 45 minutes.",
+          "Remove the dish. You can check at 40 minutes if the top is set, and that the pasta is cooked from the edge and remove it or continue to bake another five minutes.",
+          "Sprinkle the top with some crushed tortilla chips, sliced up pickled jalapenos, and serve. You can also drizzle some thinned out vegan sour cream or reserve 1-2 tbsp queso and use that to garnish"
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Oven",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "9x13 baking dish",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Blender",
+        "required": true,
+        "specialty": true
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -469,7 +1385,86 @@
     "hasPdf": true,
     "group": "Bakes",
     "url": "https://www.veganricha.com/vegan-scalloped-potatoes-cauliflower-jamaican-curry-spices/",
-    "title": "Scalloped Potatoes and Cauliflower with Jamaican Curry Spices"
+    "title": "Scalloped Potatoes and Cauliflower with Jamaican Curry Spices",
+    "description": "Vegan Scalloped Potatoes and Cauliflower with Jamaican Curry Spices. Curried Scalloped Potatoes. Creamy flavorful Vegan Potato Gratin. Easily made gluten-free and nut-free. Makes 1 10 inch skillet or 9 by 9 inch or similar size baking dish. Easily doubled.",
+    "prepTime": "PT15M",
+    "cookTime": "PT45M",
+    "totalTime": "PT60M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Preheat the oven to 400 degrees F / 200ºc. Heat oil in a skillet over medium heat. Add onion and garlic and cook until translucent.",
+          "Add flour and spice blend, lime zest and cook for a minute. If using lime juice, cook the spices and flour until roasted then add the lime juice and mix in for a few seconds.",
+          "Add non dairy milk and mix well. Continue to cook until the mixture thickens. Taste carefully and adjust salt and spice and mix in. You can also fold in some nutritional yeast for cheesier flavor.",
+          "Take off heat. Spread half of the sauce in a baking dish. Or reserve from the cast iron skillet.",
+          "Layer the Cauliflower slices in a non overlapping layer. Or use more potatoes.",
+          "Add a layer of potatoes. Spread the reserved sauce all over. Pour a 1/4 cup water/broth on the edges.",
+          "Cover with foil and bake at 400 deg F / 200ºc for 20 minutes.",
+          "Make the breadcrumb mixture by mixing everything in a bowl. Uncover the baking dish, sprinkle breadcrumb mixture on top. Alternatively, Sprinkle some paprika, salt, minced garlic and vegan parmesan.",
+          "Bake another 15 to 25 minutes or until the potatoes are tender. Use a knife to insert through all layers to check. Bake time depends on the thickness of the potatoes. Sprinkle frersh herbs of choice. Cool for 5 minutes then serve."
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gluten-free",
+        "label": "Gluten-free",
+        "ingredients": [
+          "2 tsp oil",
+          "1/2 medium onion (chopped)",
+          "3 cloves of garlic (finely chopped)",
+          "3.5 tbsp rice flour",
+          "1 Tbsp Jamaican Curry Powder: Recipe below",
+          "2 cups unsweetened non dairy milk such as almond milk. Use coconut (soy for nut-free, cashew milk for richer sauce)",
+          "1/2 to 3/4 tsp salt",
+          "half a small head of cauliflower sliced into not more than 1/4 inch thick slices",
+          "2 medium yukon or russet potatoes thinly sliced (1/8 inch thick)",
+          "1/4 cup water or vegetable broth",
+          "1/3 cup gluten-free breadcrumbs",
+          "1/4 tsp salt",
+          "2 cloves of garlic minced",
+          "1/4 tsp dried thyme",
+          "1/4 tsp black pepper",
+          "1/4 tsp or more smoked paprika",
+          "1/2 tsp ground coriander",
+          "1/4 tsp ground cumin",
+          "1/4 tsp ground mustard",
+          "1/4 tsp onion powder",
+          "1/2 tsp dried thyme",
+          "1/2 tsp dried parsley",
+          "1/4 tsp or more cayenne",
+          "1/4 tsp black pepper",
+          "1/8 tsp or more allspice",
+          "a good dash of cinnamon (ground nutmeg or clove, ground ginger)",
+          "1/4 tsp lime zest (or add 1/2 tsp lime juice after roasting the spices and flour, mix in at Step 2.)"
+        ],
+        "note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients."
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Oven",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Skillet",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "9x13 baking dish",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Foil",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -499,7 +1494,46 @@
     "hasPdf": true,
     "group": "Stovetop Pastas",
     "url": "https://www.veganricha.com/spinach-artichoke-gnocchi/",
-    "title": "Creamy Spinach Artichoke Gnocchi (1 pan, 30 minutes)"
+    "title": "Creamy Spinach Artichoke Gnocchi (1 pan, 30 minutes)",
+    "description": "Spinach artichoke gnocchi combines the delicious flavors and textures of creamy spinach artichoke dip with crisp, pillowy gnocchi! This easy 1-pan meal is packed with protein and veggies! (gluten-free, soy-free, and nut-free options)",
+    "prepTime": "PT10M",
+    "cookTime": "PT20M",
+    "totalTime": "PT30M",
+    "servings": "3",
+    "instructions": [
+      {
+        "title": "Make the cream sauce.",
+        "steps": [
+          "Add all the sauce ingredients to a blender and blend for 1 minute. Let that sit for about 5 minutes to rehydrate the cashews or seeds. Then blend again for 30 seconds. If the mixture isn’t smooth yet, blend for another 30 seconds. Set the cream sauce aside."
+        ]
+      },
+      {
+        "title": "Make the spinach artichoke gnocchi.",
+        "steps": [
+          "Heat a large skillet over medium heat and add 2 teaspoons of the olive oil. Once the oil is hot, reduce the heat to medium-low and mix in the minced garlic. Stir for 10–15 seconds, then mix in the red pepper flakes and mix. Next, add the chopped onion and a generous dash of salt. Increase the heat to medium, and cook, stirring every 2 minutes, until the onions are translucent. (Total 6 mins). You can add a splash of water around the 3 minute mark to help the onions brown and cook evenly.",
+          "Once the onions are translucent, add the gnocchi and the remaining teaspoon of olive oil. Cook 2 to 4 minutes until the gnocchi starts turning toasty and golden. Fold the artichokes and cream sauce into the skillet and mix well. Rinse out the blender with about ½ cup of water, then pour that into the skillet. Mix everything well, then reduce the heat to medium-low.",
+          "Bring the mixture to a boil, 3-4 mins, then mix in the spinach. It might not all fit at once, so add as much as you can and cover the skillet with a lid. Let the spinach steam and wilt for a minute or two, then open the lid and fold it into the sauce.",
+          "Taste and adjust salt and flavor. Add more salt or tang, if needed. Adjust consistency, add more water or stock for thinner sauce if needed or to make it a creamy soup. Top the creamy gnocchi with vegan mozzarella and fresh basil. Cover the skillet again and cook for another 1 to 2 minutes until the mozzarella melts. If your skillet is oven-safe, you can also place it under the broiler for a minute or so to melt and slightly brown the cheese. Garnish with fresh basil and pepper flakes. Serve creamy and hot with a side of side salad or crisp garlic bread."
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Large oven-safe skillet",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Blender",
+        "required": true,
+        "specialty": true
+      },
+      {
+        "label": "Broiler",
+        "required": false,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -529,7 +1563,33 @@
     "hasPdf": true,
     "group": "Stovetop Pastas",
     "url": "https://www.veganricha.com/one-pan-veggie-pasta/",
-    "title": "1 Pan Veggie Pasta with Sun-dried tomato and mushroom"
+    "title": "1 Pan Veggie Pasta with Sun-dried tomato and mushroom",
+    "description": "This One Pan everything but the kitchen sink pasta has umami from Sundried tomatoes, &mushrooms, texture from walnuts and loads of vegetables! All made in just 1 pan. Garnish with vegan parm and fresh basil for a comforting weeknight meal! Nutfree option",
+    "prepTime": "PT15M",
+    "cookTime": "PT25M",
+    "totalTime": "PT40M",
+    "servings": "2",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Add oil to a large skillet over medium heat then add the onion and garlic and a pinch of salt and cook until the onion is golden.",
+          "Add the zucchini, mushrooms, bell peppers, chard, tomatoes, vinegar and mix well. Cook for 3 minutes then add in all of the seasoning, Salt, pepper flakes, black pepper, tomato paste, and mix well.",
+          "Continue to cook until the mushrooms and zucchini have cooked down a little. The zucchini should be cooked up to al dente.",
+          "Then add in your sun-dried tomato and walnuts and mix well. Continue to cook for another 3-4 minutes.",
+          "Taste and adjust salt and flavor. Add in half of the basil and mix in.",
+          "Add in the uncooked pasta and 2 cups of water and mix really well. Then cover and cook for 18-20 minutes.",
+          "Stir well once in between. If the mixture is starting to stick at the bottom, reduce the heat to medium-low. Then continue to cook until the penne is cooked to preference. Taste and adjust salt and flavor then serve. Top with some vegan parmesan, pepper flakes, and the remaining basil.Store: refrigerate for upto 3 days"
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Large skillet",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -553,7 +1613,58 @@
     "hasPdf": true,
     "group": "Stovetop Pastas",
     "url": "https://www.veganricha.com/vegan-mushroom-stroganoff/",
-    "title": "Mushroom Stroganoff"
+    "title": "Mushroom Stroganoff",
+    "description": "This Vegan Mushroom Stroganoff recipe is packed with earthy flavor and umami from mushrooms and so creamy you won’t believe it’s dairy-free. Made in just 1 skillet! Paired with pasta or mashed potatoes, it’s the ultimate vegan comfort food.",
+    "prepTime": "PT10M",
+    "cookTime": "PT25M",
+    "totalTime": "PT35M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Heat a skillet over medium heat, add oil, and add in the onion, garlic, and mushrooms, and half of the salt and mix in. Mix and cook for 2 mins, then cover with a lid.",
+          "Cook until the mushrooms are golden brown on most of the edges, about 9-12 minutes. Stir occasionally in between, add a splash of stock if the pan is drying out.",
+          "Once the mushrooms are golden brown, remove half of the mushrooms to use as a garnish later. (see notes to make just stroganoff without pasta)",
+          "Add in the sauces, herbs, stock, and mix in, and add in the rest of the salt, pasta, and mix in. If the stock doesn't cover the pasta, add in 1/4 cup more stock.",
+          "Cover the skillet and cook for 19-21 minutes, or until the stock is absorbed by the pasta, and the pasta is well cooked.",
+          "Stir the pasta once in between, so that any of the pasta that is on the top also gets cooked evenly.",
+          "Add in the cashew cream, and mix in. Cook for a minute or two to thicken, taste and adjust salt and flavor.",
+          "Then serve the pasta in bowls, topped with the reserved mushrooms, top with pepper flakes, vegan parm, and dill or parsley, and serve. The pasta will keep in the fridge for up to 4 days.",
+          "To make without Pasta: blend 1/3 cup cashews with 1 cup stock 2 tsp flour or cornstarch. Add the well blended mix to the skillet at step 4, bring to a boil and cook for 2-3 more mins minutes to thicken then use."
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gluten-free",
+        "label": "Gluten-free",
+        "ingredients": [
+          "2 tsp oil",
+          "1/2 medium onion (finely chopped, about 3/4 cup)",
+          "4 garlic cloves (finely chopped)",
+          "10-12 oz mushrooms (white, cremini or combination, thinly sliced)",
+          "1/4 tsp salt (or to taste)",
+          "1 tbsp tamari",
+          "1 tbsp vegan Worcestershire sauce",
+          "1 tsp dijon mustard",
+          "1/2 tsp dried thyme",
+          "1/4 cup white wine (or use vegetable broth)",
+          "2.5 cups mushroom stock (or vegetable broth.)",
+          "2.5 cups gluten-free dried pasta such as fusilli (or gluten-free farfalle)",
+          "1/4 cup cashew cream (which is 1/4 cup cashews blended with 1/4 cup water)",
+          "fresh black pepper (pepper flakes, vegan parm, and dill for serving.)"
+        ],
+        "note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients."
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Large skillet",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -583,7 +1694,61 @@
     "hasPdf": true,
     "group": "Stovetop Pastas",
     "url": "https://www.veganricha.com/tofu-brown-rice-noodles-hoisin-sauce/",
-    "title": "Tofu and Brown Rice Noodles in Hoisin Sauce"
+    "title": "Tofu and Brown Rice Noodles in Hoisin Sauce",
+    "description": "Tofu and Brown Rice Noodles in Vegan Hoisin Sauce. Hoisin Noodles Veggie Stir fry. Use more veggies to make tofu-free. Vegan Hoisin Sauce Recipe. Gluten-free, can be nut-fre",
+    "prepTime": "PT10M",
+    "cookTime": "PT25M",
+    "totalTime": "PT35M",
+    "servings": "2",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Wrap the Tofu in paper towels then kitchen towel and press with a heavy weight for 5 mins to remove excess water. Then slice into small cubes or rectangles. Mix everything under marinade until the mixture is smooth. It will take a minute for the nut butter to mix in. Add Tofu to the marinade, toss to coat and let it sit for atleast 10 minutes.",
+          "Meanwhile, Prep the noodles accordingly to package instruction ( Bring apot of water to a boil, add noodles and cook for 4 minutes for brown rice pad thai noodles). You can blanch the broccoli with the boiling noodles by adding the broccoli in the last 3 minutes of cooking. Or blanch separately for 2 minutes.",
+          "In a skillet, add oil and heat over medium heat.",
+          "Add the marinating tofu along with the marinade. Cover and cook for 5 minutes.",
+          "Uncover, move the tofu around and cook for another minute or 2 until the sauce thickens and forms a light glaze over the tofu. Remove half of the tofu and set aside.",
+          "Add the carrots and nuts to the sauce skillet and mix well. Cook for a minute. Add the noodles and broccoli and toss to mix in the sauce. Taste and adjust salt and spice. Add a good dash of salt and mix in. Add red pepper flakes if needed. Cover and cook for a minute. Add the reserved tofu back to the noodles. Do not toss. Take off heat. Let it sit covered for another 1 to 2 minutes before serving."
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gluten-free",
+        "label": "Gluten-free",
+        "ingredients": [
+          "2 to 3 tbsp tamari",
+          "2 tbsp water",
+          "2 tsp sesame oil",
+          "1 Tbsp rice vinegar",
+          "1 tsp lime juice",
+          "1 tbsp peanut butter (or almond butter)",
+          "1.5 Tbsp maple syrup",
+          "1 tsp sugar",
+          "1.5 Tbsp minced ginger",
+          "4 cloves of garlic minced",
+          "1/2 to 1 hot green or red chili pepper (finely chopped)",
+          "red pepper flakes to taste",
+          "10 oz firm Tofu (cubed ( 3/4 of the 14 oz slab))",
+          "6 oz brown rice noodles (I use pad thai noodles)",
+          "1 cup chopped broccoli (heaped)",
+          "1 tsp oil",
+          "1/2 cup thinly sliced carrots",
+          "2 tbsp chopped peanuts or cashews (optional)",
+          "1/2 cup Other veggies of choice",
+          "salt and pepper flakes to taste"
+        ],
+        "note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients."
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Large skillet or wok",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -619,7 +1784,75 @@
     "hasPdf": true,
     "group": "Stovetop Lasagnas",
     "url": "https://www.veganricha.com/smoky-skillet-lasagna-with-bacony-lentils/",
-    "title": "Smoky Skillet Lasagna with Crispy Lentils"
+    "title": "Smoky Skillet Lasagna with Crispy Lentils",
+    "description": "Crispy, smoky lentils on top of lasagna noodles in a creamy sauce make this smoky skillet lasagna totally addictive. And it's ready to eat in less than an hour!",
+    "prepTime": "PT15M",
+    "cookTime": "PT35M",
+    "totalTime": "PT50M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "Make the crispy lentils.",
+        "steps": [
+          "Drain the cooked lentils, let them drain for at least 15 minutes before using, so that any excess moisture dries out. You can drain it in a strainer, and then put some paper towels under the strainer to absorb any excess moisture.",
+          "Heat a skillet over medium-high heat and then add the oil. Once the oil is hot, add the lentils to the skillet and spread them out evenly and let them cook for 2 to 3 minutes. Then, stir or flip and continue to cook them until they start to get puffy and start to crisp up on some of the edges. This can take anywhere from 5 to 8 minutes, depending on your skillet and the stove.",
+          "Once the lentils are starting to get puffy, brown and crispy on the edges, add in the soy sauce, maple syrup, and the spices, tossing to coat the lentils really well. Continue to cook the lentils to crisp them up a bit more, another 2 minutes or so. Taste and adjust flavor, add a bit of salt, if needed, (add a few drops of liquid smoke for extra smokyness) then remove the lentils from the skillet."
+        ]
+      },
+      {
+        "title": "Make the pasta:",
+        "steps": [
+          "Add the teaspoon of oil to the same skillet over medium-high heat. Add the onion, mushroom, and 1/4 teaspoon salt. Mix well, and continue cook until the onion starts to turn translucent. 3-4 mins. Then, add in all of the dry spices and herbs and the flour and mix, then cook for a minute, then mix in the soy sauce, balsamic vinegar, and half the water. Mix really well, so that all of the flour mixes in and there are no lumps. Then, add in the coconut milk, nutritional yeast, and the remaining 1/4 teaspoon of salt. Mix in and bring to a boil.",
+          "Add the broken up lasagna sheets/pasta to the skillet, remaining water, and mix and press the lasagna sheet pieces into the mixture.",
+          "Cover the pan with a lid, and cook for 15 to 18 minutes. Stir once in between to make sure that the sheets are not sticking to the bottom. If the pasta needs more liquid, then add in another 1/2 to 1 cup of hot water.",
+          "Once the lasagna noodles are cooked to preference, add in the pepper flakes, vegan parmesan, and spinach and mix in. Cover the lid, reduce the heat to low and simmer for 2 minutes or so, then turn off the heat.",
+          "Then, let the skillet sit for a few minutes, open the lid, and either or transfer the lasagna into serving bowls and top those bowls with the crispy lentils or top the skillet itself with the crispy lentils and some fresh herbs, black pepper, and more vegan parmesan, and serve.",
+          "Store: refrigerate for upto 3 days. Store the lentils separately so that they don’t absorb too much moisture from the lasagna. Reheat in the microwave or skillet"
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gluten-free",
+        "label": "Gluten-free",
+        "ingredients": [
+          "3/4 cup cooked brown lentils (or canned drained)",
+          "2 teaspoons oil",
+          "1 teaspoon tamari",
+          "1 teaspoon maple syrup",
+          "1 teaspoon onion powder",
+          "1 teaspoon garlic powder",
+          "1 teaspoon smoked paprika",
+          "1 teaspoon oil",
+          "1/2 cup chopped onion",
+          "3 to 4 ounces of sliced mushrooms",
+          "1/2 teaspoon salt (divided)",
+          "1 teaspoon onion powder",
+          "1 teaspoon garlic powder",
+          "1 teaspoon smoked paprika",
+          "2 teaspoons Italian herbs",
+          "1 tablespoon gluten-free flour",
+          "1 tablespoon tamari",
+          "1 tablespoon balsamic vinegar",
+          "1 cup water (or broth)",
+          "15 ounce can full fat coconut milk",
+          "1 tablespoon nutritional yeast",
+          "7 no-boil gluten-free lasagna sheets (or use 5 regular gluten-free lasagna sheets, broken up)",
+          "1/2 teaspoon crushed red pepper flakes",
+          "3 tablespoons vegan parmesan",
+          "1/2 cup frozen spinach (thawed)",
+          "more vegan parmesan, black pepper, fresh herbs such as basil, oregano"
+        ],
+        "note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients."
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Large skillet (12 inch recommended)",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -652,7 +1885,37 @@
     "hasPdf": true,
     "group": "Stovetop Lasagnas",
     "url": "https://www.veganricha.com/vegan-pesto-skillet-lasagna/",
-    "title": "Pesto Skillet Lasagna"
+    "title": "Pesto Skillet Lasagna",
+    "description": "This easy Pesto Skillet Lasagna with mushrooms and basil pesto is made on the stove top in 1 Pot! No layering or baking or precooking pasta required. Lasagna noodles cook with browned mushrooms, pesto and broth then topped with pesto and vegan cheese for an excellent lasagna dinner! Soyfree recipe, Options for gluten-free Nutfree. 30 g Protein!",
+    "prepTime": "PT10M",
+    "cookTime": "PT25M",
+    "totalTime": "PT35M",
+    "servings": "2",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Make the pesto if you haven’t already and set it aside.",
+          "Cook the mushrooms; Add oil to a large skillet over medium heat, add the onion and garlic and cook for 2 minutes.",
+          "Note: You want to use a large skillet because we will make the lasagna in it as well. If it is too thin then the lasagna sheets tend to stick to the bottom. Hence use a thick bottom large skillet.",
+          "Add in the mushrooms, green onion, salt, black pepper, and pepper flakes, and toss well. Cook for 3-5 minutes or until the mushrooms start to get golden around the edges.",
+          "Then, add broth or white wine and mix well. Cover the skillet and cook for another 3-5 minutes, depends of thickness of the mushrooms",
+          "Once the mushrooms are done to your preference then open the lid and remove half of the mushrooms and keep them for topping.",
+          "Add broth, nutritional yeast, thyme, oregano, mustard, onion powder, ketchup, and salt.",
+          "Mix really well and bring it to a boil then, add the broken lasagna noodles and press them into the broth. If there isn't enough broth, you can add in a 1/4 cup of more broth.",
+          "Cover and cook for 15-18 minutes. Stir once in between at 12 minutes, and see if the water isn't evaporating too much and the noodles are not sticking to the bottom. Stir well and dislodge sticking noodles. If there are larger pieces you can break them down.",
+          "Open the lid, carefully taste and adjust salt and pepper and check of the lasagna sheets are cooked to preference. add in the mozzarella, some broth (if needed), and 3 to 4 tablespoons of pesto, and mix it in. Let it come to a boil for a minute or two. Then top it with the vegan parmesan, pepper flakes, and the remaining pesto and reserved mushrooms. Cover the lid and switch off the heat.",
+          "Let it sit for 2-3 minutes for the parmesan and flavors to meld. Open the lid and it is ready to serve."
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Large skillet",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -679,7 +1942,33 @@
     "hasPdf": true,
     "group": "Stovetop Lasagnas",
     "url": "https://www.veganricha.com/vegan-stovetop-meat-lasagna/",
-    "title": "Easy Skillet Lasagna"
+    "title": "Easy Skillet Lasagna",
+    "description": "Vegan Skillet Lasagna Bolognese – a vegan spin on classic Italian Meat Lasagna cooked on the stove! No baking required, no bechamel sauce either! An easy One Skillet pasta dinner your family will love! Gluten-free option included.",
+    "prepTime": "PT15M",
+    "cookTime": "PT25M",
+    "totalTime": "PT40M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Heat a large skillet** over medium heat, add oil, then add in the onion, garlic, mix in, and cook until the onion is translucent, then add in the herbs, crumbles, fennel seeds, balsamic and salt, and mix in.",
+          "Cook until the crumbles are golden on the edges, 3-5 minutes.",
+          "Remove half of the crumbles from the skillet, to add later, then add in the pasta sauce, and mix in.",
+          "Cook for 2 minutes to heat through, then add in the water, salt, and mix in.",
+          "Break lasagna noodles and add them into the mixture, and press, so that all the lasagna noodles are covered in the water/sauce mixture. Cover and cook for 15-20minutes, or until the lasagna noodles are cooked to preference. Stir once in between. If your noodles are sticking to the pan or the sauce is thickening too much, add in 1/2 cup hot water and mix in.",
+          "Open the lid, check the noodles and taste for salt and adjust, add in spinach if using and fold in. Then sprinkle the rest of the veggie crumbles, and top it with the vegan cheese, cover, and cook for another 2-4 minutes, to melt the cheese",
+          "Open the skillet, switch off heat, garnish with pepper flakes and fresh basil, and serve"
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Large skillet (at least 12 inch)",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -709,7 +1998,70 @@
     "hasPdf": true,
     "group": "Stovetop Lasagnas",
     "url": "https://www.veganricha.com/vegan-white-lasagna-with-tofu-bechamel/",
-    "title": "White Lasagna with Tofu Bechamel and Balsamic Mushrooms"
+    "title": "White Lasagna with Tofu Bechamel and Balsamic Mushrooms",
+    "description": "For an easy comfortfood dinner make this One Skillet Lasagna with Vegan Tofu Bechamel & wine Mushrooms. Nutfree recipe. Soy-free & gluten-free options included.",
+    "prepTime": "PT10M",
+    "cookTime": "PT35M",
+    "totalTime": "PT45M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Prep the lasagna and sauce ingredients and keep ready. Heat a large skillet over medium-high heat.",
+          "Add butter then add the garlic and onion. Cook until the onion starts to turn translucent. Then add in your mushrooms, pepper flakes, black pepper, and salt and mix well. Continue to cook until the mushrooms start to get golden on some edges, then cover and cook for another 3 or 4 minutes.",
+          "Then uncover the lid and mix well. Add in the white wine and continue to cook until the mushrooms are cooked to preference . Remove half of the mushrooms to a bowl and set aside.",
+          "To the remaining mushrooms, add in the broth, nutritional yeast, thyme, parsley, mustard, and mix well.",
+          "Then add the broken lasagna noodles and press into the broth. Cover and cook for 15-18 minutes.",
+          "Stir once in between to check if the noodles are cooking on time and not sticking at the bottom and then continue to cook until the noodles are cooked to preference.",
+          "Meanwhile, blend the tofu with the non-dairy milk and flour and salt until creamy.",
+          "Then add in to the pan, mix well and continue to cook to thicken the sauce. 3-4 minutes. (You can add in 1/4 cup vegan mozzarella shred for cheesier and mix in. )",
+          "Then sprinkle vegan parmesan on top. Cover with the lid and cook for another minute then switch off the heat.",
+          "That will melt your parmesan on top then top it with the reserved mushroom and some pepper flakes or fresh parsley and serve."
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gluten-free",
+        "label": "Gluten-free",
+        "ingredients": [
+          "1 tablespoon vegan butter (or extra virgin olive oil)",
+          "3 cloves garlic minced",
+          "1/4 cup chopped white onion",
+          "15-20 baby Bella mushrooms sliced",
+          "1/4 teaspoon pepper flakes",
+          "1/4 teaspoon freshly ground black pepper",
+          "2 tablespoons white wine or use 1 tablespoon balsamic vinegar",
+          "1/8 teaspoon salt",
+          "2 cups broth",
+          "1 tablespoon nutritional yeast (or use 2 teaspoons miso)",
+          "1/2 teaspoon dried thyme",
+          "1 teaspoon dried parsley",
+          "1/4 teaspoon prepared mustard (or use ground mustard)",
+          "6 no-boil gluten-free lasagna noodles (broken or 5 regular gluten-free noodles broken into pieces)",
+          "5 ounces firm tofu ((see notes for substitute))",
+          "1/2 cup non-dairy milk (unsweetened almond , soy, oat or cashew milk)",
+          "1 teaspoon cornstarch",
+          "1/2 teaspoon salt",
+          "2-3 tablespoons of vegan parmesan",
+          "pepper flakes or fresh parsley"
+        ],
+        "note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients."
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Large skillet",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Blender",
+        "required": true,
+        "specialty": true
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -739,7 +2091,45 @@
     "hasPdf": true,
     "group": "Stovetop Lasagnas",
     "url": "https://www.veganricha.com/french-onion-skillet-lasagna/",
-    "title": "French Onion Skillet Lasagna"
+    "title": "French Onion Skillet Lasagna",
+    "description": "Vegan French Onion Skillet Lasagna – that’s sweet and savory caramelized onion, spinach, and vegan bechamel cooked on the stove alongside lasagna sheet pasta! No baking required! An easy one-skillet dinner your family will love!",
+    "prepTime": "PT10M",
+    "cookTime": "PT40M",
+    "totalTime": "PT50M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Heat a skillet over medium heat then add butter with onions and cook for about 8 mins, or until onions start to look translucent",
+          "Add in the garlic, thyme, salt and pepper and continue to cook until onions turn a golden color",
+          "Add the balsamic vinegar or red wine and mix well, continue to cook until onions begin to caramelize. Remove ¾ of this mixture and save to use as garnish later",
+          "Add in the mushrooms and mix well, continue to cook for 1-2 minutes",
+          "Meanwhile make your white sauce - blend all ingredients together until smooth. Add the white sauce to the onion skillet and mix",
+          "Add in the broken pieces of lasagna sheets and 2 cups of broth(use the value in ingredients if you change serving size) , press down the sheets so they are completely submerged under the broth completely",
+          "Cover the skillet and cook for 12-15 minutes or until lasagna sheets are cooked - make sure to check for doneness and make sure to stir once in between so mixture doesn’t burn on the bottom. Reduce the heat if the mixture starts to stick to the bottom. You can also add in more water if the mixture has thickened too much. (No boil cook abit faster and regular depending on the brand and your stove might need a few extra minutes. )",
+          "Once the lasagna sheets are cooked, taste and adjust salt and flavor, mix in the spinach and stir. Remove from heat and cover, let sit for 3 minutes to allow spinach to wilt",
+          "Top this with the reserved caramelized onion mixture, some red pepper flakes (optional) and serve warm. Serve with garlic bread or any side dish of choice"
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Large oven-safe skillet",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Oven",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Broiler",
+        "required": false,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -771,7 +2161,44 @@
     "hasPdf": true,
     "group": "Stovetop Lasagnas",
     "url": "https://www.veganricha.com/spinach-alfredo-skillet-lasagna/",
-    "title": "Spinach Alfredo Skillet Lasagna"
+    "title": "Spinach Alfredo Skillet Lasagna",
+    "description": "Vegan Spinach Alfredo Skillet lasagna makes the perfect weeknight dinner ! An easy vegan pasta recipe that is family-friendly, uses just 1 skillet, and is ready to eat in about 45 minutes!",
+    "prepTime": "PT10M",
+    "cookTime": "PT35M",
+    "totalTime": "PT45M",
+    "servings": "6",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Add oil to a large skillet over medium heat, then add garlic and cook until the garlic is starting to turn golden, then add in the spinach, salt and pepper flakes, and mix well.",
+          "Once the spinach is wilted, take off heat, and remove the spinach from the skillet into a bowl. For frozen spinach, just cook until the excess the water has dried out, but the spinach still has a lot of vibrant color.",
+          "For the sauce, blend all of the ingredients until smooth then set aside. You can blend for a minute, then wait for 5 minutes, so that the blended cashews rehydrate, and then blend again, so that the mixture will be smooth.",
+          "For the Skillet Lasagna, heat oil in the same skillet, add the onion, mushroom, garlic, salt, and pepper, and cook until the onion is golden, 6-8 minutes. Stir occasionally in between.",
+          "Add in the balsamic vinegar, and mix in and cook for another 2 minutes. Then add your broken lasagna sheets, water or broth, and about 3/4 of the blended alfredo sauce (or add just 1/4 of the sauce for faster cooking the. Add the remaining sauce at the next step and bring to a boil), and mix in. cover the skillet and cook for 12-14 minutes. Stir once in between so the sheets don’t stick to each other . If the mixture is thickening too much, add in 2-4 tbsp more water or broth.",
+          "Once the lasagna sheets are cooked to preference, reduce the heat to low medium. Taste and adjust salt and flavor.",
+          "Distribute the cooked garlic spinach all over the skillet, and drizzle the remaining alfredo sauce all over as well, then cover and cook for the two minutes, and take off heat.",
+          "Let the skillet sit for a few minutes for the alfredo sauce to thicken a bit more, then serve with some extra pepper flakes on top if you like, or some toasted bread crumbs."
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Large oven-safe skillet",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Oven",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Blender",
+        "required": true,
+        "specialty": true
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -803,7 +2230,40 @@
     "hasPdf": true,
     "group": "Curries",
     "url": "https://www.veganricha.com/hemp-tofu-in-rich-creamy-gravy-vegan/",
-    "title": "Tofu Pasanda (Tofu with Velvety Pepita Poppy Seed Sauce)"
+    "title": "Tofu Pasanda (Tofu with Velvety Pepita Poppy Seed Sauce)",
+    "description": "Tofu Pasanda - tofu in a creamy, velvety smooth North Indian curry sauce - is delicious served over rice, naan, or flatbread. This nut-free sauce gets its creaminess from pumpkin seeds, poppy seeds, and coconut milk!",
+    "prepTime": "PT10M",
+    "cookTime": "PT35M",
+    "totalTime": "PT45M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "Crisp up the tofu.",
+        "steps": [
+          "If it hasn’t been pressed, press the tofu for at least 15 minutes, then tear it into bite-sized pieces. Heat the teaspoon of oil in a large skillet over medium heat. Once the oil is hot, add the tofu, garam masala, and cinnamon. Mix everything really well, so the tofu is evenly coated with the spices and oil. Continue to cook, until the tofu is golden on most edges, about 4 to 6 minutes. Remove the tofu from the skillet and set it aside."
+        ]
+      },
+      {
+        "title": "Make the curry.",
+        "steps": [
+          "In the same skillet, heat another teaspoon of oil over medium heat. Add the cumin seeds, coriander seeds and fennel seeds. Cook for a few seconds, then add the onion and a good pinch of salt. Cook the onion until it starts to turn translucent. Add the ginger and garlic, mix well, and continue cooking until the onion becomes golden, about 7 to 9 minutes total.",
+          "Mix the pumpkin seeds, poppyseeds, tomato, and 1/2 teaspoon of salt into the skillet. Cook until the tomatoes turn jammy, pressing any larger pieces to help them break down, about 5 minutes. Cool this mixture, then transfer it to a blender. Add the coconut milk to the blender and blend until the mixture becomes smooth. To fully incorporate the poppy seeds, let the mixture sit for 5 minutes between 30 second blending cycles. Repeat the blending process 2 to 3 times until the mixture is somewhat smooth and you don’t see too many whole poppyseeds.",
+          "Pour the blended mixture back into the skillet over medium heat and bring it to a boil. Add the tofu, water, paprika, cayenne, the remaining salt, and the sugar. Mix well, then reduce the heat to medium-low. Cook, stirring occasionally, until the sauce thickens and the tofu picks up some of the color of the sauce, about 15 to 20 minutes. Switch off the heat, and let it sit for a few minutes before garnishing with non-dairy cream, cilantro, or a squeeze of lemon juice. Serve the dish with naan, flatbread, rice, quinoa, or use it as a filling for wraps or pizza."
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Skillet",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Blender",
+        "required": true,
+        "specialty": true
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -842,7 +2302,60 @@
     "hasPdf": true,
     "group": "Curries",
     "url": "https://www.veganricha.com/malvani-chicken-curry/",
-    "title": "Malvani Chicken Curry (Western Indian Coconut, Kashmiri Chili, Onion Curry)"
+    "title": "Malvani Chicken Curry (Western Indian Coconut, Kashmiri Chili, Onion Curry)",
+    "description": "Explore regional Indian cuisine with me and Try this fantastic Malvani Chikin curry! Western Indian spicy caramelized onion, toasted coconut and kashmiri chili sauce with crisp tofu! This sauce is flavor packed and has its own malvani masala spice blend! 1-pan meal that’s delicious served over rice or with flatbread or naan.",
+    "prepTime": "PT20M",
+    "cookTime": "PT35M",
+    "totalTime": "PT55M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "Make the Malvani masala blend.",
+        "steps": [
+          "Add all of the spice blend ingredients to a spice grinder or blender, and blend until the mixture is a powder. Set aside."
+        ]
+      },
+      {
+        "title": "Make the tofu.",
+        "steps": [
+          "Press and tear the tofu, if you haven't already, and add to a bowl. In a small bowl, mix the 1 teaspoon of Malvani spice blend with the garlic, salt, and cornstarch really well, then sprinkle it all over the tofu, tossing well to coat. Now, you can either pan fry or bake the tofu.",
+          "To pan fry, add the teaspoon of oil to a skillet over medium-high heat. Once hot, transfer the tofu to the skillet and cook, let sit for 2 mins then flip and repeat stirring occasionally and flipping it around until most of the edges of the tofu are golden, and then remove from the skillet, 5 to 7 minutes.",
+          "To bake, spread the tofu on a parchment-lined baking sheet, and drizzle the teaspoon or so of oil over the tofu pieces. Bake at 400° F (205° C) for 20 to 25 minutes, or until golden on most of the edges."
+        ]
+      },
+      {
+        "title": "Meanwhile, make the wet sauce (vatan).",
+        "steps": [
+          "Add a teaspoon of oil to the same skillet over medium high heat. Once the oil is hot, mix in the onion and green chili along with a good pinch of salt, and cook until the onion is golden. Add splashes of water to help the onions brown evenly. 6-8 mins. Once the onions are starting to get golden, add in the coconut. Mix well, and continue to cook for 2 minutes, or until the coconut is golden as well.",
+          "Transfer this mixture to a blender, and blend with 1/2 cup or more of water. Blend for at least a minute, then let it sit for 2 minutes, then blend again for a minute until the coconut gets blended into a somewhat smooth mixture."
+        ]
+      },
+      {
+        "title": "Make the curry.",
+        "steps": [
+          "Add the oil to the same skillet over medium heat. Once the oil is hot, add the curry leaves and let them sputter for a few seconds, then add the onion and a 1/4 teaspoon of the salt. Mix and cook until the onion is golden, adding splashes of water to help the onions cook evenly, 7 to 9 minutes. Then, add the remaining Malvani spice mix to the onion. Mix well, adding another splash of water, so that the spices don't burn and the spices can coat the onion really well. Cook for about 1/2 a minute, then add the ginger garlic paste, the remaining salt, and the blended onion coconut vatan sauce.",
+          "Rinse out the blender with a few tablespoons of water and add to pan. Bring to a good boil, stirring frequently so the sauce doesn’t burn, 3 to 5 minutes, depending on the amount of water you used for blending and your stove, etc. Once the sauce has thickened a little bit, mix in the water, and then bring to a boil again.Alternatively, rinse out the blender with the cup of water and mix and bring to a boil, simmer for 3 to 5 mins, stirring occasionally, then proceed .",
+          "Fold in the tofu, and toss well, then cover the pan with the lid. Reduce the heat to medium-low, and cook for 7 to 10 minutes. This will help the flavors meld really well. You'll be able to see that the sauce is done when there's a little bit of oil floating on top and a lot of the red color from the Kashmiri chili powder is coloring the sauce. There’s a lot of slow roasting and patience for this sauce! Now, taste and adjust salt and flavor. Add in non dairy cream or yogurt if too hot or for creamier sauce . Garnish with cilantro, and a squeeze of lemon and serve with rice, quinoa, naan or roti."
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Skillet",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Blender",
+        "required": true,
+        "specialty": true
+      },
+      {
+        "label": "Baking sheet",
+        "required": false,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -882,7 +2395,49 @@
     "hasPdf": true,
     "group": "Curries",
     "url": "https://www.veganricha.com/restaurant-style-butter-chicken/",
-    "title": "Restaurant-Style Butter Chicken"
+    "title": "Restaurant-Style Butter Chicken",
+    "description": "You will love this delicious, restaurant-style butter chicken recipe! Marinated and crisped Tofu is our ”chicken” in a creamy, decadent Indian butter curry sauce. Find out how to make vegan butter chicken tofu! (gluten-free with nut-free and soy-free options)",
+    "prepTime": "PT30M",
+    "cookTime": "PT45M",
+    "totalTime": "PT75M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "Make the tandoori tofu chicken.",
+        "steps": [
+          "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the non-dairy yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat. Now, you can pan fry, bake, or air fry the tofu.",
+          "To pan fry, heat the oil in a skillet over medium-high heat. Once the oil is hot, spread the oil on the skillet and then transfer the coated tofu onto the skillet, and spread into a single layer. Let this tofu sit undisturbed for 2 to 3 minutes, so that the bottoms can crisp, and it can release from the pan. Once the tofu is releasing from the pan, flip the tofu and continue to cook the other side, and repeat 2 to 3 times, until the tofu is golden and crisp on most of the edges. This can take anywhere from 6 to 8 minutes. Set aside for now.",
+          "To bake, sprinkle the oil over the tofu, then spread that onto a parchment-lined baking sheet. Bake at 400° F (206° C) for 20 to 30 minutes, until some of the edges are crisp.",
+          "To air fry, drizzle the oil over the tofu, and place onto a piece of parchment paper inside your air fryer. Air fry at 370° F (188° C) for 8 minutes, then move it around, and then air fry for another 2 to 4 minutes, until some of the edges are crisp."
+        ]
+      },
+      {
+        "title": "Make the sauce.",
+        "steps": [
+          "Reduce the heat to medium, and add the oil to the same pan you used for the tofu. Once oil is hot, add the cumin seeds and coriander seeds and mix, and let the cumin seeds start to change color significantly and get fragrant. This will take anywhere from 30 seconds to 2 minutes, depending on your pan.",
+          "Add in the chopped onion and 1/4 teaspoon of the salt and cook until the onions are starting to turn translucent. Add a splash of water in between to help the onions cook evenly. (We don't want the onions to reduce too much, because we're also using the onions as some of the volume of the sauce). Once the onion is translucent, add a splash of water and the ginger garlic paste. Mix well, then add in all of the ground spices and remaining salt. Mix and cook this for 30 seconds if you’re using ginger garlic paste, and cook this for up to 1 minute for minced ginger and garlic. Add a splash of water or oil to help the minced garlic cook. Then, stir in the tomato puree and cook for 2 minutes. Then, mix in the cashews and coconut milk. Bring that to a boil, then let this simmer for 4 to 5 minutes, then switch off the heat and let the sauce cool for 5 to 10 minutes.",
+          "Add the cooled sauce to a blender with a cup of water, and blend until smooth. I usually blend it for a minute, and then let it sit for 4 or 5 minutes, then blend again for half a minute. If this doesn't make it smooth enough, then I blend it again for half a minute.",
+          "Make the spiced oil: Then, in the same skillet, heat the vegan butter or oil over medium heat. Once the oil is hot, add in the bay leaves, cardamom, cloves, and cinnamon stick, crushed fenugreek leaves, and mix in. If your sauce is not red enough for you, add in some more Kashmiri chilli powder here, and then carefully add your blended sauce back to the skillet and mix well. Bring the sauce to a boil for about 2 minutes, then taste the flavor of the sauce and adjust the salt, heat, and flavor. You can add in 1/4 to 1/2 teaspoon of sugar, if you want the sauce slightly sweeter. Also adjust the consistency at this time, adding more water or non-dairy milk, if you want a thinner sauce. Continue to simmer for another 2 to 3 minutes, then fold in your crispy tofu. Just lightly toss, because you don’t want the coating to come off of the tofu. Let it simmer another 1 to 2 minutes, then switch off the heat and garnish with cilantro, lemon juice, green chili and pepper flakes. Crush the fenugreek leaves with your fingers, and sprinkle them all over the dish, as well. Serve with Naan or rice or quinoa. Best served with a side salad of cucumber onion tomato tossed in salt pepper and lemon juice!"
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Skillet",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Blender",
+        "required": true,
+        "specialty": true
+      },
+      {
+        "label": "Baking sheet",
+        "required": false,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -918,7 +2473,43 @@
     "hasPdf": true,
     "group": "Curries",
     "url": "https://www.veganricha.com/rara-chicken-curry/",
-    "title": "Rara Chicken Curry (North Indian Onion Pepper Fennel Curry"
+    "title": "Rara Chicken Curry (North Indian Onion Pepper Fennel Curry",
+    "description": "Rara chicken curry, a North Indian Smoky Onion Fennel Pepper Cardamom curry, that is absolutely bursting with amazing complex flavors! Prepare it as-is with tofu or use your protein of choice to make it your own! It is delicious served with flatbread, naan, or rice.",
+    "prepTime": "PT10M",
+    "cookTime": "PT50M",
+    "totalTime": "PT60M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "Make the rara masala blend.",
+        "steps": [
+          "Add all of the whole spices to a small skillet over medium heat, and cook them until the fennel seeds start to change color. If your bay leaf is too large, you can tear it into 2-3 pieces, so that it toasts up easily, 3 to 4 minutes. Then, transfer the roasted spices to a spice grinder or coffee grinder, add the nutmeg, and grind them up into a powder. The bay leaves will take longer to break down, but you want to powder the bay leaves entirely, otherwise they will be annoying in your mouth."
+        ]
+      },
+      {
+        "title": "Make the tofu.",
+        "steps": [
+          "Press the tofu, if you haven't already, then tear about 12 ounces of it into 3/4” organic shapes. Crumble the remaining 2 ounces into a separate bowl, and set aside.",
+          "Add the garlic powder, Kashmiri chili powder, salt, half of the rara spice blend, and the cornstarch to a small bowl, and mix really well. Then, sprinkle this over the torn tofu, tossing well to coat.",
+          "Crisp a tofu in a skillet: Heat a large skillet over medium high heat, and add 1 teaspoon oil. Once the oil is hot, add the tofu to the skillet. Spread it evenly, cook for 2 to 3 minutes, then flip the tofu and cook for another 2 to 3 minutes. Now, toss the skillet a couple of times, so the tofu gets mostly golden on the edges. Remove the tofu from the skillet, and set it aside. To bake the tofu instead: spread the coated tofu on a parchment lined baking sheet, drizzle the teaspoon of oil over the pieces, and then bake at 400° F (205° C) for 20 minutes, or until golden."
+        ]
+      },
+      {
+        "title": "Make the sauce.",
+        "steps": [
+          "To the same skillet, add a teaspoon of oil over medium-high heat. Once the oil is hot, add the cumin seeds and wait for them to change color significantly and darken and get fragrant. This can take anywhere from 1 to 3 minutes. Mix in the black cardamom and cinnamon stick for a few seconds, then add the onion and 1/4 teaspoon of the salt. Mix well, and cook the onion for 6 to 9 minutes, or until evenly golden. (Add splashes of water in between to help the onion brown onions brown evenly. After about 5 minutes of cooking the onion, reduce the heat to medium.)",
+          "Once they’re browned, add in another splash of water and add the ground spices, green chili, and ginger garlic paste. Mix in and cook for a minute. If you're using minced ginger and garlic, cook for an extra minute, so that the garlic cooks . Then, mix in the tomato puree, water, and the crumbled up tofu. Cover with the lid, and let the tomato puree cook and thicken for 6 to 8 minutes.",
+          "Open the lid, and mix in another 1/2 to 1 cup of water or stock. Fold in your crisped up tofu, then cover with the lid again and cook for another 3 to 4 minutes. Once the sauce is pretty thick and coating the tofu, switch off the heat. For a saucier rara chicken curry, you can add in more stock or water or non dairy milk and bring to a boil. Garnish with cilantro and lime juice, and serve with naan, flatbread, or rice."
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Skillet",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -944,7 +2535,30 @@
     "hasPdf": true,
     "group": "Curries",
     "url": "https://www.veganricha.com/kali-mirch-beans/",
-    "title": "Kali Mirch Beans (Beans in Indian Black Pepper Cream sauce)"
+    "title": "Kali Mirch Beans (Beans in Indian Black Pepper Cream sauce)",
+    "description": "Kali mirch beans (Beans in Indian Black pepper Cream sauce) uses the flavorful sauce from North Indian Chicken kali mirch( black pepper chicken curry) but with Beans! 1 pan, 30 mins, gluten-free, soy-free. This one pan meal is delicious with flatbread or sourdough for dipping or make it a fusion meal by serving over pasta, baked potato, or roasted cauliflower!",
+    "prepTime": "PT10M",
+    "cookTime": "PT20M",
+    "totalTime": "PT30M",
+    "servings": "3",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Heat a skillet over medium heat, and add the oil. Once the oil is hot, add the cloves, bay leaf, cardamom, and cinnamon stick and cook for about 30 seconds, until the bay leaf changes color and the cinnamon stick gets fragrant. Then, reduce the heat to medium-low, and add the black pepper, fenugreek, and garam masala. Mix for a few seconds to infuse the oil, then stir in the onion and 1/4 teaspoon of the salt. Increase the heat back to medium and cook, stirring frequently, until the onion is golden, about 7 to 10 minutes. Add splashes of water to help the onions cook and brown evenly.",
+          "Then, mix in the ginger garlic paste, and cook for 30 seconds. If the paste is splattering, add a splash of water to help it calm down. If you’re using minced ginger and garlic, cook for a minute or until the garlic is starting to turn golden.",
+          "Now, mix in the non-dairy yogurt, remaining 1/4 teaspoon of salt, spinach, and water or stock or non dairy milk, and bring to a boil. Then, stir in the beans. Taste and adjust the salt and flavor. You can add in more black pepper for more heat at this point and more salt, if needed, or some non dairy cream or cheese for creamier. Then partially cover and simmer for 5 minutes. Switch off the heat, then garnish with the red pepper flakes, black pepper, cilantro, and vegan parmesan and serve.",
+          "Serve kali mirch beans with garlic bread, naan, flatbread, toasted sourdough. For a fusion dish, you can spoon it over a baked potato, seared cauliflower, or your favorite pasta!"
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Skillet",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -981,7 +2595,104 @@
     "hasPdf": true,
     "group": "Curries",
     "url": "https://www.veganricha.com/vegan-malai-palak-chicken/",
-    "title": "Indian Malai Palak Chicken ( Spinach Soycurls in Indian White Curry)"
+    "title": "Indian Malai Palak Chicken ( Spinach Soycurls in Indian White Curry)",
+    "description": "Soycurls and Spinach in Indian White Sauce is a plant-based version of popular malai palak chicken. Think Chikin florentine but with luscious Indian flavors! And simplified so it’s a 2 step 1 pan baked dish. Serve with naan or sourdough.",
+    "prepTime": "PT15M",
+    "cookTime": "PT35M",
+    "totalTime": "PT50M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Preheat the oven to 425° F while you prepare the soy curls."
+        ]
+      },
+      {
+        "title": "For the soy curls:",
+        "steps": [
+          "In a bowl, add the water, yogurt, spices and mix well. Then add the soy curls and toss well to coat. Let sit for at least 10 minutes to marinate and rehydrate."
+        ]
+      },
+      {
+        "title": "For the sauce:",
+        "steps": [
+          "Add oil to a large 10 x 15 inch or similar size baking dish. Spread evenly. On one half of the pan add bay leaves, cloves, onion, garlic, ginger, green chili, all the spices, and 1/4 teaspoon salt. Toss well to coat. Add a few splashes of water if the mixture looks a bit dry, so that the spices and oil distribute evenly over the onion. Then even it out.",
+          "On the other side, Add your marinated soy curls and spread really well. Sprinkle a few drops of oil on the soy curls, and then put the baking dish inside to bake for 16 to 20 minutes or until the onion is turning golden.",
+          "Remove the baking dish from the oven then add in the coconut milk, yogurt, salt, sugar, water, and mix really well. Then add in the spinach or other greens that you're planning to use. Toss well so that the spinach is covered evenly with the milk mixture. Even it out and put it back in the oven. Bake for 15 minutes or until the mixture is boiling really well.",
+          "Mix once and continue to bake for another 3 to 4 minutes and then take it out of the oven.",
+          "Taste and adjust salt and flavor. For saucier, add in some more hot non Dairy milk and mix in. Garnish with Garam masala and pepper flakes and serve."
+        ]
+      }
+    ],
+    "preparations": [
+      {
+        "id": "oven",
+        "label": "Oven-baked",
+        "equipment": [
+          {
+            "label": "Oven",
+            "required": true,
+            "specialty": false
+          },
+          {
+            "label": "Large 10x15 baking dish",
+            "required": true,
+            "specialty": false
+          },
+          {
+            "label": "Mixing bowl",
+            "required": true,
+            "specialty": false
+          }
+        ]
+      },
+      {
+        "id": "stovetop",
+        "label": "Stovetop",
+        "equipment": [
+          {
+            "label": "Large skillet",
+            "required": true,
+            "specialty": false
+          },
+          {
+            "label": "Mixing bowl",
+            "required": true,
+            "specialty": false
+          }
+        ],
+        "note": "Based on the stovetop instructions in the recipe notes.",
+        "steps": [
+          {
+            "title": "",
+            "steps": [
+              "Heat a skillet over medium-high heat and add 1 teaspoon oil. Add the marinated soy curls and cook until golden on most edges, flipping or stirring every 2 minutes. Remove from the skillet.",
+              "Add 2 teaspoons oil, then the whole and ground spices, onion, ginger, garlic, chilies and 1/4 teaspoon salt. Cook, stirring occasionally, until the onion is golden.",
+              "Add the milk, yogurt, water, remaining salt and spinach and mix in. Add the soy curls back.",
+              "Reduce heat to medium-low, cover and cook for 12–15 minutes. Adjust flavor and consistency, simmer for another few minutes, and switch off the heat."
+            ]
+          }
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Oven",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Large 10x15 baking dish",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Mixing bowl",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -1014,7 +2725,37 @@
     "hasPdf": true,
     "group": "Curries",
     "url": "https://www.veganricha.com/tofu-eggplant-curry/",
-    "title": "Tofu Eggplant Curry"
+    "title": "Tofu Eggplant Curry",
+    "description": "Rich, cumin, black cardamom scented Indian Tofu eggplant curry. Spicy crispy eggplant and tofu with Onion Coconut cardamom sauce. serve with naan, or rice. Gluten-free",
+    "prepTime": "PT20M",
+    "cookTime": "PT40M",
+    "totalTime": "PT60M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Crisp up Tofu and eggplant: Press and tear up the tofu, if you haven't already, and set it aside. Also slice the eggplant, if you haven't already. No need to peel the eggplant, if you're using the smaller or the Japanese variety. If it's a larger eggplant, then peel and slice it.",
+          "Add the tofu and eggplant to a bowl, then add the ginger-garlic paste and toss to coat. If you’re using minced ginger and garlic, add that and also add in 1/2 a teaspoon or more of lime juice to help wet the tofu and eggplant. Then mix the spices and cornstarch in a small bowl and sprinkle that all over. toss well to coat.",
+          "Heat a large skillet over medium-high heat. Add the oil, and once the oil is hot drop the tofu and eggplant mixture evenly all over the skillet. Cook on one side for 2 to 4 minutes, then flip and cook the other side. Stir occasionally to make sure that none of the pieces are getting too brown. Once the eggplant is crisped up on most of the edges, remove the tofu and eggplant from the skillet and set it aside. This whole step can take anywhere from 8 to 12 minutes.",
+          "Make the sauce: Heat another teaspoon of oil in the same skillet over medium heat. Once the oil is hot, add the cumin seeds and mix for a few seconds. Then, mix in the rest of the whole spices. Continue to cook until the cumin seeds and the black cardamom are fragrant.",
+          "Add the onion and the salt into the pan. Mix and cook until the onion is golden, stirring occasionally, 6 to 8 minutes.",
+          "Add in the almond flour, shredded coconut, ginger-garlic paste, cayenne, and coriander. Mix and press and to break down any almond flour lumps as well as to mix the ginger-garlic paste. Cook for a minute or two to roast the almond flour and shredded coconut, then add in the tomato paste and yogurt. Mix the tomato paste in, adding in a few tablespoons of water, if needed, to help the tomato paste mix in.",
+          "Add in the rest of the water, mix really well, and cover the skillet with the lid. Bring the sauce to a good boil, then reduce the heat to medium-low and simmer for another 5 minutes.",
+          "Open the lid, taste and adjust salt and flavor. I usually add another bit of salt at this point. If the sauce is too thick, you can add in more water or some non-dairy milk. Then, fold in the tofu and eggplant. (I usually fold in about two thirds of the tofu and eggplant, then put the rest of the tofu and eggplant on top of the sauce for serving. It also looks great this way!) Simmer for a minute, then switch off the heat.",
+          "Let the dish sit for another 2 to 3 minutes for the flavors to meld and the sauce to infuse some of the tofu and eggplant. Garnish with cilantro and lime juice and serve with naan, flatbread, or rice.",
+          "You can also add this to wraps or make a naan pizza. To make the naan pizza, stick the tofu eggplant curry on a pizza crust or naan, top it with some cheese, and broil for a few minutes just to melt and brown the cheese a bit.",
+          "Store refrigerated for upto 3 days, freeze for upto 2 months."
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Skillet",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -1044,7 +2785,31 @@
     "hasPdf": true,
     "group": "Curries",
     "url": "https://www.veganricha.com/tofu-in-creamy-black-pepper-tomato-sauce-dum-tofu-paneer-kali-mirch/",
-    "title": "Tofu in Creamy Black Pepper Tomato Sauce ( Dum Tofu Paneer Kali Mirch)"
+    "title": "Tofu in Creamy Black Pepper Tomato Sauce ( Dum Tofu Paneer Kali Mirch)",
+    "description": "Tofu in Creamy Black Pepper Tomato Sauce ( Dum Tofu Paneer Kali Mirch) is a weeknight dinner your whole family will love! This easy Indian tofu recipe treats pan-fried firm tofu pieces to a bath of deliciously aromatic and creamy Indian gravy. Serve over rice or with naan or roti. Oil-free, soy-free and nut-free options included",
+    "prepTime": "PT15M",
+    "cookTime": "PT28M",
+    "totalTime": "PT43M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "Heat 1 tsp oil in a skillet over medium heat. Add the presses and cubed tofu and cook for 5-7 mins until golden on most edges. Or bake at 400 deg F (205 c) for 20 mins.",
+          "Sauce: Heat a skillet over medium heat. Add oil. Once hot (not smoking) add the spices and cook for a few seconds. The mix should be bubbly and you should smell the roasting spices.",
+          "Add garlic, ginger, onion, chili and mix in. Add a good pinch of salt. Cook for 3-4 mins until the onion is translucent.",
+          "Add the tomato, water, salt, sugar and mix in. Cook until the tomato pieces are tender. 6-8 mins. Add cashew milk and bring to a just about a boil. Add the baked or pan fried tofu and mix in. Cover and Simmer over medium low for 10 mins to thicken and for the flavors to develop. Simmer uncovered for longer if not thickened to preference. Taste and adjust salt and sweet.",
+          "Sprinkle in more garam masala and cayenne for additional flavor. Fold in 1 tbsp kasoori methi(dried fenugreek leaves for flavor variation. Remove from heat. Let it sit for another few mins for flavors to meld. Garnish with cilantro and pepper flakes.The sauce thickens as it sits. Add 1/2 cup of water or non-dairy milk if needed when reheating. Serve with flatbread or rice or add to a bowl."
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Skillet",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -1071,7 +2836,38 @@
     "hasPdf": true,
     "group": "Curries",
     "url": "https://www.veganricha.com/vegan-butter-chicken/",
-    "title": "Butter Chicken Lasagna Bake"
+    "title": "Butter Chicken Lasagna Bake",
+    "description": "Vegan Butter Chicken Lasagna Bake - an easy Indian Italian Fusion recipe the whole family will love! This easy vegan lasagna bake is made in one pan with simple pantry ingredients. Can be made in the skillet, too.",
+    "prepTime": "PT10M",
+    "cookTime": "PT55M",
+    "totalTime": "PT65M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "In a 9x12 or similar size baking dish, add the oil and spread all over. Add in the onion, garlic, chili on one side, and sprinkle the spices on, and a good dash of salt and mix well.",
+          "Add the mushrooms on the other side of the baking dish, add a dash of salt, and toss well to coat with the oil, and even it out. If either the mushrooms or onions are not coated enough, add a few sprinkles of water and mix so the spices and oil are evenly distributed",
+          "Put the baking dish in the oven at 400 degrees F (205 c) for 15 minutes, or until the onion and mushrooms are golden.",
+          "Remove the baking dish from the oven, then add in the tomato puree, coconut milk/cashew milk, salt, water, and mix well. Then break your lasagna sheets, and distribute all over so they aren't clumped up together.",
+          "Put the dish back in the oven, and bake for 35-40 minutes. Cover the dish with parchment after 20 mins, so the sauce doesn't burn on the edges.",
+          "Check if your lasagna sheets are done, then remove the dish from the oven. Garnish with some vegan cheese shreds if you like. They'll melt with the heat from the dish. Then add some cilantro and serve.",
+          "Make it in a skillet:Pour oil into a skillet over medium heat, and add the onion, garlic, green chili, and spices and mix well. Cook for 4 minutes, or until the onion is translucent.Add in the mushroom, and toss well. Sprinkle in a good pinch of salt, and continue to cook until mushrooms are golden on some edges. This will take a while on the skillet, about 10-12 minutes.Add in the tomato puree, coconut milk, water, and salt, and mix well. Toss in your lasagna sheets, or pasta, and mix well so that they're not clumped up together, and cover the skillet with a lid. Cook for 12-15 minutes, or until the pasta is cooked to preference. Garnish and serve"
+        ]
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Skillet",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "Blender",
+        "required": true,
+        "specialty": true
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -1099,7 +2895,67 @@
     "hasPdf": true,
     "group": "Other",
     "url": "https://www.veganricha.com/schezwan-tofu/",
-    "title": "Schezwan Tofu “Paneer” Indo-Chinese"
+    "title": "Schezwan Tofu “Paneer” Indo-Chinese",
+    "description": "Indo-Chinese Schezwan tofu ”paneer” is a super quick weeknight stir fry which needs just one pan and 30 minutes. This dish uses a few ingredients and is packed with veggies and FLAVOR!",
+    "prepTime": "PT10M",
+    "cookTime": "PT20M",
+    "totalTime": "PT30M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "Make the tofu first.",
+        "steps": [
+          "Press and slice the tofu, if you haven't already, and add to a bowl.",
+          "In a small bowl, mix the black pepper, Kashmiri chili powder, cornstarch, and salt. Mix really well, then sprinkle all of that over the tofu. Toss well to coat.",
+          "Heat a teaspoon of oil in a large skillet over medium high heat. Once hot, add the coated tofu and cook until most of the edges of the tofu are golden. Flip the tofu after a few minutes to continue to cook the other edges of the tofu. It will take 5 to 7 minutes.",
+          "Then remove the tofu from the skillet into a bowl."
+        ]
+      },
+      {
+        "title": "Now, make the stir fry and Schezwan sauce.",
+        "steps": [
+          "Add another teaspoon of oil and heat over medium heat. Then, add in the garlic and mix in for a few seconds until it's starting to get translucent.",
+          "Increase the heat to medium high. Add in the onion, celery, bell pepper, and a good pinch of salt and cook for 2 minutes.",
+          "Add in all of the sauces, except the cornstarch mixture, and bring to a boil. Half a minute",
+          "Mix the cornstarch into the water, and add that to the skillet. Mix well, and bring to a boil, then add in the crisped up tofu, tossing well to coat. Switch off heat and let the mixture sit for a few minutes.",
+          "Garnish with green onions, sesame seeds, and pepper flakes and serve over rice, noodles, or quinoa."
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gluten-free",
+        "label": "Gluten-free",
+        "ingredients": [
+          "14 ounces firm or extra firm tofu (pressed for at least 15 minutes and then sliced into shapes that you like)",
+          "1/4 teaspoon black pepper",
+          "1/2 teaspoon Kashmiri chili powder (or use paprika)",
+          "1/4 teaspoon salt",
+          "2 tablespoons cornstarch (or other starch such  as tapioca or arrowroot)",
+          "1 teaspoon oil",
+          "1 teaspoon oil",
+          "2 cloves garlic (minced)",
+          "1/4 cup chopped onion (chopped into 3/4” squares or petals or thick slices)",
+          "1/4 cup chopped celery (optional)",
+          "1/2 or 1 bell pepper (chopped into 3/4” squares or thick slices)",
+          "1 tablespoon tamari",
+          "1 tablespoon ketchup",
+          "4 to 5 tablespoons Schezwan sauce (or schezwan chutney  ( see recipe notes for a quick recipe))",
+          "1 tablespoon maple syrup",
+          "1 tablespoon rice vinegar",
+          "1 teaspoon cornstarch (mixed with 1/2 cup of water)",
+          "green onion, sesame seeds, pepper flakes"
+        ],
+        "note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients."
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Skillet",
+        "required": true,
+        "specialty": false
+      }
+    ]
   },
   {
     "listName": "one-pot-recipes",
@@ -1123,6 +2979,61 @@
     "hasPdf": true,
     "group": "Other",
     "url": "https://www.veganricha.com/baked-sticky-sesame-mushrooms/",
-    "title": "Sticky Sesame Mushrooms Baked"
+    "title": "Sticky Sesame Mushrooms Baked",
+    "description": "These Sticky Sesame Mushrooms are baked in the oven and served with the most addictive sweet and salty sesame sauce in just 1 pan. Serve them with rice and sprinkled with toasted sesame seeds for the ultimate vegan dinner. Glutenfree Nutfree recipe",
+    "prepTime": "PT5M",
+    "cookTime": "PT35M",
+    "totalTime": "PT40M",
+    "servings": "4",
+    "instructions": [
+      {
+        "title": "",
+        "steps": [
+          "In a bowl or a baking dish(8.5 by 6 inch or larger stoneware or ceramic dish*), add the mushrooms and add the sesame oil. Toss well to coat.",
+          "Then sprinkle the cornstarch all over. Toss well and then spread the mushrooms out in the baking dish so they don’t overlap too much.",
+          "Then bake at 400 degrees Fahrenheit(205c) for 20 minutes until the mushrooms are starting to get golden and shrink a little.",
+          "Remove the dish from the oven . Some of the mushrooms might get stuck in the bottom. That's fine, they will come off of the bottom when you add the sauce.",
+          "Add all of the sauce ingredients except the cornstarch and water to the baking dish. Then mix the cornstarch in the water and add that in. Mix really well. While you're mixing the sauce, try to dislodge the mushrooms if any are stuck.",
+          "Then put it back in the oven to bake for 10-15 minutes or until the sauce is boiling and thickening.",
+          "Mix well and then remove the dish.",
+          "Taste and adjust salt and flavor carefully. Garnish with sesame seeds and green onions and serve with rice, quinoa or over noodles."
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "id": "gluten-free",
+        "label": "Gluten-free",
+        "ingredients": [
+          "14 ounces mushrooms such as portobello, (Oyster, white mushrooms or cremini mushrooms sliced into 1/4 inch thick slices)",
+          "2 teaspoons sesame oil",
+          "1 tablespoon cornstarch (or other starch such as arrowroot or tapioca)",
+          "1 teaspoon sesame oil",
+          "2 teaspoons minced ginger",
+          "3 cloves garlic minced",
+          "3 tablespoons tamari",
+          "1/2 teaspoon black pepper",
+          "3 tablespoons maple syrup (, 1 tbsp more depending on how sweet you like your sauce)",
+          "1 1/2 tablespoons rice vinegar",
+          "2 teaspoons sambal oelek (less or more to your heat preference. Or other Asian chili sauce or Gochujang)",
+          "2 teaspoons cornstarch",
+          "2 tablespoons water",
+          "Sesame seeds and green onion for garnish"
+        ],
+        "note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients."
+      }
+    ],
+    "equipment": [
+      {
+        "label": "Oven",
+        "required": true,
+        "specialty": false
+      },
+      {
+        "label": "8.5 x 6-inch ceramic or stoneware baking dish",
+        "required": true,
+        "specialty": false
+      }
+    ]
   }
 ]

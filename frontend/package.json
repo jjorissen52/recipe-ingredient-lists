@@ -5,8 +5,9 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
-		"build": "vite build",
+		"build": "vite build && node scripts/published-paths.mjs",
 		"preview": "vite preview",
+		"preview:build": "node scripts/build-preview.mjs",
 		"prepare": "svelte-kit sync || echo ''"
 	},
 	"devDependencies": {

@@ -1,0 +1,372 @@
+[
+  {
+    "listName": "one-pot-recipes",
+    "slug": "vegan-mushroom-chowder",
+    "title": "Mushroom Chowder",
+    "file": "one-pot-recipes/vegan-mushroom-chowder.webp",
+    "sourcePage": "https://www.veganricha.com/vegan-mushroom-chowder/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2022/05/Mushroom-Chowder-3266.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "creamy-lasagna-soup",
+    "title": "Creamy Lasagna Soup",
+    "file": "one-pot-recipes/creamy-lasagna-soup.webp",
+    "sourcePage": "https://www.veganricha.com/creamy-lasagna-soup/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2024/06/Pink-Sauce-Lasagna-Soup-2897.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "creamy-tortellini-soup",
+    "title": "Creamy Tortellini Soup",
+    "file": "one-pot-recipes/creamy-tortellini-soup.webp",
+    "sourcePage": "https://www.veganricha.com/creamy-tortellini-soup/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2025/09/Creamy-Tortellini-Soup-4594.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "vegan-french-onion-soup",
+    "title": "French Onion Soup",
+    "file": "one-pot-recipes/vegan-french-onion-soup.webp",
+    "sourcePage": "https://www.veganricha.com/vegan-french-onion-soup/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2022/10/French-Onion-Soup-6286.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "birria-ramen",
+    "title": "Birria Ramen",
+    "file": "one-pot-recipes/birria-ramen.webp",
+    "sourcePage": "https://www.veganricha.com/birria-ramen/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2023/04/Birria-Ramen-8018.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "marry-me-tofu",
+    "title": "Marry Me Tofu Bake",
+    "file": "one-pot-recipes/marry-me-tofu.webp",
+    "sourcePage": "https://www.veganricha.com/marry-me-tofu/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2025/04/Marry-Me-Tofu-Parmigiana-Bake-9900.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "tikka-masala-rice-bake",
+    "title": "Tikka Masala Rice Bake",
+    "file": "one-pot-recipes/tikka-masala-rice-bake.webp",
+    "sourcePage": "https://www.veganricha.com/tikka-masala-rice-bake/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2024/10/Tikka-Masala-Rice-Bake-3748.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "baked-mushroom-tofu-stir-fry",
+    "title": "Baked Mushroom Tofu Stir Fry",
+    "file": "one-pot-recipes/baked-mushroom-tofu-stir-fry.webp",
+    "sourcePage": "https://www.veganricha.com/baked-mushroom-tofu-stir-fry/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2024/02/Baked-Tofu-Mushrooms-0186.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "vegan-tofu-parmesan-bake",
+    "title": "Baked Tofu Parmesan",
+    "file": "one-pot-recipes/vegan-tofu-parmesan-bake.webp",
+    "sourcePage": "https://www.veganricha.com/vegan-tofu-parmesan-bake/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2022/10/Tofu-Parm-Bake-6117.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "baked-chickpea-sweet-potato-curry",
+    "title": "Baked Chickpea Sweet Potato Curry",
+    "file": "one-pot-recipes/baked-chickpea-sweet-potato-curry.webp",
+    "sourcePage": "https://www.veganricha.com/baked-chickpea-sweet-potato-curry/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2021/12/Baked-Chickpea-Sweet-Potato-Curry-8392.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "1-hour-masala-vegetable-pot-pies",
+    "title": "Masala Vegetable Pot Pie",
+    "file": "one-pot-recipes/1-hour-masala-vegetable-pot-pies.webp",
+    "sourcePage": "https://www.veganricha.com/1-hour-masala-vegetable-pot-pies/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2017/05/Masala-Pot-Pie-6701.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "baked-vegan-mushroom-rice",
+    "title": "Baked Mushroom Rice",
+    "file": "one-pot-recipes/baked-vegan-mushroom-rice.webp",
+    "sourcePage": "https://www.veganricha.com/baked-vegan-mushroom-rice/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2022/10/Baked-Mushroom-Rice-3742.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "vegan-butter-chicken-lasagna-bake",
+    "title": "Butter Chicken Lasagna Bake",
+    "file": "one-pot-recipes/vegan-butter-chicken-lasagna-bake.webp",
+    "sourcePage": "https://www.veganricha.com/vegan-butter-chicken-lasagna-bake/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2021/04/Butter-Chicken-Lasagna-Bake-5188.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "vegan-peanut-butter-noodle-casserole",
+    "title": "Baked Peanut Butter Noodles Casserole",
+    "file": "one-pot-recipes/vegan-peanut-butter-noodle-casserole.webp",
+    "sourcePage": "https://www.veganricha.com/vegan-peanut-butter-noodle-casserole/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2022/01/Baked-Peanut-Noodles-7385.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "vegan-mac-and-cheese-taco-bake-mac-taco-casserole",
+    "title": "Taco Mac and Cheese Bake",
+    "file": "one-pot-recipes/vegan-mac-and-cheese-taco-bake-mac-taco-casserole.webp",
+    "sourcePage": "https://www.veganricha.com/vegan-mac-and-cheese-taco-bake-mac-taco-casserole/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2020/11/Vegan-Taco-Mac-Casserole-1-4.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "vegan-scalloped-potatoes-cauliflower-jamaican-curry-spices",
+    "title": "Scalloped Potatoes and Cauliflower with Jamaican Curry Spices",
+    "file": "one-pot-recipes/vegan-scalloped-potatoes-cauliflower-jamaican-curry-spices.webp",
+    "sourcePage": "https://www.veganricha.com/vegan-scalloped-potatoes-cauliflower-jamaican-curry-spices/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2017/01/vegan-Curried-Scalloped-Potato-Cauliflower-veganricha-8848.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "spinach-artichoke-gnocchi",
+    "title": "Creamy Spinach Artichoke Gnocchi (1 pan, 30 minutes)",
+    "file": "one-pot-recipes/spinach-artichoke-gnocchi.webp",
+    "sourcePage": "https://www.veganricha.com/spinach-artichoke-gnocchi/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2025/06/Spinach-Artichoke-Gnocchi-3379.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "one-pan-veggie-pasta",
+    "title": "1 Pan Veggie Pasta with Sun-dried tomato and mushroom",
+    "file": "one-pot-recipes/one-pan-veggie-pasta.webp",
+    "sourcePage": "https://www.veganricha.com/one-pan-veggie-pasta/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2022/02/Veggie-Pasta-6803.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "vegan-mushroom-stroganoff",
+    "title": "Mushroom Stroganoff",
+    "file": "one-pot-recipes/vegan-mushroom-stroganoff.webp",
+    "sourcePage": "https://www.veganricha.com/vegan-mushroom-stroganoff/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2021/01/Mushroom-Stroganoff-4580.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "tofu-brown-rice-noodles-hoisin-sauce",
+    "title": "Tofu and Brown Rice Noodles in Hoisin Sauce",
+    "file": "one-pot-recipes/tofu-brown-rice-noodles-hoisin-sauce.webp",
+    "sourcePage": "https://www.veganricha.com/tofu-brown-rice-noodles-hoisin-sauce/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2017/01/vegan-hoisin-tofu-noodles-1395-002.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "vegan-pesto-skillet-lasagna",
+    "title": "Pesto Skillet Lasagna",
+    "file": "one-pot-recipes/vegan-pesto-skillet-lasagna.webp",
+    "sourcePage": "https://www.veganricha.com/vegan-pesto-skillet-lasagna/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2022/08/Pesto-Mushroom-Skillet-Lasagna-5421.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "vegan-stovetop-meat-lasagna",
+    "title": "Easy Skillet Lasagna",
+    "file": "one-pot-recipes/vegan-stovetop-meat-lasagna.webp",
+    "sourcePage": "https://www.veganricha.com/vegan-stovetop-meat-lasagna/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2021/09/Quick-Skillet-Lasagna-5018.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "smoky-skillet-lasagna-with-bacony-lentils",
+    "title": "Smoky Skillet Lasagna with Crispy Lentils",
+    "file": "one-pot-recipes/smoky-skillet-lasagna-with-bacony-lentils.webp",
+    "sourcePage": "https://www.veganricha.com/smoky-skillet-lasagna-with-bacony-lentils/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2023/09/Smoky-Skillet-Lasagna-with-Crispy-Lentils-0351.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "vegan-white-lasagna-with-tofu-bechamel",
+    "title": "White Lasagna with Tofu Bechamel and Balsamic Mushrooms",
+    "file": "one-pot-recipes/vegan-white-lasagna-with-tofu-bechamel.webp",
+    "sourcePage": "https://www.veganricha.com/vegan-white-lasagna-with-tofu-bechamel/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2022/01/Skillet-Mushroom-Lasagna-8671.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "french-onion-skillet-lasagna",
+    "title": "French Onion Skillet Lasagna",
+    "file": "one-pot-recipes/french-onion-skillet-lasagna.webp",
+    "sourcePage": "https://www.veganricha.com/french-onion-skillet-lasagna/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2020/11/French-Onion-Skillet-Lasagna-3621.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "spinach-alfredo-skillet-lasagna",
+    "title": "Spinach Alfredo Skillet Lasagna",
+    "file": "one-pot-recipes/spinach-alfredo-skillet-lasagna.webp",
+    "sourcePage": "https://www.veganricha.com/spinach-alfredo-skillet-lasagna/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2021/03/Spinach-Alfredo-Skillet-Lasagna-4860.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "hemp-tofu-in-rich-creamy-gravy-vegan",
+    "title": "Tofu Pasanda (Tofu with Velvety Pepita Poppy Seed Sauce)",
+    "file": "one-pot-recipes/hemp-tofu-in-rich-creamy-gravy-vegan.webp",
+    "sourcePage": "https://www.veganricha.com/hemp-tofu-in-rich-creamy-gravy-vegan/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2025/05/Tofu-Pasanda-7068.jpeg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "malvani-chicken-curry",
+    "title": "Malvani Chicken Curry (Western Indian Coconut, Kashmiri Chili, Onion Curry)",
+    "file": "one-pot-recipes/malvani-chicken-curry.webp",
+    "sourcePage": "https://www.veganricha.com/malvani-chicken-curry/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2024/05/Malvani-Chicken-Curry-2604.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "rara-chicken-curry",
+    "title": "Rara Chicken Curry (North Indian Onion Pepper Fennel Curry",
+    "file": "one-pot-recipes/rara-chicken-curry.webp",
+    "sourcePage": "https://www.veganricha.com/rara-chicken-curry/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2024/06/Rara-Chicken-Tofu-Curry-2733.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "restaurant-style-butter-chicken",
+    "title": "Restaurant-Style Butter Chicken",
+    "file": "one-pot-recipes/restaurant-style-butter-chicken.webp",
+    "sourcePage": "https://www.veganricha.com/restaurant-style-butter-chicken/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2024/11/Butter-Chicken-Restaurant-Style-8877.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "kali-mirch-beans",
+    "title": "Kali Mirch Beans (Beans in Indian Black Pepper Cream sauce)",
+    "file": "one-pot-recipes/kali-mirch-beans.webp",
+    "sourcePage": "https://www.veganricha.com/kali-mirch-beans/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2024/05/Indian-Black-Pepper-Curry-Beans-Kali-Mirch-Beans-2654.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "vegan-malai-palak-chicken",
+    "title": "Indian Malai Palak Chicken ( Spinach Soycurls in Indian White Curry)",
+    "file": "one-pot-recipes/vegan-malai-palak-chicken.webp",
+    "sourcePage": "https://www.veganricha.com/vegan-malai-palak-chicken/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2023/04/Malai-Palak-Chicken-Soy-Curls-Baked-Casserole-0535.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "tofu-in-creamy-black-pepper-tomato-sauce-dum-tofu-paneer-kali-mirch",
+    "title": "Tofu in Creamy Black Pepper Tomato Sauce ( Dum Tofu Paneer Kali Mirch)",
+    "file": "one-pot-recipes/tofu-in-creamy-black-pepper-tomato-sauce-dum-tofu-paneer-kali-mirch.webp",
+    "sourcePage": "https://www.veganricha.com/tofu-in-creamy-black-pepper-tomato-sauce-dum-tofu-paneer-kali-mirch/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2020/04/kali-mirch-tofu-black-pepper-sauce-veganricha-9242-2.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "tofu-eggplant-curry",
+    "title": "Tofu Eggplant Curry",
+    "file": "one-pot-recipes/tofu-eggplant-curry.webp",
+    "sourcePage": "https://www.veganricha.com/tofu-eggplant-curry/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2023/08/Tofu-Eggplant-Curry-0640.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "schezwan-tofu",
+    "title": "Schezwan Tofu \u201cPaneer\u201d Indo-Chinese",
+    "file": "one-pot-recipes/schezwan-tofu.webp",
+    "sourcePage": "https://www.veganricha.com/schezwan-tofu/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2024/01/Schezwan-Tofu-0286.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "vegan-butter-chicken",
+    "title": "Butter Chicken Lasagna Bake",
+    "file": "one-pot-recipes/vegan-butter-chicken.webp",
+    "sourcePage": "https://www.veganricha.com/vegan-butter-chicken/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2021/04/Butter-Chicken-Lasagna-Bake-5188.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "baked-sticky-sesame-mushrooms",
+    "title": "Sticky Sesame Mushrooms Baked",
+    "file": "one-pot-recipes/baked-sticky-sesame-mushrooms.webp",
+    "sourcePage": "https://www.veganricha.com/baked-sticky-sesame-mushrooms/",
+    "imageUrl": "https://www.veganricha.com/wp-content/uploads/2022/12/Sticky-Sesame-Baked-Mushrooms-3197.jpg",
+    "author": "Vegan Richa",
+    "license": "Not stated on the source page; original recipe image belongs to the recipe author. Used as a source-linked reference for this personal recipe index."
+  }
+]

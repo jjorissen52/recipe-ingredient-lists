@@ -1,92 +1,975 @@
 <script>
 	import { base } from '$app/paths';
+	import SiteHeader from '$lib/components/SiteHeader.svelte';
+	import SiteFooter from '$lib/components/SiteFooter.svelte';
+	import FavoriteButton from '$lib/components/FavoriteButton.svelte';
+	import IngredientChoice from '$lib/components/IngredientChoice.svelte';
+	import RecipeTags from '$lib/components/RecipeTags.svelte';
+	import { formatDuration, formatListName } from '$lib/format.js';
+	import { getRecipeImage } from '$lib/recipe-images.js';
+	import {
+		applyIngredientOverrides,
+		getRecipePreparations,
+		getRecipeVariants,
+		parseIngredientChoice,
+		parseServingCount,
+		scaleIngredientLine
+	} from '$lib/ingredients.js';
 
 	let { data } = $props();
 	const { recipe } = data;
+	const recipeId = `${recipe.listName}/${recipe.slug}`;
+	const image = getRecipeImage(recipe.listName, recipe.slug);
+	const recipeVariants = getRecipeVariants(recipe);
+	const preparations = getRecipePreparations(recipe);
+	const baseServings = parseServingCount(recipe.servings);
 
-	// Join ingredients with newlines
-	const ingredientsText = recipe.ingredients.join('\n');
+	let selectedVariantId = $state(recipeVariants[0].id);
+	let selectedPreparationId = $state(preparations[0].id);
+	let desiredServings = $state(baseServings);
+	let choiceSelections = $state({});
 
-	// Copy to clipboard functionality
-	let copyButtonText = $state('Copy To Clipboard');
-	let copyPromptButtonText = $state('Copy To Clipboard');
-
-	async function copyToClipboard() {
-		try {
-			await navigator.clipboard.writeText(ingredientsText);
-			copyButtonText = 'Copied!';
-			setTimeout(() => {
-				copyButtonText = 'Copy To Clipboard';
-			}, 2000);
-		} catch (err) {
-			console.error('Failed to copy:', err);
-			copyButtonText = 'Failed to copy';
-			setTimeout(() => {
-				copyButtonText = 'Copy To Clipboard';
-			}, 2000);
+	let currentVariant = $derived(
+		recipeVariants.find((variant) => variant.id === selectedVariantId) || recipeVariants[0]
+	);
+	let currentPreparation = $derived(
+		preparations.find((preparation) => preparation.id === selectedPreparationId) ||
+			preparations[0]
+	);
+	let currentIngredients = $derived(
+		applyIngredientOverrides(
+			currentVariant.ingredients,
+			currentPreparation.ingredientOverrides
+		)
+	);
+	let sections = $derived(currentPreparation.steps || []);
+	let stepCount = $derived(
+		sections.reduce((count, section) => count + section.steps.length, 0)
+	);
+	let equipmentList = $derived(currentPreparation.equipment || []);
+	let scaleFactor = $derived(
+		baseServings && Number(desiredServings) > 0 ? Number(desiredServings) / baseServings : 1
+	);
+	let displayLines = $derived(
+		currentIngredients.map((line, index) => {
+			const choice = parseIngredientChoice(line);
+			const selected =
+				choice && Number.isInteger(choiceSelections[index]) ? choiceSelections[index] : 0;
+			const resolved = choice ? (choice.options[selected] || choice.options[0]).line : line;
+			return {
+				index,
+				choice,
+				selected,
+				display: scaleFactor === 1 ? resolved : scaleIngredientLine(resolved, scaleFactor)
+			};
+		})
+	);
+	let ingredientsText = $derived(displayLines.map((item) => item.display).join('\n'));
+	let assistantPromptText = $derived(
+		`Please use this ingredient list to create a Google Keep shopping list for me:\n\n${recipe.title || recipe.slug}\n\n${ingredientsText}`
+	);
+	let planHref = $derived.by(() => {
+		let href = `${base}/plan?with=${encodeURIComponent(recipeId)}`;
+		if (selectedVariantId !== recipeVariants[0].id) {
+			href += `&variant=${encodeURIComponent(selectedVariantId)}`;
 		}
+		if (selectedPreparationId !== preparations[0].id) {
+			href += `&prep=${encodeURIComponent(selectedPreparationId)}`;
+		}
+		if (baseServings && Number(desiredServings) !== baseServings) {
+			href += `&servings=${encodeURIComponent(desiredServings)}`;
+		}
+		const chosenOptions = Object.entries(choiceSelections).filter(
+			([, optionIndex]) => Number(optionIndex) > 0
+		);
+		if (chosenOptions.length > 0) {
+			href += `&choices=${encodeURIComponent(chosenOptions.map(([line, option]) => `${line}:${option}`).join(','))}`;
+		}
+		return href;
+	});
+
+	let copyStatus = $state('idle');
+	let promptStatus = $state('idle');
+	let copyTimer;
+	let promptTimer;
+
+	function setServings(next) {
+		const numeric = Number(next);
+		if (!Number.isFinite(numeric)) return;
+		desiredServings = Math.max(1, Math.min(24, Math.round(numeric)));
 	}
 
-	// Assistant prompt text
-	const assistantPromptText = `Please use this ingredient list to create a Google Keep shopping list for me:\n\n${recipe.title || recipe.slug}\n\n${ingredientsText}`;
+	function setVariantChoice(value) {
+		selectedVariantId = value;
+		choiceSelections = {};
+	}
+
+	function setPreparationChoice(value) {
+		selectedPreparationId = value;
+		choiceSelections = {};
+	}
+
+	function setChoice(index, optionIndex) {
+		choiceSelections = { ...choiceSelections, [index]: optionIndex };
+	}
+
+	function adjustServings(delta) {
+		const current = Number(desiredServings) || baseServings || 1;
+		setServings(current + delta);
+	}
+
+	async function writeClipboard(text) {
+		if (navigator.clipboard?.writeText) {
+			try {
+				await navigator.clipboard.writeText(text);
+				return true;
+			} catch {
+				// Fall through to the selection-based fallback.
+			}
+		}
+		const field = document.createElement('textarea');
+		field.value = text;
+		field.setAttribute('readonly', '');
+		field.style.position = 'fixed';
+		field.style.opacity = '0';
+		document.body.appendChild(field);
+		field.select();
+		let copied = false;
+		try {
+			copied = document.execCommand('copy');
+		} catch {
+			copied = false;
+		}
+		field.remove();
+		return copied;
+	}
+
+	async function copyToClipboard() {
+		const ok = await writeClipboard(ingredientsText);
+		copyStatus = ok ? 'copied' : 'error';
+		clearTimeout(copyTimer);
+		copyTimer = setTimeout(() => (copyStatus = 'idle'), 2200);
+	}
 
 	async function copyPromptToClipboard() {
-		try {
-			await navigator.clipboard.writeText(assistantPromptText);
-			copyPromptButtonText = 'Copied!';
-			setTimeout(() => {
-				copyPromptButtonText = 'Copy To Clipboard';
-			}, 2000);
-		} catch (err) {
-			console.error('Failed to copy:', err);
-			copyPromptButtonText = 'Failed to copy';
-			setTimeout(() => {
-				copyPromptButtonText = 'Copy To Clipboard';
-			}, 2000);
-		}
+		const ok = await writeClipboard(assistantPromptText);
+		promptStatus = ok ? 'copied' : 'error';
+		clearTimeout(promptTimer);
+		promptTimer = setTimeout(() => (promptStatus = 'idle'), 2200);
 	}
 </script>
 
-<div class="min-h-screen bg-gray-50 p-8">
-	<nav class="mb-4">
-		<a href="{base}/" class="text-blue-600 hover:underline">← Back to lists</a>
-	</nav>
+<SiteHeader />
 
-	<h1 class="text-3xl font-bold mb-2">{recipe.title || recipe.slug}</h1>
+<main class="detail container">
+	<a class="back-link" href="{base}/">
+		<svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+			<path
+				d="M13 8H4M7.5 4 3.5 8l4 4"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.5"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			/>
+		</svg>
+		Back to lists
+	</a>
 
-	{#if recipe.group}
-		<p class="text-gray-600 mb-4">Category: {recipe.group}</p>
-	{/if}
+	<header class="detail__head" class:has-photo={image}>
+		<div class="detail__intro">
+			<span class="eyebrow">{recipe.group || formatListName(recipe.listName)}</span>
+			<h1>{recipe.title || recipe.slug}</h1>
+			<p class="detail__meta">
+				<span>{displayLines.length} ingredients</span>
+				<span aria-hidden="true">·</span>
+				<span>{formatListName(recipe.listName)}</span>
+			</p>
+			{#if recipe.description}
+				<p class="detail__description">{recipe.description}</p>
+			{/if}
+			{#if recipe.prepTime || recipe.cookTime || recipe.totalTime || recipe.servings}
+				<dl class="detail__facts">
+					{#if recipe.prepTime}
+						<div>
+							<dt>Prep</dt>
+							<dd>{formatDuration(recipe.prepTime)}</dd>
+						</div>
+					{/if}
+					{#if recipe.cookTime}
+						<div>
+							<dt>Cook</dt>
+							<dd>{formatDuration(recipe.cookTime)}</dd>
+						</div>
+					{/if}
+					{#if recipe.totalTime}
+						<div>
+							<dt>Total</dt>
+							<dd>{formatDuration(recipe.totalTime)}</dd>
+						</div>
+					{/if}
+					{#if recipe.servings}
+						<div>
+							<dt>Serves</dt>
+							<dd>{desiredServings ?? recipe.servings}</dd>
+						</div>
+					{/if}
+				</dl>
+			{/if}
+			{#if recipe.url}
+				<a
+					class="original-link"
+					href={recipe.url}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					View original recipe
+					<svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+						<path
+							d="M6 3h7v7M13 3 5 11"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						/>
+					</svg>
+				</a>
+			{/if}
+		</div>
 
-	{#if recipe.url}
-		<p class="mb-4">
-			<a href={recipe.url} target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">
-				View original recipe
-			</a>
-		</p>
-	{/if}
+		{#if image}
+			<figure class="detail__photo">
+				<img
+					src={image.src}
+					alt="Photo of {recipe.title || recipe.slug}"
+					width={image.width}
+					height={image.height}
+					fetchpriority="high"
+				/>
+			</figure>
+		{/if}
+	</header>
 
-	<div class="flex items-center justify-between mb-2">
-		<h2 class="text-xl font-semibold">Assistant Prompt</h2>
+	<div class="detail__actions">
+		<a class="btn btn--primary" href={planHref}>Find shared recipes</a>
 		<button
-			onclick={copyPromptToClipboard}
-			class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
-		>
-			{copyPromptButtonText}
-		</button>
-	</div>
-
-	<pre class="bg-white p-4 rounded border border-gray-300 whitespace-pre-wrap font-mono text-sm mb-8">{assistantPromptText}</pre>
-
-	<div class="flex items-center justify-between mb-2">
-		<h2 class="text-xl font-semibold">Ingredients</h2>
-		<button
+			class="btn btn--secondary"
+			type="button"
 			onclick={copyToClipboard}
-			class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+			aria-describedby="ingredient-copy-help"
 		>
-			{copyButtonText}
+			{copyStatus === 'copied'
+				? 'Ingredients copied'
+				: copyStatus === 'error'
+					? 'Copy failed — try again'
+					: 'Copy ingredients'}
 		</button>
+		<FavoriteButton
+			recipeId={recipeId}
+			recipeTitle={recipe.title || recipe.slug}
+			showLabel={true}
+		/>
+		<span id="ingredient-copy-help" class="visually-hidden" aria-live="polite">
+			{copyStatus === 'copied'
+				? 'Ingredients copied to the clipboard.'
+				: copyStatus === 'error'
+					? 'Could not copy ingredients. Try again.'
+					: ''}
+		</span>
 	</div>
 
-	<pre class="bg-white p-4 rounded border border-gray-300 whitespace-pre-wrap font-mono text-sm">{ingredientsText}</pre>
-</div>
+	{#if recipeVariants.length > 1 || preparations.length > 1 || baseServings}
+		<div class="recipe-settings" aria-label="Recipe options">
+			{#if recipeVariants.length > 1}
+				<div class="setting">
+					<span class="setting__label" id="recipe-variant-label">Made as</span>
+					<div class="segmented" role="group" aria-labelledby="recipe-variant-label">
+						{#each recipeVariants as variant}
+							<button
+								class="segmented__option"
+								class:is-selected={selectedVariantId === variant.id}
+								type="button"
+								aria-pressed={selectedVariantId === variant.id}
+								onclick={() => setVariantChoice(variant.id)}
+							>
+								{variant.label}
+							</button>
+						{/each}
+					</div>
+				</div>
+			{/if}
+
+			{#if preparations.length > 1}
+				<div class="setting">
+					<span class="setting__label" id="recipe-prep-label">Method</span>
+					<div class="segmented" role="group" aria-labelledby="recipe-prep-label">
+						{#each preparations as preparation}
+							<button
+								class="segmented__option"
+								class:is-selected={selectedPreparationId === preparation.id}
+								type="button"
+								aria-pressed={selectedPreparationId === preparation.id}
+								onclick={() => setPreparationChoice(preparation.id)}
+							>
+								{preparation.label}
+							</button>
+						{/each}
+					</div>
+				</div>
+			{/if}
+
+			{#if baseServings}
+				<div class="setting">
+					<span class="setting__label" id="detail-servings-label">Servings</span>
+					<div class="setting__servings">
+						<div class="servings-stepper" role="group" aria-labelledby="detail-servings-label">
+							<button
+								type="button"
+								onclick={() => adjustServings(-1)}
+								disabled={desiredServings <= 1}
+								aria-label="Decrease servings"
+							>
+								−
+							</button>
+							<input
+								type="number"
+								min="1"
+								max="24"
+								step="1"
+								value={desiredServings}
+								aria-label="Desired servings"
+								onchange={(event) => setServings(event.currentTarget.value)}
+							/>
+							<button
+								type="button"
+								onclick={() => adjustServings(1)}
+								disabled={desiredServings >= 24}
+								aria-label="Increase servings"
+							>
+								+
+							</button>
+						</div>
+						<span class="setting__hint">
+							{#if desiredServings !== baseServings}
+								Scaled from {baseServings}
+							{:else}
+								Serves {baseServings}
+							{/if}
+						</span>
+					</div>
+				</div>
+			{/if}
+
+			{#if currentVariant.note}
+				<p class="detail__variant-note">{currentVariant.note}</p>
+			{/if}
+		</div>
+	{/if}
+
+	{#if equipmentList.length > 0}
+		<div class="detail__equipment" aria-label="Equipment">
+			<span class="setting__label">
+				Equipment{#if preparations.length > 1} · {currentPreparation.label}{/if}
+			</span>
+			<ul class="equipment-list">
+				{#each equipmentList.filter((item) => item.required) as item}
+					<li class="equipment-chip" class:is-specialty={item.specialty}>{item.label}</li>
+				{/each}
+				{#each equipmentList.filter((item) => !item.required) as item}
+					<li class="equipment-chip is-optional">
+						{item.label}
+						<span class="equipment-chip__optional">optional</span>
+					</li>
+				{/each}
+			</ul>
+			{#if currentPreparation.note}
+				<p class="detail__variant-note">{currentPreparation.note}</p>
+			{/if}
+		</div>
+	{/if}
+
+	<div class="detail__body">
+		<section class="ingredients" aria-labelledby="ingredients-title">
+			<header class="ingredients__head">
+				<h2 id="ingredients-title">Ingredients</h2>
+				<p>
+					{displayLines.length} items{#if scaleFactor !== 1}
+						· scaled for {desiredServings}{/if}
+				</p>
+			</header>
+			<ul class="ingredient-list">
+				{#each displayLines as item (item.index)}
+					<li class:ingredient-line--choice={item.choice}>
+						{#if item.choice}
+							<IngredientChoice
+								choice={item.choice}
+								selected={item.selected}
+								scale={scaleFactor}
+								onSelect={(optionIndex) => setChoice(item.index, optionIndex)}
+							/>
+						{:else}
+							{item.display}
+						{/if}
+					</li>
+				{/each}
+			</ul>
+		</section>
+
+		<section class="instructions" aria-labelledby="instructions-title">
+			<header class="instructions__head">
+				<h2 id="instructions-title">Method</h2>
+				<p>{stepCount} {stepCount === 1 ? 'step' : 'steps'}</p>
+			</header>
+			{#if sections.length > 0}
+				<div class="method-sections">
+					{#each sections as section}
+						<section class="method-section">
+							{#if section.title}
+								<h3>{section.title}</h3>
+							{/if}
+							<ol class="method">
+								{#each section.steps as step}
+									<li>{step}</li>
+								{/each}
+							</ol>
+						</section>
+					{/each}
+				</div>
+			{:else}
+				<p class="instructions__fallback">
+					The method for this recipe isn’t in the local index yet.
+					{#if recipe.url}
+						<a href={recipe.url} target="_blank" rel="noopener noreferrer">
+							Read it at the original source
+						</a>.
+					{/if}
+				</p>
+			{/if}
+		</section>
+
+		<aside class="prompt-panel" aria-labelledby="prompt-title">
+			<details>
+				<summary>
+					<span class="prompt-panel__title" id="prompt-title">Assistant prompt</span>
+					<span class="prompt-panel__hint">Turn this list into a Google Keep checklist</span>
+				</summary>
+				<div class="prompt-panel__body">
+					<p>
+						Use this ready-made prompt with an assistant to turn the ingredient list into a
+						Google Keep shopping list.
+					</p>
+					<pre>{assistantPromptText}</pre>
+					<button class="btn btn--secondary" type="button" onclick={copyPromptToClipboard}>
+						{promptStatus === 'copied'
+							? 'Prompt copied'
+							: promptStatus === 'error'
+								? 'Copy failed — try again'
+								: 'Copy assistant prompt'}
+					</button>
+					<span class="visually-hidden" aria-live="polite">
+						{promptStatus === 'copied'
+							? 'Assistant prompt copied to the clipboard.'
+							: promptStatus === 'error'
+								? 'Could not copy the assistant prompt. Try again.'
+								: ''}
+					</span>
+				</div>
+			</details>
+		</aside>
+	</div>
+
+	<RecipeTags recipeId={recipeId} recipeTitle={recipe.title || recipe.slug} />
+</main>
+
+<SiteFooter />
+
+<style>
+	.detail {
+		padding-top: var(--space-5);
+	}
+
+	.back-link {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: 44px;
+		color: var(--ink-soft);
+		font-size: var(--text-sm);
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.back-link:hover {
+		color: var(--green-deep);
+	}
+
+	.back-link .icon {
+		--od-icon-size: 16px;
+	}
+
+	.detail__head {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-5) var(--space-7);
+		align-items: center;
+		padding-block: var(--space-5) var(--space-6);
+		border-bottom: 2px solid var(--ink);
+	}
+
+	.detail__head.has-photo {
+		grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+	}
+
+	.detail__photo {
+		justify-self: end;
+		width: 100%;
+		max-width: 420px;
+		padding: var(--space-3);
+		border: 1px solid var(--line);
+		background: var(--paper-raised);
+	}
+
+	.detail__photo img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.detail__intro h1 {
+		max-width: 17ch;
+		margin-top: var(--space-3);
+		font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+	}
+
+	.detail__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin-top: var(--space-4);
+		color: var(--ink-faint);
+		font-size: var(--text-sm);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.detail__description {
+		max-width: 62ch;
+		margin-top: var(--space-4);
+		color: var(--ink-soft);
+		font-size: var(--text-lg);
+		line-height: 1.6;
+		text-wrap: pretty;
+	}
+
+	.detail__facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3) var(--space-6);
+		margin-top: var(--space-4);
+		padding-top: var(--space-3);
+		border-top: 1px solid var(--line);
+	}
+
+	.detail__facts div {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	.detail__facts dt {
+		color: var(--ink-faint);
+		font-size: var(--text-xs);
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.detail__facts dd {
+		font-size: var(--text-base);
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.original-link {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-1);
+		min-height: 44px;
+		margin-top: var(--space-1);
+		font-size: var(--text-sm);
+		font-weight: 600;
+	}
+
+	.original-link .icon {
+		--od-icon-size: 14px;
+	}
+
+	.detail__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2);
+		padding-block: var(--space-4);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.recipe-settings {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: var(--space-4) var(--space-7);
+		padding-block: var(--space-4);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.setting {
+		display: grid;
+		gap: 8px;
+		align-content: start;
+		justify-items: start;
+	}
+
+	.setting__label {
+		color: var(--ink-faint);
+		font-size: var(--text-xs);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		line-height: 1.3;
+		text-transform: uppercase;
+	}
+
+	.segmented {
+		display: inline-flex;
+		flex-wrap: wrap;
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius);
+		background: var(--paper-raised);
+		overflow: hidden;
+	}
+
+	.segmented__option {
+		min-height: 44px;
+		padding: 0 var(--space-4);
+		border: 0;
+		border-right: 1px solid var(--line);
+		background: transparent;
+		color: var(--ink-soft);
+		font-size: var(--text-sm);
+		font-weight: 600;
+		line-height: 1.2;
+		cursor: pointer;
+		transition:
+			background-color var(--duration) var(--ease-out),
+			color var(--duration) var(--ease-out);
+	}
+
+	.segmented__option:last-child {
+		border-right: 0;
+	}
+
+	.segmented__option:hover {
+		background: var(--green-tint);
+		color: var(--ink);
+	}
+
+	.segmented__option.is-selected {
+		background: var(--green);
+		color: var(--paper-raised);
+	}
+
+	.segmented__option:focus-visible {
+		outline-offset: -2px;
+	}
+
+	.setting__servings {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-2) var(--space-3);
+	}
+
+	.setting__hint {
+		color: var(--ink-faint);
+		font-size: var(--text-xs);
+		white-space: nowrap;
+	}
+
+	.detail__variant-note {
+		flex-basis: 100%;
+		max-width: 70ch;
+		color: var(--ink-soft);
+		font-size: var(--text-sm);
+		line-height: 1.5;
+	}
+
+	.detail__equipment {
+		display: grid;
+		gap: var(--space-2);
+		padding-block: var(--space-4);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.detail__body {
+		display: grid;
+		grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.22fr);
+		grid-template-areas:
+			'ingredients instructions'
+			'prompt prompt';
+		gap: var(--space-6) var(--space-8);
+		align-items: start;
+		padding-top: var(--space-6);
+	}
+
+	.ingredients {
+		grid-area: ingredients;
+		min-width: 0;
+	}
+
+	.instructions {
+		grid-area: instructions;
+		min-width: 0;
+	}
+
+	.ingredients__head,
+	.instructions__head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--space-4);
+		padding-bottom: var(--space-3);
+		border-bottom: 1px solid var(--line-strong);
+	}
+
+	.ingredients__head h2,
+	.instructions__head h2 {
+		font-size: var(--text-2xl);
+	}
+
+	.ingredients__head p,
+	.instructions__head p {
+		color: var(--ink-faint);
+		font-size: var(--text-xs);
+		text-align: right;
+		white-space: nowrap;
+	}
+
+	.ingredient-list {
+		list-style: none;
+		padding: 0;
+	}
+
+	.ingredient-list li {
+		position: relative;
+		padding: var(--space-3) 0 var(--space-3) var(--space-5);
+		border-bottom: 1px solid var(--line);
+		font-size: 1.03rem;
+		line-height: 1.55;
+		text-wrap: pretty;
+	}
+
+	.ingredient-list li::before {
+		content: '';
+		position: absolute;
+		left: 2px;
+		top: 1.05em;
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		background: var(--tomato);
+	}
+
+	.method-sections {
+		display: grid;
+		gap: var(--space-5);
+		counter-reset: step;
+		padding-top: var(--space-4);
+	}
+
+	.method-section h3 {
+		margin-bottom: var(--space-3);
+		color: var(--tomato);
+		font-family: var(--font-body);
+		font-size: var(--text-xs);
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		line-height: 1.4;
+		text-transform: uppercase;
+	}
+
+	.method {
+		display: grid;
+		gap: var(--space-4);
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	.method li {
+		position: relative;
+		padding-left: 42px;
+		color: var(--ink);
+		font-size: 1.02rem;
+		line-height: 1.65;
+		text-wrap: pretty;
+		counter-increment: step;
+	}
+
+	.method li::before {
+		content: counter(step);
+		position: absolute;
+		left: 0;
+		top: 1px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		background: var(--green-tint);
+		color: var(--green-deep);
+		font-family: var(--font-body);
+		font-size: var(--text-xs);
+		font-weight: 700;
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.instructions__fallback {
+		padding-block: var(--space-4);
+		color: var(--ink-soft);
+	}
+
+	.prompt-panel {
+		grid-area: prompt;
+		justify-self: start;
+		width: 100%;
+		max-width: 640px;
+		border-top: 2px solid var(--ink);
+		border-bottom: 1px solid var(--line-strong);
+		background: var(--paper-raised);
+	}
+
+	.prompt-panel summary {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-height: 64px;
+		padding: var(--space-3) var(--space-4);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.prompt-panel summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.prompt-panel summary::after {
+		content: '+';
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: center;
+		font-size: 1.4rem;
+		font-weight: 400;
+		line-height: 1;
+		color: var(--tomato);
+	}
+
+	.prompt-panel summary {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-content: center;
+	}
+
+	.prompt-panel details[open] summary::after {
+		content: '−';
+	}
+
+	.prompt-panel__title {
+		font-family: var(--font-display);
+		font-size: var(--text-xl);
+		font-weight: 600;
+		line-height: 1.2;
+	}
+
+	.prompt-panel__hint {
+		color: var(--ink-faint);
+		font-size: var(--text-xs);
+		line-height: 1.4;
+	}
+
+	.prompt-panel__body {
+		display: grid;
+		gap: var(--space-3);
+		padding: 0 var(--space-4) var(--space-4);
+	}
+
+	.prompt-panel__body p {
+		color: var(--ink-soft);
+		font-size: var(--text-sm);
+	}
+
+	.prompt-panel pre {
+		margin: 0;
+		padding: var(--space-3);
+		border: 1px solid var(--line);
+		background: var(--paper);
+		font-family: var(--font-body);
+		font-size: var(--text-sm);
+		line-height: 1.55;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		max-height: 280px;
+		overflow: auto;
+	}
+
+	@media (max-width: 900px) {
+		.detail__head,
+		.detail__head.has-photo {
+			grid-template-columns: minmax(0, 1fr);
+			align-items: start;
+		}
+
+		.detail__photo {
+			justify-self: start;
+			max-width: 420px;
+		}
+
+		.detail__body {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas:
+				'ingredients'
+				'instructions'
+				'prompt';
+			gap: var(--space-6);
+		}
+
+		.prompt-panel {
+			max-width: 640px;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.detail__photo {
+			max-width: 100%;
+		}
+
+		.detail__actions {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		.ingredients__head {
+			align-items: flex-start;
+			flex-direction: column;
+			gap: var(--space-1);
+		}
+
+		.ingredients__head p {
+			text-align: left;
+		}
+
+		.method li {
+			padding-left: 38px;
+		}
+	}
+</style>
