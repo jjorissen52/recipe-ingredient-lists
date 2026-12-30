@@ -1,0 +1,701 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "birria-ramen",
+	"title": "Birria Ramen",
+	"group": "Soups",
+	"source": {
+		"url": "https://www.veganricha.com/birria-ramen/",
+		"name": "Vegan Richa"
+	},
+	"description": "Birria ramen is a scrumptious fusion recipe with Mexican inspired birria broth with tex-mex spices. I add some udon or ramen noodles to the mix along with crisped tofu This is a one-pot recipe that is ready in 30 minutes.",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT30M",
+		"total": "PT40M"
+	},
+	"servings": 4,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "chili-powder-blend",
+			"section": "For the spices",
+			"text": "2 teaspoons of your favorite chili powder blend",
+			"choices": [
+				[
+					{
+						"item": "chili powder blend",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "chipotle-chili-powder",
+			"section": "For the spices",
+			"text": "1 teaspoon chipotle chili powder (or flakes)",
+			"choices": [
+				[
+					{
+						"item": "chipotle chili powder",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "chipotle pepper flakes",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or flakes"
+		},
+		{
+			"id": "smoked-paprika",
+			"section": "For the spices",
+			"text": "1.5 teaspoon smoked paprika",
+			"choices": [
+				[
+					{
+						"item": "smoked paprika",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion-powder",
+			"section": "For the spices",
+			"text": "1/2 teaspoon onion powder",
+			"choices": [
+				[
+					{
+						"item": "onion powder",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cumin",
+			"section": "For the spices",
+			"text": "1/2 teaspoon ground cumin",
+			"choices": [
+				[
+					{
+						"item": "cumin",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "oregano",
+			"section": "For the spices",
+			"text": "1 teaspoon Mexican oregano",
+			"choices": [
+				[
+					{
+						"item": "oregano",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp",
+						"buy": "mexican oregano"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper",
+			"section": "For the spices",
+			"text": "1/2 teaspoon black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "oil",
+			"section": "For the veggies",
+			"text": "2 teaspoons oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion",
+			"section": "For the veggies",
+			"text": "1/2 cup sliced red onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup",
+						"buy": "red onion"
+					}
+				]
+			]
+		},
+		{
+			"id": "bell-pepper",
+			"section": "For the veggies",
+			"text": "1/2 bell pepper (sliced (red or green or mixed bell peppers))",
+			"choices": [
+				[
+					{
+						"item": "bell pepper",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "sliced (red or green or mixed bell peppers)"
+		},
+		{
+			"id": "mushroom",
+			"section": "For the veggies",
+			"text": "2 oz mushrooms (sliced)",
+			"choices": [
+				[
+					{
+						"item": "mushroom",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "sliced"
+		},
+		{
+			"id": "tofu",
+			"section": "For the veggies",
+			"text": "7 oz firm or extra firm tofu, (pressed and cubed)",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 7,
+							"max": 7
+						},
+						"unit": "oz",
+						"buy": "firm or extra firm tofu"
+					}
+				]
+			],
+			"note": "pressed and cubed"
+		},
+		{
+			"id": "ginger-garlic-paste",
+			"section": "For the birria ramen broth",
+			"text": "2 tablespoons ginger-garlic paste (or use 3 cloves garlic , 1/2 inch ginger minced)",
+			"choices": [
+				[
+					{
+						"item": "ginger garlic paste",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "clove"
+					},
+					{
+						"item": "ginger",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "inch"
+					}
+				]
+			],
+			"note": "or use 3 cloves garlic , 1/2 inch ginger minced"
+		},
+		{
+			"id": "tomato-paste",
+			"section": "For the birria ramen broth",
+			"text": "2 tablespoons tomato paste",
+			"choices": [
+				[
+					{
+						"item": "tomato paste",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "flour",
+			"section": "For the birria ramen broth",
+			"text": "2 teaspoons all purpose flour (or gluten-free blend)",
+			"choices": [
+				[
+					{
+						"item": "flour",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or gluten-free blend",
+			"keepSeparate": true
+		},
+		{
+			"id": "salt",
+			"section": "For the birria ramen broth",
+			"text": "1/2 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "water",
+			"section": "For the birria ramen broth",
+			"text": "4 1/2 cups water or vegetable stock ((3 cups for less brothy, 5 cups for brothier with udon. This amount also depends on your noodles. Ramen absorbs less broth))",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 4.5,
+							"max": 4.5
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 4.5,
+							"max": 4.5
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "(3 cups for less brothy, 5 cups for brothier with udon. This amount also depends on your noodles. Ramen absorbs less broth)"
+		},
+		{
+			"id": "orange-juice",
+			"section": "For the birria ramen broth",
+			"text": "1/2 cup orange juice (or use more broth and add 1 tablespoon rice vinegar or lime juice)",
+			"choices": [
+				[
+					{
+						"item": "orange juice",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					},
+					{
+						"item": "rice vinegar",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					},
+					{
+						"item": "lime juice",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or use more broth and add 1 tablespoon rice vinegar or lime juice"
+		},
+		{
+			"id": "udon-noodles",
+			"section": "For the birria ramen broth",
+			"text": "6 oz thin udon or ramen noodles",
+			"choices": [
+				[
+					{
+						"item": "udon noodles",
+						"amount": {
+							"min": 6,
+							"max": 6
+						},
+						"unit": "oz"
+					}
+				],
+				[
+					{
+						"item": "ramen noodles",
+						"amount": {
+							"min": 6,
+							"max": 6
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"keepSeparate": true
+		},
+		{
+			"id": "cilantro",
+			"section": "For garnish",
+			"text": "cilantro, green onion, red onion, lime wedges",
+			"choices": [
+				[
+					{
+						"item": "cilantro",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "green onion",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "onion",
+						"buy": "red onion",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "lime",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "pot",
+					"label": "Deep skillet or large saucepan",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "rest",
+					"label": "Bowl for reserved topping",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Combine all the spices in a small bowl and set aside.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "chili-powder-blend"
+								},
+								{
+									"ingredient": "chipotle-chili-powder"
+								},
+								{
+									"ingredient": "smoked-paprika"
+								},
+								{
+									"ingredient": "onion-powder"
+								},
+								{
+									"ingredient": "cumin"
+								},
+								{
+									"ingredient": "oregano"
+								},
+								{
+									"ingredient": "black-pepper"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Heat a deep skillet or a saucepan over medium heat. Add the oil and once the oil is hot, add the onion, bell peppers, mushrooms, and tofu and cook until the tofu is golden around some of the edges. 3-4 mins. Then add 1 teaspoon or more of the mixed spices from above and toss well to coat. Continue to cook until the onion is golden. 3-5 mins",
+					"adds": [
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "bell-pepper"
+								},
+								{
+									"ingredient": "mushroom"
+								},
+								{
+									"ingredient": "tofu"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"from": "bowl",
+									"portion": "1 tsp"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Remove half or more of this tofu/mushroom mixture to use as a topping later on. To the remaining mixture, add the ginger-garlic paste, tomato paste, the remaining spice mixture, and flour, and mix really well. Add 1/2 cup of broth and mix in so that the flour dissolves and there are no lumps.",
+					"adds": [
+						{
+							"into": "rest",
+							"add": [
+								{
+									"from": "pot",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "ginger-garlic-paste"
+								},
+								{
+									"ingredient": "tomato-paste"
+								},
+								{
+									"from": "bowl",
+									"portion": "rest"
+								},
+								{
+									"ingredient": "flour"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "water",
+									"portion": "1/9"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Continue to cook for a minute to cook the flour. Then add in the salt, broth, and orange juice and mix really well. Bring the mixture to a rolling boil and add the noodles and mix them in. Continue to cook until the noodles are cooked to your preference. This can take anywhere from 3-7 minutes. Check the noodles in between to see if they are done. Carefully taste the broth and adjust salt and tang as needed. Switch off the heat.",
+					"adds": [
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "water",
+									"portion": "8/9"
+								},
+								{
+									"ingredient": "orange-juice"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "udon-noodles"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "To serve use a ladle and add some of the broth to your serving bowl, transfer some of the noodles and top it with the reserved mushroom/tofu mixture, and then add the garnishes and serve.",
+					"adds": [
+						{
+							"into": "pot",
+							"add": [
+								{
+									"from": "rest"
+								},
+								{
+									"ingredient": "cilantro"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients.",
+			"swaps": [
+				{
+					"ingredient": "flour",
+					"text": "2 teaspoons gluten-free flour blend",
+					"items": [
+						{
+							"item": "gluten-free flour",
+							"amount": {
+								"min": 2,
+								"max": 2
+							},
+							"unit": "tsp"
+						}
+					]
+				},
+				{
+					"ingredient": "udon-noodles",
+					"text": "6 oz gluten-free ramen noodles",
+					"items": [
+						{
+							"item": "gluten-free ramen noodles",
+							"amount": {
+								"min": 6,
+								"max": 6
+							},
+							"unit": "oz"
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "This recipe is naturally nut-free. To make this recipe soy-free, omit the tofu and use more mushrooms or you can use vegan chicken substitute orChickpea flour Tofu To make it gluten-free, use gluten-free noodles, glutenfree blend, and gluten-free vegan protein of choice. For additional flavor, lightly dry toast 2 guajillo peppers on a small pan until it changes color. Then blend the chilies, 1 clove of garlic and a pinch of allspice with the stock and use that . Make ahead/cook noodles separately: Most noodles can absorb lot of the liquid when stored. So make noodles separately for making ahead. Cook noodles according to instructions on package. For the ramen, use 2-3 cups water depending on how brothy you want the ramen. Bring to a boil, simmer for 3-4 mins and store or serve with the noodles"
+}

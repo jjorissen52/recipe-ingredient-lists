@@ -1,0 +1,814 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "vegan-scalloped-potatoes-cauliflower-jamaican-curry-spices",
+	"title": "Scalloped Potatoes and Cauliflower with Jamaican Curry Spices",
+	"group": "Bakes",
+	"source": {
+		"url": "https://www.veganricha.com/vegan-scalloped-potatoes-cauliflower-jamaican-curry-spices/",
+		"name": "Vegan Richa"
+	},
+	"description": "Vegan Scalloped Potatoes and Cauliflower with Jamaican Curry Spices. Curried Scalloped Potatoes. Creamy flavorful Vegan Potato Gratin. Easily made gluten-free and nut-free. Makes 1 10 inch skillet or 9 by 9 inch or similar size baking dish. Easily doubled.",
+	"times": {
+		"prep": "PT15M",
+		"cook": "PT45M",
+		"total": "PT60M"
+	},
+	"servings": 4,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "oil",
+			"section": "Gratin",
+			"text": "2 tsp oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion",
+			"section": "Gratin",
+			"text": "1/2 medium onion (chopped)",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "chopped"
+		},
+		{
+			"id": "garlic",
+			"section": "Gratin",
+			"text": "3 cloves of garlic (finely chopped)",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "clove"
+					}
+				]
+			],
+			"note": "finely chopped"
+		},
+		{
+			"id": "flour",
+			"section": "Gratin",
+			"text": "3.5 tbsp flour (Use rice flour to make it gluten-free, or use 1/4 cup cashews blended into the non dairy milk below)",
+			"choices": [
+				[
+					{
+						"item": "flour",
+						"amount": {
+							"min": 3.5,
+							"max": 3.5
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "cashews",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "Use rice flour to make it gluten-free, or use 1/4 cup cashews blended into the non dairy milk below",
+			"choiceNotes": {
+				"1": "Blend into the milk instead of adding with the spices; needs a blender."
+			}
+		},
+		{
+			"id": "bowl",
+			"section": "Gratin",
+			"text": "1 Tbsp Jamaican Curry Powder: Recipe below",
+			"madeFrom": "bowl"
+		},
+		{
+			"id": "non-dairy-milk",
+			"section": "Gratin",
+			"text": "2 cups unsweetened non dairy milk such as almond milk. Use coconut (soy for nut-free, cashew milk for richer sauce)",
+			"choices": [
+				[
+					{
+						"item": "non-dairy milk",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "soy for nut-free, cashew milk for richer sauce"
+		},
+		{
+			"id": "salt",
+			"section": "Gratin",
+			"text": "1/2 to 3/4 tsp salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.75
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"keepSeparate": true
+		},
+		{
+			"id": "cauliflower",
+			"section": "Gratin",
+			"text": "half a small head of cauliflower sliced into not more than 1/4 inch thick slices",
+			"choices": [
+				[
+					{
+						"item": "cauliflower",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "potato",
+			"section": "Gratin",
+			"text": "2 medium yukon or russet potatoes thinly sliced (1/8 inch thick)",
+			"choices": [
+				[
+					{
+						"item": "potato",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "1/8 inch thick"
+		},
+		{
+			"id": "water",
+			"section": "Gratin",
+			"text": "1/4 cup water or vegetable broth",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "breadcrumbs",
+			"section": "Breadcrumb topping: Optional",
+			"text": "1/3 cup breadcrumbs ((gluten-free if necessary))",
+			"choices": [
+				[
+					{
+						"item": "breadcrumbs",
+						"amount": {
+							"min": 0.3333,
+							"max": 0.3333
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"optional": true,
+			"note": "(gluten-free if necessary)"
+		},
+		{
+			"id": "salt-2",
+			"section": "Breadcrumb topping: Optional",
+			"text": "1/4 tsp salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "garlic-2",
+			"section": "Breadcrumb topping: Optional",
+			"text": "2 cloves of garlic minced",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "clove"
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "dried-thyme",
+			"section": "Breadcrumb topping: Optional",
+			"text": "1/4 tsp dried thyme",
+			"choices": [
+				[
+					{
+						"item": "dried thyme",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "black-pepper",
+			"section": "Breadcrumb topping: Optional",
+			"text": "1/4 tsp black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "smoked-paprika",
+			"section": "Breadcrumb topping: Optional",
+			"text": "1/4 tsp or more smoked paprika",
+			"choices": [
+				[
+					{
+						"item": "smoked paprika",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "ground-coriander",
+			"section": "Jamaican Curry Powder",
+			"text": "1/2 tsp ground coriander",
+			"choices": [
+				[
+					{
+						"item": "ground coriander",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cumin",
+			"section": "Jamaican Curry Powder",
+			"text": "1/4 tsp ground cumin",
+			"choices": [
+				[
+					{
+						"item": "cumin",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "mustard-powder",
+			"section": "Jamaican Curry Powder",
+			"text": "1/4 tsp ground mustard",
+			"choices": [
+				[
+					{
+						"item": "mustard powder",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion-powder",
+			"section": "Jamaican Curry Powder",
+			"text": "1/4 tsp onion powder",
+			"choices": [
+				[
+					{
+						"item": "onion powder",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "dried-thyme-2",
+			"section": "Jamaican Curry Powder",
+			"text": "1/2 tsp dried thyme",
+			"choices": [
+				[
+					{
+						"item": "dried thyme",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "dried-parsley",
+			"section": "Jamaican Curry Powder",
+			"text": "1/2 tsp dried parsley",
+			"choices": [
+				[
+					{
+						"item": "dried parsley",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cayenne",
+			"section": "Jamaican Curry Powder",
+			"text": "1/4 tsp or more cayenne",
+			"choices": [
+				[
+					{
+						"item": "cayenne",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper-2",
+			"section": "Jamaican Curry Powder",
+			"text": "1/4 tsp black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "allspice",
+			"section": "Jamaican Curry Powder",
+			"text": "1/8 tsp or more allspice",
+			"choices": [
+				[
+					{
+						"item": "allspice",
+						"amount": {
+							"min": 0.125,
+							"max": 0.125
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cinnamon",
+			"section": "Jamaican Curry Powder",
+			"text": "a good dash of cinnamon (ground nutmeg or clove, ground ginger)",
+			"choices": [
+				[
+					{
+						"item": "cinnamon",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "dash"
+					}
+				]
+			],
+			"note": "ground nutmeg or clove, ground ginger"
+		},
+		{
+			"id": "lime-zest",
+			"section": "Jamaican Curry Powder",
+			"text": "1/4 tsp lime zest (or add 1/2 tsp lime juice after roasting the spices and flour, mix in at Step 2.)",
+			"choices": [
+				[
+					{
+						"item": "lime zest",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "lime juice",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or add 1/2 tsp lime juice after roasting the spices and flour, mix in at Step 2.",
+			"choiceNotes": {
+				"1": "Stir in after the spices have toasted."
+			}
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "skillet",
+					"label": "Skillet",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "dish",
+					"label": "Baking dish",
+					"kind": "baking-dish",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl2",
+					"label": "Second small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "paper",
+					"label": "Foil",
+					"kind": "cover",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Preheat the oven to 400 degrees F / 200ºc. Heat oil in a skillet over medium heat. Add onion and garlic and cook until translucent.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "garlic"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add flour and spice blend, lime zest and cook for a minute. If using lime juice, cook the spices and flour until roasted then add the lime juice and mix in for a few seconds.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "ground-coriander"
+								},
+								{
+									"ingredient": "cumin"
+								},
+								{
+									"ingredient": "mustard-powder"
+								},
+								{
+									"ingredient": "onion-powder"
+								},
+								{
+									"ingredient": "dried-thyme-2"
+								},
+								{
+									"ingredient": "dried-parsley"
+								},
+								{
+									"ingredient": "cayenne"
+								},
+								{
+									"ingredient": "black-pepper-2"
+								},
+								{
+									"ingredient": "allspice"
+								},
+								{
+									"ingredient": "cinnamon"
+								},
+								{
+									"ingredient": "flour"
+								},
+								{
+									"ingredient": "lime-zest"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add non dairy milk and mix well. Continue to cook until the mixture thickens. Taste carefully and adjust salt and spice and mix in. You can also fold in some nutritional yeast for cheesier flavor.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "non-dairy-milk"
+								},
+								{
+									"ingredient": "salt"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Take off heat. Spread half of the sauce in a baking dish. Or reserve from the cast iron skillet.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "skillet",
+									"portion": "1/2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Layer the Cauliflower slices in a non overlapping layer. Or use more potatoes.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "cauliflower"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add a layer of potatoes. Spread the reserved sauce all over. Pour a 1/4 cup water/broth on the edges.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "potato"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "skillet",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "water"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Cover with foil and bake at 400 deg F / 200ºc for 20 minutes.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Make the breadcrumb mixture by mixing everything in a bowl. Uncover the baking dish, sprinkle breadcrumb mixture on top. Alternatively, Sprinkle some paprika, salt, minced garlic and vegan parmesan.",
+					"adds": [
+						{
+							"into": "bowl2",
+							"add": [
+								{
+									"ingredient": "breadcrumbs"
+								},
+								{
+									"ingredient": "salt-2"
+								},
+								{
+									"ingredient": "garlic-2"
+								},
+								{
+									"ingredient": "dried-thyme"
+								},
+								{
+									"ingredient": "black-pepper"
+								},
+								{
+									"ingredient": "smoked-paprika"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "bowl2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Bake another 15 to 25 minutes or until the potatoes are tender. Use a knife to insert through all layers to check. Bake time depends on the thickness of the potatoes. Sprinkle frersh herbs of choice. Cool for 5 minutes then serve.",
+					"adds": []
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients.",
+			"swaps": [
+				{
+					"ingredient": "flour",
+					"text": "3.5 tbsp rice flour",
+					"items": [
+						{
+							"item": "rice flour",
+							"amount": {
+								"min": 3.5,
+								"max": 3.5
+							},
+							"unit": "tbsp"
+						}
+					]
+				},
+				{
+					"ingredient": "breadcrumbs",
+					"text": "1/3 cup gluten-free breadcrumbs",
+					"items": [
+						{
+							"item": "gluten-free breadcrumbs",
+							"amount": {
+								"min": 0.3333,
+								"max": 0.3333
+							},
+							"unit": "cup"
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "For a super quick Jamaican Curry Blend, mix 1.5 tsp curry powder of choice and generous dashes of thyme, parsley, allspice, nutmeg and 1/4 tsp lime zest. To make this oil-free: Dry toast the flour and dry spices on a dry skillet for 2-3 mins, and keep them ready. Water saute the onion, garlic, then add the toasted spices + flour and lime zest. Cook for a minute, add non dairy milk and continue. Nutritional values based on one serving"
+}

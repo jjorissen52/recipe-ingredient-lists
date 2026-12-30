@@ -1,0 +1,870 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "1-hour-masala-vegetable-pot-pies",
+	"title": "Masala Vegetable Pot Pie",
+	"group": "Bakes",
+	"source": {
+		"url": "https://www.veganricha.com/1-hour-masala-vegetable-pot-pies/",
+		"name": "Vegan Richa"
+	},
+	"description": "This deeply seasoned vegetable pot pie has an amazing flavor from garam masala and other Indian spices! Topped with crispy, puff pastry rounds, this is a total comfort food casserole.",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT50M",
+		"total": "PT60M"
+	},
+	"servings": 4,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "non-dairy-milk",
+			"section": "For the Masala Sauce",
+			"text": "1 3/4 cups non dairy milk (such as unsweetened plain almond milk, oat milk, coconut milk or cashew milk . Use 2 cups for more sauce)",
+			"choices": [
+				[
+					{
+						"item": "non-dairy milk",
+						"amount": {
+							"min": 1.75,
+							"max": 1.75
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "such as unsweetened plain almond milk, oat milk, coconut milk or cashew milk . Use 2 cups for more sauce"
+		},
+		{
+			"id": "flour",
+			"section": "For the Masala Sauce",
+			"text": "1 tablespoon flour (unbleached all purpose or use rice flour for gluten-free)",
+			"choices": [
+				[
+					{
+						"item": "flour",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "rice flour",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "unbleached all purpose or use rice flour for gluten-free"
+		},
+		{
+			"id": "cashews",
+			"section": "For the Masala Sauce",
+			"text": "2 tablespoons cashews (or use 1 tablespoons flour)",
+			"choices": [
+				[
+					{
+						"item": "cashews",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "flour",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or use 1 tablespoons flour"
+		},
+		{
+			"id": "garlic",
+			"section": "For the Masala Sauce",
+			"text": "3 cloves of garlic (or 3/4 teaspoons garlic powder)",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "clove"
+					}
+				],
+				[
+					{
+						"item": "garlic powder",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or 3/4 teaspoons garlic powder"
+		},
+		{
+			"id": "ginger",
+			"section": "For the Masala Sauce",
+			"text": "1 inch ginger",
+			"choices": [
+				[
+					{
+						"item": "ginger",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "inch"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion-powder",
+			"section": "For the Masala Sauce",
+			"text": "1/2 teaspoon onion powder",
+			"choices": [
+				[
+					{
+						"item": "onion powder",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "green-chili",
+			"section": "For the Masala Sauce",
+			"text": "1/2 hot green Chile such as serrano (or use cayenne to preference)",
+			"choices": [
+				[
+					{
+						"item": "green chili",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "cayenne",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"note": "or use cayenne to preference"
+		},
+		{
+			"id": "garam-masala",
+			"section": "For the Masala Sauce",
+			"text": "1 teaspoon garam masala (or 1/2 tsp each ground cumin and ground coriander, a dash of cinnamon and nutmeg)",
+			"choices": [
+				[
+					{
+						"item": "garam masala",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "cumin",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					},
+					{
+						"item": "ground coriander",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					},
+					{
+						"item": "cinnamon",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "dash"
+					},
+					{
+						"item": "nutmeg",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "dash"
+					}
+				]
+			],
+			"note": "or 1/2 tsp each ground cumin and ground coriander, a dash of cinnamon and nutmeg"
+		},
+		{
+			"id": "cinnamon",
+			"section": "For the Masala Sauce",
+			"text": "1/4 teaspoon each of ground cinnamon, cardamom, cloves, ground mustard and cayenne( use lesser cinnamon if your garam masala is cinnamon-y)",
+			"choices": [
+				[
+					{
+						"item": "cinnamon",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					},
+					{
+						"item": "cardamom",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					},
+					{
+						"item": "ground cloves",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					},
+					{
+						"item": "mustard powder",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					},
+					{
+						"item": "cayenne",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt",
+			"section": "For the Masala Sauce",
+			"text": "3/4 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "sugar",
+			"section": "For the Masala Sauce",
+			"text": "1/4 teaspoon sugar (or maple syrup, omit if using sweetened milk or coconut milk)",
+			"choices": [
+				[
+					{
+						"item": "sugar",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "maple syrup",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or maple syrup, omit if using sweetened milk or coconut milk"
+		},
+		{
+			"id": "oil",
+			"section": "For the Masala Sauce",
+			"text": "2 teaspoon oil (optional)",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"optional": true,
+			"note": "optional"
+		},
+		{
+			"id": "baby-greens",
+			"section": "For the Pot Pie",
+			"text": "1 1/2 cup fresh baby greens (or 1 cup frozen spinach)",
+			"choices": [
+				[
+					{
+						"item": "baby greens",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "spinach",
+						"buy": "frozen spinach",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or 1 cup frozen spinach"
+		},
+		{
+			"id": "mixed-vegetables",
+			"section": "For the Pot Pie",
+			"text": "1.5 to 2 cups veggies (such as cauliflower, green beans, carrot, peas, zucchini, broccoli)",
+			"choices": [
+				[
+					{
+						"item": "mixed vegetables",
+						"amount": {
+							"min": 1.5,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "such as cauliflower, green beans, carrot, peas, zucchini, broccoli"
+		},
+		{
+			"id": "chickpeas",
+			"section": "For the Pot Pie",
+			"text": "1 cup cooked chickpeas or cubed tofu, (optional)",
+			"choices": [
+				[
+					{
+						"item": "chickpeas",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"optional": true,
+			"note": "optional"
+		},
+		{
+			"id": "salt-2",
+			"section": "For the Pot Pie",
+			"text": "salt and black pepper",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "black pepper",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"keepSeparate": true
+		},
+		{
+			"id": "puff-pastry",
+			"section": "For the Pot Pie",
+			"text": "1 sheet puff pastry (rolled out and then cut into 2.5\" circles with a biscuit cutter or cookie cutter, or use vegan biscuit dough)",
+			"choices": [
+				[
+					{
+						"item": "puff pastry",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "sheet"
+					}
+				],
+				[
+					{
+						"item": "vegan biscuit dough",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"note": "rolled out and then cut into 2.5\" circles with a biscuit cutter or cookie cutter, or use vegan biscuit dough"
+		},
+		{
+			"id": "maple-syrup",
+			"section": "For the Pot Pie",
+			"text": "2 teaspoons maple syrup (optional)",
+			"choices": [
+				[
+					{
+						"item": "maple syrup",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"optional": true,
+			"note": "optional"
+		},
+		{
+			"id": "non-dairy-milk-2",
+			"section": "For the Pot Pie",
+			"text": "1 tablespoon non-dairy milk (optional)",
+			"choices": [
+				[
+					{
+						"item": "non-dairy milk",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"optional": true,
+			"note": "optional"
+		},
+		{
+			"id": "cayenne",
+			"section": "",
+			"text": "a dash of cayenne, to finish",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "cayenne",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "dash"
+					}
+				]
+			],
+			"optional": true
+		}
+	],
+	"methods": [
+		{
+			"id": "oven",
+			"label": "Oven-baked",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "dish",
+					"label": "8x10 baking dish",
+					"kind": "baking-dish",
+					"required": true,
+					"specialty": false,
+					"sizeInches": [
+						8,
+						10
+					]
+				},
+				{
+					"id": "blender",
+					"label": "Blender",
+					"kind": "blender",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "cup",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "paper",
+					"label": "Parchment paper or foil",
+					"kind": "cover",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Pre-heat the oven to 425° F (220º C).",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "In a blender, add all the masala sauce ingredients. Blend well. Taste and adjust salt and spice, if needed. Do not add too much, as the spices and flavors get stronger while baking.",
+					"adds": [
+						{
+							"into": "blender",
+							"add": [
+								{
+									"ingredient": "non-dairy-milk"
+								},
+								{
+									"ingredient": "flour"
+								},
+								{
+									"ingredient": "cashews"
+								},
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "ginger"
+								},
+								{
+									"ingredient": "onion-powder"
+								},
+								{
+									"ingredient": "green-chili"
+								},
+								{
+									"ingredient": "garam-masala"
+								},
+								{
+									"ingredient": "cinnamon"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "sugar"
+								},
+								{
+									"ingredient": "oil"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add all of the baby greens and veggies to your baking dish (8x10 inch or similar size ceramic, glass or stoneware) , then pour on the sauce, and mix well to combine. Cover the dish loosely with parchment paper or foil and bake for 25 minutes. Remove the foil or parchment carefully. Meanwhile, roll out your puff pastry, if using, so it's about 2\" wider than it originally was. Cut it into circles or whatever shapes you like.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "baby-greens"
+								},
+								{
+									"ingredient": "mixed-vegetables"
+								},
+								{
+									"ingredient": "chickpeas"
+								},
+								{
+									"ingredient": "salt-2"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "blender"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "If using puff pastry, arrange the puff pastry cutouts over the top of the casserole. Then quickly Mix the maple syrup and non-dairy milk, and brush it onto the tops of the puff pastry(optional). Immediately Put dish back in the oven, Bake for 17 to 19 minutes until golden. If using biscuit dough that is not already in biscuit shape, pat down into 3/4 inch thick rectangle, use cookie cutter to cut biscuits, place biscuit dough in the casserole over the veggies. Put the dish back in the oven for 18 minutes or until golden. Cool for a few minutes, add a dash of cayenne and serve.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "puff-pastry"
+								}
+							]
+						},
+						{
+							"into": "cup",
+							"add": [
+								{
+									"ingredient": "maple-syrup"
+								},
+								{
+									"ingredient": "non-dairy-milk-2"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "cup"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "cayenne"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "stovetop",
+			"label": "Stovetop, no topping",
+			"equipment": [
+				{
+					"id": "blender",
+					"label": "Blender",
+					"kind": "blender",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "skillet",
+					"label": "Large skillet with lid",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"overrides": {
+				"puff-pastry": {
+					"omit": true
+				},
+				"maple-syrup": {
+					"omit": true
+				},
+				"non-dairy-milk-2": {
+					"omit": true
+				}
+			},
+			"steps": [
+				{
+					"section": "",
+					"text": "In a blender, add all the masala sauce ingredients. Blend well. Taste and adjust salt and spice, if needed. Do not add too much, as the spices and flavors get stronger while baking.",
+					"adds": [
+						{
+							"into": "blender",
+							"add": [
+								{
+									"ingredient": "non-dairy-milk"
+								},
+								{
+									"ingredient": "flour"
+								},
+								{
+									"ingredient": "cashews"
+								},
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "ginger"
+								},
+								{
+									"ingredient": "onion-powder"
+								},
+								{
+									"ingredient": "green-chili"
+								},
+								{
+									"ingredient": "garam-masala"
+								},
+								{
+									"ingredient": "cinnamon"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "sugar"
+								},
+								{
+									"ingredient": "oil"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Pour the sauce into a large skillet. Add all the greens and veggies, cover, and cook at medium heat for 20 to 25 minutes or until the veggies are tender.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "blender"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "baby-greens"
+								},
+								{
+									"ingredient": "mixed-vegetables"
+								},
+								{
+									"ingredient": "chickpeas"
+								},
+								{
+									"ingredient": "salt-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add a dash of cayenne and serve.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cayenne"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the ingredients in this recipe that contain gluten.",
+			"swaps": [
+				{
+					"ingredient": "flour",
+					"text": "1 tablespoon rice flour",
+					"items": [
+						{
+							"item": "rice flour",
+							"amount": {
+								"min": 1,
+								"max": 1
+							},
+							"unit": "tbsp"
+						}
+					]
+				},
+				{
+					"ingredient": "puff-pastry",
+					"text": "gluten-free biscuit dough, or leave the topping off",
+					"items": [
+						{
+							"item": "gluten-free biscuit dough",
+							"amount": null,
+							"unit": null
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "To make this without spices: Add some nutritional yeast, wine or lemon, black pepper and 1 tsp Italian herbs such as thyme, basil and sage. More protein: replace a cup of veggies with cooked chickpeas white bean or chopped tofu or vegan chicken . To make it on the stove, pour the sauce from Step 2 into a large skillet. Add all the greens and veggies. cover and cook at medium heat for 20to 25 minutes or until the veggies are tender. To make this nut-free, use the flour option instead of the cashews, and make sure that your non-dairy milk is nut-free. For soy-free, choose soy-free non-dairy milk and soy-free puff pastry or biscuit dough. To make this gluten-free, use the rice flour option and either omit the biscuits or use gluten-free biscuits such as my jalapeno cheddar biscuits. To bake it without biscuit topping, bake for 40 minutes. Remove foil, let cool for 5 minutes, and serve.",
+	"questions": [
+		{
+			"method": "oven",
+			"ingredient": "chickpeas",
+			"question": "The method never says when to add the optional chickpeas or tofu. I put them in with the vegetables."
+		},
+		{
+			"method": "oven",
+			"ingredient": "salt-2",
+			"question": "The method never says when to add this salt and pepper. I put it in with the vegetables."
+		}
+	]
+}

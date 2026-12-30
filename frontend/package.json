@@ -4,9 +4,13 @@
 	"version": "0.0.1",
 	"type": "module",
 	"scripts": {
+		"data": "node ../recipes/tools/build-site-data.mjs",
+		"predev": "npm run data",
 		"dev": "vite dev",
+		"prebuild": "npm run data",
 		"build": "vite build && node scripts/published-paths.mjs",
 		"preview": "vite preview",
+		"prepreview:build": "npm run data",
 		"preview:build": "node scripts/build-preview.mjs",
 		"prepare": "svelte-kit sync || echo ''"
 	},

@@ -19,8 +19,8 @@
     "export": "node export-recipes.js",
     "frontend:dev": "cd frontend && npm run dev",
     "preview:build": "cd frontend && npm run preview:build",
-    "frontend:build": "npm run export && cd frontend && npm run build",
-    "frontend:deploy": "npm run export && cd frontend && npm run deploy"
+    "frontend:build": "cd frontend && npm run build",
+    "frontend:deploy": "cd frontend && npm run deploy"
   },
   "keywords": [
     "recipe",

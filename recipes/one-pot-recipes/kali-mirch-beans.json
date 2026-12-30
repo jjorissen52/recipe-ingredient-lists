@@ -1,0 +1,536 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "kali-mirch-beans",
+	"title": "Kali Mirch Beans (Beans in Indian Black Pepper Cream sauce)",
+	"group": "Curries",
+	"source": {
+		"url": "https://www.veganricha.com/kali-mirch-beans/",
+		"name": "Vegan Richa"
+	},
+	"description": "Kali mirch beans (Beans in Indian Black pepper Cream sauce) uses the flavorful sauce from North Indian Chicken kali mirch( black pepper chicken curry) but with Beans! 1 pan, 30 mins, gluten-free, soy-free. This one pan meal is delicious with flatbread or sourdough for dipping or make it a fusion meal by serving over pasta, baked potato, or roasted cauliflower!",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT20M",
+		"total": "PT30M"
+	},
+	"servings": 3,
+	"glutenFree": "as-written",
+	"ingredients": [
+		{
+			"id": "oil",
+			"section": "",
+			"text": "1 teaspoon oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "whole-cloves",
+			"section": "",
+			"text": "2 whole cloves ((laung))",
+			"choices": [
+				[
+					{
+						"item": "whole cloves",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "(laung)"
+		},
+		{
+			"id": "bay-leaf",
+			"section": "",
+			"text": "1 bay leaf ((tej patta))",
+			"choices": [
+				[
+					{
+						"item": "bay leaf",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "(tej patta)"
+		},
+		{
+			"id": "cardamom-pods",
+			"section": "",
+			"text": "2 green cardamom pods (partially opened, (hari elaichi))",
+			"choices": [
+				[
+					{
+						"item": "cardamom pods",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "partially opened, (hari elaichi)"
+		},
+		{
+			"id": "cinnamon-stick",
+			"section": "",
+			"text": "2 inch cinnamon stick ((dal chini))",
+			"choices": [
+				[
+					{
+						"item": "cinnamon stick",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "inch"
+					}
+				]
+			],
+			"note": "(dal chini)"
+		},
+		{
+			"id": "black-pepper",
+			"section": "",
+			"text": "1 1/2 teaspoons freshly ground black pepper ((kali mirch))",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "(kali mirch)"
+		},
+		{
+			"id": "dried-fenugreek-leaves",
+			"section": "",
+			"text": "1 teaspoon dried fenugreek leaves ((kasoori methi))",
+			"choices": [
+				[
+					{
+						"item": "dried fenugreek leaves",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "(kasoori methi)"
+		},
+		{
+			"id": "garam-masala",
+			"section": "",
+			"text": "1/2 to 1 teaspoon garam masala",
+			"choices": [
+				[
+					{
+						"item": "garam masala",
+						"amount": {
+							"min": 0.5,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion",
+			"section": "",
+			"text": "1 cup finely chopped onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "ginger-garlic-paste",
+			"section": "",
+			"text": "1 tablespoon ginger garlic paste (or 3 cloves of garlic, minced and 1/2” of ginger, minced)",
+			"choices": [
+				[
+					{
+						"item": "ginger garlic paste",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "clove"
+					},
+					{
+						"item": "ginger",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "inch"
+					}
+				]
+			],
+			"note": "or 3 cloves of garlic, minced and 1/2” of ginger, minced"
+		},
+		{
+			"id": "salt",
+			"section": "",
+			"text": "1/2 teaspoon salt (divided)",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "divided"
+		},
+		{
+			"id": "non-dairy-yogurt",
+			"section": "",
+			"text": "1/3 cup non-dairy yogurt (or non-dairy cream or 1 to 1 1/2 cups of thick non-dairy milk)",
+			"choices": [
+				[
+					{
+						"item": "non-dairy yogurt",
+						"amount": {
+							"min": 0.3333,
+							"max": 0.3333
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "non-dairy cream",
+						"amount": {
+							"min": 0.3333,
+							"max": 0.3333
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "non-dairy milk",
+						"amount": {
+							"min": 1,
+							"max": 1.5
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or non-dairy cream or 1 to 1 1/2 cups of thick non-dairy milk"
+		},
+		{
+			"id": "spinach",
+			"section": "",
+			"text": "1 to 2 ounces frozen spinach (or fresh spinach)",
+			"choices": [
+				[
+					{
+						"item": "spinach",
+						"amount": {
+							"min": 1,
+							"max": 2
+						},
+						"unit": "oz",
+						"buy": "frozen spinach"
+					}
+				]
+			],
+			"note": "or fresh spinach"
+		},
+		{
+			"id": "water",
+			"section": "",
+			"text": "1 cup water (or stock or non dairy milk)",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "non-dairy milk",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or stock or non dairy milk"
+		},
+		{
+			"id": "white-beans",
+			"section": "",
+			"text": "15 ounce can white beans (drained, or 1 1/2 cups cooked beans, such as cannellini, great northern, butter beans, or chickpeas)",
+			"choices": [
+				[
+					{
+						"item": "white beans",
+						"buy": "canned white beans",
+						"amount": {
+							"min": 15,
+							"max": 15
+						},
+						"unit": "oz"
+					}
+				],
+				[
+					{
+						"item": "white beans",
+						"buy": "cooked white beans",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "chickpeas",
+						"buy": "cooked chickpeas",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "drained, or 1 1/2 cups cooked beans, such as cannellini, great northern, butter beans, or chickpeas"
+		},
+		{
+			"id": "red-pepper-flakes",
+			"section": "",
+			"text": "red pepper flakes, black pepper, cilantro, and vegan parmesan (for garnish)",
+			"choices": [
+				[
+					{
+						"item": "red pepper flakes",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "black pepper",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "cilantro",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "vegan parmesan",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "for garnish"
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large skillet with lid",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Heat a skillet over medium heat, and add the oil. Once the oil is hot, add the cloves, bay leaf, cardamom, and cinnamon stick and cook for about 30 seconds, until the bay leaf changes color and the cinnamon stick gets fragrant. Then, reduce the heat to medium-low, and add the black pepper, fenugreek, and garam masala. Mix for a few seconds to infuse the oil, then stir in the onion and 1/4 teaspoon of the salt. Increase the heat back to medium and cook, stirring frequently, until the onion is golden, about 7 to 10 minutes. Add splashes of water to help the onions cook and brown evenly.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "whole-cloves"
+								},
+								{
+									"ingredient": "bay-leaf"
+								},
+								{
+									"ingredient": "cardamom-pods"
+								},
+								{
+									"ingredient": "cinnamon-stick"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "black-pepper"
+								},
+								{
+									"ingredient": "dried-fenugreek-leaves"
+								},
+								{
+									"ingredient": "garam-masala"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "salt",
+									"portion": "1/2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Then, mix in the ginger garlic paste, and cook for 30 seconds. If the paste is splattering, add a splash of water to help it calm down. If you’re using minced ginger and garlic, cook for a minute or until the garlic is starting to turn golden.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "ginger-garlic-paste"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Now, mix in the non-dairy yogurt, remaining 1/4 teaspoon of salt, spinach, and water or stock or non dairy milk, and bring to a boil. Then, stir in the beans. Taste and adjust the salt and flavor. You can add in more black pepper for more heat at this point and more salt, if needed, or some non dairy cream or cheese for creamier. Then partially cover and simmer for 5 minutes. Switch off the heat, then garnish with the red pepper flakes, black pepper, cilantro, and vegan parmesan and serve.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "non-dairy-yogurt"
+								},
+								{
+									"ingredient": "salt",
+									"portion": "1/2"
+								},
+								{
+									"ingredient": "spinach"
+								},
+								{
+									"ingredient": "water"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "white-beans"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "red-pepper-flakes"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Serve kali mirch beans with garlic bread, naan, flatbread, toasted sourdough. For a fusion dish, you can spoon it over a baked potato, seared cauliflower, or your favorite pasta!",
+					"adds": []
+				}
+			]
+		}
+	],
+	"variants": [],
+	"notes": "This recipe is naturally gluten-free. It’s soy-free and nut-free as long as you use soy-free and/or nut-free non-dairy yogurt and vegan parmesan. Use other proteins, if you prefer, like other types of beans, chickpeas, chickpea tofu, crisped up or baked tofu, seitan, soy curls, or other vegan chicken substitutes that you like. If you’re using tofu or any other larger protein, marinate it in about 1/2 teaspoon of black pepper and some salt, garlic, and oil, then bake or pan fry it before adding to the sauce."
+}

@@ -1,0 +1,747 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "marry-me-tofu",
+	"title": "Marry Me Tofu Bake",
+	"group": "Bakes",
+	"source": {
+		"url": "https://www.veganricha.com/marry-me-tofu/",
+		"name": "Vegan Richa"
+	},
+	"description": "Marry me tofu bake is like a high protein plant-based lasagna style bake. Tofu, creamy smoky sauce, spinach sun-dried tomato tofu ricotta, and no pasta! It is a layered tofu bake like my tofu parmigiana. Easy to make all in one baking dish!",
+	"times": {
+		"prep": "PT15M",
+		"cook": "PT25M",
+		"total": "PT40M"
+	},
+	"servings": 4,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "tofu",
+			"section": "For the Tofu",
+			"text": "15 ounces firm or extra-firm tofu (pressed for at least 15 minutes and sliced into 12 or more slices)",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 15,
+							"max": 15
+						},
+						"unit": "oz",
+						"buy": "firm or extra-firm tofu"
+					}
+				]
+			],
+			"note": "pressed for at least 15 minutes and sliced into 12 or more slices"
+		},
+		{
+			"id": "cashews",
+			"section": "For the Smoky Marry Me Cream Sauce",
+			"text": "3 tablespoons raw cashews (soaked for 10 minutes, or use hemp seeds for nutfree)",
+			"choices": [
+				[
+					{
+						"item": "cashews",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "hemp seeds",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "soaked for 10 minutes, or use hemp seeds for nutfree"
+		},
+		{
+			"id": "tofu-2",
+			"section": "For the Smoky Marry Me Cream Sauce",
+			"text": "2 ounces firm tofu",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "oz",
+						"buy": "firm tofu"
+					}
+				]
+			]
+		},
+		{
+			"id": "pasta-sauce",
+			"section": "For the Smoky Marry Me Cream Sauce",
+			"text": "10 ounces pasta sauce (or marinara sauce)",
+			"choices": [
+				[
+					{
+						"item": "pasta sauce",
+						"buy": "marinara or pasta sauce",
+						"amount": {
+							"min": 10,
+							"max": 10
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "or marinara sauce"
+		},
+		{
+			"id": "salt",
+			"section": "For the Smoky Marry Me Cream Sauce",
+			"text": "1/4 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "smoked-paprika",
+			"section": "For the Smoky Marry Me Cream Sauce",
+			"text": "1 teaspoon smoked paprika",
+			"choices": [
+				[
+					{
+						"item": "smoked paprika",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "nutritional-yeast",
+			"section": "For the Smoky Marry Me Cream Sauce",
+			"text": "1 to 2 tablespoons nutritional yeast",
+			"choices": [
+				[
+					{
+						"item": "nutritional yeast",
+						"amount": {
+							"min": 1,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "spinach",
+			"section": "For the Spinach ricotta Filling",
+			"text": "8 ounces frozen spinach (thawed, lightly squeezed, and then weighed)",
+			"choices": [
+				[
+					{
+						"item": "spinach",
+						"amount": {
+							"min": 8,
+							"max": 8
+						},
+						"unit": "oz",
+						"buy": "frozen spinach"
+					}
+				]
+			],
+			"note": "thawed, lightly squeezed, and then weighed"
+		},
+		{
+			"id": "tofu-3",
+			"section": "For the Spinach ricotta Filling",
+			"text": "2 ounces firm tofu",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "oz",
+						"buy": "firm tofu"
+					}
+				]
+			]
+		},
+		{
+			"id": "vegan-mozzarella",
+			"section": "For the Spinach ricotta Filling",
+			"text": "1/2 cup vegan mozzarella",
+			"choices": [
+				[
+					{
+						"item": "vegan mozzarella",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "italian-herbs",
+			"section": "For the Spinach ricotta Filling",
+			"text": "2 teaspoons Italian seasoning",
+			"choices": [
+				[
+					{
+						"item": "italian herbs",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "sun-dried-tomato",
+			"section": "For the Spinach ricotta Filling",
+			"text": "2 tablespoons chopped sun-dried tomato",
+			"choices": [
+				[
+					{
+						"item": "sun-dried tomato",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic-powder",
+			"section": "For the Spinach ricotta Filling",
+			"text": "1 teaspoon garlic powder",
+			"choices": [
+				[
+					{
+						"item": "garlic powder",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion-powder",
+			"section": "For the Spinach ricotta Filling",
+			"text": "1 teaspoon onion powder",
+			"choices": [
+				[
+					{
+						"item": "onion powder",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "red-pepper-flakes",
+			"section": "For the Spinach ricotta Filling",
+			"text": "1/2 teaspoon red pepper flakes",
+			"choices": [
+				[
+					{
+						"item": "red pepper flakes",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt-2",
+			"section": "For the Spinach ricotta Filling",
+			"text": "1/2 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper",
+			"section": "For the Spinach ricotta Filling",
+			"text": "1/2 teaspoon black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "breadcrumbs",
+			"section": "For the Topping",
+			"text": "2 to 3 tablespoons breadcrumbs (use gluten-free if needed)",
+			"choices": [
+				[
+					{
+						"item": "breadcrumbs",
+						"amount": {
+							"min": 2,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "use gluten-free if needed"
+		},
+		{
+			"id": "vegan-parmesan",
+			"section": "For the Topping",
+			"text": "vegan parmesan, or mozzarella (optional)",
+			"choices": [
+				[
+					{
+						"item": "vegan parmesan",
+						"amount": null,
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "vegan mozzarella",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "optional"
+		},
+		{
+			"id": "olive-oil",
+			"section": "For the Topping",
+			"text": "1 teaspoon olive oil (for drizzling)",
+			"choices": [
+				[
+					{
+						"item": "olive oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "for drizzling"
+		},
+		{
+			"id": "mushroom",
+			"section": "Optional Veggies Additions",
+			"text": "4 ounces sliced mushrooms (or thinly sliced vegetables such as peppers or zucchini)",
+			"choices": [
+				[
+					{
+						"item": "mushroom",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "oz"
+					}
+				],
+				[
+					{
+						"item": "bell pepper",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "oz"
+					}
+				],
+				[
+					{
+						"item": "zucchini",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"optional": true,
+			"note": "or thinly sliced vegetables such as peppers or zucchini"
+		},
+		{
+			"id": "water",
+			"section": "",
+			"text": "1/2 cup water, for the sauce",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper-2",
+			"section": "",
+			"text": "black pepper and red pepper flakes, for topping",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "red pepper flakes",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "dish",
+					"label": "8x10 baking dish",
+					"kind": "baking-dish",
+					"required": true,
+					"specialty": false,
+					"sizeInches": [
+						8,
+						10
+					]
+				},
+				{
+					"id": "blender",
+					"label": "Blender",
+					"kind": "blender",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "bowl",
+					"label": "Mixing bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "paper",
+					"label": "Parchment paper",
+					"kind": "cover",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Press and slice the tofu if you haven't already. The tofu for the sauce and spinach filling don’t need to be pressed. Just slice and set aside. Slice up your vegetables or mushrooms, if using, and set them aside.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "To make the creamy sauce, add all sauce ingredients to a blender with 1/2 cup of water. Blend for 1 minute, let sit for 2–3 minutes, then blend again for 30 seconds until, repeating until creamy. If the sauce is too thick, add 2 to 3 more tablespoons of water at a time and blend again. Set aside.",
+					"adds": [
+						{
+							"into": "blender",
+							"add": [
+								{
+									"ingredient": "cashews"
+								},
+								{
+									"ingredient": "tofu-2"
+								},
+								{
+									"ingredient": "pasta-sauce"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "smoked-paprika"
+								},
+								{
+									"ingredient": "nutritional-yeast"
+								},
+								{
+									"ingredient": "water"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "To make the filling, add the spinach to a bowl and crumble the tofu into it. Add the remaining filling ingredients and mix well, pressing slightly to combine. Set aside.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "spinach"
+								},
+								{
+									"ingredient": "tofu-3"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "vegan-mozzarella"
+								},
+								{
+									"ingredient": "italian-herbs"
+								},
+								{
+									"ingredient": "sun-dried-tomato"
+								},
+								{
+									"ingredient": "garlic-powder"
+								},
+								{
+									"ingredient": "onion-powder"
+								},
+								{
+									"ingredient": "red-pepper-flakes"
+								},
+								{
+									"ingredient": "salt-2"
+								},
+								{
+									"ingredient": "black-pepper"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Preheat the oven to 400°F (205°C). In an 8x10” or similar-sized baking dish, spread some of the creamy pasta sauce at the bottom using a spatula. Layer in some vegetables, if using. Add a layer of tofu slices, spacing them about 1/2”, so the the filling can get between the tofu slices. Top with the spinach ricotta mixture, then add another layer of creamy sauce, followed by more mushrooms or vegetables, another tofu layer, and more spinach ricotta mixture topped with dollops of any remaining sauce. Depending on the size of your baking dish, you make get 1, 2, or 3 layers of the tofu, so do one more layer of sauce, tofu, and spinach ricotta mixture, if you have more. Add a few spoons of the smoky sauce on top.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "blender",
+									"portion": "some"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "mushroom",
+									"portion": "some"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "tofu",
+									"portion": "some"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "bowl",
+									"portion": "some"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "blender",
+									"portion": "some"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "mushroom",
+									"portion": "rest"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "tofu",
+									"portion": "rest"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "bowl",
+									"portion": "rest"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "blender",
+									"portion": "rest"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Sprinkle the breadcrumbs on top along with some black pepper, red pepper flakes, if you like, and the optional vegan parmesan. Drizzle with olive oil. Bake for 25 to 30 minutes. After 15 minutes, place a piece of parchment paper over the dish, so the top doesn’t get overly golden or dry out.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "breadcrumbs"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "vegan-parmesan"
+								},
+								{
+									"ingredient": "black-pepper-2"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "olive-oil"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Remove the pan from the oven, and let sit for 5 minutes. Then, slice and serve this hot and delicious marry me tofu as is or garnished with fresh basil, and serve with toasted sourdough, over pasta, or however you like.",
+					"adds": []
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients.",
+			"swaps": [
+				{
+					"ingredient": "breadcrumbs",
+					"text": "2 to 3 tablespoons gluten-free breadcrumbs",
+					"items": [
+						{
+							"item": "gluten-free breadcrumbs",
+							"amount": {
+								"min": 2,
+								"max": 3
+							},
+							"unit": "tbsp"
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "If you have sauce left after adding the dollops on top, rinse out the blender with 1-2 tbsp water, pour it around the sides of the baking dish. To make this gluten-free, omit the breadcrumbs or use gluten-free breadcrumbs. For a nut-free version, use hemp seeds or a mix of hemp and pumpkin seeds for the sauce, and make sure that your vegan cheese is nut-free. For soy-free, use cooked lasagna sheets or chickpea tofu instead of tofu and make sure the vegan cheese is soy-free. When omitting the tofu in the filling, replace it with more vegan cheese or chickpea flour tofu. When you omit the tofu in the sauce, add 1 more tablespoon of cashews for extra creaminess. Add Pasta or lasagna: you can add cooked pasta or lasagna along with tofu or instead of tofu. Depending on the volume, double the sauce, add a bit more water to the sauce to make a thinner sauce with pasta, layer and bake. Store: Assemble and refrigerate for upto 3 days and bake when needed. You can also refrigerate the baked dish for upto 3 days. Reheat in the oven for 10 mins or microwave. Freeze baking dish after assembly without breadcrumbs. Cover tightly with foil or parchment or other wrap. Bake from the freezer for 40 minutes or longer. Deeper dish will take longer to bake from frozen."
+}

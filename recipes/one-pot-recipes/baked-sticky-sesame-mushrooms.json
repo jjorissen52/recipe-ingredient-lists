@@ -1,0 +1,616 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "baked-sticky-sesame-mushrooms",
+	"title": "Sticky Sesame Mushrooms Baked",
+	"group": "Other",
+	"source": {
+		"url": "https://www.veganricha.com/baked-sticky-sesame-mushrooms/",
+		"name": "Vegan Richa"
+	},
+	"description": "These Sticky Sesame Mushrooms are baked in the oven and served with the most addictive sweet and salty sesame sauce in just 1 pan. Serve them with rice and sprinkled with toasted sesame seeds for the ultimate vegan dinner. Glutenfree Nutfree recipe",
+	"times": {
+		"prep": "PT5M",
+		"cook": "PT35M",
+		"total": "PT40M"
+	},
+	"servings": 4,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "mushroom",
+			"section": "For the mushrooms",
+			"text": "14 ounces mushrooms such as portobello, (Oyster, white mushrooms or cremini mushrooms sliced into 1/4 inch thick slices)",
+			"choices": [
+				[
+					{
+						"item": "mushroom",
+						"amount": {
+							"min": 14,
+							"max": 14
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "Oyster, white mushrooms or cremini mushrooms sliced into 1/4 inch thick slices"
+		},
+		{
+			"id": "sesame-oil",
+			"section": "For the mushrooms",
+			"text": "2 teaspoons sesame oil",
+			"choices": [
+				[
+					{
+						"item": "sesame oil",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cornstarch",
+			"section": "For the mushrooms",
+			"text": "1 tablespoon cornstarch (or other starch such as arrowroot or tapioca)",
+			"choices": [
+				[
+					{
+						"item": "cornstarch",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "arrowroot starch",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "tapioca starch",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or other starch such as arrowroot or tapioca"
+		},
+		{
+			"id": "sesame-oil-2",
+			"section": "For the sauce",
+			"text": "1 teaspoon sesame oil",
+			"choices": [
+				[
+					{
+						"item": "sesame oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "ginger",
+			"section": "For the sauce",
+			"text": "2 teaspoons minced ginger",
+			"choices": [
+				[
+					{
+						"item": "ginger",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic",
+			"section": "For the sauce",
+			"text": "3 cloves garlic minced",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "clove"
+					}
+				]
+			]
+		},
+		{
+			"id": "soy-sauce",
+			"section": "For the sauce",
+			"text": "3 tablespoons soy sauce (, use tamari for gluten-free)",
+			"choices": [
+				[
+					{
+						"item": "soy sauce",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "use tamari for gluten-free"
+		},
+		{
+			"id": "black-pepper",
+			"section": "For the sauce",
+			"text": "1/2 teaspoon black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "maple-syrup",
+			"section": "For the sauce",
+			"text": "3 tablespoons maple syrup (, 1 tbsp more depending on how sweet you like your sauce)",
+			"choices": [
+				[
+					{
+						"item": "maple syrup",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "1 tbsp more depending on how sweet you like your sauce"
+		},
+		{
+			"id": "rice-vinegar",
+			"section": "For the sauce",
+			"text": "1 1/2 tablespoons rice vinegar",
+			"choices": [
+				[
+					{
+						"item": "rice vinegar",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "sambal-oelek",
+			"section": "For the sauce",
+			"text": "2 teaspoons sambal oelek (less or more to your heat preference. Or other Asian chili sauce or Gochujang)",
+			"choices": [
+				[
+					{
+						"item": "sambal oelek",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "gochujang",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "less or more to your heat preference. Or other Asian chili sauce or Gochujang",
+			"choiceNotes": {
+				"1": "Often contains wheat; check the label if you need gluten-free."
+			}
+		},
+		{
+			"id": "cornstarch-2",
+			"section": "For the sauce",
+			"text": "2 teaspoons cornstarch",
+			"choices": [
+				[
+					{
+						"item": "cornstarch",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "water",
+			"section": "For the sauce",
+			"text": "2 tablespoons water",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "green-onion",
+			"section": "For the sauce",
+			"text": "Sesame seeds and green onion for garnish",
+			"choices": [
+				[
+					{
+						"item": "green onion",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "sesame seeds",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "water-2",
+			"section": "",
+			"text": "2 tablespoons water, for the pot",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		}
+	],
+	"methods": [
+		{
+			"id": "oven",
+			"label": "Oven-baked",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "dish",
+					"label": "8.5x6 baking dish",
+					"kind": "baking-dish",
+					"required": true,
+					"specialty": false,
+					"sizeInches": [
+						8.5,
+						6
+					]
+				},
+				{
+					"id": "cup",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "In a bowl or a baking dish(8.5 by 6 inch or larger stoneware or ceramic dish*), add the mushrooms and add the sesame oil. Toss well to coat.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "mushroom"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "sesame-oil"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Then sprinkle the cornstarch all over. Toss well and then spread the mushrooms out in the baking dish so they don’t overlap too much.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "cornstarch"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Then bake at 400 degrees Fahrenheit(205c) for 20 minutes until the mushrooms are starting to get golden and shrink a little.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Remove the dish from the oven . Some of the mushrooms might get stuck in the bottom. That's fine, they will come off of the bottom when you add the sauce.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Add all of the sauce ingredients except the cornstarch and water to the baking dish. Then mix the cornstarch in the water and add that in. Mix really well. While you're mixing the sauce, try to dislodge the mushrooms if any are stuck.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "sesame-oil-2"
+								},
+								{
+									"ingredient": "ginger"
+								},
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "soy-sauce"
+								},
+								{
+									"ingredient": "black-pepper"
+								},
+								{
+									"ingredient": "maple-syrup"
+								},
+								{
+									"ingredient": "rice-vinegar"
+								},
+								{
+									"ingredient": "sambal-oelek"
+								}
+							]
+						},
+						{
+							"into": "cup",
+							"add": [
+								{
+									"ingredient": "cornstarch-2"
+								},
+								{
+									"ingredient": "water"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "cup"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Then put it back in the oven to bake for 10-15 minutes or until the sauce is boiling and thickening.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Mix well and then remove the dish.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Taste and adjust salt and flavor carefully. Garnish with sesame seeds and green onions and serve with rice, quinoa or over noodles.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "green-onion"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "instant-pot",
+			"label": "Instant Pot",
+			"equipment": [
+				{
+					"id": "cooker",
+					"label": "Instant Pot",
+					"kind": "pressure-cooker",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "cup",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"overrides": {
+				"cornstarch": {
+					"omit": true
+				}
+			},
+			"steps": [
+				{
+					"section": "",
+					"text": "Add the mushrooms, both amounts of sesame oil, the ginger, garlic, soy sauce, black pepper, maple syrup, rice vinegar, sambal oelek and 2 tablespoons of water to the Instant Pot. Skip coating the mushrooms with starch.",
+					"adds": [
+						{
+							"into": "cooker",
+							"add": [
+								{
+									"ingredient": "mushroom"
+								},
+								{
+									"ingredient": "sesame-oil"
+								},
+								{
+									"ingredient": "sesame-oil-2"
+								},
+								{
+									"ingredient": "ginger"
+								},
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "soy-sauce"
+								},
+								{
+									"ingredient": "black-pepper"
+								},
+								{
+									"ingredient": "maple-syrup"
+								},
+								{
+									"ingredient": "rice-vinegar"
+								},
+								{
+									"ingredient": "sambal-oelek"
+								},
+								{
+									"ingredient": "water-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Pressure cook for 17–18 minutes. Quick release after 5 minutes.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Mix the cornstarch with its water, add it to the pot, and sauté for 2–3 minutes to thicken.",
+					"adds": [
+						{
+							"into": "cup",
+							"add": [
+								{
+									"ingredient": "cornstarch-2"
+								},
+								{
+									"ingredient": "water"
+								}
+							]
+						},
+						{
+							"into": "cooker",
+							"add": [
+								{
+									"from": "cup"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Taste and adjust salt and flavor carefully. Garnish with sesame seeds and green onions and serve with rice, quinoa or over noodles.",
+					"adds": [
+						{
+							"into": "cooker",
+							"add": [
+								{
+									"ingredient": "green-onion"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients.",
+			"swaps": [
+				{
+					"ingredient": "soy-sauce",
+					"text": "3 tablespoons tamari",
+					"items": [
+						{
+							"item": "tamari",
+							"amount": {
+								"min": 3,
+								"max": 3
+							},
+							"unit": "tbsp"
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "For additional protein, bake 7 oz pressed and cubed extra firm tofu along with the mushrooms. Add 1 teaspoon of sesame oil and 1 tablespoon of cornstarch and toss the tofu and spread it out with the mushrooms on a larger baking dish and then bake. Reduce mushrooms to 10-12 oz to have enough sauce for added tofu. *You want to use a smaller baking dish here because the mushrooms are going to shrink and you don't want the sauce to just spread all over. I use 8.5 inch by 6 inches baking dish. Instant pot: dump everything in with 2 tbsp water in the instant pot(skip coating the mushrooms with starch and also don’t add cornstarch slurry)pressure cook 17-18 mins. Quick release after 5 mins then add the cornstarch slurry and sauté for 2-3 mins to thicken"
+}

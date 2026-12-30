@@ -1,0 +1,1594 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "restaurant-style-butter-chicken",
+	"title": "Restaurant-Style Butter Chicken",
+	"group": "Curries",
+	"source": {
+		"url": "https://www.veganricha.com/restaurant-style-butter-chicken/",
+		"name": "Vegan Richa"
+	},
+	"description": "You will love this delicious, restaurant-style butter chicken recipe! Marinated and crisped Tofu is our ”chicken” in a creamy, decadent Indian butter curry sauce. Find out how to make vegan butter chicken tofu! (gluten-free with nut-free and soy-free options)",
+	"times": {
+		"prep": "PT30M",
+		"cook": "PT45M",
+		"total": "PT75M"
+	},
+	"servings": 4,
+	"glutenFree": "as-written",
+	"ingredients": [
+		{
+			"id": "tofu",
+			"section": "For the Tofu Chicken",
+			"text": "14 ounces extra firm tofu (pressed for at least 15 minutes, then torn into 3/4” bite-sized pieces)",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 14,
+							"max": 14
+						},
+						"unit": "oz",
+						"buy": "extra firm tofu"
+					}
+				]
+			],
+			"note": "pressed for at least 15 minutes, then torn into 3/4” bite-sized pieces"
+		},
+		{
+			"id": "non-dairy-yogurt",
+			"section": "For the Tofu Chicken",
+			"text": "2 tablespoons non-dairy yogurt (or non dairy cream)",
+			"choices": [
+				[
+					{
+						"item": "non-dairy yogurt",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "non-dairy cream",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or non dairy cream"
+		},
+		{
+			"id": "ginger-garlic-paste",
+			"section": "For the Tofu Chicken",
+			"text": "1 tablespoon ginger garlic paste (or use 3 cloves minced garlic and 1/2” ginger, minced plus 1 teaspoon lemon juice.)",
+			"choices": [
+				[
+					{
+						"item": "ginger garlic paste",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "clove"
+					},
+					{
+						"item": "ginger",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "inch"
+					},
+					{
+						"item": "lemon juice",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or use 3 cloves minced garlic and 1/2” ginger, minced plus 1 teaspoon lemon juice."
+		},
+		{
+			"id": "garam-masala",
+			"section": "For the Tofu Chicken",
+			"text": "1/2 teaspoon garam masala",
+			"choices": [
+				[
+					{
+						"item": "garam masala",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "dried-fenugreek-leaves",
+			"section": "For the Tofu Chicken",
+			"text": "1 teaspoon dried fenugreek leaves ((kasoori methi))",
+			"choices": [
+				[
+					{
+						"item": "dried fenugreek leaves",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "(kasoori methi)"
+		},
+		{
+			"id": "kashmiri-chili-powder",
+			"section": "For the Tofu Chicken",
+			"text": "2 teaspoons Kashmiri chili powder",
+			"choices": [
+				[
+					{
+						"item": "kashmiri chili powder",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "chaat-masala",
+			"section": "For the Tofu Chicken",
+			"text": "1/2 teaspoon chaat masala blend (or use 1/8 teaspoon Indian sulfur salt (aka kaala namak or black salt))",
+			"choices": [
+				[
+					{
+						"item": "chaat masala",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "black salt",
+						"amount": {
+							"min": 0.125,
+							"max": 0.125
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or use 1/8 teaspoon Indian sulfur salt (aka kaala namak or black salt)"
+		},
+		{
+			"id": "salt",
+			"section": "For the Tofu Chicken",
+			"text": "1/2 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cornstarch",
+			"section": "For the Tofu Chicken",
+			"text": "2 tablespoons cornstarch (or other starch)",
+			"choices": [
+				[
+					{
+						"item": "cornstarch",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or other starch"
+		},
+		{
+			"id": "oil",
+			"section": "For the Tofu Chicken",
+			"text": "2 teaspoons oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "oil-2",
+			"section": "For the Butter Chicken Sauce",
+			"text": "2 teaspoons oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cumin-seeds",
+			"section": "For the Butter Chicken Sauce",
+			"text": "1/2 teaspoon cumin seeds",
+			"choices": [
+				[
+					{
+						"item": "cumin seeds",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "coriander-seeds",
+			"section": "For the Butter Chicken Sauce",
+			"text": "1 teaspoon coriander seeds (or use 1 tablespoon ground coriander (add later, with the garam masala))",
+			"choices": [
+				[
+					{
+						"item": "coriander seeds",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "ground coriander",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or use 1 tablespoon ground coriander (add later, with the garam masala)",
+			"choiceNotes": {
+				"1": "Add later, with the garam masala."
+			}
+		},
+		{
+			"id": "onion",
+			"section": "For the Butter Chicken Sauce",
+			"text": "1 1/2 cups chopped red onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "cup",
+						"buy": "red onion"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt-2",
+			"section": "For the Butter Chicken Sauce",
+			"text": "1/2 teaspoon salt (divided)",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "divided"
+		},
+		{
+			"id": "ginger-garlic-paste-2",
+			"section": "For the Butter Chicken Sauce",
+			"text": "2 tablespoons ginger garlic paste (or use chopped 6 cloves garlic, 1 inch ginger)",
+			"choices": [
+				[
+					{
+						"item": "ginger garlic paste",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 6,
+							"max": 6
+						},
+						"unit": "clove"
+					},
+					{
+						"item": "ginger",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "inch"
+					}
+				]
+			],
+			"note": "or use chopped 6 cloves garlic, 1 inch ginger"
+		},
+		{
+			"id": "turmeric",
+			"section": "For the Butter Chicken Sauce",
+			"text": "1/4 teaspoon turmeric",
+			"choices": [
+				[
+					{
+						"item": "turmeric",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "kashmiri-chili-powder-2",
+			"section": "For the Butter Chicken Sauce",
+			"text": "2 teaspoons Kashmiri chili powder",
+			"choices": [
+				[
+					{
+						"item": "kashmiri chili powder",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "garam-masala-2",
+			"section": "For the Butter Chicken Sauce",
+			"text": "1 teaspoon garam masala",
+			"choices": [
+				[
+					{
+						"item": "garam masala",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "dried-fenugreek-leaves-2",
+			"section": "For the Butter Chicken Sauce",
+			"text": "1 teaspoon dried fenugreek leaves",
+			"choices": [
+				[
+					{
+						"item": "dried fenugreek leaves",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "tomato-puree",
+			"section": "For the Butter Chicken Sauce",
+			"text": "10 ounces canned tomato puree ((or unseasoned tomato sauce/ passata))",
+			"choices": [
+				[
+					{
+						"item": "tomato puree",
+						"amount": {
+							"min": 10,
+							"max": 10
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "(or unseasoned tomato sauce/ passata)"
+		},
+		{
+			"id": "cashews",
+			"section": "For the Butter Chicken Sauce",
+			"text": "3 tablespoons raw cashews",
+			"choices": [
+				[
+					{
+						"item": "cashews",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "coconut-milk",
+			"section": "For the Butter Chicken Sauce",
+			"text": "1 cup coconut milk",
+			"choices": [
+				[
+					{
+						"item": "coconut milk",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "vegan-butter",
+			"section": "For the Spiced Oil",
+			"text": "1 teaspoon vegan butter (or oil)",
+			"choices": [
+				[
+					{
+						"item": "vegan butter",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or oil"
+		},
+		{
+			"id": "bay-leaf",
+			"section": "For the Spiced Oil",
+			"text": "1 bay leaf",
+			"choices": [
+				[
+					{
+						"item": "bay leaf",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "cardamom-pods",
+			"section": "For the Spiced Oil",
+			"text": "2 green cardamom pods (partially opened)",
+			"choices": [
+				[
+					{
+						"item": "cardamom pods",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "partially opened"
+		},
+		{
+			"id": "whole-cloves",
+			"section": "For the Spiced Oil",
+			"text": "2 whole cloves",
+			"choices": [
+				[
+					{
+						"item": "whole cloves",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "cinnamon-stick",
+			"section": "For the Spiced Oil",
+			"text": "1\" or 2\" cinnamon stick",
+			"choices": [
+				[
+					{
+						"item": "cinnamon stick",
+						"amount": {
+							"min": 1,
+							"max": 2
+						},
+						"unit": "inch"
+					}
+				]
+			]
+		},
+		{
+			"id": "dried-fenugreek-leaves-3",
+			"section": "For the Spiced Oil",
+			"text": "1/2 teaspoon dried fenugreek leaves (crushed)",
+			"choices": [
+				[
+					{
+						"item": "dried fenugreek leaves",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "crushed"
+		},
+		{
+			"id": "cilantro",
+			"section": "For Garnish",
+			"text": "chopped cilantro, lemon juice, chopped green chili such as Serrano,  cayenne or pepper flakes",
+			"choices": [
+				[
+					{
+						"item": "cilantro",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "lemon juice",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "green chili",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "red pepper flakes",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "water",
+			"section": "",
+			"text": "1 cup water, for blending the sauce",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "sugar",
+			"section": "",
+			"text": "1/4 to 1/2 teaspoon sugar, for a sweeter sauce",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "sugar",
+						"amount": {
+							"min": 0.25,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"optional": true
+		}
+	],
+	"methods": [
+		{
+			"id": "pan-fried",
+			"label": "Pan-fried tofu",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large skillet",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "blender",
+					"label": "Blender",
+					"kind": "blender",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "bowl",
+					"label": "Mixing bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl2",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "Make the tandoori tofu chicken",
+					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the non-dairy yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat. Now, you can pan fry, bake, or air fry the tofu.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "tofu"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "non-dairy-yogurt"
+								},
+								{
+									"ingredient": "ginger-garlic-paste"
+								}
+							]
+						},
+						{
+							"into": "bowl2",
+							"add": [
+								{
+									"ingredient": "garam-masala"
+								},
+								{
+									"ingredient": "dried-fenugreek-leaves"
+								},
+								{
+									"ingredient": "kashmiri-chili-powder"
+								},
+								{
+									"ingredient": "chaat-masala"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "cornstarch"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"from": "bowl2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tandoori tofu chicken",
+					"text": "To pan fry, heat the oil in a skillet over medium-high heat. Once the oil is hot, spread the oil on the skillet and then transfer the coated tofu onto the skillet, and spread into a single layer. Let this tofu sit undisturbed for 2 to 3 minutes, so that the bottoms can crisp, and it can release from the pan. Once the tofu is releasing from the pan, flip the tofu and continue to cook the other side, and repeat 2 to 3 times, until the tofu is golden and crisp on most of the edges. This can take anywhere from 6 to 8 minutes. Set aside for now.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"from": "skillet"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "Reduce the heat to medium, and add the oil to the same pan you used for the tofu. Once oil is hot, add the cumin seeds and coriander seeds and mix, and let the cumin seeds start to change color significantly and get fragrant. This will take anywhere from 30 seconds to 2 minutes, depending on your pan.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cumin-seeds"
+								},
+								{
+									"ingredient": "coriander-seeds"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "Add in the chopped onion and 1/4 teaspoon of the salt and cook until the onions are starting to turn translucent. Add a splash of water in between to help the onions cook evenly. (We don't want the onions to reduce too much, because we're also using the onions as some of the volume of the sauce). Once the onion is translucent, add a splash of water and the ginger garlic paste. Mix well, then add in all of the ground spices and remaining salt. Mix and cook this for 30 seconds if you’re using ginger garlic paste, and cook this for up to 1 minute for minced ginger and garlic. Add a splash of water or oil to help the minced garlic cook. Then, stir in the tomato puree and cook for 2 minutes. Then, mix in the cashews and coconut milk. Bring that to a boil, then let this simmer for 4 to 5 minutes, then switch off the heat and let the sauce cool for 5 to 10 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "ginger-garlic-paste-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "turmeric"
+								},
+								{
+									"ingredient": "kashmiri-chili-powder-2"
+								},
+								{
+									"ingredient": "garam-masala-2"
+								},
+								{
+									"ingredient": "dried-fenugreek-leaves-2"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "tomato-puree"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cashews"
+								},
+								{
+									"ingredient": "coconut-milk"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "Add the cooled sauce to a blender with a cup of water, and blend until smooth. I usually blend it for a minute, and then let it sit for 4 or 5 minutes, then blend again for half a minute. If this doesn't make it smooth enough, then I blend it again for half a minute.",
+					"adds": [
+						{
+							"into": "blender",
+							"add": [
+								{
+									"from": "skillet"
+								},
+								{
+									"ingredient": "water"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "Make the spiced oil: Then, in the same skillet, heat the vegan butter or oil over medium heat. Once the oil is hot, add in the bay leaves, cardamom, cloves, and cinnamon stick, crushed fenugreek leaves, and mix in. If your sauce is not red enough for you, add in some more Kashmiri chilli powder here, and then carefully add your blended sauce back to the skillet and mix well. Bring the sauce to a boil for about 2 minutes, then taste the flavor of the sauce and adjust the salt, heat, and flavor. You can add in 1/4 to 1/2 teaspoon of sugar, if you want the sauce slightly sweeter. Also adjust the consistency at this time, adding more water or non-dairy milk, if you want a thinner sauce. Continue to simmer for another 2 to 3 minutes, then fold in your crispy tofu. Just lightly toss, because you don’t want the coating to come off of the tofu. Let it simmer another 1 to 2 minutes, then switch off the heat and garnish with cilantro, lemon juice, green chili and pepper flakes. Crush the fenugreek leaves with your fingers, and sprinkle them all over the dish, as well. Serve with Naan or rice or quinoa. Best served with a side salad of cucumber onion tomato tossed in salt pepper and lemon juice!",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "vegan-butter"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "bay-leaf"
+								},
+								{
+									"ingredient": "cardamom-pods"
+								},
+								{
+									"ingredient": "whole-cloves"
+								},
+								{
+									"ingredient": "cinnamon-stick"
+								},
+								{
+									"ingredient": "dried-fenugreek-leaves-3"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "blender"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "sugar"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cilantro"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "baked",
+			"label": "Baked tofu",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "sheet",
+					"label": "Baking sheet",
+					"kind": "baking-sheet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "paper",
+					"label": "Parchment paper",
+					"kind": "cover",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "skillet",
+					"label": "Large skillet",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "blender",
+					"label": "Blender",
+					"kind": "blender",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "bowl",
+					"label": "Mixing bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl2",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "Make the tandoori tofu chicken",
+					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the non-dairy yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat. Now, you can pan fry, bake, or air fry the tofu.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "tofu"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "non-dairy-yogurt"
+								},
+								{
+									"ingredient": "ginger-garlic-paste"
+								}
+							]
+						},
+						{
+							"into": "bowl2",
+							"add": [
+								{
+									"ingredient": "garam-masala"
+								},
+								{
+									"ingredient": "dried-fenugreek-leaves"
+								},
+								{
+									"ingredient": "kashmiri-chili-powder"
+								},
+								{
+									"ingredient": "chaat-masala"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "cornstarch"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"from": "bowl2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tandoori tofu chicken",
+					"text": "To bake, sprinkle the oil over the tofu, then spread that onto a parchment-lined baking sheet. Bake at 400° F (206° C) for 20 to 30 minutes, until some of the edges are crisp.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "sheet",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "Reduce the heat to medium, and add the oil to the same pan you used for the tofu. Once oil is hot, add the cumin seeds and coriander seeds and mix, and let the cumin seeds start to change color significantly and get fragrant. This will take anywhere from 30 seconds to 2 minutes, depending on your pan.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cumin-seeds"
+								},
+								{
+									"ingredient": "coriander-seeds"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "Add in the chopped onion and 1/4 teaspoon of the salt and cook until the onions are starting to turn translucent. Add a splash of water in between to help the onions cook evenly. (We don't want the onions to reduce too much, because we're also using the onions as some of the volume of the sauce). Once the onion is translucent, add a splash of water and the ginger garlic paste. Mix well, then add in all of the ground spices and remaining salt. Mix and cook this for 30 seconds if you’re using ginger garlic paste, and cook this for up to 1 minute for minced ginger and garlic. Add a splash of water or oil to help the minced garlic cook. Then, stir in the tomato puree and cook for 2 minutes. Then, mix in the cashews and coconut milk. Bring that to a boil, then let this simmer for 4 to 5 minutes, then switch off the heat and let the sauce cool for 5 to 10 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "ginger-garlic-paste-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "turmeric"
+								},
+								{
+									"ingredient": "kashmiri-chili-powder-2"
+								},
+								{
+									"ingredient": "garam-masala-2"
+								},
+								{
+									"ingredient": "dried-fenugreek-leaves-2"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "tomato-puree"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cashews"
+								},
+								{
+									"ingredient": "coconut-milk"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "Add the cooled sauce to a blender with a cup of water, and blend until smooth. I usually blend it for a minute, and then let it sit for 4 or 5 minutes, then blend again for half a minute. If this doesn't make it smooth enough, then I blend it again for half a minute.",
+					"adds": [
+						{
+							"into": "blender",
+							"add": [
+								{
+									"from": "skillet"
+								},
+								{
+									"ingredient": "water"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "Make the spiced oil: Then, in the same skillet, heat the vegan butter or oil over medium heat. Once the oil is hot, add in the bay leaves, cardamom, cloves, and cinnamon stick, crushed fenugreek leaves, and mix in. If your sauce is not red enough for you, add in some more Kashmiri chilli powder here, and then carefully add your blended sauce back to the skillet and mix well. Bring the sauce to a boil for about 2 minutes, then taste the flavor of the sauce and adjust the salt, heat, and flavor. You can add in 1/4 to 1/2 teaspoon of sugar, if you want the sauce slightly sweeter. Also adjust the consistency at this time, adding more water or non-dairy milk, if you want a thinner sauce. Continue to simmer for another 2 to 3 minutes, then fold in your crispy tofu. Just lightly toss, because you don’t want the coating to come off of the tofu. Let it simmer another 1 to 2 minutes, then switch off the heat and garnish with cilantro, lemon juice, green chili and pepper flakes. Crush the fenugreek leaves with your fingers, and sprinkle them all over the dish, as well. Serve with Naan or rice or quinoa. Best served with a side salad of cucumber onion tomato tossed in salt pepper and lemon juice!",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "vegan-butter"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "bay-leaf"
+								},
+								{
+									"ingredient": "cardamom-pods"
+								},
+								{
+									"ingredient": "whole-cloves"
+								},
+								{
+									"ingredient": "cinnamon-stick"
+								},
+								{
+									"ingredient": "dried-fenugreek-leaves-3"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "blender"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "sugar"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "sheet"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cilantro"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "air-fryer",
+			"label": "Air-fried tofu",
+			"equipment": [
+				{
+					"id": "fryer",
+					"label": "Air fryer",
+					"kind": "air-fryer",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "paper",
+					"label": "Parchment paper",
+					"kind": "cover",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "skillet",
+					"label": "Large skillet",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "blender",
+					"label": "Blender",
+					"kind": "blender",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "bowl",
+					"label": "Mixing bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl2",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "Make the tandoori tofu chicken",
+					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the non-dairy yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat. Now, you can pan fry, bake, or air fry the tofu.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "tofu"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "non-dairy-yogurt"
+								},
+								{
+									"ingredient": "ginger-garlic-paste"
+								}
+							]
+						},
+						{
+							"into": "bowl2",
+							"add": [
+								{
+									"ingredient": "garam-masala"
+								},
+								{
+									"ingredient": "dried-fenugreek-leaves"
+								},
+								{
+									"ingredient": "kashmiri-chili-powder"
+								},
+								{
+									"ingredient": "chaat-masala"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "cornstarch"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"from": "bowl2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tandoori tofu chicken",
+					"text": "To air fry, drizzle the oil over the tofu, and place onto a piece of parchment paper inside your air fryer. Air fry at 370° F (188° C) for 8 minutes, then move it around, and then air fry for another 2 to 4 minutes, until some of the edges are crisp.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "fryer",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "Reduce the heat to medium, and add the oil to the same pan you used for the tofu. Once oil is hot, add the cumin seeds and coriander seeds and mix, and let the cumin seeds start to change color significantly and get fragrant. This will take anywhere from 30 seconds to 2 minutes, depending on your pan.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cumin-seeds"
+								},
+								{
+									"ingredient": "coriander-seeds"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "Add in the chopped onion and 1/4 teaspoon of the salt and cook until the onions are starting to turn translucent. Add a splash of water in between to help the onions cook evenly. (We don't want the onions to reduce too much, because we're also using the onions as some of the volume of the sauce). Once the onion is translucent, add a splash of water and the ginger garlic paste. Mix well, then add in all of the ground spices and remaining salt. Mix and cook this for 30 seconds if you’re using ginger garlic paste, and cook this for up to 1 minute for minced ginger and garlic. Add a splash of water or oil to help the minced garlic cook. Then, stir in the tomato puree and cook for 2 minutes. Then, mix in the cashews and coconut milk. Bring that to a boil, then let this simmer for 4 to 5 minutes, then switch off the heat and let the sauce cool for 5 to 10 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "ginger-garlic-paste-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "turmeric"
+								},
+								{
+									"ingredient": "kashmiri-chili-powder-2"
+								},
+								{
+									"ingredient": "garam-masala-2"
+								},
+								{
+									"ingredient": "dried-fenugreek-leaves-2"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "tomato-puree"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cashews"
+								},
+								{
+									"ingredient": "coconut-milk"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "Add the cooled sauce to a blender with a cup of water, and blend until smooth. I usually blend it for a minute, and then let it sit for 4 or 5 minutes, then blend again for half a minute. If this doesn't make it smooth enough, then I blend it again for half a minute.",
+					"adds": [
+						{
+							"into": "blender",
+							"add": [
+								{
+									"from": "skillet"
+								},
+								{
+									"ingredient": "water"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "Make the spiced oil: Then, in the same skillet, heat the vegan butter or oil over medium heat. Once the oil is hot, add in the bay leaves, cardamom, cloves, and cinnamon stick, crushed fenugreek leaves, and mix in. If your sauce is not red enough for you, add in some more Kashmiri chilli powder here, and then carefully add your blended sauce back to the skillet and mix well. Bring the sauce to a boil for about 2 minutes, then taste the flavor of the sauce and adjust the salt, heat, and flavor. You can add in 1/4 to 1/2 teaspoon of sugar, if you want the sauce slightly sweeter. Also adjust the consistency at this time, adding more water or non-dairy milk, if you want a thinner sauce. Continue to simmer for another 2 to 3 minutes, then fold in your crispy tofu. Just lightly toss, because you don’t want the coating to come off of the tofu. Let it simmer another 1 to 2 minutes, then switch off the heat and garnish with cilantro, lemon juice, green chili and pepper flakes. Crush the fenugreek leaves with your fingers, and sprinkle them all over the dish, as well. Serve with Naan or rice or quinoa. Best served with a side salad of cucumber onion tomato tossed in salt pepper and lemon juice!",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "vegan-butter"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "bay-leaf"
+								},
+								{
+									"ingredient": "cardamom-pods"
+								},
+								{
+									"ingredient": "whole-cloves"
+								},
+								{
+									"ingredient": "cinnamon-stick"
+								},
+								{
+									"ingredient": "dried-fenugreek-leaves-3"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "blender"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "sugar"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "fryer"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cilantro"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [],
+	"notes": "For truly a restaurant flavor, smoke the butter chicken sauce before serving. To smoke the sauce, use a small, food grade charcoal and heat it on a flame until it is red hot, then place it in a small, heat-proof bowl. Add 2 teaspoons of oil over the charcoal and immediately nestle the bowl into your sauce and cover the pan with a lid. Let this smoke for 5 minutes or so, and then remove the bowl from your butter chicken. If you don’t have charcoal, you can use a cinnamon stick to smoke the butter chicken instead. See my chicken angara recipe for photos and more details on this method for smoking the sauce. For Dhaba style or food truck style butter chicken, follow all of the steps until adding the tomato puree. When you do that, also mix in 1/2 cup chopped tomato, and cook this mixture for 4 to 5 minutes, until the tomatoes are cooked through. Mash the large pieces of tomato. Meanwhile, blend the cashews with the coconut milk until smooth. Blend for 1 minute, let it sit for 5 minutes, repeating this until the cashews are completely blended in. Add this blended cashew mixture to the skillet and mix well. Rinse your blender with 1/4 cup of water, and mix that into the skillet, as well. Bring that to a boil, then reduce the heat to medium low, and continue to simmer for another 5 minutes. Taste and adjust the flavor, then fold in the tofu. Continue with step 4 to make the spiced oil, and pour that over before serving. This recipe is naturally gluten-free. To make it nut-free, use nut-free non-dairy yogurt and vegan butter, omit the cashews, and use more coconut milk or use a mix of hemp seeds and pumpkin seeds instead. To make this soy-free use a soy-free non-dairy yogurt and vegan butter as well as a soy-free vegan chicken substitute, like chickpea tofu, pumpkin seed tofu, or seitan."
+}

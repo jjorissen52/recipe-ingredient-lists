@@ -1,0 +1,655 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "tofu-brown-rice-noodles-hoisin-sauce",
+	"title": "Tofu and Brown Rice Noodles in Hoisin Sauce",
+	"group": "Stovetop Pastas",
+	"source": {
+		"url": "https://www.veganricha.com/tofu-brown-rice-noodles-hoisin-sauce/",
+		"name": "Vegan Richa"
+	},
+	"description": "Tofu and Brown Rice Noodles in Vegan Hoisin Sauce. Hoisin Noodles Veggie Stir fry. Use more veggies to make tofu-free. Vegan Hoisin Sauce Recipe. Gluten-free, can be nut-fre",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT25M",
+		"total": "PT35M"
+	},
+	"servings": 2,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "soy-sauce",
+			"section": "Hoisin Marinade Sauce",
+			"text": "2 to 3 tbsp soy sauce (use tamari for gluten-free)",
+			"choices": [
+				[
+					{
+						"item": "soy sauce",
+						"amount": {
+							"min": 2,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "use tamari for gluten-free"
+		},
+		{
+			"id": "water",
+			"section": "Hoisin Marinade Sauce",
+			"text": "2 tbsp water",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "sesame-oil",
+			"section": "Hoisin Marinade Sauce",
+			"text": "2 tsp sesame oil",
+			"choices": [
+				[
+					{
+						"item": "sesame oil",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "rice-vinegar",
+			"section": "Hoisin Marinade Sauce",
+			"text": "1 Tbsp rice vinegar",
+			"choices": [
+				[
+					{
+						"item": "rice vinegar",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "lime-juice",
+			"section": "Hoisin Marinade Sauce",
+			"text": "1 tsp lime juice",
+			"choices": [
+				[
+					{
+						"item": "lime juice",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "peanut-butter",
+			"section": "Hoisin Marinade Sauce",
+			"text": "1 tbsp peanut butter (or almond butter)",
+			"choices": [
+				[
+					{
+						"item": "peanut butter",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "almond butter",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or almond butter"
+		},
+		{
+			"id": "maple-syrup",
+			"section": "Hoisin Marinade Sauce",
+			"text": "1.5 Tbsp maple syrup",
+			"choices": [
+				[
+					{
+						"item": "maple syrup",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "sugar",
+			"section": "Hoisin Marinade Sauce",
+			"text": "1 tsp sugar",
+			"choices": [
+				[
+					{
+						"item": "sugar",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "ginger",
+			"section": "Hoisin Marinade Sauce",
+			"text": "1.5 Tbsp minced ginger",
+			"choices": [
+				[
+					{
+						"item": "ginger",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic",
+			"section": "Hoisin Marinade Sauce",
+			"text": "4 cloves of garlic minced",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "clove"
+					}
+				]
+			]
+		},
+		{
+			"id": "green-chili",
+			"section": "Hoisin Marinade Sauce",
+			"text": "1/2 to 1 hot green or red chili pepper (finely chopped)",
+			"choices": [
+				[
+					{
+						"item": "green chili",
+						"amount": {
+							"min": 0.5,
+							"max": 1
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "red chili",
+						"amount": {
+							"min": 0.5,
+							"max": 1
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "finely chopped"
+		},
+		{
+			"id": "red-pepper-flakes",
+			"section": "Hoisin Marinade Sauce",
+			"text": "red pepper flakes to taste",
+			"choices": [
+				[
+					{
+						"item": "red pepper flakes",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"keepSeparate": true
+		},
+		{
+			"id": "tofu",
+			"section": "Hoisin Marinade Sauce",
+			"text": "10 oz firm Tofu (cubed ( 3/4 of the 14 oz slab))",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 10,
+							"max": 10
+						},
+						"unit": "oz",
+						"buy": "firm tofu"
+					}
+				]
+			],
+			"note": "cubed ( 3/4 of the 14 oz slab)"
+		},
+		{
+			"id": "rice-noodles",
+			"section": "For the veggies and noodles",
+			"text": "6 oz brown rice noodles (I use pad thai noodles)",
+			"choices": [
+				[
+					{
+						"item": "rice noodles",
+						"amount": {
+							"min": 6,
+							"max": 6
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "I use pad thai noodles"
+		},
+		{
+			"id": "broccoli",
+			"section": "For the veggies and noodles",
+			"text": "1 cup chopped broccoli (heaped)",
+			"choices": [
+				[
+					{
+						"item": "broccoli",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "heaped"
+		},
+		{
+			"id": "oil",
+			"section": "For the veggies and noodles",
+			"text": "1 tsp oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "carrot",
+			"section": "For the veggies and noodles",
+			"text": "1/2 cup thinly sliced carrots",
+			"choices": [
+				[
+					{
+						"item": "carrot",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "peanuts",
+			"section": "For the veggies and noodles",
+			"text": "2 tbsp chopped peanuts or cashews (optional)",
+			"choices": [
+				[
+					{
+						"item": "peanuts",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "cashews",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"optional": true,
+			"note": "optional"
+		},
+		{
+			"id": "mixed-vegetables",
+			"section": "For the veggies and noodles",
+			"text": "1/2 cup Other veggies of choice",
+			"choices": [
+				[
+					{
+						"item": "mixed vegetables",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "salt",
+			"section": "For the veggies and noodles",
+			"text": "salt and pepper flakes to taste",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "red pepper flakes",
+						"amount": null,
+						"unit": null
+					}
+				]
+			]
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large skillet or wok with lid",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl",
+					"label": "Mixing bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "pot",
+					"label": "Large pot",
+					"kind": "pot",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "colander",
+					"label": "Colander",
+					"kind": "strainer",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "rest",
+					"label": "Bowl for reserved tofu",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Wrap the Tofu in paper towels then kitchen towel and press with a heavy weight for 5 mins to remove excess water. Then slice into small cubes or rectangles. Mix everything under marinade until the mixture is smooth. It will take a minute for the nut butter to mix in. Add Tofu to the marinade, toss to coat and let it sit for atleast 10 minutes.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "soy-sauce"
+								},
+								{
+									"ingredient": "water"
+								},
+								{
+									"ingredient": "sesame-oil"
+								},
+								{
+									"ingredient": "rice-vinegar"
+								},
+								{
+									"ingredient": "lime-juice"
+								},
+								{
+									"ingredient": "peanut-butter"
+								},
+								{
+									"ingredient": "maple-syrup"
+								},
+								{
+									"ingredient": "sugar"
+								},
+								{
+									"ingredient": "ginger"
+								},
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "green-chili"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "red-pepper-flakes"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "tofu"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Meanwhile, Prep the noodles accordingly to package instruction ( Bring apot of water to a boil, add noodles and cook for 4 minutes for brown rice pad thai noodles). You can blanch the broccoli with the boiling noodles by adding the broccoli in the last 3 minutes of cooking. Or blanch separately for 2 minutes.",
+					"adds": [
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "rice-noodles"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "broccoli"
+								}
+							]
+						},
+						{
+							"into": "colander",
+							"add": [
+								{
+									"from": "pot"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "In a skillet, add oil and heat over medium heat.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add the marinating tofu along with the marinade. Cover and cook for 5 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Uncover, move the tofu around and cook for another minute or 2 until the sauce thickens and forms a light glaze over the tofu. Remove half of the tofu and set aside.",
+					"adds": [
+						{
+							"into": "rest",
+							"add": [
+								{
+									"from": "skillet",
+									"portion": "half the tofu"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add the carrots and nuts to the sauce skillet and mix well. Cook for a minute. Add the noodles and broccoli and toss to mix in the sauce. Taste and adjust salt and spice. Add a good dash of salt and mix in. Add red pepper flakes if needed. Cover and cook for a minute. Add the reserved tofu back to the noodles. Do not toss. Take off heat. Let it sit covered for another 1 to 2 minutes before serving.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "carrot"
+								},
+								{
+									"ingredient": "peanuts"
+								},
+								{
+									"ingredient": "mixed-vegetables"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "colander"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "salt"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "rest"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients.",
+			"swaps": [
+				{
+					"ingredient": "soy-sauce",
+					"text": "2 to 3 tbsp tamari",
+					"items": [
+						{
+							"item": "tamari",
+							"amount": {
+								"min": 2,
+								"max": 3
+							},
+							"unit": "tbsp"
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "If using store bought hoisin sauce, use 3 to 4 tbsp sauce + 2 tbsp water. Add 1/2 tsp molasses to the marinade for deeper flavor. Nutritional values based on one serving",
+	"questions": [
+		{
+			"method": "default",
+			"ingredient": "mixed-vegetables",
+			"question": "The method never says when to add the other veggies. I add them with the carrots."
+		}
+	]
+}

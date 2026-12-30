@@ -1,0 +1,860 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "baked-chickpea-sweet-potato-curry",
+	"title": "Baked Chickpea Sweet Potato Curry",
+	"group": "Bakes",
+	"source": {
+		"url": "https://www.veganricha.com/baked-chickpea-sweet-potato-curry/",
+		"name": "Vegan Richa"
+	},
+	"description": "Baked Chickpea Sweet Potato Curry - a one-pot wonder made in one casserole dish. So easy to make, so perfect for a quick weeknight dinner. No standing around and sautéing needed. Glutenfree, soy-free, nut-free option.",
+	"times": {
+		"prep": "PT15M",
+		"cook": "PT45M",
+		"total": "PT60M"
+	},
+	"servings": 6,
+	"glutenFree": "as-written",
+	"ingredients": [
+		{
+			"id": "oil",
+			"section": "",
+			"text": "2 teaspoons oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion",
+			"section": "",
+			"text": "1/2 cup chopped onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic",
+			"section": "",
+			"text": "2 cloves of garlic minced",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "clove"
+					}
+				]
+			]
+		},
+		{
+			"id": "ginger",
+			"section": "",
+			"text": "1 teaspoon minced ginger",
+			"choices": [
+				[
+					{
+						"item": "ginger",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "ground-coriander",
+			"section": "",
+			"text": "2 teaspoons ground coriander",
+			"choices": [
+				[
+					{
+						"item": "ground coriander",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cumin",
+			"section": "",
+			"text": "1 teaspoon ground cumin",
+			"choices": [
+				[
+					{
+						"item": "cumin",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "paprika",
+			"section": "",
+			"text": "1 teaspoon paprika",
+			"choices": [
+				[
+					{
+						"item": "paprika",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cinnamon",
+			"section": "",
+			"text": "1/4 teaspoon cinnamon",
+			"choices": [
+				[
+					{
+						"item": "cinnamon",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "curry-powder",
+			"section": "",
+			"text": "1 tablespoon curry powder or berbere spice or dry harissa spice or 2 teaspoons garam masala",
+			"choices": [
+				[
+					{
+						"item": "curry powder",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "berbere spice",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "harissa spice",
+						"buy": "dry harissa spice",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "garam masala",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper",
+			"section": "",
+			"text": "1/4 teaspoon black pepper (or cayenne or omit for less heat)",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "cayenne",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or cayenne or omit for less heat"
+		},
+		{
+			"id": "salt",
+			"section": "",
+			"text": "1/2 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "diced-tomatoes",
+			"section": "",
+			"text": "15 ounce diced tomatoes with their juices (or 1 cup chopped and 1 cup pureed)",
+			"choices": [
+				[
+					{
+						"item": "diced tomatoes",
+						"amount": {
+							"min": 15,
+							"max": 15
+						},
+						"unit": "oz"
+					}
+				],
+				[
+					{
+						"item": "tomato",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					},
+					{
+						"item": "tomato puree",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or 1 cup chopped and 1 cup pureed"
+		},
+		{
+			"id": "chickpeas",
+			"section": "",
+			"text": "15 ounce can chickpeas (drained or 1 1/4 cup of cooked chickpeas)",
+			"choices": [
+				[
+					{
+						"item": "chickpeas",
+						"buy": "canned chickpeas",
+						"amount": {
+							"min": 15,
+							"max": 15
+						},
+						"unit": "oz"
+					}
+				],
+				[
+					{
+						"item": "chickpeas",
+						"buy": "cooked chickpeas",
+						"amount": {
+							"min": 1.25,
+							"max": 1.25
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "drained or 1 1/4 cup of cooked chickpeas"
+		},
+		{
+			"id": "sweet-potato",
+			"section": "",
+			"text": "10 ounces cubed sweet potatoes or about 2 1/2 cups (, use other veggies such as potatoes, cauliflower, butternut squash, zucchini or a combination for variation)",
+			"choices": [
+				[
+					{
+						"item": "sweet potato",
+						"amount": {
+							"min": 10,
+							"max": 10
+						},
+						"unit": "oz"
+					}
+				],
+				[
+					{
+						"item": "potato",
+						"amount": {
+							"min": 10,
+							"max": 10
+						},
+						"unit": "oz"
+					}
+				],
+				[
+					{
+						"item": "cauliflower",
+						"amount": {
+							"min": 10,
+							"max": 10
+						},
+						"unit": "oz"
+					}
+				],
+				[
+					{
+						"item": "butternut squash",
+						"amount": {
+							"min": 10,
+							"max": 10
+						},
+						"unit": "oz"
+					}
+				],
+				[
+					{
+						"item": "zucchini",
+						"amount": {
+							"min": 10,
+							"max": 10
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "use other veggies such as potatoes, cauliflower, butternut squash, zucchini or a combination for variation"
+		},
+		{
+			"id": "coconut-milk",
+			"section": "",
+			"text": "1 cup coconut milk ((use the whole 14 oz can for saucier) , see notes for subs)",
+			"choices": [
+				[
+					{
+						"item": "coconut milk",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "cashew milk",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "oat milk",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "(use the whole 14 oz can for saucier) , see notes for subs"
+		},
+		{
+			"id": "peanut-butter",
+			"section": "",
+			"text": "2 tablespoons peanut butter or almond butter (or sunflower seed butter for Nutfree)",
+			"choices": [
+				[
+					{
+						"item": "peanut butter",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "almond butter",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "sunflower seed butter",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "split red lentils",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or sunflower seed butter for Nutfree",
+			"choiceNotes": {
+				"3": "Add with the chickpeas instead."
+			}
+		},
+		{
+			"id": "water",
+			"section": "",
+			"text": "1/4 cup water",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "spinach",
+			"section": "",
+			"text": "2 cups well-packed fresh baby spinach or 1 cup frozen spinach (thawed)",
+			"choices": [
+				[
+					{
+						"item": "spinach",
+						"buy": "fresh baby spinach",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "spinach",
+						"buy": "frozen spinach",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "thawed"
+		},
+		{
+			"id": "cilantro",
+			"section": "",
+			"text": "cilantro (pepper flakes, and lime juice for garnish)",
+			"choices": [
+				[
+					{
+						"item": "cilantro",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "red pepper flakes",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "lime juice",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "pepper flakes, and lime juice for garnish"
+		}
+	],
+	"methods": [
+		{
+			"id": "oven",
+			"label": "Oven-baked",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "dish",
+					"label": "9x11 baking dish",
+					"kind": "baking-dish",
+					"required": true,
+					"specialty": false,
+					"sizeInches": [
+						9,
+						11
+					]
+				},
+				{
+					"id": "bowl",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "paper",
+					"label": "Parchment paper",
+					"kind": "cover",
+					"required": false,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "In a 9x11 or a similar size baking dish, add the oil and spread evenly. Preheat the oven to 400 deg F(205 c)",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Then add the onion, garlic, and ginger on one side and the sweet potato on the other side.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "ginger"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "sweet-potato"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Mix all the spices except salt in a bowl. Mix well and sprinkle all over.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "ground-coriander"
+								},
+								{
+									"ingredient": "cumin"
+								},
+								{
+									"ingredient": "paprika"
+								},
+								{
+									"ingredient": "cinnamon"
+								},
+								{
+									"ingredient": "curry-powder"
+								},
+								{
+									"ingredient": "black-pepper"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Mix the onions a little bit and mix sweet potatoes to coat the spices but keep the onions and sweet potatoes separate. Sprinkle some splashes of water if needed while mixing, to help the spices stick.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Bake at 400 degrees Fahrenheit(206 c) for 15-16 minutes or until the onions are golden.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Then remove the baking dish from the oven then add in the coconut milk and peanut butter and mix in. Mix the peanut butter into the coconut milk until it's mixed in otherwise, it will just stay in one corner of the dish.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "coconut-milk"
+								},
+								{
+									"ingredient": "peanut-butter"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Then add in the tomato, chickpeas, salt, water, and mix really well.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "diced-tomatoes"
+								},
+								{
+									"ingredient": "chickpeas"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "water"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Put the dish back in the oven and bake for 20-30 minutes or until the sweet potato is cooked to preference and the sauce has thickened. (If the sweet potatoes aren’t tender at 20 min, cover the dish with parchment and check in another 10-15 mins)",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Remove from the oven and immediately add in the spinach and mix in. The spinach will wilt with the heat of the sauce.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "spinach"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Taste and adjust salt and flavor then garnish with cilantro, red pepper flakes, and lime juice and serve with rice, cauliflower rice or flatbread.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "cilantro"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "stovetop",
+			"label": "Stovetop",
+			"note": "Based on the stovetop instructions in the recipe notes.",
+			"equipment": [
+				{
+					"id": "pot",
+					"label": "Large skillet or saucepan with lid",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"overrides": {
+				"water": {
+					"omit": true
+				}
+			},
+			"steps": [
+				{
+					"section": "",
+					"text": "Sauté the onion, garlic, ginger and spices in oil or broth until translucent.",
+					"adds": [
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "ginger"
+								},
+								{
+									"ingredient": "ground-coriander"
+								},
+								{
+									"ingredient": "cumin"
+								},
+								{
+									"ingredient": "paprika"
+								},
+								{
+									"ingredient": "cinnamon"
+								},
+								{
+									"ingredient": "curry-powder"
+								},
+								{
+									"ingredient": "black-pepper"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add the rest of the ingredients except the water. Mix the peanut butter in well, then cover and simmer until the sweet potatoes or vegetables are cooked.",
+					"adds": [
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "diced-tomatoes"
+								},
+								{
+									"ingredient": "chickpeas"
+								},
+								{
+									"ingredient": "sweet-potato"
+								},
+								{
+									"ingredient": "coconut-milk"
+								},
+								{
+									"ingredient": "peanut-butter"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "spinach"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Garnish and serve.",
+					"adds": [
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "cilantro"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [],
+	"notes": "To make this nut-free, you can use some sunflower seed butter. You can also use 3 tablespoons of split red lentils (masoor dal) instead. Just add them with the chickpeas. They will cook and thicken the sauce. Coconut milk substitute: Use cashew milk or oat milk or other creamy non dairy milk. You can add more nut butter to thicken the sauce if needed Veggie subs: use other veggies such as potatoes, cauliflower, butternut squash, zucchini or a combination for variation Use white beans or lentils instead of chickpeas Oilfree: Omit the oil and use generous splashes of broth. The onion and spices will brown faster so check at 10 minutes and stir. Stovetop: Sauté the onion,garlic,ginger and spices in oil or broth until translucent. Then add the rest of the ingredients except water. Mix the peanut butter in well then cover and simmer until sweet potatoes or veggies are cooked. Garnish and serve"
+}

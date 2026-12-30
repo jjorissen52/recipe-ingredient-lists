@@ -1,0 +1,670 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "french-onion-skillet-lasagna",
+	"title": "French Onion Skillet Lasagna",
+	"group": "Stovetop Lasagnas",
+	"source": {
+		"url": "https://www.veganricha.com/french-onion-skillet-lasagna/",
+		"name": "Vegan Richa"
+	},
+	"description": "Vegan French Onion Skillet Lasagna – that’s sweet and savory caramelized onion, spinach, and vegan bechamel cooked on the stove alongside lasagna sheet pasta! No baking required! An easy one-skillet dinner your family will love!",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT40M",
+		"total": "PT50M"
+	},
+	"servings": 4,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "onion",
+			"section": "Caramelized French Onions",
+			"text": "1 yellow onion (thinly sliced)",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null,
+						"buy": "yellow onion"
+					}
+				]
+			],
+			"note": "thinly sliced"
+		},
+		{
+			"id": "vegan-butter",
+			"section": "Caramelized French Onions",
+			"text": "2 Tbsp vegan butter",
+			"choices": [
+				[
+					{
+						"item": "vegan butter",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic",
+			"section": "Caramelized French Onions",
+			"text": "2 cloves garlic (minced)",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "clove"
+					}
+				]
+			],
+			"note": "minced"
+		},
+		{
+			"id": "dried-thyme",
+			"section": "Caramelized French Onions",
+			"text": "½ tsp dried thyme",
+			"choices": [
+				[
+					{
+						"item": "dried thyme",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt",
+			"section": "Caramelized French Onions",
+			"text": "¼ tsp salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper",
+			"section": "Caramelized French Onions",
+			"text": "⅛ tsp black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.125,
+							"max": 0.125
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "balsamic-vinegar",
+			"section": "Caramelized French Onions",
+			"text": "1 ½ Tbsp balsamic vinegar (or 2-3 Tbsp red wine)",
+			"choices": [
+				[
+					{
+						"item": "balsamic vinegar",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "red wine",
+						"amount": {
+							"min": 2,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or 2-3 Tbsp red wine"
+		},
+		{
+			"id": "mushroom",
+			"section": "Caramelized French Onions",
+			"text": "½ - 1 cup mushrooms (Thinly sliced)",
+			"choices": [
+				[
+					{
+						"item": "mushroom",
+						"amount": {
+							"min": 0.5,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "Thinly sliced"
+		},
+		{
+			"id": "cashews",
+			"section": "White Sauce",
+			"text": "½ cup raw cashews (soaked for at least 20 mins in hot water, see notes for Nutfree option)",
+			"choices": [
+				[
+					{
+						"item": "cashews",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "tofu",
+						"buy": "firm or silken tofu",
+						"amount": {
+							"min": 4,
+							"max": 5
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "soaked for at least 20 mins in hot water, see notes for Nutfree option"
+		},
+		{
+			"id": "broth",
+			"section": "White Sauce",
+			"text": "1 cup broth",
+			"choices": [
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "lemon-juice",
+			"section": "White Sauce",
+			"text": "2 tsp lemon juice",
+			"choices": [
+				[
+					{
+						"item": "lemon juice",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "nutritional-yeast",
+			"section": "White Sauce",
+			"text": "2 Tbsp nutritional yeast",
+			"choices": [
+				[
+					{
+						"item": "nutritional yeast",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "italian-herbs",
+			"section": "White Sauce",
+			"text": "1 tsp italian seasoning - I use a mix of oregano (thyme, sage and rosemary)",
+			"choices": [
+				[
+					{
+						"item": "italian herbs",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "thyme, sage and rosemary"
+		},
+		{
+			"id": "salt-2",
+			"section": "White Sauce",
+			"text": "½ tsp salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "miso",
+			"section": "White Sauce",
+			"text": "1 tsp miso",
+			"choices": [
+				[
+					{
+						"item": "miso",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper-2",
+			"section": "White Sauce",
+			"text": "⅛ tsp black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.125,
+							"max": 0.125
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "lasagna-sheets",
+			"section": "For the lasagna",
+			"text": "5 lasagna pasta sheets ((5 regular or 7 no boil) broken into pieces, or use 4-5 oz any other flat pasta shape)",
+			"choices": [
+				[
+					{
+						"item": "lasagna sheets",
+						"amount": {
+							"min": 5,
+							"max": 5
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "no-boil lasagna sheets",
+						"amount": {
+							"min": 7,
+							"max": 7
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "pasta",
+						"amount": {
+							"min": 4,
+							"max": 5
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "(5 regular or 7 no boil) broken into pieces, or use 4-5 oz any other flat pasta shape",
+			"keepSeparate": true
+		},
+		{
+			"id": "spinach",
+			"section": "For the lasagna",
+			"text": "1-2 cups spinach (firmly packed)",
+			"choices": [
+				[
+					{
+						"item": "spinach",
+						"amount": {
+							"min": 1,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "firmly packed"
+		},
+		{
+			"id": "broth-2",
+			"section": "For the lasagna",
+			"text": "2 cups broth (or water)",
+			"choices": [
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or water"
+		},
+		{
+			"id": "red-pepper-flakes",
+			"section": "For the lasagna",
+			"text": "Red pepper flakes (optional for serving)",
+			"choices": [
+				[
+					{
+						"item": "red pepper flakes",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "optional for serving"
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large skillet with lid",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "blender",
+					"label": "Blender",
+					"kind": "blender",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "soak",
+					"label": "Bowl for soaking cashews",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "rest",
+					"label": "Bowl for reserved onions",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Heat a skillet over medium heat then add butter with onions and cook for about 8 mins, or until onions start to look translucent",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "vegan-butter"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add in the garlic, thyme, salt and pepper and continue to cook until onions turn a golden color",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "dried-thyme"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "black-pepper"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add the balsamic vinegar or red wine and mix well, continue to cook until onions begin to caramelize. Remove ¾ of this mixture and save to use as garnish later",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "balsamic-vinegar"
+								}
+							]
+						},
+						{
+							"into": "rest",
+							"add": [
+								{
+									"from": "skillet",
+									"portion": "3/4"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add in the mushrooms and mix well, continue to cook for 1-2 minutes",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "mushroom"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Meanwhile make your white sauce - blend all ingredients together until smooth. Add the white sauce to the onion skillet and mix",
+					"adds": [
+						{
+							"into": "soak",
+							"add": [
+								{
+									"ingredient": "cashews"
+								}
+							]
+						},
+						{
+							"into": "blender",
+							"add": [
+								{
+									"from": "soak"
+								},
+								{
+									"ingredient": "broth"
+								},
+								{
+									"ingredient": "lemon-juice"
+								},
+								{
+									"ingredient": "nutritional-yeast"
+								},
+								{
+									"ingredient": "italian-herbs"
+								},
+								{
+									"ingredient": "salt-2"
+								},
+								{
+									"ingredient": "miso"
+								},
+								{
+									"ingredient": "black-pepper-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "blender"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add in the broken pieces of lasagna sheets and 2 cups of broth(use the value in ingredients if you change serving size) , press down the sheets so they are completely submerged under the broth completely",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "lasagna-sheets"
+								},
+								{
+									"ingredient": "broth-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Cover the skillet and cook for 12-15 minutes or until lasagna sheets are cooked - make sure to check for doneness and make sure to stir once in between so mixture doesn’t burn on the bottom. Reduce the heat if the mixture starts to stick to the bottom. You can also add in more water if the mixture has thickened too much. (No boil cook abit faster and regular depending on the brand and your stove might need a few extra minutes. )",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Once the lasagna sheets are cooked, taste and adjust salt and flavor, mix in the spinach and stir. Remove from heat and cover, let sit for 3 minutes to allow spinach to wilt",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "spinach"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Top this with the reserved caramelized onion mixture, some red pepper flakes (optional) and serve warm. Serve with garlic bread or any side dish of choice",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "rest"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "red-pepper-flakes"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the ingredients in this recipe that contain gluten.",
+			"swaps": [
+				{
+					"ingredient": "lasagna-sheets",
+					"text": "5 gluten-free lasagna pasta sheets (5 regular or 7 no boil) broken into pieces, or use 4-5 oz any other flat gluten-free pasta shape",
+					"items": [
+						{
+							"item": "gluten-free lasagna sheets",
+							"amount": {
+								"min": 5,
+								"max": 5
+							},
+							"unit": null
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "To make the pasta nut-free, you can use my nut-free Alfredo. or use silken tofu like my Spinach Artichoke Pasta Bake. Use 4-5 oz firm or silken tofu instead of cashews. • soyfree, use chickpea miso • To make the sauce without nuts and soy: use my pumpkin seed alfredo and use that sauce. • To make this Glutenfree, use Glutenfree lasagna or pasta •"
+}

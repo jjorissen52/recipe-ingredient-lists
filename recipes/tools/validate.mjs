@@ -1,0 +1,104 @@
+// Checks one recipe. Returns a list of problems; empty means it is safe to publish.
+const FRACTION = /^(\d+)\/(\d+)$/;
+const KINDS = ['air-fryer', 'baking-dish', 'baking-sheet', 'blender', 'bowl', 'cover', 'grinder', 'oven', 'pan', 'pot', 'pressure-cooker', 'serving', 'skillet', 'strainer'];
+const UNITS = [null, 'clove', 'cup', 'dash', 'inch', 'oz', 'pinch', 'sheet', 'sprig', 'stalk', 'tbsp', 'tsp'];
+
+function checkItems(items, where, problems) {
+	if (!Array.isArray(items) || !items.length) return problems.push(`${where}: no items`);
+	for (const x of items) {
+		if (!x.item) problems.push(`${where}: item without a name`);
+		if (!UNITS.includes(x.unit)) problems.push(`${where}: unknown unit "${x.unit}"`);
+		if (x.amount && !(x.amount.min > 0 && x.amount.max >= x.amount.min)) problems.push(`${where}: bad amount`);
+		if (x.unit && !x.amount) problems.push(`${where}: unit without an amount`);
+	}
+}
+
+export function validateRecipe(r) {
+	const problems = [];
+	const add = (m) => problems.push(m);
+	if (r.schema !== 1) add('unknown schema');
+	for (const key of ['list', 'slug', 'title', 'group']) if (!r[key]) add(`missing ${key}`);
+	if (!/^[a-z0-9-]+$/.test(r.slug ?? '')) add('slug must be lowercase letters, numbers and dashes');
+	if (!(r.servings > 0)) add('servings must be a positive number');
+
+	if (!['as-written', 'variant'].includes(r.glutenFree)) add('glutenFree must be "as-written" or "variant"');
+	if (r.glutenFree === 'variant' && !r.variants?.some((v) => v.id === 'gluten-free')) add('no gluten-free variant');
+
+	const usedAnywhere = new Set();
+	const byId = new Map();
+	for (const x of r.ingredients ?? []) {
+		if (byId.has(x.id)) add(`duplicate ingredient id ${x.id}`);
+		byId.set(x.id, x);
+		if (!x.text) add(`${x.id}: no text`);
+		if (x.madeFrom) continue;
+		if (!x.choices?.length) add(`${x.id}: no choices`);
+		x.choices?.forEach((items, i) => checkItems(items, `${x.id} choice ${i + 1}`, problems));
+	}
+	if (!byId.size) add('no ingredients');
+
+	if (!r.methods?.length) add('no methods');
+	for (const m of r.methods ?? []) {
+		const at = `method ${m.id}`;
+		const vessels = new Map(m.equipment.map((e) => [e.id, e]));
+		if (vessels.size !== m.equipment.length) add(`${at}: duplicate equipment id`);
+		for (const e of m.equipment) if (!KINDS.includes(e.kind)) add(`${at}: unknown equipment kind ${e.kind}`);
+		for (const id of Object.keys(m.overrides ?? {})) if (!byId.has(id)) add(`${at}: override for unknown ingredient ${id}`);
+		const filled = new Set();
+		const touched = new Set();
+		const uses = new Map();
+		if (!m.steps?.length) add(`${at}: no steps`);
+		m.steps.forEach((s, i) => {
+			const where = `${at} step ${i + 1}`;
+			if (!s.text) add(`${where}: no text`);
+			for (const { into, add: things } of s.adds) {
+				if (!vessels.has(into)) add(`${where}: no equipment "${into}"`);
+				for (const t of things) {
+					if (t.from) {
+						if (!filled.has(t.from)) add(`${where}: uses "${t.from}" before anything is in it`);
+						if (t.from === into) add(`${where}: moves "${into}" into itself`);
+						touched.add(t.from);
+					} else {
+						if (!byId.has(t.ingredient)) add(`${where}: unknown ingredient ${t.ingredient}`);
+						usedAnywhere.add(t.ingredient);
+						uses.set(t.ingredient, [...(uses.get(t.ingredient) ?? []), t.portion ?? '1/1']);
+					}
+				}
+				filled.add(into);
+				touched.add(into);
+			}
+		});
+		for (const [id, x] of byId) {
+			const portions = uses.get(id);
+			if (m.overrides?.[id]?.omit) {
+				if (portions) add(`${at}: ${id} is left out but still used`);
+				continue;
+			}
+			if (x.madeFrom) continue; // tracked through the vessel or ingredient it came from
+			if (!portions && x.fromSteps) continue; // may belong to one method only
+			if (!portions) { add(`${at}: ${id} is never used`); continue; }
+			const parts = portions.map((p) => p.match(FRACTION));
+			if (parts.every(Boolean)) {
+				const total = parts.reduce((n, [, a, b]) => n + a / b, 0);
+				if (Math.abs(total - 1) > 0.001) add(`${at}: ${id} portions add up to ${total}`);
+			} else if (portions.at(-1) !== 'rest') add(`${at}: ${id} is split but the rest is never used`);
+		}
+		// Everything prepared off to the side has to end up in the food.
+		for (const e of m.equipment) {
+			if (['cover', 'oven'].includes(e.kind) || !e.required) continue;
+			if (!touched.has(e.id)) add(`${at}: ${e.id} is never used`);
+		}
+		const last = [...m.steps].reverse().flatMap((s) => [...s.adds].reverse())[0]?.into;
+		for (const id of filled) {
+			const leaves = m.steps.some((s) => s.adds.some((a) => a.add.some((t) => t.from === id)));
+			if (id !== last && !leaves && vessels.get(id)?.kind !== 'serving') add(`${at}: ${id} is filled but never combined with anything`);
+		}
+	}
+
+	for (const [id, x] of byId) if (x.fromSteps && !usedAnywhere.has(id)) add(`${id} is never used in any method`);
+
+	for (const v of r.variants ?? []) for (const s of v.swaps) {
+		if (!byId.has(s.ingredient)) add(`variant ${v.id}: unknown ingredient ${s.ingredient}`);
+		checkItems(s.items, `variant ${v.id} ${s.ingredient}`, problems);
+	}
+	return problems;
+}

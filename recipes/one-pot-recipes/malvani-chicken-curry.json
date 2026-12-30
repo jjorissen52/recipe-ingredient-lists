@@ -1,0 +1,1229 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "malvani-chicken-curry",
+	"title": "Malvani Chicken Curry (Western Indian Coconut, Kashmiri Chili, Onion Curry)",
+	"group": "Curries",
+	"source": {
+		"url": "https://www.veganricha.com/malvani-chicken-curry/",
+		"name": "Vegan Richa"
+	},
+	"description": "Explore regional Indian cuisine with me and Try this fantastic Malvani Chikin curry! Western Indian spicy caramelized onion, toasted coconut and kashmiri chili sauce with crisp tofu! This sauce is flavor packed and has its own malvani masala spice blend! 1-pan meal that’s delicious served over rice or with flatbread or naan.",
+	"times": {
+		"prep": "PT20M",
+		"cook": "PT35M",
+		"total": "PT55M"
+	},
+	"servings": 4,
+	"glutenFree": "as-written",
+	"ingredients": [
+		{
+			"id": "kashmiri-chili-powder",
+			"section": "For The Malvani Masala Blend",
+			"text": "1 tablespoon Kashmiri chili powder",
+			"choices": [
+				[
+					{
+						"item": "kashmiri chili powder",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "ground-coriander",
+			"section": "For The Malvani Masala Blend",
+			"text": "2 teaspoons ground coriander (or coriander seeds)",
+			"choices": [
+				[
+					{
+						"item": "ground coriander",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "coriander seeds",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or coriander seeds"
+		},
+		{
+			"id": "cumin",
+			"section": "For The Malvani Masala Blend",
+			"text": "1/2 teaspoon ground cumin",
+			"choices": [
+				[
+					{
+						"item": "cumin",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cinnamon",
+			"section": "For The Malvani Masala Blend",
+			"text": "1/4 teaspoon ground cinnamon",
+			"choices": [
+				[
+					{
+						"item": "cinnamon",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper",
+			"section": "For The Malvani Masala Blend",
+			"text": "1/2 teaspoon black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "ground-cloves",
+			"section": "For The Malvani Masala Blend",
+			"text": "1/4 teaspoon ground clove (or use 1 whole clove)",
+			"choices": [
+				[
+					{
+						"item": "ground cloves",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "whole cloves",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "or use 1 whole clove"
+		},
+		{
+			"id": "cardamom-pods",
+			"section": "For The Malvani Masala Blend",
+			"text": "2 green cardamom pods",
+			"choices": [
+				[
+					{
+						"item": "cardamom pods",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "black-cardamom-pods",
+			"section": "For The Malvani Masala Blend",
+			"text": "1 black cardamom pod",
+			"choices": [
+				[
+					{
+						"item": "black cardamom pods",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "turmeric",
+			"section": "For The Malvani Masala Blend",
+			"text": "1/4 teaspoon turmeric",
+			"choices": [
+				[
+					{
+						"item": "turmeric",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "fennel-seeds",
+			"section": "For The Malvani Masala Blend",
+			"text": "1/2 teaspoon fennel seeds",
+			"choices": [
+				[
+					{
+						"item": "fennel seeds",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "poppy-seeds",
+			"section": "For The Malvani Masala Blend",
+			"text": "1/2 teaspoon poppyseeds (, white or black)",
+			"choices": [
+				[
+					{
+						"item": "poppy seeds",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "white or black"
+		},
+		{
+			"id": "tofu",
+			"section": "For the Tofu",
+			"text": "14 ounces firm or extra firm tofu (pressed for at least 15 minutes, then torn into bite-sized, 3/4” pieces)",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 14,
+							"max": 14
+						},
+						"unit": "oz",
+						"buy": "firm or extra firm tofu"
+					}
+				]
+			],
+			"note": "pressed for at least 15 minutes, then torn into bite-sized, 3/4” pieces"
+		},
+		{
+			"id": "grinder",
+			"section": "For the Tofu",
+			"text": "1 teaspoon Malvani masala blend from above",
+			"madeFrom": "grinder"
+		},
+		{
+			"id": "garlic-powder",
+			"section": "For the Tofu",
+			"text": "1/2 teaspoon garlic powder",
+			"choices": [
+				[
+					{
+						"item": "garlic powder",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt",
+			"section": "For the Tofu",
+			"text": "1/4 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cornstarch",
+			"section": "For the Tofu",
+			"text": "1 tablespoon cornstarch",
+			"choices": [
+				[
+					{
+						"item": "cornstarch",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "oil",
+			"section": "For the Tofu",
+			"text": "1 teaspoon oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "oil-2",
+			"section": "For The Vatan sauce",
+			"text": "1 teaspoon oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion",
+			"section": "For The Vatan sauce",
+			"text": "1/2 cup chopped red onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup",
+						"buy": "red onion"
+					}
+				]
+			]
+		},
+		{
+			"id": "green-chili",
+			"section": "For The Vatan sauce",
+			"text": "1/2 of a green chili (such as serrano, or Indian. chopped or omit for less heat)",
+			"choices": [
+				[
+					{
+						"item": "green chili",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "such as serrano, or Indian. chopped or omit for less heat"
+		},
+		{
+			"id": "shredded-coconut",
+			"section": "For The Vatan sauce",
+			"text": "2 tablespoons shredded coconut (fresh, frozen, or dried)",
+			"choices": [
+				[
+					{
+						"item": "shredded coconut",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "fresh, frozen, or dried"
+		},
+		{
+			"id": "oil-3",
+			"section": "For the Curry",
+			"text": "1 teaspoon oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "curry-leaves",
+			"section": "For the Curry",
+			"text": "8 curry leaves (fresh, frozen, or dried)",
+			"choices": [
+				[
+					{
+						"item": "curry leaves",
+						"amount": {
+							"min": 8,
+							"max": 8
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "fresh, frozen, or dried"
+		},
+		{
+			"id": "onion-2",
+			"section": "For the Curry",
+			"text": "1 1/4 cup chopped red onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 1.25,
+							"max": 1.25
+						},
+						"unit": "cup",
+						"buy": "red onion"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt-2",
+			"section": "For the Curry",
+			"text": "1/2 teaspoon salt (divided)",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "divided"
+		},
+		{
+			"id": "ginger-garlic-paste",
+			"section": "For the Curry",
+			"text": "1 tablespoon ginger garlic paste",
+			"choices": [
+				[
+					{
+						"item": "ginger garlic paste",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "grinder-2",
+			"section": "For the Curry",
+			"text": "remaining malvani masala blend from above (or 1 1/2 tablespoons premade Malvani garam masala mixed with 2 teaspoons Kashmiri chili powder)",
+			"madeFrom": "grinder",
+			"note": "or 1 1/2 tablespoons premade Malvani garam masala mixed with 2 teaspoons Kashmiri chili powder"
+		},
+		{
+			"id": "water",
+			"section": "For the Curry",
+			"text": "1 cup water (or more, if needed)",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or more, if needed"
+		},
+		{
+			"id": "cilantro",
+			"section": "For the Curry",
+			"text": "cilantro, non dairy cream (for garnish)",
+			"choices": [
+				[
+					{
+						"item": "cilantro",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "non-dairy cream",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "for garnish"
+		},
+		{
+			"id": "water-2",
+			"section": "",
+			"text": "1/2 cup or more of water, for blending",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt-3",
+			"section": "",
+			"text": "a good pinch of salt for the vatan sauce",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "pinch"
+					}
+				]
+			]
+		},
+		{
+			"id": "lemon-juice",
+			"section": "",
+			"text": "a squeeze of lemon",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "lemon juice",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		}
+	],
+	"methods": [
+		{
+			"id": "pan-fried",
+			"label": "Pan-fried tofu",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large skillet with lid",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "blender",
+					"label": "Blender",
+					"kind": "blender",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "grinder",
+					"label": "Spice grinder",
+					"kind": "grinder",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "bowl",
+					"label": "Mixing bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl2",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "Make the Malvani masala blend",
+					"text": "Add all of the spice blend ingredients to a spice grinder or blender, and blend until the mixture is a powder. Set aside.",
+					"adds": [
+						{
+							"into": "grinder",
+							"add": [
+								{
+									"ingredient": "kashmiri-chili-powder"
+								},
+								{
+									"ingredient": "ground-coriander"
+								},
+								{
+									"ingredient": "cumin"
+								},
+								{
+									"ingredient": "cinnamon"
+								},
+								{
+									"ingredient": "black-pepper"
+								},
+								{
+									"ingredient": "ground-cloves"
+								},
+								{
+									"ingredient": "cardamom-pods"
+								},
+								{
+									"ingredient": "black-cardamom-pods"
+								},
+								{
+									"ingredient": "turmeric"
+								},
+								{
+									"ingredient": "fennel-seeds"
+								},
+								{
+									"ingredient": "poppy-seeds"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tofu",
+					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. In a small bowl, mix the 1 teaspoon of Malvani spice blend with the garlic, salt, and cornstarch really well, then sprinkle it all over the tofu, tossing well to coat. Now, you can either pan fry or bake the tofu.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "tofu"
+								}
+							]
+						},
+						{
+							"into": "bowl2",
+							"add": [
+								{
+									"from": "grinder",
+									"portion": "1 tsp"
+								},
+								{
+									"ingredient": "garlic-powder"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "cornstarch"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"from": "bowl2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tofu",
+					"text": "To pan fry, add the teaspoon of oil to a skillet over medium-high heat. Once hot, transfer the tofu to the skillet and cook, let sit for 2 mins then flip and repeat stirring occasionally and flipping it around until most of the edges of the tofu are golden, and then remove from the skillet, 5 to 7 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"from": "skillet"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Meanwhile, make the wet sauce (vatan)",
+					"text": "Add a teaspoon of oil to the same skillet over medium high heat. Once the oil is hot, mix in the onion and green chili along with a good pinch of salt, and cook until the onion is golden. Add splashes of water to help the onions brown evenly. 6-8 mins. Once the onions are starting to get golden, add in the coconut. Mix well, and continue to cook for 2 minutes, or until the coconut is golden as well.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "green-chili"
+								},
+								{
+									"ingredient": "salt-3"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "shredded-coconut"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Meanwhile, make the wet sauce (vatan)",
+					"text": "Transfer this mixture to a blender, and blend with 1/2 cup or more of water. Blend for at least a minute, then let it sit for 2 minutes, then blend again for a minute until the coconut gets blended into a somewhat smooth mixture.",
+					"adds": [
+						{
+							"into": "blender",
+							"add": [
+								{
+									"from": "skillet"
+								},
+								{
+									"ingredient": "water-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the curry",
+					"text": "Add the oil to the same skillet over medium heat. Once the oil is hot, add the curry leaves and let them sputter for a few seconds, then add the onion and a 1/4 teaspoon of the salt. Mix and cook until the onion is golden, adding splashes of water to help the onions cook evenly, 7 to 9 minutes. Then, add the remaining Malvani spice mix to the onion. Mix well, adding another splash of water, so that the spices don't burn and the spices can coat the onion really well. Cook for about 1/2 a minute, then add the ginger garlic paste, the remaining salt, and the blended onion coconut vatan sauce.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil-3"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "curry-leaves"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion-2"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "grinder",
+									"portion": "rest"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "ginger-garlic-paste"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "1/2"
+								},
+								{
+									"from": "blender"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the curry",
+					"text": "Rinse out the blender with a few tablespoons of water and add to pan. Bring to a good boil, stirring frequently so the sauce doesn’t burn, 3 to 5 minutes, depending on the amount of water you used for blending and your stove, etc. Once the sauce has thickened a little bit, mix in the water, and then bring to a boil again.Alternatively, rinse out the blender with the cup of water and mix and bring to a boil, simmer for 3 to 5 mins, stirring occasionally, then proceed .",
+					"adds": [
+						{
+							"into": "blender",
+							"add": [
+								{
+									"ingredient": "water"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "blender"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the curry",
+					"text": "Fold in the tofu, and toss well, then cover the pan with the lid. Reduce the heat to medium-low, and cook for 7 to 10 minutes. This will help the flavors meld really well. You'll be able to see that the sauce is done when there's a little bit of oil floating on top and a lot of the red color from the Kashmiri chili powder is coloring the sauce. There’s a lot of slow roasting and patience for this sauce! Now, taste and adjust salt and flavor. Add in non dairy cream or yogurt if too hot or for creamier sauce . Garnish with cilantro, and a squeeze of lemon and serve with rice, quinoa, naan or roti.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cilantro"
+								},
+								{
+									"ingredient": "lemon-juice"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "baked",
+			"label": "Baked tofu",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "sheet",
+					"label": "Baking sheet",
+					"kind": "baking-sheet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "paper",
+					"label": "Parchment paper",
+					"kind": "cover",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "skillet",
+					"label": "Large skillet with lid",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "blender",
+					"label": "Blender",
+					"kind": "blender",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "grinder",
+					"label": "Spice grinder",
+					"kind": "grinder",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "bowl",
+					"label": "Mixing bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl2",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "Make the Malvani masala blend",
+					"text": "Add all of the spice blend ingredients to a spice grinder or blender, and blend until the mixture is a powder. Set aside.",
+					"adds": [
+						{
+							"into": "grinder",
+							"add": [
+								{
+									"ingredient": "kashmiri-chili-powder"
+								},
+								{
+									"ingredient": "ground-coriander"
+								},
+								{
+									"ingredient": "cumin"
+								},
+								{
+									"ingredient": "cinnamon"
+								},
+								{
+									"ingredient": "black-pepper"
+								},
+								{
+									"ingredient": "ground-cloves"
+								},
+								{
+									"ingredient": "cardamom-pods"
+								},
+								{
+									"ingredient": "black-cardamom-pods"
+								},
+								{
+									"ingredient": "turmeric"
+								},
+								{
+									"ingredient": "fennel-seeds"
+								},
+								{
+									"ingredient": "poppy-seeds"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tofu",
+					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. In a small bowl, mix the 1 teaspoon of Malvani spice blend with the garlic, salt, and cornstarch really well, then sprinkle it all over the tofu, tossing well to coat. Now, you can either pan fry or bake the tofu.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "tofu"
+								}
+							]
+						},
+						{
+							"into": "bowl2",
+							"add": [
+								{
+									"from": "grinder",
+									"portion": "1 tsp"
+								},
+								{
+									"ingredient": "garlic-powder"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "cornstarch"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"from": "bowl2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tofu",
+					"text": "To bake, spread the tofu on a parchment-lined baking sheet, and drizzle the teaspoon or so of oil over the tofu pieces. Bake at 400° F (205° C) for 20 to 25 minutes, or until golden on most of the edges.",
+					"adds": [
+						{
+							"into": "sheet",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						},
+						{
+							"into": "sheet",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Meanwhile, make the wet sauce (vatan)",
+					"text": "Add a teaspoon of oil to the same skillet over medium high heat. Once the oil is hot, mix in the onion and green chili along with a good pinch of salt, and cook until the onion is golden. Add splashes of water to help the onions brown evenly. 6-8 mins. Once the onions are starting to get golden, add in the coconut. Mix well, and continue to cook for 2 minutes, or until the coconut is golden as well.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "green-chili"
+								},
+								{
+									"ingredient": "salt-3"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "shredded-coconut"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Meanwhile, make the wet sauce (vatan)",
+					"text": "Transfer this mixture to a blender, and blend with 1/2 cup or more of water. Blend for at least a minute, then let it sit for 2 minutes, then blend again for a minute until the coconut gets blended into a somewhat smooth mixture.",
+					"adds": [
+						{
+							"into": "blender",
+							"add": [
+								{
+									"from": "skillet"
+								},
+								{
+									"ingredient": "water-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the curry",
+					"text": "Add the oil to the same skillet over medium heat. Once the oil is hot, add the curry leaves and let them sputter for a few seconds, then add the onion and a 1/4 teaspoon of the salt. Mix and cook until the onion is golden, adding splashes of water to help the onions cook evenly, 7 to 9 minutes. Then, add the remaining Malvani spice mix to the onion. Mix well, adding another splash of water, so that the spices don't burn and the spices can coat the onion really well. Cook for about 1/2 a minute, then add the ginger garlic paste, the remaining salt, and the blended onion coconut vatan sauce.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil-3"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "curry-leaves"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion-2"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "grinder",
+									"portion": "rest"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "ginger-garlic-paste"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "1/2"
+								},
+								{
+									"from": "blender"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the curry",
+					"text": "Rinse out the blender with a few tablespoons of water and add to pan. Bring to a good boil, stirring frequently so the sauce doesn’t burn, 3 to 5 minutes, depending on the amount of water you used for blending and your stove, etc. Once the sauce has thickened a little bit, mix in the water, and then bring to a boil again.Alternatively, rinse out the blender with the cup of water and mix and bring to a boil, simmer for 3 to 5 mins, stirring occasionally, then proceed .",
+					"adds": [
+						{
+							"into": "blender",
+							"add": [
+								{
+									"ingredient": "water"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "blender"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the curry",
+					"text": "Fold in the tofu, and toss well, then cover the pan with the lid. Reduce the heat to medium-low, and cook for 7 to 10 minutes. This will help the flavors meld really well. You'll be able to see that the sauce is done when there's a little bit of oil floating on top and a lot of the red color from the Kashmiri chili powder is coloring the sauce. There’s a lot of slow roasting and patience for this sauce! Now, taste and adjust salt and flavor. Add in non dairy cream or yogurt if too hot or for creamier sauce . Garnish with cilantro, and a squeeze of lemon and serve with rice, quinoa, naan or roti.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "sheet"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cilantro"
+								},
+								{
+									"ingredient": "lemon-juice"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [],
+	"notes": "This recipe is naturally gluten-free and nut-free. To make it soy-free, use chickpea tofu, pumpkin seed tofu, cooked chickpeas, cooked white beans, seitan, or roasted veggies in place of the tofu. Reduce steps : You can simplify this recipe by not cooking the tofu before adding it to the sauce. Instead, simmer it for a bit longer after adding to the sauce , so that it picks up all of the flavors. Baking or pan frying does give you the best texture, but it’s also an extra step, so you can skip it to save time, if needed. This recipe has a lot of spices in the spice blend, if you’re planning to make it from scratch, so if you are missing a spice or two it’s fine. Your meal will still turn out absolutely delicious."
+}

@@ -1,0 +1,888 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "vegan-mac-and-cheese-taco-bake-mac-taco-casserole",
+	"title": "Taco Mac and Cheese Bake",
+	"group": "Bakes",
+	"source": {
+		"url": "https://www.veganricha.com/vegan-mac-and-cheese-taco-bake-mac-taco-casserole/",
+		"name": "Vegan Richa"
+	},
+	"description": "Vegan Mac and Cheese Taco Bake with Walnut Taco Meat and Vegan Cashew Queso combines two family favorites into one epic vegan casserole that comes together quickly! Make it tonight.",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT45M",
+		"total": "PT55M"
+	},
+	"servings": 4,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "walnuts",
+			"section": "For the Walnut Chickpea Taco Meat",
+			"text": "½ cup raw walnuts",
+			"choices": [
+				[
+					{
+						"item": "walnuts",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "cashews",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "pecans",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "pumpkin seeds",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "chickpeas",
+			"section": "For the Walnut Chickpea Taco Meat",
+			"text": "¾ cup cooked chickpeas",
+			"choices": [
+				[
+					{
+						"item": "chickpeas",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "sun-dried-tomato",
+			"section": "For the Walnut Chickpea Taco Meat",
+			"text": "3 tbsp sundried tomato packed in olive oil (or 1 tbsp tomato paste)",
+			"choices": [
+				[
+					{
+						"item": "sun-dried tomato",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "tomato paste",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or 1 tbsp tomato paste"
+		},
+		{
+			"id": "smoked-paprika",
+			"section": "For the Walnut Chickpea Taco Meat",
+			"text": "½ tsp smoked paprika",
+			"choices": [
+				[
+					{
+						"item": "smoked paprika",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cumin",
+			"section": "For the Walnut Chickpea Taco Meat",
+			"text": "1 tsp ground cumin",
+			"choices": [
+				[
+					{
+						"item": "cumin",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic-powder",
+			"section": "For the Walnut Chickpea Taco Meat",
+			"text": "½ tsp garlic powder",
+			"choices": [
+				[
+					{
+						"item": "garlic powder",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion-powder",
+			"section": "For the Walnut Chickpea Taco Meat",
+			"text": "¼ tsp onion powder",
+			"choices": [
+				[
+					{
+						"item": "onion powder",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "chili-powder-blend",
+			"section": "For the Walnut Chickpea Taco Meat",
+			"text": "2 tsp chili powder blend (I use chipotle powder chili blend, which a lot more flavor of the chipotle chili)",
+			"choices": [
+				[
+					{
+						"item": "chili powder blend",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "I use chipotle powder chili blend, which a lot more flavor of the chipotle chili"
+		},
+		{
+			"id": "jalapeno",
+			"section": "For the Walnut Chickpea Taco Meat",
+			"text": "½ jalapeno",
+			"choices": [
+				[
+					{
+						"item": "jalapeno",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "pickled-jalapeno",
+			"section": "For the Walnut Chickpea Taco Meat",
+			"text": "1 pickled jalapeno",
+			"choices": [
+				[
+					{
+						"item": "pickled jalapeno",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "salt",
+			"section": "For the Walnut Chickpea Taco Meat",
+			"text": "½ tsp salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "oregano",
+			"section": "For the Walnut Chickpea Taco Meat",
+			"text": "½ tsp oregano",
+			"choices": [
+				[
+					{
+						"item": "oregano",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cashews",
+			"section": "For the Cashew Queso",
+			"text": "¾ cup of raw cashews soaked in hot water for at least 15 minutes",
+			"choices": [
+				[
+					{
+						"item": "cashews",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "nutritional-yeast",
+			"section": "For the Cashew Queso",
+			"text": "1 tbsp nutritional yeast",
+			"choices": [
+				[
+					{
+						"item": "nutritional yeast",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cumin-2",
+			"section": "For the Cashew Queso",
+			"text": "¼ tsp cumin",
+			"choices": [
+				[
+					{
+						"item": "cumin",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "chili-powder-blend-2",
+			"section": "For the Cashew Queso",
+			"text": "½ tsp chili powder blend",
+			"choices": [
+				[
+					{
+						"item": "chili powder blend",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic",
+			"section": "For the Cashew Queso",
+			"text": "1 small garlic clove",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "clove"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt-2",
+			"section": "For the Cashew Queso",
+			"text": "½ tsp salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "chipotle-pepper-flakes",
+			"section": "For the Cashew Queso",
+			"text": "½ tsp Chipotle pepper flakes or chipotle pepper powder",
+			"choices": [
+				[
+					{
+						"item": "chipotle pepper flakes",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "chipotle chili powder",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "miso",
+			"section": "For the Cashew Queso",
+			"text": "1/2 tsp Miso",
+			"choices": [
+				[
+					{
+						"item": "miso",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "water",
+			"section": "For the Cashew Queso",
+			"text": "½ cup water",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "pasta",
+			"section": "For the Mac Bake",
+			"text": "2 cups elbows or mac or other pasta (uncooked)",
+			"choices": [
+				[
+					{
+						"item": "pasta",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "uncooked",
+			"keepSeparate": true
+		},
+		{
+			"id": "tomato",
+			"section": "For the Mac Bake",
+			"text": "½ cup chopped tomatoes or fresh salsa",
+			"choices": [
+				[
+					{
+						"item": "tomato",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "salsa",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "water-2",
+			"section": "For the Mac Bake",
+			"text": "2 cups water or stock",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt-3",
+			"section": "For the Mac Bake",
+			"text": "¼ tsp salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "pickled-jalapeno-2",
+			"section": "For the Mac Bake",
+			"text": "1 - 2 tbsp Pickled Jalapeno",
+			"choices": [
+				[
+					{
+						"item": "pickled jalapeno",
+						"amount": {
+							"min": 1,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "tortilla-chips",
+			"section": "For the Mac Bake",
+			"text": "2 tbsp tortilla chips (crushed, optional)",
+			"choices": [
+				[
+					{
+						"item": "tortilla chips",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"optional": true,
+			"note": "crushed, optional"
+		},
+		{
+			"id": "oil",
+			"section": "",
+			"text": "oil, for greasing the dish",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": null,
+						"unit": null
+					}
+				]
+			]
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "dish",
+					"label": "8x10 baking dish",
+					"kind": "baking-dish",
+					"required": true,
+					"specialty": false,
+					"sizeInches": [
+						8,
+						10
+					]
+				},
+				{
+					"id": "blender",
+					"label": "Blender",
+					"kind": "blender",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "processor",
+					"label": "Food processor",
+					"kind": "blender",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "bowl",
+					"label": "Mixing bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "soak",
+					"label": "Bowl for soaking cashews",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "paper",
+					"label": "Foil",
+					"kind": "cover",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "To make the walnut chickpea taco meat",
+					"text": "Add the walnuts to a food processor, and process until the mixture resembles bread crumbs.",
+					"adds": [
+						{
+							"into": "processor",
+							"add": [
+								{
+									"ingredient": "walnuts"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "To make the walnut chickpea taco meat",
+					"text": "Add in the rest of the ingredients and process until the mixture is homogeneously combined and there are no whole chickpeas remaining, but it still has texture.",
+					"adds": [
+						{
+							"into": "processor",
+							"add": [
+								{
+									"ingredient": "chickpeas"
+								},
+								{
+									"ingredient": "sun-dried-tomato"
+								},
+								{
+									"ingredient": "smoked-paprika"
+								},
+								{
+									"ingredient": "cumin"
+								},
+								{
+									"ingredient": "garlic-powder"
+								},
+								{
+									"ingredient": "onion-powder"
+								},
+								{
+									"ingredient": "chili-powder-blend"
+								},
+								{
+									"ingredient": "jalapeno"
+								},
+								{
+									"ingredient": "pickled-jalapeno"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "oregano"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "To make the walnut chickpea taco meat",
+					"text": "Transfer the mixture to a bowl, and taste and adjust flavor. If the mixture is too dry add in a tsp or so of oil, or lime juice, and mix in.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"from": "processor"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "To make the Cashew Queso",
+					"text": "Drain the cashews, and add to a blender along with half a cup of water and the rest of the ingredients until really really smooth and set aside.",
+					"adds": [
+						{
+							"into": "soak",
+							"add": [
+								{
+									"ingredient": "cashews"
+								}
+							]
+						},
+						{
+							"into": "blender",
+							"add": [
+								{
+									"from": "soak"
+								},
+								{
+									"ingredient": "nutritional-yeast"
+								},
+								{
+									"ingredient": "cumin-2"
+								},
+								{
+									"ingredient": "chili-powder-blend-2"
+								},
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "salt-2"
+								},
+								{
+									"ingredient": "chipotle-pepper-flakes"
+								},
+								{
+									"ingredient": "miso"
+								},
+								{
+									"ingredient": "water"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "To assemble",
+					"text": "Grease a baking dish, about 8 by 10 inch baking dish, or similar size, really well. Add your pasta , and spread all over.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "pasta"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "To assemble",
+					"text": "Scoop the walnut taco meat mixture using a cookie scoop or spoon, and place it on top of the elbows.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "To assemble",
+					"text": "And some tomato or salsa, you can also add in the pickled Jalapenos if you like.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "tomato"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "To assemble",
+					"text": "Drizzle your cashew queso and sprinkle some salt all over. Then pour 2 cups of water. all of the mixture should be evenly covered.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "blender"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "salt-3"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "water-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "To assemble",
+					"text": "Cover the dish with foil and bake at 400 degrees Fahrenheit for 45 minutes.",
+					"adds": []
+				},
+				{
+					"section": "To assemble",
+					"text": "Remove the dish. You can check at 40 minutes if the top is set, and that the pasta is cooked from the edge and remove it or continue to bake another five minutes.",
+					"adds": []
+				},
+				{
+					"section": "To assemble",
+					"text": "Sprinkle the top with some crushed tortilla chips, sliced up pickled jalapenos, and serve. You can also drizzle some thinned out vegan sour cream or reserve 1-2 tbsp queso and use that to garnish",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "tortilla-chips"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "pickled-jalapeno-2"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the ingredients in this recipe that contain gluten.",
+			"swaps": [
+				{
+					"ingredient": "pasta",
+					"text": "2 cups gluten-free elbows or other pasta (uncooked)",
+					"items": [
+						{
+							"item": "gluten-free pasta",
+							"amount": {
+								"min": 2,
+								"max": 2
+							},
+							"unit": "cup"
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "For Glutenfree:, use Glutenfree pasta. For Nutfree: Use Silke. Tofu for the queso or use my flour based Nutfree queso To sub walnuts, use other nuts like cashews or pecans or use pumpkin seeds instead of walnuts for no nut. If you don't have miso paste, add more nutritional yeast •"
+}

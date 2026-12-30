@@ -1,0 +1,662 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "tikka-masala-rice-bake",
+	"title": "Tikka Masala Rice Bake",
+	"group": "Bakes",
+	"source": {
+		"url": "https://www.veganricha.com/tikka-masala-rice-bake/",
+		"name": "Vegan Richa"
+	},
+	"description": "Tikka masala rice bake with crispy tofu is a super quick, one-pan meal using a simple tikka masala sauce for an easy dinner that’s full of flavor. Even the rice cooks right in the one baking dish!",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT40M",
+		"total": "PT50M"
+	},
+	"servings": 4,
+	"glutenFree": "as-written",
+	"ingredients": [
+		{
+			"id": "oil",
+			"section": "For the Aromatics",
+			"text": "2 teaspoons oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion",
+			"section": "For the Aromatics",
+			"text": "1 cup chopped red onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup",
+						"buy": "red onion"
+					}
+				]
+			]
+		},
+		{
+			"id": "green-chili",
+			"section": "For the Aromatics",
+			"text": "1 hot green chili (such as Serrano, finely chopped or use Indian or Thai chilies, or jalapeño)",
+			"choices": [
+				[
+					{
+						"item": "green chili",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "such as Serrano, finely chopped or use Indian or Thai chilies, or jalapeño"
+		},
+		{
+			"id": "bell-pepper",
+			"section": "For the Aromatics",
+			"text": "1/2 to 1 cup chopped bell pepper (I use a mix of red and green)",
+			"choices": [
+				[
+					{
+						"item": "bell pepper",
+						"amount": {
+							"min": 0.5,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "I use a mix of red and green"
+		},
+		{
+			"id": "garam-masala",
+			"section": "For the Spices",
+			"text": "1 to 2 teaspoons garam masala",
+			"choices": [
+				[
+					{
+						"item": "garam masala",
+						"amount": {
+							"min": 1,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic-powder",
+			"section": "For the Spices",
+			"text": "1 teaspoon garlic powder",
+			"choices": [
+				[
+					{
+						"item": "garlic powder",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion-powder",
+			"section": "For the Spices",
+			"text": "1/2 teaspoon onion powder",
+			"choices": [
+				[
+					{
+						"item": "onion powder",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt",
+			"section": "For the Spices",
+			"text": "1/2 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "kashmiri-chili-powder",
+			"section": "For the Spices",
+			"text": "3 teaspoons Kashmiri chili powder (or use paprika)",
+			"choices": [
+				[
+					{
+						"item": "kashmiri chili powder",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "paprika",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or use paprika"
+		},
+		{
+			"id": "cayenne",
+			"section": "For the Spices",
+			"text": "1/4 to 1/2 teaspoon cayenne",
+			"choices": [
+				[
+					{
+						"item": "cayenne",
+						"amount": {
+							"min": 0.25,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "dried-fenugreek-leaves",
+			"section": "For the Spices",
+			"text": "2 teaspoons dried fenugreek leaves (that's kasuri methi)",
+			"choices": [
+				[
+					{
+						"item": "dried fenugreek leaves",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "that’s kasuri methi"
+		},
+		{
+			"id": "tofu",
+			"section": "For the Tofu",
+			"text": "7 ounces firm or extra firm tofu (pressed for at least 10 minutes then torn into bite-sized pieces)",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 7,
+							"max": 7
+						},
+						"unit": "oz",
+						"buy": "firm or extra firm tofu"
+					}
+				]
+			],
+			"note": "pressed for at least 10 minutes then torn into bite-sized pieces"
+		},
+		{
+			"id": "tomato-puree",
+			"section": "For the Rest of the Bake",
+			"text": "8 ounces tomato puree (or passata or unseasoned tomato sauce , not paste)",
+			"choices": [
+				[
+					{
+						"item": "tomato puree",
+						"amount": {
+							"min": 8,
+							"max": 8
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "or passata or unseasoned tomato sauce , not paste"
+		},
+		{
+			"id": "ginger-garlic-paste",
+			"section": "For the Rest of the Bake",
+			"text": "1 tablespoon ginger garlic paste (or use 1/2” ginger, minced, and 4 cloves  of garlic, minced)",
+			"choices": [
+				[
+					{
+						"item": "ginger garlic paste",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "ginger",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "inch"
+					},
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "clove"
+					}
+				]
+			],
+			"note": "or use 1/2” ginger, minced, and 4 cloves of garlic, minced"
+		},
+		{
+			"id": "non-dairy-yogurt",
+			"section": "For the Rest of the Bake",
+			"text": "1/4 cup non-dairy yogurt",
+			"choices": [
+				[
+					{
+						"item": "non-dairy yogurt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt-2",
+			"section": "For the Rest of the Bake",
+			"text": "1/4 to 1/2 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "basmati-rice",
+			"section": "For the Rest of the Bake",
+			"text": "1 cup Indian long grain white basmati rice, (washed)",
+			"choices": [
+				[
+					{
+						"item": "basmati rice",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "washed",
+			"keepSeparate": true
+		},
+		{
+			"id": "water",
+			"section": "For the Rest of the Bake",
+			"text": "1 1/2 cups water or stock (or use a mix of coconut milk and stock)",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "coconut milk",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "cup"
+					},
+					{
+						"item": "broth",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or use a mix of coconut milk and stock",
+			"choiceNotes": {
+				"2": "Any split of the two works."
+			}
+		},
+		{
+			"id": "mixed-vegetables",
+			"section": "For the Rest of the Bake",
+			"text": "1 cup frozen vegetables (or other chopped vegetables of choice)",
+			"choices": [
+				[
+					{
+						"item": "mixed vegetables",
+						"buy": "frozen mixed vegetables",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or other chopped vegetables of choice"
+		},
+		{
+			"id": "cilantro",
+			"section": "For the Rest of the Bake",
+			"text": "cilantro, lime juice, and pepper flakes (for garnish)",
+			"choices": [
+				[
+					{
+						"item": "cilantro",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "lime juice",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "red pepper flakes",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "for garnish"
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "dish",
+					"label": "9x11 baking dish",
+					"kind": "baking-dish",
+					"required": true,
+					"specialty": false,
+					"sizeInches": [
+						9,
+						11
+					]
+				},
+				{
+					"id": "bowl",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "rest",
+					"label": "Oven-safe bowl for cooked tofu",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "paper",
+					"label": "Parchment paper",
+					"kind": "cover",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Chop all the veggies, and press the tofu and tear it into pieces, if you haven't already. Use 1/2 teaspoon of the oil to grease a 9x11” or similar-sized baking dish, and preheat your oven to 400° F (205° C). Add the chopped onion, green chili, and bell pepper to one side of the baking dish. Add the torn tofu to the other side of the baking dish, then drizzle the remaining oil on the onion and tofu. In a small bowl, mix all of the spices together, then sprinkle half of them on the onion side, and half on the tofu. Toss the spices into the onion and tofu, making sure not to mix the onion and tofu together. Keep them on their same sides of the baking dish.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "oil",
+									"portion": "1/4"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "green-chili"
+								},
+								{
+									"ingredient": "bell-pepper"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "tofu"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "oil",
+									"portion": "3/4"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "garam-masala"
+								},
+								{
+									"ingredient": "garlic-powder"
+								},
+								{
+									"ingredient": "onion-powder"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "kashmiri-chili-powder"
+								},
+								{
+									"ingredient": "cayenne"
+								},
+								{
+									"ingredient": "dried-fenugreek-leaves"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "bowl",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "bowl",
+									"portion": "1/2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Bake for about 14 to 18 minutes, or until the tofu is a little crisp, and the onion is starting to turn golden. You can stir the tofu or the onions, if needed in between, if they're scorching on any one side.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Remove the baking dish from the oven, and transfer the tofu out of the baking dish into a bowl. Add the tomato puree, ginger garlic paste, non-dairy yogurt, and salt, and mix really well. Then, mix in the water, and then mix in the rice and the veggies. Even everything out with a spatula. At this point, you can add some of the tofu back on top, or you can leave the tofu out to add to the baked rice later, depending on the texture that you like. The tofu will soften a little bit if you put it back in, because of the water boiling underneath. If you want to keep it crispier, add it on top just before serving. If it's not crisped up to preference, you can just put the oven safe bowl of tofu back into the oven to crisp up more on its own while the rice is baking. Lightly cover the baking dish with a piece of parchment paper, and bake for 25 minutes or until the rice is cooked to preference. It might take an extra 5 minutes for the rice to completely cook, , depending on your pan and your oven.",
+					"adds": [
+						{
+							"into": "rest",
+							"add": [
+								{
+									"from": "dish",
+									"portion": "tofu"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "tomato-puree"
+								},
+								{
+									"ingredient": "ginger-garlic-paste"
+								},
+								{
+									"ingredient": "non-dairy-yogurt"
+								},
+								{
+									"ingredient": "salt-2"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "water"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "basmati-rice"
+								},
+								{
+									"ingredient": "mixed-vegetables"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Remove the baking dish from the oven, and let it sit for a minute or two, then use a large fork or spatula to fluff the rice really well, top it with the crisped up tofu, and garish with cilantro, lime juice, and pepper flakes. You can also drizzle on some non-dairy yogurt, if you like. Serve with raita dip(see recipe notes for recipe), pickled onion or mango chutney.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "rest"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "cilantro"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [],
+	"notes": "Heat: Depending on the spices and on the green chili you used, tikka masala rice can get spicy, so you can adjust the heat by using less of the green chili or just omit the green chili to manage the spice level. You can also use a little less of the Kashmiri chili and cayenne, if needed. Serve with: I really like to serve this with the side of plain non-dairy yogurt or raita dip. Pickled onions also go really well with tikka masala. Brown rice: brown rice takes much longer to cook and will need an hour or so bake time. Add hot boiling broth and bake, check at 50 minutes. Or parboil the brown rice for 20 minutes, then add to the casserole dish, use 1/2 cup water or coconut milk instead of 1.5 cups, continue recipe as written Allergy info: This recipe is naturally gluten-free and nut-free, as long as you use nut-free non-dairy yogurt. For soy-free, make sure your yogurt is soy-free and replace the tofu with chickpea tofu, fava bean tofu, or pumpkin seed tofu, or just use a drained can of chickpeas instead of the tofu. To make raita dip: mix 1/4 cup non dairy yogurt with 2-3 tablespoons water, 1/4 each teaspoon cumin, salt, sugar and cayenne. Then add 1/2 cup or more grated cucumber or finely chopped onion or tomato. Mix in, garnish with cilantro and ground cumin."
+}

@@ -1,0 +1,724 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "vegan-white-lasagna-with-tofu-bechamel",
+	"title": "White Lasagna with Tofu Bechamel and Balsamic Mushrooms",
+	"group": "Stovetop Lasagnas",
+	"source": {
+		"url": "https://www.veganricha.com/vegan-white-lasagna-with-tofu-bechamel/",
+		"name": "Vegan Richa"
+	},
+	"description": "For an easy comfortfood dinner make this One Skillet Lasagna with Vegan Tofu Bechamel & wine Mushrooms. Nutfree recipe. Soy-free & gluten-free options included.",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT35M",
+		"total": "PT45M"
+	},
+	"servings": 4,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "vegan-butter",
+			"section": "For the mushrooms",
+			"text": "1 tablespoon vegan butter (or extra virgin olive oil)",
+			"choices": [
+				[
+					{
+						"item": "vegan butter",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "olive oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or extra virgin olive oil"
+		},
+		{
+			"id": "garlic",
+			"section": "For the mushrooms",
+			"text": "3 cloves garlic minced",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "clove"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion",
+			"section": "For the mushrooms",
+			"text": "1/4 cup chopped white onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup",
+						"buy": "white onion"
+					}
+				]
+			]
+		},
+		{
+			"id": "mushroom",
+			"section": "For the mushrooms",
+			"text": "15-20 baby Bella mushrooms sliced",
+			"choices": [
+				[
+					{
+						"item": "mushroom",
+						"amount": {
+							"min": 15,
+							"max": 20
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "red-pepper-flakes",
+			"section": "For the mushrooms",
+			"text": "1/4 teaspoon pepper flakes",
+			"choices": [
+				[
+					{
+						"item": "red pepper flakes",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper",
+			"section": "For the mushrooms",
+			"text": "1/4 teaspoon freshly ground black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "white-wine",
+			"section": "For the mushrooms",
+			"text": "2 tablespoons white wine or use 1 tablespoon balsamic vinegar",
+			"choices": [
+				[
+					{
+						"item": "white wine",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "balsamic vinegar",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt",
+			"section": "For the mushrooms",
+			"text": "1/8 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.125,
+							"max": 0.125
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "broth",
+			"section": "For the sauce and noodles",
+			"text": "2 cups broth",
+			"choices": [
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "nutritional-yeast",
+			"section": "For the sauce and noodles",
+			"text": "1 tablespoon nutritional yeast (or use 2 teaspoons miso)",
+			"choices": [
+				[
+					{
+						"item": "nutritional yeast",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "miso",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or use 2 teaspoons miso"
+		},
+		{
+			"id": "dried-thyme",
+			"section": "For the sauce and noodles",
+			"text": "1/2 teaspoon dried thyme",
+			"choices": [
+				[
+					{
+						"item": "dried thyme",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "dried-parsley",
+			"section": "For the sauce and noodles",
+			"text": "1 teaspoon dried parsley",
+			"choices": [
+				[
+					{
+						"item": "dried parsley",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "mustard",
+			"section": "For the sauce and noodles",
+			"text": "1/4 teaspoon prepared mustard (or use ground mustard)",
+			"choices": [
+				[
+					{
+						"item": "mustard",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "mustard powder",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or use ground mustard"
+		},
+		{
+			"id": "no-boil-lasagna-sheets",
+			"section": "For the sauce and noodles",
+			"text": "6 no-boil lasagna noodles (broken or 5 regular broken into pieces, or use 4-5 oz flat style pasta)",
+			"choices": [
+				[
+					{
+						"item": "no-boil lasagna sheets",
+						"amount": {
+							"min": 6,
+							"max": 6
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "lasagna sheets",
+						"amount": {
+							"min": 5,
+							"max": 5
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "pasta",
+						"amount": {
+							"min": 4,
+							"max": 5
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "broken or 5 regular broken into pieces, or use 4-5 oz flat style pasta",
+			"keepSeparate": true
+		},
+		{
+			"id": "tofu",
+			"section": "For the sauce and noodles",
+			"text": "5 ounces firm tofu ((see notes for substitute))",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 5,
+							"max": 5
+						},
+						"unit": "oz",
+						"buy": "firm tofu"
+					}
+				]
+			],
+			"note": "(see notes for substitute)"
+		},
+		{
+			"id": "non-dairy-milk",
+			"section": "For the sauce and noodles",
+			"text": "1/2 cup non-dairy milk (unsweetened almond , soy, oat or cashew milk)",
+			"choices": [
+				[
+					{
+						"item": "non-dairy milk",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "unsweetened almond , soy, oat or cashew milk"
+		},
+		{
+			"id": "flour",
+			"section": "For the sauce and noodles",
+			"text": "1 teaspoon flour or use cornstarch for gluten-free",
+			"choices": [
+				[
+					{
+						"item": "flour",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "cornstarch",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt-2",
+			"section": "For the sauce and noodles",
+			"text": "1/2 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "vegan-parmesan",
+			"section": "For the sauce and noodles",
+			"text": "2-3 tablespoons of vegan parmesan",
+			"choices": [
+				[
+					{
+						"item": "vegan parmesan",
+						"amount": {
+							"min": 2,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "red-pepper-flakes-2",
+			"section": "For garnish",
+			"text": "pepper flakes or fresh parsley",
+			"choices": [
+				[
+					{
+						"item": "red pepper flakes",
+						"amount": null,
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "parsley",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "vegan-mozzarella",
+			"section": "",
+			"text": "1/4 cup vegan mozzarella shreds, for cheesier",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "vegan mozzarella",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"optional": true
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large skillet with lid",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "blender",
+					"label": "Blender",
+					"kind": "blender",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "rest",
+					"label": "Bowl for reserved mushrooms",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Prep the lasagna and sauce ingredients and keep ready. Heat a large skillet over medium-high heat.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Add butter then add the garlic and onion. Cook until the onion starts to turn translucent. Then add in your mushrooms, pepper flakes, black pepper, and salt and mix well. Continue to cook until the mushrooms start to get golden on some edges, then cover and cook for another 3 or 4 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "vegan-butter"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "onion"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "mushroom"
+								},
+								{
+									"ingredient": "red-pepper-flakes"
+								},
+								{
+									"ingredient": "black-pepper"
+								},
+								{
+									"ingredient": "salt"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Then uncover the lid and mix well. Add in the white wine and continue to cook until the mushrooms are cooked to preference . Remove half of the mushrooms to a bowl and set aside.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "white-wine"
+								}
+							]
+						},
+						{
+							"into": "rest",
+							"add": [
+								{
+									"from": "skillet",
+									"portion": "1/2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "To the remaining mushrooms, add in the broth, nutritional yeast, thyme, parsley, mustard, and mix well.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "broth"
+								},
+								{
+									"ingredient": "nutritional-yeast"
+								},
+								{
+									"ingredient": "dried-thyme"
+								},
+								{
+									"ingredient": "dried-parsley"
+								},
+								{
+									"ingredient": "mustard"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Then add the broken lasagna noodles and press into the broth. Cover and cook for 15-18 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "no-boil-lasagna-sheets"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Stir once in between to check if the noodles are cooking on time and not sticking at the bottom and then continue to cook until the noodles are cooked to preference.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Meanwhile, blend the tofu with the non-dairy milk and flour and salt until creamy.",
+					"adds": [
+						{
+							"into": "blender",
+							"add": [
+								{
+									"ingredient": "tofu"
+								},
+								{
+									"ingredient": "non-dairy-milk"
+								},
+								{
+									"ingredient": "flour"
+								},
+								{
+									"ingredient": "salt-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Then add in to the pan, mix well and continue to cook to thicken the sauce. 3-4 minutes. (You can add in 1/4 cup vegan mozzarella shred for cheesier and mix in. )",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "blender"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "vegan-mozzarella"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Then sprinkle vegan parmesan on top. Cover with the lid and cook for another minute then switch off the heat.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "vegan-parmesan"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "That will melt your parmesan on top then top it with the reserved mushroom and some pepper flakes or fresh parsley and serve.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "rest"
+								},
+								{
+									"ingredient": "red-pepper-flakes-2"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients.",
+			"swaps": [
+				{
+					"ingredient": "no-boil-lasagna-sheets",
+					"text": "6 no-boil gluten-free lasagna noodles (broken or 5 regular gluten-free noodles broken into pieces)",
+					"items": [
+						{
+							"item": "gluten-free no-boil lasagna sheets",
+							"amount": {
+								"min": 6,
+								"max": 6
+							},
+							"unit": null
+						}
+					]
+				},
+				{
+					"ingredient": "flour",
+					"text": "1 teaspoon cornstarch",
+					"items": [
+						{
+							"item": "cornstarch",
+							"amount": {
+								"min": 1,
+								"max": 1
+							},
+							"unit": "tsp"
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "For gluten-free, use gluten-free pasta and cornstarch instead of flour for thickening. Tofu substitutes : use my nut-free Cauliflower Alfredo or Pumpkin seed Alfredo instead of this tofu bechamel sauce. You might need a double serving. Use my cashew alfredo like my skillet alfredo lasagna, if you’re ok with nuts, so blend 3/4 cup cashews with the 2 cups broth.. Also blend in the 1/2 cup non dairy milk, sal and flour at the same time and add to the skillet with the noodles. •"
+}

@@ -1,0 +1,625 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "vegan-stovetop-meat-lasagna",
+	"title": "Easy Skillet Lasagna",
+	"group": "Stovetop Lasagnas",
+	"source": {
+		"url": "https://www.veganricha.com/vegan-stovetop-meat-lasagna/",
+		"name": "Vegan Richa"
+	},
+	"description": "Vegan Skillet Lasagna Bolognese – a vegan spin on classic Italian Meat Lasagna cooked on the stove! No baking required, no bechamel sauce either! An easy One Skillet pasta dinner your family will love! Gluten-free option included.",
+	"times": {
+		"prep": "PT15M",
+		"cook": "PT25M",
+		"total": "PT40M"
+	},
+	"servings": 4,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "oil",
+			"section": "For the Meat Sauce",
+			"text": "1 teaspoon oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion",
+			"section": "For the Meat Sauce",
+			"text": "1/2 cup chopped onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic",
+			"section": "For the Meat Sauce",
+			"text": "2 cloves garlic (minced)",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "clove"
+					}
+				]
+			],
+			"note": "minced"
+		},
+		{
+			"id": "dried-thyme",
+			"section": "For the Meat Sauce",
+			"text": "1/2 teaspoon dried thyme",
+			"choices": [
+				[
+					{
+						"item": "dried thyme",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "oregano",
+			"section": "For the Meat Sauce",
+			"text": "1/2 teaspoon dried oregano",
+			"choices": [
+				[
+					{
+						"item": "oregano",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "dried-basil",
+			"section": "For the Meat Sauce",
+			"text": "1 teasoon dried basil",
+			"choices": [
+				[
+					{
+						"item": "dried basil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "veggie-grounds",
+			"section": "For the Meat Sauce",
+			"text": "1 cup veggie crumbles (or other veggie meats of choice, ot chopped up vegan sausage, or use a mix of 3/4 cup of cooked brown lentils and 1/4 cup of coarsely crushed walnuts)",
+			"choices": [
+				[
+					{
+						"item": "veggie grounds",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "vegan sausage",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "cooked lentils",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "cup"
+					},
+					{
+						"item": "walnuts",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					},
+					{
+						"item": "italian herbs",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or other veggie meats of choice, ot chopped up vegan sausage, or use a mix of 3/4 cup of cooked brown lentils and 1/4 cup of coarsely crushed walnuts"
+		},
+		{
+			"id": "fennel-seeds",
+			"section": "For the Meat Sauce",
+			"text": "1/4 teaspoon fennel seeds",
+			"choices": [
+				[
+					{
+						"item": "fennel seeds",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "red-pepper-flakes",
+			"section": "For the Meat Sauce",
+			"text": "1/4 teaspoon pepper flakes",
+			"choices": [
+				[
+					{
+						"item": "red pepper flakes",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "balsamic-vinegar",
+			"section": "For the Meat Sauce",
+			"text": "1-2 tsp balsamic vinegar",
+			"choices": [
+				[
+					{
+						"item": "balsamic vinegar",
+						"amount": {
+							"min": 1,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt",
+			"section": "For the Meat Sauce",
+			"text": "1/4 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "pasta-sauce",
+			"section": "For the Meat Sauce",
+			"text": "18 oz marinara sauce (or pasta sauce)",
+			"choices": [
+				[
+					{
+						"item": "pasta sauce",
+						"amount": {
+							"min": 18,
+							"max": 18
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "or pasta sauce"
+		},
+		{
+			"id": "lasagna-sheets",
+			"section": "For the rest of the lasagna",
+			"text": "5-6 Regular lasagna noodles, broken (7 noodles if you're using no boil)",
+			"choices": [
+				[
+					{
+						"item": "lasagna sheets",
+						"amount": {
+							"min": 5,
+							"max": 6
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "no-boil lasagna sheets",
+						"amount": {
+							"min": 7,
+							"max": 7
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "7 noodles if you're using no boil",
+			"keepSeparate": true
+		},
+		{
+			"id": "water",
+			"section": "For the rest of the lasagna",
+			"text": "2 cups water or broth (2 1/2 cups for saucier)",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "2 1/2 cups for saucier"
+		},
+		{
+			"id": "salt-2",
+			"section": "For the rest of the lasagna",
+			"text": "1/2 tsp salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "vegan-cheese-shreds",
+			"section": "For the rest of the lasagna",
+			"text": "1 cup or more of vegan cheese shreds (or use a cup of my cashew mozzarella.)",
+			"choices": [
+				[
+					{
+						"item": "vegan cheese shreds",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "vegan mozzarella",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or use a cup of my cashew mozzarella."
+		},
+		{
+			"id": "spinach",
+			"section": "For the rest of the lasagna",
+			"text": "1 cup chopped spinach (optional)",
+			"choices": [
+				[
+					{
+						"item": "spinach",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"optional": true,
+			"note": "optional"
+		},
+		{
+			"id": "basil",
+			"section": "",
+			"text": "fresh basil, for garnish",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "basil",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large skillet with lid (at least 12 inch)",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "rest",
+					"label": "Bowl for reserved crumbles",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Heat a large skillet** over medium heat, add oil, then add in the onion, garlic, mix in, and cook until the onion is translucent, then add in the herbs, crumbles, fennel seeds, balsamic and salt, and mix in.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "garlic"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "dried-thyme"
+								},
+								{
+									"ingredient": "oregano"
+								},
+								{
+									"ingredient": "dried-basil"
+								},
+								{
+									"ingredient": "veggie-grounds"
+								},
+								{
+									"ingredient": "fennel-seeds"
+								},
+								{
+									"ingredient": "balsamic-vinegar"
+								},
+								{
+									"ingredient": "salt"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Cook until the crumbles are golden on the edges, 3-5 minutes.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Remove half of the crumbles from the skillet, to add later, then add in the pasta sauce, and mix in.",
+					"adds": [
+						{
+							"into": "rest",
+							"add": [
+								{
+									"from": "skillet",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "pasta-sauce"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Cook for 2 minutes to heat through, then add in the water, salt, and mix in.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "water"
+								},
+								{
+									"ingredient": "salt-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Break lasagna noodles and add them into the mixture, and press, so that all the lasagna noodles are covered in the water/sauce mixture. Cover and cook for 15-20minutes, or until the lasagna noodles are cooked to preference. Stir once in between. If your noodles are sticking to the pan or the sauce is thickening too much, add in 1/2 cup hot water and mix in.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "lasagna-sheets"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Open the lid, check the noodles and taste for salt and adjust, add in spinach if using and fold in. Then sprinkle the rest of the veggie crumbles, and top it with the vegan cheese, cover, and cook for another 2-4 minutes, to melt the cheese",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "spinach"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "rest"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "vegan-cheese-shreds"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Open the skillet, switch off heat, garnish with pepper flakes and fresh basil, and serve",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "red-pepper-flakes"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "basil"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the ingredients in this recipe that contain gluten.",
+			"swaps": [
+				{
+					"ingredient": "veggie-grounds",
+					"text": "1 cup gluten-free veggie crumbles (or 3/4 cup cooked brown lentils and 1/4 cup coarsely crushed walnuts)",
+					"items": [
+						{
+							"item": "gluten-free veggie grounds",
+							"amount": {
+								"min": 1,
+								"max": 1
+							},
+							"unit": "cup"
+						}
+					]
+				},
+				{
+					"ingredient": "lasagna-sheets",
+					"text": "5-6 regular gluten-free lasagna noodles, broken (7 noodles if you're using no boil)",
+					"items": [
+						{
+							"item": "gluten-free lasagna sheets",
+							"amount": {
+								"min": 5,
+								"max": 6
+							},
+							"unit": null
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "** Use atleast a 12 inch skillet, thick bottom and a good nonstick • For a different veggie meat, use 3/4 cup of cooked lentils, mixed with a 1/4 cup of coarsely crushed walnuts, and add a tsp more italian herbs to the mixture. • This can easily be made Gluten-Free with Gluten-Free lasagna noodles. • Use my cashew mozzarella on top for variation • Noodles sticking to pan: this could happen because of either of below: uneven heating stove( coils), thicker pasta sauce, faster evaporation or cooking (stoves and pans vary). Check midway and stir well. Check again after 15 mins and stir and add more water if needed. •"
+}

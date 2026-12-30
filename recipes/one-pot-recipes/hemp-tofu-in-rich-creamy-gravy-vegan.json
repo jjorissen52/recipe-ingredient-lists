@@ -1,0 +1,702 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "hemp-tofu-in-rich-creamy-gravy-vegan",
+	"title": "Tofu Pasanda (Tofu with Velvety Pepita Poppy Seed Sauce)",
+	"group": "Curries",
+	"source": {
+		"url": "https://www.veganricha.com/hemp-tofu-in-rich-creamy-gravy-vegan/",
+		"name": "Vegan Richa"
+	},
+	"description": "Tofu Pasanda - tofu in a creamy, velvety smooth North Indian curry sauce - is delicious served over rice, naan, or flatbread. This nut-free sauce gets its creaminess from pumpkin seeds, poppy seeds, and coconut milk!",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT35M",
+		"total": "PT45M"
+	},
+	"servings": 4,
+	"glutenFree": "as-written",
+	"ingredients": [
+		{
+			"id": "oil",
+			"section": "For the Tofu",
+			"text": "1 teaspoon oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "tofu",
+			"section": "For the Tofu",
+			"text": "14 ounces extra-firm tofu (pressed for at least 15 minutes, torn into bite-sized pieces. Use chickpea tofu or pumpkin seed tofu for soy-free.)",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 14,
+							"max": 14
+						},
+						"unit": "oz",
+						"buy": "extra-firm tofu"
+					}
+				]
+			],
+			"note": "pressed for at least 15 minutes, torn into bite-sized pieces. Use chickpea tofu or pumpkin seed tofu for soy-free."
+		},
+		{
+			"id": "garam-masala",
+			"section": "For the Tofu",
+			"text": "1 teaspoon garam masala",
+			"choices": [
+				[
+					{
+						"item": "garam masala",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cinnamon",
+			"section": "For the Tofu",
+			"text": "1/4 teaspoon ground cinnamon",
+			"choices": [
+				[
+					{
+						"item": "cinnamon",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "oil-2",
+			"section": "For the Sauce",
+			"text": "1 teaspoon oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cumin-seeds",
+			"section": "For the Sauce",
+			"text": "1/4 teaspoon cumin seeds",
+			"choices": [
+				[
+					{
+						"item": "cumin seeds",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "coriander-seeds",
+			"section": "For the Sauce",
+			"text": "1 teaspoon coriander seeds",
+			"choices": [
+				[
+					{
+						"item": "coriander seeds",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "fennel-seeds",
+			"section": "For the Sauce",
+			"text": "1/2 teaspoon fennel seeds",
+			"choices": [
+				[
+					{
+						"item": "fennel seeds",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "whole-cloves",
+			"section": "For the Sauce",
+			"text": "1 whole clove",
+			"choices": [
+				[
+					{
+						"item": "whole cloves",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "onion",
+			"section": "For the Sauce",
+			"text": "1 cup chopped red onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup",
+						"buy": "red onion"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic",
+			"section": "For the Sauce",
+			"text": "4 cloves garlic (finely chopped)",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "clove"
+					}
+				]
+			],
+			"note": "finely chopped"
+		},
+		{
+			"id": "ginger",
+			"section": "For the Sauce",
+			"text": "1 ” ginger (finely chopped, or 2 tablespoons ginger-garlic paste in place of the ginger and garlic)",
+			"choices": [
+				[
+					{
+						"item": "ginger",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "inch"
+					}
+				],
+				[
+					{
+						"item": "ginger garlic paste",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "finely chopped, or 2 tablespoons ginger-garlic paste in place of the ginger and garlic",
+			"choiceNotes": {
+				"1": "Replaces the garlic too."
+			}
+		},
+		{
+			"id": "pumpkin-seeds",
+			"section": "For the Sauce",
+			"text": "3 tablespoons pumpkin seeds (or sunflower seeds, almonds, or cashews)",
+			"choices": [
+				[
+					{
+						"item": "pumpkin seeds",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "sunflower seeds",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "almonds",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "cashews",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or sunflower seeds, almonds, or cashews"
+		},
+		{
+			"id": "poppy-seeds",
+			"section": "For the Sauce",
+			"text": "1 teaspoon white or black poppy seeds",
+			"choices": [
+				[
+					{
+						"item": "poppy seeds",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "tomato",
+			"section": "For the Sauce",
+			"text": "1 large tomato (chopped, about  1 cup)",
+			"choices": [
+				[
+					{
+						"item": "tomato",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "chopped, about 1 cup"
+		},
+		{
+			"id": "coconut-milk",
+			"section": "For the Sauce",
+			"text": "1 cup coconut milk (or other non-dairy milk)",
+			"choices": [
+				[
+					{
+						"item": "coconut milk",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "non-dairy milk",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or other non-dairy milk"
+		},
+		{
+			"id": "water",
+			"section": "For the Sauce",
+			"text": "1/2 cup or more water",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"keepSeparate": true
+		},
+		{
+			"id": "paprika",
+			"section": "For the Sauce",
+			"text": "1/2 teaspoon sweet paprika",
+			"choices": [
+				[
+					{
+						"item": "paprika",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cayenne",
+			"section": "For the Sauce",
+			"text": "1/4 to 1/2 teaspoon cayenne",
+			"choices": [
+				[
+					{
+						"item": "cayenne",
+						"amount": {
+							"min": 0.25,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt",
+			"section": "For the Sauce",
+			"text": "3/4 teaspoon salt (divided)",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "divided"
+		},
+		{
+			"id": "sugar",
+			"section": "For the Sauce",
+			"text": "1/2 teaspoon sugar (or maple syrup)",
+			"choices": [
+				[
+					{
+						"item": "sugar",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "maple syrup",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or maple syrup"
+		},
+		{
+			"id": "cilantro",
+			"section": "For the Sauce",
+			"text": "cilantro and non dairy cream for garnish",
+			"choices": [
+				[
+					{
+						"item": "cilantro",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "non-dairy cream",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "lemon-juice",
+			"section": "",
+			"text": "a squeeze of lemon juice, for garnish",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "lemon juice",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large skillet",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "blender",
+					"label": "Blender",
+					"kind": "blender",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "rest",
+					"label": "Bowl for cooked tofu",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "Crisp up the tofu",
+					"text": "If it hasn’t been pressed, press the tofu for at least 15 minutes, then tear it into bite-sized pieces. Heat the teaspoon of oil in a large skillet over medium heat. Once the oil is hot, add the tofu, garam masala, and cinnamon. Mix everything really well, so the tofu is evenly coated with the spices and oil. Continue to cook, until the tofu is golden on most edges, about 4 to 6 minutes. Remove the tofu from the skillet and set it aside.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "tofu"
+								},
+								{
+									"ingredient": "garam-masala"
+								},
+								{
+									"ingredient": "cinnamon"
+								}
+							]
+						},
+						{
+							"into": "rest",
+							"add": [
+								{
+									"from": "skillet"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the curry",
+					"text": "In the same skillet, heat another teaspoon of oil over medium heat. Add the cumin seeds, coriander seeds and fennel seeds. Cook for a few seconds, then add the onion and a good pinch of salt. Cook the onion until it starts to turn translucent. Add the ginger and garlic, mix well, and continue cooking until the onion becomes golden, about 7 to 9 minutes total.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cumin-seeds"
+								},
+								{
+									"ingredient": "coriander-seeds"
+								},
+								{
+									"ingredient": "fennel-seeds"
+								},
+								{
+									"ingredient": "whole-cloves"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "salt",
+									"portion": "a pinch"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "ginger"
+								},
+								{
+									"ingredient": "garlic"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the curry",
+					"text": "Mix the pumpkin seeds, poppyseeds, tomato, and 1/2 teaspoon of salt into the skillet. Cook until the tomatoes turn jammy, pressing any larger pieces to help them break down, about 5 minutes. Cool this mixture, then transfer it to a blender. Add the coconut milk to the blender and blend until the mixture becomes smooth. To fully incorporate the poppy seeds, let the mixture sit for 5 minutes between 30 second blending cycles. Repeat the blending process 2 to 3 times until the mixture is somewhat smooth and you don’t see too many whole poppyseeds.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "pumpkin-seeds"
+								},
+								{
+									"ingredient": "poppy-seeds"
+								},
+								{
+									"ingredient": "tomato"
+								},
+								{
+									"ingredient": "salt",
+									"portion": "1/2 tsp"
+								}
+							]
+						},
+						{
+							"into": "blender",
+							"add": [
+								{
+									"from": "skillet"
+								},
+								{
+									"ingredient": "coconut-milk"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the curry",
+					"text": "Pour the blended mixture back into the skillet over medium heat and bring it to a boil. Add the tofu, water, paprika, cayenne, the remaining salt, and the sugar. Mix well, then reduce the heat to medium-low. Cook, stirring occasionally, until the sauce thickens and the tofu picks up some of the color of the sauce, about 15 to 20 minutes. Switch off the heat, and let it sit for a few minutes before garnishing with non-dairy cream, cilantro, or a squeeze of lemon juice. Serve the dish with naan, flatbread, rice, quinoa, or use it as a filling for wraps or pizza.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "blender"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "rest"
+								},
+								{
+									"ingredient": "water"
+								},
+								{
+									"ingredient": "paprika"
+								},
+								{
+									"ingredient": "cayenne"
+								},
+								{
+									"ingredient": "salt",
+									"portion": "rest"
+								},
+								{
+									"ingredient": "sugar"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cilantro"
+								},
+								{
+									"ingredient": "lemon-juice"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [],
+	"notes": "This sauce cooks a bit longer to cook out the poppyseed flavor. They can add a grassy flavor if they’re not cooked properly. Low and slow is the game of the game. You want it really flavorful and creamy without any strong flavors from any of the individual spices or the poppyseeds. I usually cook it for about 25 minutes or so. Store: Leftovers keep for 3 or more days in the refrigerator. Or freeze for months. This recipe is naturally gluten-free and nut-free. For soy-free, use hemp tofu or pumpkinseed tofu. Whole spices substitute: Use equal amounts of ground spices(and 1/8 tsp ground clove), add with ginger and garlic.",
+	"questions": [
+		{
+			"method": "default",
+			"ingredient": "whole-cloves",
+			"question": "The method never says when to add the whole clove. I add it with the other whole spices."
+		}
+	]
+}

@@ -1,0 +1,981 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "vegan-malai-palak-chicken",
+	"title": "Indian Malai Palak Chicken ( Spinach Soycurls in Indian White Curry)",
+	"group": "Curries",
+	"source": {
+		"url": "https://www.veganricha.com/vegan-malai-palak-chicken/",
+		"name": "Vegan Richa"
+	},
+	"description": "Soycurls and Spinach in Indian White Sauce is a plant-based version of popular malai palak chicken. Think Chikin florentine but with luscious Indian flavors! And simplified so it’s a 2 step 1 pan baked dish. Serve with naan or sourdough.",
+	"times": {
+		"prep": "PT15M",
+		"cook": "PT35M",
+		"total": "PT50M"
+	},
+	"servings": 4,
+	"glutenFree": "as-written",
+	"ingredients": [
+		{
+			"id": "soy-curls",
+			"section": "For the soy curls",
+			"text": "4 ounces dried soy curls",
+			"choices": [
+				[
+					{
+						"item": "soy curls",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "oz",
+						"buy": "dried soy curls"
+					}
+				],
+				[
+					{
+						"item": "tofu",
+						"buy": "firm or extra firm tofu",
+						"amount": {
+							"min": 14,
+							"max": 14
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"choiceNotes": {
+				"1": "Press and cube it, and leave the water out of the marinade."
+			}
+		},
+		{
+			"id": "water",
+			"section": "For the soy curls",
+			"text": "1/3 cup hot water (or chicken flavored stock)",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 0.3333,
+							"max": 0.3333
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 0.3333,
+							"max": 0.3333
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or chicken flavored stock"
+		},
+		{
+			"id": "non-dairy-yogurt",
+			"section": "For the soy curls",
+			"text": "1/4 cup yogurt",
+			"choices": [
+				[
+					{
+						"item": "non-dairy yogurt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "ground-coriander",
+			"section": "For the soy curls",
+			"text": "1 teaspoon ground coriander",
+			"choices": [
+				[
+					{
+						"item": "ground coriander",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cumin",
+			"section": "For the soy curls",
+			"text": "1 teaspoon ground cumin",
+			"choices": [
+				[
+					{
+						"item": "cumin",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic-powder",
+			"section": "For the soy curls",
+			"text": "1/2 teaspoon garlic powder",
+			"choices": [
+				[
+					{
+						"item": "garlic powder",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt",
+			"section": "For the soy curls",
+			"text": "1/2 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "oil",
+			"section": "For the sauce",
+			"text": "2 teaspoons oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "bay-leaf",
+			"section": "For the sauce",
+			"text": "2 bay leaves",
+			"choices": [
+				[
+					{
+						"item": "bay leaf",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "whole-cloves",
+			"section": "For the sauce",
+			"text": "2 whole cloves",
+			"choices": [
+				[
+					{
+						"item": "whole cloves",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "onion",
+			"section": "For the sauce",
+			"text": "1 cup chopped red onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup",
+						"buy": "red onion"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic",
+			"section": "For the sauce",
+			"text": "3 cloves of garlic (minced)",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "clove"
+					}
+				]
+			],
+			"note": "minced"
+		},
+		{
+			"id": "ginger",
+			"section": "For the sauce",
+			"text": "1/2 inch piece of ginger (minced)",
+			"choices": [
+				[
+					{
+						"item": "ginger",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "inch"
+					}
+				]
+			],
+			"note": "minced"
+		},
+		{
+			"id": "green-chili",
+			"section": "For the sauce",
+			"text": "1 hot green chili (minced, or use a mild green chili or 1 tablespoon chopped green bell pepper instead)",
+			"choices": [
+				[
+					{
+						"item": "green chili",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "bell pepper",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "minced, or use a mild green chili or 1 tablespoon chopped green bell pepper instead"
+		},
+		{
+			"id": "ground-coriander-2",
+			"section": "For the sauce",
+			"text": "1 teaspoon ground coriander",
+			"choices": [
+				[
+					{
+						"item": "ground coriander",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cumin-2",
+			"section": "For the sauce",
+			"text": "1 teaspoon ground cumin",
+			"choices": [
+				[
+					{
+						"item": "cumin",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cayenne",
+			"section": "For the sauce",
+			"text": "1/4 teaspoon cayenne (or Indian red chili powder)",
+			"choices": [
+				[
+					{
+						"item": "cayenne",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "red chili powder",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or Indian red chili powder"
+		},
+		{
+			"id": "cinnamon",
+			"section": "For the sauce",
+			"text": "1/8 teaspoon cinnamon",
+			"choices": [
+				[
+					{
+						"item": "cinnamon",
+						"amount": {
+							"min": 0.125,
+							"max": 0.125
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper",
+			"section": "For the sauce",
+			"text": "1/4 teaspoon black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "dried-fenugreek-leaves",
+			"section": "For the sauce",
+			"text": "2 teaspoons dried fenugreek leaves ((Kasuri methi))",
+			"choices": [
+				[
+					{
+						"item": "dried fenugreek leaves",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "(Kasuri methi)"
+		},
+		{
+			"id": "coconut-milk",
+			"section": "For the sauce",
+			"text": "15 ounce can of full fat coconut milk",
+			"choices": [
+				[
+					{
+						"item": "coconut milk",
+						"amount": {
+							"min": 15,
+							"max": 15
+						},
+						"unit": "oz",
+						"buy": "full fat coconut milk"
+					}
+				]
+			]
+		},
+		{
+			"id": "non-dairy-yogurt-2",
+			"section": "For the sauce",
+			"text": "1/3 cup non-dairy yogurt",
+			"choices": [
+				[
+					{
+						"item": "non-dairy yogurt",
+						"amount": {
+							"min": 0.3333,
+							"max": 0.3333
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "water-2",
+			"section": "For the sauce",
+			"text": "1/2 cup water or non-dairy milk",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "non-dairy milk",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "spinach",
+			"section": "For the sauce",
+			"text": "8 to 10 ounces of spinach (fresh or frozen (thaw the frozen and use if using frozen))",
+			"choices": [
+				[
+					{
+						"item": "spinach",
+						"amount": {
+							"min": 8,
+							"max": 10
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "fresh or frozen (thaw the frozen and use if using frozen)"
+		},
+		{
+			"id": "salt-2",
+			"section": "For the sauce",
+			"text": "3/4 teaspoon salt divided",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "sugar",
+			"section": "For the sauce",
+			"text": "1/2 teaspoon sugar",
+			"choices": [
+				[
+					{
+						"item": "sugar",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "garam-masala",
+			"section": "For the sauce",
+			"text": "garam masala and pepper flakes (for garnish)",
+			"choices": [
+				[
+					{
+						"item": "garam masala",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "red pepper flakes",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "for garnish"
+		}
+	],
+	"methods": [
+		{
+			"id": "oven",
+			"label": "Oven-baked",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "dish",
+					"label": "10x15 baking dish",
+					"kind": "baking-dish",
+					"required": true,
+					"specialty": false,
+					"sizeInches": [
+						10,
+						15
+					]
+				},
+				{
+					"id": "bowl",
+					"label": "Mixing bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Preheat the oven to 425° F while you prepare the soy curls.",
+					"adds": []
+				},
+				{
+					"section": "For the soy curls",
+					"text": "In a bowl, add the water, yogurt, spices and mix well. Then add the soy curls and toss well to coat. Let sit for at least 10 minutes to marinate and rehydrate.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "water"
+								},
+								{
+									"ingredient": "non-dairy-yogurt"
+								},
+								{
+									"ingredient": "ground-coriander"
+								},
+								{
+									"ingredient": "cumin"
+								},
+								{
+									"ingredient": "garlic-powder"
+								},
+								{
+									"ingredient": "salt"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "soy-curls"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "For the sauce",
+					"text": "Add oil to a large 10 x 15 inch or similar size baking dish. Spread evenly. On one half of the pan add bay leaves, cloves, onion, garlic, ginger, green chili, all the spices, and 1/4 teaspoon salt. Toss well to coat. Add a few splashes of water if the mixture looks a bit dry, so that the spices and oil distribute evenly over the onion. Then even it out.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "bay-leaf"
+								},
+								{
+									"ingredient": "whole-cloves"
+								},
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "ginger"
+								},
+								{
+									"ingredient": "green-chili"
+								},
+								{
+									"ingredient": "ground-coriander-2"
+								},
+								{
+									"ingredient": "cumin-2"
+								},
+								{
+									"ingredient": "cayenne"
+								},
+								{
+									"ingredient": "cinnamon"
+								},
+								{
+									"ingredient": "black-pepper"
+								},
+								{
+									"ingredient": "dried-fenugreek-leaves"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "1/3"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "For the sauce",
+					"text": "On the other side, Add your marinated soy curls and spread really well. Sprinkle a few drops of oil on the soy curls, and then put the baking dish inside to bake for 16 to 20 minutes or until the onion is turning golden.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "For the sauce",
+					"text": "Remove the baking dish from the oven then add in the coconut milk, yogurt, salt, sugar, water, and mix really well. Then add in the spinach or other greens that you're planning to use. Toss well so that the spinach is covered evenly with the milk mixture. Even it out and put it back in the oven. Bake for 15 minutes or until the mixture is boiling really well.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "coconut-milk"
+								},
+								{
+									"ingredient": "non-dairy-yogurt-2"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "2/3"
+								},
+								{
+									"ingredient": "sugar"
+								},
+								{
+									"ingredient": "water-2"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "spinach"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "For the sauce",
+					"text": "Mix once and continue to bake for another 3 to 4 minutes and then take it out of the oven.",
+					"adds": []
+				},
+				{
+					"section": "For the sauce",
+					"text": "Taste and adjust salt and flavor. For saucier, add in some more hot non Dairy milk and mix in. Garnish with Garam masala and pepper flakes and serve.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "garam-masala"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "stovetop",
+			"label": "Stovetop",
+			"note": "Based on the stovetop instructions in the recipe notes.",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large skillet with lid",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl",
+					"label": "Mixing bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "rest",
+					"label": "Bowl for cooked soy curls",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"overrides": {
+				"oil": {
+					"amount": {
+						"min": 3,
+						"max": 3
+					},
+					"unit": "tsp",
+					"text": "3 tsp oil"
+				}
+			},
+			"steps": [
+				{
+					"section": "For the soy curls",
+					"text": "In a bowl, add the water, yogurt, spices and mix well. Then add the soy curls and toss well to coat. Let sit for at least 10 minutes to marinate and rehydrate.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "water"
+								},
+								{
+									"ingredient": "non-dairy-yogurt"
+								},
+								{
+									"ingredient": "ground-coriander"
+								},
+								{
+									"ingredient": "cumin"
+								},
+								{
+									"ingredient": "garlic-powder"
+								},
+								{
+									"ingredient": "salt"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "soy-curls"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Heat a skillet over medium-high heat and add 1 teaspoon oil. Add the marinated soy curls and cook until golden on most edges, flipping or stirring every 2 minutes. Remove from the skillet.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil",
+									"portion": "1/3"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						},
+						{
+							"into": "rest",
+							"add": [
+								{
+									"from": "skillet"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add 2 teaspoons oil, then the whole and ground spices, onion, ginger, garlic, chilies and 1/4 teaspoon salt. Cook, stirring occasionally, until the onion is golden.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil",
+									"portion": "2/3"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "bay-leaf"
+								},
+								{
+									"ingredient": "whole-cloves"
+								},
+								{
+									"ingredient": "ground-coriander-2"
+								},
+								{
+									"ingredient": "cumin-2"
+								},
+								{
+									"ingredient": "cayenne"
+								},
+								{
+									"ingredient": "cinnamon"
+								},
+								{
+									"ingredient": "black-pepper"
+								},
+								{
+									"ingredient": "dried-fenugreek-leaves"
+								},
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "ginger"
+								},
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "green-chili"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "1/3"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add the milk, yogurt, water, remaining salt and spinach and mix in. Add the soy curls back.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "coconut-milk"
+								},
+								{
+									"ingredient": "non-dairy-yogurt-2"
+								},
+								{
+									"ingredient": "water-2"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "2/3"
+								},
+								{
+									"ingredient": "sugar"
+								},
+								{
+									"ingredient": "spinach"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "rest"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Reduce heat to medium-low, cover and cook for 12–15 minutes. Adjust flavor and consistency, simmer for another few minutes, and switch off the heat.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "garam-masala"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [],
+	"notes": "Cook on stovetop: Heat a skillet over medium high heat. Add a teaspoon oil. Add marinated soycurls and cook until golden on most edges(flip/stir every 2 mins). Remove from the skillet. Add 2 teaspoons oil, add the whole and ground spices and onion ginger garlic chilies and 1/4 teaspoon salt. Cook stirring occasionally until onion is golden. Then add in the milk, yogurt, water, remaining salt and spinach and mix in. Add the soycurls back. Reduce heat to medium low, cover and cook for 12-15 mins. Adjust flavor and consistency and simmer for another few and switch off heat To make this with tofu, press and cube 14 ounce firm or extra firm tofu and then marinate it in the marinade(omit the water). Just use yogurt and spices and then put it on one side of the baking dish to bake along with the onion mixture. To make it with roasted vegetables, use quick cooking vegetables chopped small such as cauliflower, peppers, zucchini, and other vegetables of choice. Marinate them in the yogurt, and spices and no water, and put them to bake with onion on one side. After adding sauce ingredients and baking for 15 mins , Once the sauce is boiling rapidly, check the vegetables for doneness and if they’re not completely done, you can bake them for another 5-10 minutes. To make with chickpeas or beans: skip the marinade step. Add in the cooked beans with the spinach.",
+	"questions": [
+		{
+			"method": "stovetop",
+			"ingredient": "non-dairy-yogurt",
+			"question": "The source just says \"yogurt\". I treated it as non-dairy because the recipe is vegan."
+		}
+	]
+}

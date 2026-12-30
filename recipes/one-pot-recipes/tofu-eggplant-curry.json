@@ -1,0 +1,788 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "tofu-eggplant-curry",
+	"title": "Tofu Eggplant Curry",
+	"group": "Curries",
+	"source": {
+		"url": "https://www.veganricha.com/tofu-eggplant-curry/",
+		"name": "Vegan Richa"
+	},
+	"description": "Rich, cumin, black cardamom scented Indian Tofu eggplant curry. Spicy crispy eggplant and tofu with Onion Coconut cardamom sauce. serve with naan, or rice. Gluten-free",
+	"times": {
+		"prep": "PT20M",
+		"cook": "PT40M",
+		"total": "PT60M"
+	},
+	"servings": 4,
+	"glutenFree": "as-written",
+	"ingredients": [
+		{
+			"id": "tofu",
+			"section": "For the tofu and the eggplant",
+			"text": "7 ounces firm or extra firm tofu (pressed for at least 15 minutes and then torn into bite-sized pieces)",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 7,
+							"max": 7
+						},
+						"unit": "oz",
+						"buy": "firm or extra firm tofu"
+					}
+				]
+			],
+			"note": "pressed for at least 15 minutes and then torn into bite-sized pieces"
+		},
+		{
+			"id": "eggplant",
+			"section": "For the tofu and the eggplant",
+			"text": "2 cups sliced eggplant ((baby eggplant preferred))",
+			"choices": [
+				[
+					{
+						"item": "eggplant",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "(baby eggplant preferred)"
+		},
+		{
+			"id": "ginger-garlic-paste",
+			"section": "For the tofu and the eggplant",
+			"text": "1 tablespoon ginger-garlic paste (or 3 cloves of garlic, minced and 1/2” piece of ginger, minced)",
+			"choices": [
+				[
+					{
+						"item": "ginger garlic paste",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "clove"
+					},
+					{
+						"item": "ginger",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "inch"
+					},
+					{
+						"item": "lime juice",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or 3 cloves of garlic, minced and 1/2” piece of ginger, minced"
+		},
+		{
+			"id": "kashmiri-chili-powder",
+			"section": "For the tofu and the eggplant",
+			"text": "1 teaspoon Kashmiri chili powder (or use paprika)",
+			"choices": [
+				[
+					{
+						"item": "kashmiri chili powder",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "paprika",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or use paprika"
+		},
+		{
+			"id": "salt",
+			"section": "For the tofu and the eggplant",
+			"text": "1/2 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cornstarch",
+			"section": "For the tofu and the eggplant",
+			"text": "2 tablespoons cornstarch (or other starch)",
+			"choices": [
+				[
+					{
+						"item": "cornstarch",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "tapioca starch",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "arrowroot starch",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or other starch"
+		},
+		{
+			"id": "oil",
+			"section": "For the tofu and the eggplant",
+			"text": "1 teaspoon oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "oil-2",
+			"section": "For the sauce",
+			"text": "1 teaspoon oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cumin-seeds",
+			"section": "For the sauce",
+			"text": "1/2 teaspoon cumin seeds",
+			"choices": [
+				[
+					{
+						"item": "cumin seeds",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-cardamom-pods",
+			"section": "For the sauce",
+			"text": "1 black cardamom pod, (broken open, or use green cardamom)",
+			"choices": [
+				[
+					{
+						"item": "black cardamom pods",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "cardamom pods",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "broken open, or use green cardamom"
+		},
+		{
+			"id": "bay-leaf",
+			"section": "For the sauce",
+			"text": "2 bay leaves",
+			"choices": [
+				[
+					{
+						"item": "bay leaf",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "whole-cloves",
+			"section": "For the sauce",
+			"text": "2 whole cloves",
+			"choices": [
+				[
+					{
+						"item": "whole cloves",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "onion",
+			"section": "For the sauce",
+			"text": "1 1/2 cups chopped onion, (Red onion, chopped small)",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "Red onion, chopped small"
+		},
+		{
+			"id": "salt-2",
+			"section": "For the sauce",
+			"text": "1/2 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "almond-flour",
+			"section": "For the sauce",
+			"text": "2 tablespoons almond flour",
+			"choices": [
+				[
+					{
+						"item": "almond flour",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "shredded-coconut",
+			"section": "For the sauce",
+			"text": "2 tablespoons shredded coconut",
+			"choices": [
+				[
+					{
+						"item": "shredded coconut",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "ginger-garlic-paste-2",
+			"section": "For the sauce",
+			"text": "2 tablespoons ginger-garlic paste (, or 5 cloves of garlic minced, 1 inch ginger minced)",
+			"choices": [
+				[
+					{
+						"item": "ginger garlic paste",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 5,
+							"max": 5
+						},
+						"unit": "clove"
+					},
+					{
+						"item": "ginger",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "inch"
+					}
+				]
+			],
+			"note": "or 5 cloves of garlic minced, 1 inch ginger minced",
+			"keepSeparate": true
+		},
+		{
+			"id": "cayenne",
+			"section": "For the sauce",
+			"text": "1/2 teaspoon cayenne (or Indian chili powder)",
+			"choices": [
+				[
+					{
+						"item": "cayenne",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "red chili powder",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or Indian chili powder"
+		},
+		{
+			"id": "ground-coriander",
+			"section": "For the sauce",
+			"text": "1 tablespoon ground coriander",
+			"choices": [
+				[
+					{
+						"item": "ground coriander",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "tomato-paste",
+			"section": "For the sauce",
+			"text": "2 tablespoons tomato paste",
+			"choices": [
+				[
+					{
+						"item": "tomato paste",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "non-dairy-yogurt",
+			"section": "For the sauce",
+			"text": "1/4 cup non-dairy yogurt (or used non-dairy cream of choice)",
+			"choices": [
+				[
+					{
+						"item": "non-dairy yogurt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "non-dairy cream",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or used non-dairy cream of choice"
+		},
+		{
+			"id": "water",
+			"section": "For the sauce",
+			"text": "1 1/2 cups of water",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "cilantro",
+			"section": "For garnish",
+			"text": "cilantro and lime juice",
+			"choices": [
+				[
+					{
+						"item": "cilantro",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "lime juice",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large skillet with lid",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl",
+					"label": "Mixing bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl2",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Crisp up Tofu and eggplant: Press and tear up the tofu, if you haven't already, and set it aside. Also slice the eggplant, if you haven't already. No need to peel the eggplant, if you're using the smaller or the Japanese variety. If it's a larger eggplant, then peel and slice it.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Add the tofu and eggplant to a bowl, then add the ginger-garlic paste and toss to coat. If you’re using minced ginger and garlic, add that and also add in 1/2 a teaspoon or more of lime juice to help wet the tofu and eggplant. Then mix the spices and cornstarch in a small bowl and sprinkle that all over. toss well to coat.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "tofu"
+								},
+								{
+									"ingredient": "eggplant"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "ginger-garlic-paste"
+								}
+							]
+						},
+						{
+							"into": "bowl2",
+							"add": [
+								{
+									"ingredient": "kashmiri-chili-powder"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "cornstarch"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"from": "bowl2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Heat a large skillet over medium-high heat. Add the oil, and once the oil is hot drop the tofu and eggplant mixture evenly all over the skillet. Cook on one side for 2 to 4 minutes, then flip and cook the other side. Stir occasionally to make sure that none of the pieces are getting too brown. Once the eggplant is crisped up on most of the edges, remove the tofu and eggplant from the skillet and set it aside. This whole step can take anywhere from 8 to 12 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"from": "skillet"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Make the sauce: Heat another teaspoon of oil in the same skillet over medium heat. Once the oil is hot, add the cumin seeds and mix for a few seconds. Then, mix in the rest of the whole spices. Continue to cook until the cumin seeds and the black cardamom are fragrant.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cumin-seeds"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "black-cardamom-pods"
+								},
+								{
+									"ingredient": "bay-leaf"
+								},
+								{
+									"ingredient": "whole-cloves"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add the onion and the salt into the pan. Mix and cook until the onion is golden, stirring occasionally, 6 to 8 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "salt-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add in the almond flour, shredded coconut, ginger-garlic paste, cayenne, and coriander. Mix and press and to break down any almond flour lumps as well as to mix the ginger-garlic paste. Cook for a minute or two to roast the almond flour and shredded coconut, then add in the tomato paste and yogurt. Mix the tomato paste in, adding in a few tablespoons of water, if needed, to help the tomato paste mix in.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "almond-flour"
+								},
+								{
+									"ingredient": "shredded-coconut"
+								},
+								{
+									"ingredient": "ginger-garlic-paste-2"
+								},
+								{
+									"ingredient": "cayenne"
+								},
+								{
+									"ingredient": "ground-coriander"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "tomato-paste"
+								},
+								{
+									"ingredient": "non-dairy-yogurt"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add in the rest of the water, mix really well, and cover the skillet with the lid. Bring the sauce to a good boil, then reduce the heat to medium-low and simmer for another 5 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "water"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Open the lid, taste and adjust salt and flavor. I usually add another bit of salt at this point. If the sauce is too thick, you can add in more water or some non-dairy milk. Then, fold in the tofu and eggplant. (I usually fold in about two thirds of the tofu and eggplant, then put the rest of the tofu and eggplant on top of the sauce for serving. It also looks great this way!) Simmer for a minute, then switch off the heat.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Let the dish sit for another 2 to 3 minutes for the flavors to meld and the sauce to infuse some of the tofu and eggplant. Garnish with cilantro and lime juice and serve with naan, flatbread, or rice.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cilantro"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "You can also add this to wraps or make a naan pizza. To make the naan pizza, stick the tofu eggplant curry on a pizza crust or naan, top it with some cheese, and broil for a few minutes just to melt and brown the cheese a bit.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Store refrigerated for upto 3 days, freeze for upto 2 months.",
+					"adds": []
+				}
+			]
+		}
+	],
+	"variants": [],
+	"notes": "Japanese eggplant or baby eggplant works best in this recipe. Eggplant and tofu curry is naturally gluten-free. To make this nut-free, omit the almond flour and use a nut-free nondairy yogurt. To make this soy-free use chickpea tofu, pumpkin seed tofu, soy-free tempeh, or cooked chickpeas instead and use a soy-free non-dairy yogurt."
+}

@@ -479,9 +479,12 @@ export function getRecipePreparations(recipe) {
 
 export function applyIngredientOverrides(ingredients, overrides) {
 	if (!overrides || typeof overrides !== 'object') return ingredients || [];
-	return (ingredients || []).map((line, index) =>
-		Object.prototype.hasOwnProperty.call(overrides, index) ? overrides[index] : line
-	);
+	// A null override means this method leaves the ingredient out.
+	return (ingredients || [])
+		.map((line, index) =>
+			Object.prototype.hasOwnProperty.call(overrides, index) ? overrides[index] : line
+		)
+		.filter((line) => line !== null);
 }
 
 const CHOICE_BAN_RE =

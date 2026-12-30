@@ -1,0 +1,879 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "vegan-french-onion-soup",
+	"title": "French Onion Soup",
+	"group": "Soups",
+	"source": {
+		"url": "https://www.veganricha.com/vegan-french-onion-soup/",
+		"name": "Vegan Richa"
+	},
+	"description": "Learn how to make Vegan French Onion Soup in the Instant Pot. The easiest and most hands-off way of making this French Bistro Classic without compromising one the flavor! No standing around sautéing for hours! Stove top option in notes.",
+	"times": {
+		"prep": "PT20M",
+		"cook": "PT80M",
+		"total": "PT100M"
+	},
+	"servings": 4,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "onion",
+			"section": "",
+			"text": "1 large yellow onion, (thinly sliced, or 2 medium)",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"buy": "large yellow onion",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "onion",
+						"buy": "medium yellow onion",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "thinly sliced, or 2 medium"
+		},
+		{
+			"id": "garlic",
+			"section": "",
+			"text": "2 cloves of garlic (thinly sliced)",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "clove"
+					}
+				]
+			],
+			"note": "thinly sliced"
+		},
+		{
+			"id": "salt",
+			"section": "",
+			"text": "1/4 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "sugar",
+			"section": "",
+			"text": "1/2 teaspoon sugar",
+			"choices": [
+				[
+					{
+						"item": "sugar",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "dried-thyme",
+			"section": "",
+			"text": "1/2 teaspoon dried thyme",
+			"choices": [
+				[
+					{
+						"item": "dried thyme",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "bay-leaf",
+			"section": "",
+			"text": "2 bay leaves",
+			"choices": [
+				[
+					{
+						"item": "bay leaf",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper",
+			"section": "",
+			"text": "1/4 teaspoon black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "vegan-butter",
+			"section": "",
+			"text": "1 tablespoon melted vegan butter",
+			"choices": [
+				[
+					{
+						"item": "vegan butter",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "balsamic-vinegar",
+			"section": "",
+			"text": "1.5 teaspoon balsamic vinegar or use 1 tablespoon wine",
+			"choices": [
+				[
+					{
+						"item": "balsamic vinegar",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "red wine",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "broth",
+			"section": "To add later",
+			"text": "3 cups broth",
+			"choices": [
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "flour",
+			"section": "To add later",
+			"text": "2 teaspoons flour",
+			"choices": [
+				[
+					{
+						"item": "flour",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "vegan-worcestershire-sauce",
+			"section": "To add later",
+			"text": "2 teaspoons vegan Worcestershire sauce or 2-3 tablespoons of red wine",
+			"choices": [
+				[
+					{
+						"item": "vegan worcestershire sauce",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "red wine",
+						"amount": {
+							"min": 2,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt-2",
+			"section": "To add later",
+			"text": "1/4 teaspoon salt (if your broth isn’t salty enough)",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"optional": true,
+			"note": "if your broth isn’t salty enough",
+			"keepSeparate": true
+		},
+		{
+			"id": "bread",
+			"section": "Sides",
+			"text": "Slices sourdough",
+			"choices": [
+				[
+					{
+						"item": "bread",
+						"buy": "sourdough bread",
+						"amount": null,
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "bread",
+						"buy": "baguette",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "vegan-mozzarella",
+			"section": "Sides",
+			"text": "vegan mozzarella (as needed)",
+			"choices": [
+				[
+					{
+						"item": "vegan mozzarella",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "as needed"
+		},
+		{
+			"id": "herbs",
+			"section": "Sides",
+			"text": "herbs as needed",
+			"choices": [
+				[
+					{
+						"item": "herbs",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "vegan-butter-2",
+			"section": "",
+			"text": "melted vegan butter or oil, for brushing the toast",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "vegan butter",
+						"amount": null,
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "oil",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		}
+	],
+	"methods": [
+		{
+			"id": "instant-pot",
+			"label": "Instant Pot pot-in-pot",
+			"equipment": [
+				{
+					"id": "cooker",
+					"label": "Instant Pot (6 or 8 qt)",
+					"kind": "pressure-cooker",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "pan",
+					"label": "Flat inset pan with long-handled trivet",
+					"kind": "pan",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "cover",
+					"label": "Foil or pan lid",
+					"kind": "cover",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "cup",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": false,
+					"specialty": false
+				},
+				{
+					"id": "bowls",
+					"label": "Oven-proof soup bowls or ramekins",
+					"kind": "serving",
+					"required": false,
+					"specialty": false
+				},
+				{
+					"id": "tray",
+					"label": "Baking dish for cheesy toast",
+					"kind": "baking-dish",
+					"required": false,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Make the caramelized onions in Instant pot- see recipe notes for stove top instructions. Add 3.5 cups(for 6 qt) to 4 cups(for 8 qt) of water to your inner pot. Add the yellow onion to a large flat inset pan (steel, see pictures). Use a size so that the onion isn’t more than 2-3 layers thick otherwise the onions won’t caramelize well.",
+					"adds": [
+						{
+							"into": "pan",
+							"add": [
+								{
+									"ingredient": "onion"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add the rest of the ingredients and toss to coat the onions really well. If some onions are still dry add a teaspoon more vegan melted butter or oil. Close the inner pan with either foil or the lid that comes with it.",
+					"adds": [
+						{
+							"into": "pan",
+							"add": [
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "sugar"
+								},
+								{
+									"ingredient": "dried-thyme"
+								},
+								{
+									"ingredient": "bay-leaf"
+								},
+								{
+									"ingredient": "black-pepper"
+								},
+								{
+									"ingredient": "vegan-butter"
+								},
+								{
+									"ingredient": "balsamic-vinegar"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Then use a long handle trivet and lower it into the inner pot. The water should touch the bottom of the pan. This will ensure better heat transfer. Close the instant pot lid and pressure cook on bean mode (preferred) or pressure cook mode for 1 hour.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Let the pressure release naturally for 10 minutes then quick release. Open the lid and check on the onions. They should be cooked and somewhat caramelized( for more caramelization, pressure cook another 10 mins or sauté for a few mins on a skillet). Remove the pan and the trivet and empty the instant pot.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Mix the flour into 1/2 cup of the broth and then add it to the instant pot. Add rest of the broth and the rest of the ingredients as well as the caramelized onions.(you can also use saucepan for the soup at this point)",
+					"adds": [
+						{
+							"into": "cup",
+							"add": [
+								{
+									"ingredient": "flour"
+								},
+								{
+									"ingredient": "broth",
+									"portion": "1/6"
+								}
+							]
+						},
+						{
+							"into": "cooker",
+							"add": [
+								{
+									"from": "cup"
+								}
+							]
+						},
+						{
+							"into": "cooker",
+							"add": [
+								{
+									"ingredient": "broth",
+									"portion": "5/6"
+								},
+								{
+									"ingredient": "vegan-worcestershire-sauce"
+								},
+								{
+									"ingredient": "salt-2"
+								},
+								{
+									"from": "pan"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Start saute mode and bring to a good boil. Taste and adjust salt and flavor and continue to cook for at least 5-8 minutes to slightly thicken the sauce and for the flavors to meld. Switch off saute mode.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "You can serve the soup with some garlic bread on the side or make some cheesy sourdough or baguette. Or make individual bowls with the slices if you are serving the soup immediately.For individual bowls: add the soup to oven-proof soup bowls or dishes and then place the sourdough bread (toast it lightly if you like) on top of the soup, top the bread with some vegan mozzarella. Broil it for 3-5 minutes or until the mozzarella is melty and slightly browned. Serve immediately.Only do this if you are planning to serve the soup immediately because the bread will get soggy if it sits too long in the soups.",
+					"adds": [
+						{
+							"into": "bowls",
+							"add": [
+								{
+									"from": "cooker"
+								}
+							]
+						},
+						{
+							"into": "bowls",
+							"add": [
+								{
+									"ingredient": "bread",
+									"portion": "some"
+								}
+							]
+						},
+						{
+							"into": "bowls",
+							"add": [
+								{
+									"ingredient": "vegan-mozzarella",
+									"portion": "some"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "To serve with cheese topped sourdough on the side, Place the sliced sourdough or baguette in a baking dish, brush some oil or melted vegan butter on it, top it with some vegan mozzarella cheese and herbs such as thyme or oregano, and then broil it for 3-4 minutes or until the mozzarella is melty and slightly browned. Then serve them on the side with the French onion soup.",
+					"adds": [
+						{
+							"into": "tray",
+							"add": [
+								{
+									"ingredient": "bread",
+									"portion": "rest"
+								}
+							]
+						},
+						{
+							"into": "tray",
+							"add": [
+								{
+									"ingredient": "vegan-butter-2"
+								}
+							]
+						},
+						{
+							"into": "tray",
+							"add": [
+								{
+									"ingredient": "vegan-mozzarella",
+									"portion": "rest"
+								},
+								{
+									"ingredient": "herbs"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Store the soup without the bread refrigerated in a closed container for upto 3 days. Reheat in a saucepan and serve with sides of choice",
+					"adds": []
+				}
+			]
+		},
+		{
+			"id": "stovetop",
+			"label": "Stovetop",
+			"note": "Based on the stovetop instructions in the recipe notes.",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large skillet",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "pot",
+					"label": "Large saucepan",
+					"kind": "pot",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "cup",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": false,
+					"specialty": false
+				},
+				{
+					"id": "bowls",
+					"label": "Oven-proof soup bowls or ramekins",
+					"kind": "serving",
+					"required": false,
+					"specialty": false
+				},
+				{
+					"id": "tray",
+					"label": "Baking dish for cheesy toast",
+					"kind": "baking-dish",
+					"required": false,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Add the onion, salt, sugar and vegan butter to a large skillet and cook over medium heat for 14–16 minutes. Stir occasionally and deglaze with splashes of broth if needed.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "sugar"
+								},
+								{
+									"ingredient": "vegan-butter"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add the garlic, thyme, bay leaves, black pepper and balsamic vinegar. Continue to cook, stirring occasionally, until the onions are caramelized to your preference, another 10–25 minutes. If they keep drying out, partially cover the pan; stir well occasionally to avoid burning.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "dried-thyme"
+								},
+								{
+									"ingredient": "bay-leaf"
+								},
+								{
+									"ingredient": "black-pepper"
+								},
+								{
+									"ingredient": "balsamic-vinegar"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Transfer the caramelized onions to a large saucepan.",
+					"adds": [
+						{
+							"into": "pot",
+							"add": [
+								{
+									"from": "skillet"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Mix the flour into 1/2 cup of the broth and add it to the saucepan. Then add the rest of the broth and the remaining soup ingredients.",
+					"adds": [
+						{
+							"into": "cup",
+							"add": [
+								{
+									"ingredient": "flour"
+								},
+								{
+									"ingredient": "broth",
+									"portion": "1/6"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"from": "cup"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "broth",
+									"portion": "5/6"
+								},
+								{
+									"ingredient": "vegan-worcestershire-sauce"
+								},
+								{
+									"ingredient": "salt-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Bring to a good boil, taste and adjust salt and flavor, and simmer for at least 5–8 minutes to thicken slightly and let the flavors meld.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "You can serve the soup with some garlic bread on the side or make some cheesy sourdough or baguette. Or make individual bowls with the slices if you are serving the soup immediately.For individual bowls: add the soup to oven-proof soup bowls or dishes and then place the sourdough bread (toast it lightly if you like) on top of the soup, top the bread with some vegan mozzarella. Broil it for 3-5 minutes or until the mozzarella is melty and slightly browned. Serve immediately.Only do this if you are planning to serve the soup immediately because the bread will get soggy if it sits too long in the soups.",
+					"adds": [
+						{
+							"into": "bowls",
+							"add": [
+								{
+									"from": "pot"
+								}
+							]
+						},
+						{
+							"into": "bowls",
+							"add": [
+								{
+									"ingredient": "bread",
+									"portion": "some"
+								}
+							]
+						},
+						{
+							"into": "bowls",
+							"add": [
+								{
+									"ingredient": "vegan-mozzarella",
+									"portion": "some"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "To serve with cheese topped sourdough on the side, Place the sliced sourdough or baguette in a baking dish, brush some oil or melted vegan butter on it, top it with some vegan mozzarella cheese and herbs such as thyme or oregano, and then broil it for 3-4 minutes or until the mozzarella is melty and slightly browned. Then serve them on the side with the French onion soup.",
+					"adds": [
+						{
+							"into": "tray",
+							"add": [
+								{
+									"ingredient": "bread",
+									"portion": "rest"
+								}
+							]
+						},
+						{
+							"into": "tray",
+							"add": [
+								{
+									"ingredient": "vegan-butter-2"
+								}
+							]
+						},
+						{
+							"into": "tray",
+							"add": [
+								{
+									"ingredient": "vegan-mozzarella",
+									"portion": "rest"
+								},
+								{
+									"ingredient": "herbs"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the ingredients in this recipe that contain gluten.",
+			"swaps": [
+				{
+					"ingredient": "flour",
+					"text": "2 teaspoons gluten-free flour",
+					"items": [
+						{
+							"item": "gluten-free flour",
+							"amount": {
+								"min": 2,
+								"max": 2
+							},
+							"unit": "tsp"
+						}
+					]
+				},
+				{
+					"ingredient": "vegan-worcestershire-sauce",
+					"text": "2 teaspoons gluten-free vegan Worcestershire sauce or 2-3 tablespoons of red wine",
+					"items": [
+						{
+							"item": "gluten-free vegan worcestershire sauce",
+							"amount": {
+								"min": 2,
+								"max": 2
+							},
+							"unit": "tsp"
+						}
+					]
+				},
+				{
+					"ingredient": "bread",
+					"text": "Slices gluten-free bread",
+					"items": [
+						{
+							"item": "gluten-free bread",
+							"amount": null,
+							"unit": null
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "The calories do not include bread or cheese • Instang pot Insert pans here • love this recipe? Find more new ways to use your instant pot in my Instant pot cookbook! 150 recipes, 400 pages, lots of photos • This recipe is gluten-free with gluten-free bread • Soyfree use wine instead of worchestershire sauce • Nutfree : depending on the vegan cheese • Stove top: Add onion, salt, sugar, vegan butter to a skillet and cook over medium heat for 14-16 mins. Stir occasionally and deglaze with splashes of broth if needed. Add the rest of the ingredients and continue to cook, stirring occasionally until the onion are caramelized to preference. (10-25 mins). If they keep drying out quickly, partially cover the pan and continue. Stir well occasionally to avoid burning and even cooking. then proceed with the soup. • Doubling in the instant pot. Use a larger insert pan. Too much onion together will leak a ton of liquid and they won’t brown. •",
+	"questions": [
+		{
+			"method": "instant-pot",
+			"ingredient": "flour",
+			"question": "The source calls this gluten-free with gluten-free bread, but it also uses flour and Worcestershire. The gluten-free version swaps all three."
+		}
+	]
+}

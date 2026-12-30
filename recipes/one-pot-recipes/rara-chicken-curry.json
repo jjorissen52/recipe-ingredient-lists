@@ -1,0 +1,1174 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "rara-chicken-curry",
+	"title": "Rara Chicken Curry (North Indian Onion Pepper Fennel Curry",
+	"group": "Curries",
+	"source": {
+		"url": "https://www.veganricha.com/rara-chicken-curry/",
+		"name": "Vegan Richa"
+	},
+	"description": "Rara chicken curry, a North Indian Smoky Onion Fennel Pepper Cardamom curry, that is absolutely bursting with amazing complex flavors! Prepare it as-is with tofu or use your protein of choice to make it your own! It is delicious served with flatbread, naan, or rice.",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT50M",
+		"total": "PT60M"
+	},
+	"servings": 4,
+	"glutenFree": "as-written",
+	"ingredients": [
+		{
+			"id": "black-peppercorns",
+			"section": "For The Rara Masala Blend",
+			"text": "12 black peppercorns",
+			"choices": [
+				[
+					{
+						"item": "black peppercorns",
+						"amount": {
+							"min": 12,
+							"max": 12
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "whole-cloves",
+			"section": "For The Rara Masala Blend",
+			"text": "3 whole cloves",
+			"choices": [
+				[
+					{
+						"item": "whole cloves",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "cardamom-pods",
+			"section": "For The Rara Masala Blend",
+			"text": "2 green cardamom pods",
+			"choices": [
+				[
+					{
+						"item": "cardamom pods",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "black-cardamom-pods",
+			"section": "For The Rara Masala Blend",
+			"text": "1 black cardamom pod",
+			"choices": [
+				[
+					{
+						"item": "black cardamom pods",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "bay-leaf",
+			"section": "For The Rara Masala Blend",
+			"text": "1 bay leaf",
+			"choices": [
+				[
+					{
+						"item": "bay leaf",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null
+					}
+				]
+			]
+		},
+		{
+			"id": "fennel-seeds",
+			"section": "For The Rara Masala Blend",
+			"text": "1/4 teaspoon fennel seeds",
+			"choices": [
+				[
+					{
+						"item": "fennel seeds",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "nutmeg",
+			"section": "To Add Later",
+			"text": "1/4 teaspoon ground nutmeg",
+			"choices": [
+				[
+					{
+						"item": "nutmeg",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "tofu",
+			"section": "For the tofu",
+			"text": "14 ounces firm or extra-firm tofu (pressed for at least 15 minutes)",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 14,
+							"max": 14
+						},
+						"unit": "oz",
+						"buy": "firm or extra-firm tofu"
+					}
+				]
+			],
+			"note": "pressed for at least 15 minutes"
+		},
+		{
+			"id": "garlic-powder",
+			"section": "For the tofu",
+			"text": "1/2 teaspoon garlic powder",
+			"choices": [
+				[
+					{
+						"item": "garlic powder",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "kashmiri-chili-powder",
+			"section": "For the tofu",
+			"text": "1/2 teaspoon Kashmiri chili powder",
+			"choices": [
+				[
+					{
+						"item": "kashmiri chili powder",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt",
+			"section": "For the tofu",
+			"text": "1/4 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "grinder",
+			"section": "For the tofu",
+			"text": "1/2 of the rara masala from above",
+			"madeFrom": "grinder"
+		},
+		{
+			"id": "cornstarch",
+			"section": "For the tofu",
+			"text": "1 tablespoon cornstarch",
+			"choices": [
+				[
+					{
+						"item": "cornstarch",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "oil",
+			"section": "For the Rara Curry Sauce",
+			"text": "1 teaspoon oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cumin-seeds",
+			"section": "For the Rara Curry Sauce",
+			"text": "1/2 teaspoon cumin seeds",
+			"choices": [
+				[
+					{
+						"item": "cumin seeds",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-cardamom-pods-2",
+			"section": "For the Rara Curry Sauce",
+			"text": "1 black cardamom pod (partially opened)",
+			"choices": [
+				[
+					{
+						"item": "black cardamom pods",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "partially opened"
+		},
+		{
+			"id": "cinnamon-stick",
+			"section": "For the Rara Curry Sauce",
+			"text": "2 inch cinnamon stick",
+			"choices": [
+				[
+					{
+						"item": "cinnamon stick",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "inch"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion",
+			"section": "For the Rara Curry Sauce",
+			"text": "1 1/2 cup chopped red onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "cup",
+						"buy": "red onion"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt-2",
+			"section": "For the Rara Curry Sauce",
+			"text": "1/2 teaspoon salt (divided)",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "divided"
+		},
+		{
+			"id": "ground-coriander",
+			"section": "For the Rara Curry Sauce",
+			"text": "2 teaspoons ground coriander",
+			"choices": [
+				[
+					{
+						"item": "ground coriander",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "kashmiri-chili-powder-2",
+			"section": "For the Rara Curry Sauce",
+			"text": "1 1/2 teaspoon Kashmiri chili powder",
+			"choices": [
+				[
+					{
+						"item": "kashmiri chili powder",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "green-chili",
+			"section": "For the Rara Curry Sauce",
+			"text": "1/2 a hot green chili (such as serrano or Indian, finely chopped)",
+			"choices": [
+				[
+					{
+						"item": "green chili",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "such as serrano or Indian, finely chopped"
+		},
+		{
+			"id": "ginger-garlic-paste",
+			"section": "For the Rara Curry Sauce",
+			"text": "2 tablespoons ginger garlic paste (or use 4 cloves of garlic and 1” of ginger, all minced)",
+			"choices": [
+				[
+					{
+						"item": "ginger garlic paste",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "clove"
+					},
+					{
+						"item": "ginger",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "inch"
+					}
+				]
+			],
+			"note": "or use 4 cloves of garlic and 1” of ginger, all minced"
+		},
+		{
+			"id": "tomato-puree",
+			"section": "For the Rara Curry Sauce",
+			"text": "4 ounces canned tomato puree (or unseasoned tomato sauce)",
+			"choices": [
+				[
+					{
+						"item": "tomato puree",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "or unseasoned tomato sauce"
+		},
+		{
+			"id": "water",
+			"section": "For the Rara Curry Sauce",
+			"text": "1 cup water or stock (or more if needed, or use non dairy milk or cream for creamier)",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "non-dairy milk",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "non-dairy cream",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or more if needed, or use non dairy milk or cream for creamier"
+		},
+		{
+			"id": "cilantro",
+			"section": "For the Rara Curry Sauce",
+			"text": "cilantro and lime juice (for garnish)",
+			"choices": [
+				[
+					{
+						"item": "cilantro",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "lime juice",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "for garnish"
+		},
+		{
+			"id": "oil-2",
+			"section": "",
+			"text": "1 teaspoon oil, for the tofu",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "water-2",
+			"section": "",
+			"text": "1/2 to 1 cup more water or stock, to finish the sauce",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 0.5,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 0.5,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		}
+	],
+	"methods": [
+		{
+			"id": "pan-fried",
+			"label": "Pan-fried tofu",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large skillet with lid",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "pan",
+					"label": "Small skillet",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "grinder",
+					"label": "Spice grinder",
+					"kind": "grinder",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "bowl",
+					"label": "Mixing bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl2",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl3",
+					"label": "Second small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "Make the rara masala blend",
+					"text": "Add all of the whole spices to a small skillet over medium heat, and cook them until the fennel seeds start to change color. If your bay leaf is too large, you can tear it into 2-3 pieces, so that it toasts up easily, 3 to 4 minutes. Then, transfer the roasted spices to a spice grinder or coffee grinder, add the nutmeg, and grind them up into a powder. The bay leaves will take longer to break down, but you want to powder the bay leaves entirely, otherwise they will be annoying in your mouth.",
+					"adds": [
+						{
+							"into": "pan",
+							"add": [
+								{
+									"ingredient": "black-peppercorns"
+								},
+								{
+									"ingredient": "whole-cloves"
+								},
+								{
+									"ingredient": "cardamom-pods"
+								},
+								{
+									"ingredient": "black-cardamom-pods"
+								},
+								{
+									"ingredient": "bay-leaf"
+								},
+								{
+									"ingredient": "fennel-seeds"
+								}
+							]
+						},
+						{
+							"into": "grinder",
+							"add": [
+								{
+									"from": "pan"
+								},
+								{
+									"ingredient": "nutmeg"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tofu",
+					"text": "Press the tofu, if you haven't already, then tear about 12 ounces of it into 3/4” organic shapes. Crumble the remaining 2 ounces into a separate bowl, and set aside.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "tofu",
+									"portion": "6/7"
+								}
+							]
+						},
+						{
+							"into": "bowl2",
+							"add": [
+								{
+									"ingredient": "tofu",
+									"portion": "1/7"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tofu",
+					"text": "Add the garlic powder, Kashmiri chili powder, salt, half of the rara spice blend, and the cornstarch to a small bowl, and mix really well. Then, sprinkle this over the torn tofu, tossing well to coat.",
+					"adds": [
+						{
+							"into": "bowl3",
+							"add": [
+								{
+									"ingredient": "garlic-powder"
+								},
+								{
+									"ingredient": "kashmiri-chili-powder"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"from": "grinder",
+									"portion": "1/2"
+								},
+								{
+									"ingredient": "cornstarch"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"from": "bowl3"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tofu",
+					"text": "Crisp a tofu in a skillet: Heat a large skillet over medium high heat, and add 1 teaspoon oil. Once the oil is hot, add the tofu to the skillet. Spread it evenly, cook for 2 to 3 minutes, then flip the tofu and cook for another 2 to 3 minutes. Now, toss the skillet a couple of times, so the tofu gets mostly golden on the edges. Remove the tofu from the skillet, and set it aside. To bake the tofu instead: spread the coated tofu on a parchment lined baking sheet, drizzle the teaspoon of oil over the pieces, and then bake at 400° F (205° C) for 20 minutes, or until golden.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"from": "skillet"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "To the same skillet, add a teaspoon of oil over medium-high heat. Once the oil is hot, add the cumin seeds and wait for them to change color significantly and darken and get fragrant. This can take anywhere from 1 to 3 minutes. Mix in the black cardamom and cinnamon stick for a few seconds, then add the onion and 1/4 teaspoon of the salt. Mix well, and cook the onion for 6 to 9 minutes, or until evenly golden. (Add splashes of water in between to help the onion brown onions brown evenly. After about 5 minutes of cooking the onion, reduce the heat to medium.)",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cumin-seeds"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "black-cardamom-pods-2"
+								},
+								{
+									"ingredient": "cinnamon-stick"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "1/2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "Once they’re browned, add in another splash of water and add the ground spices, green chili, and ginger garlic paste. Mix in and cook for a minute. If you're using minced ginger and garlic, cook for an extra minute, so that the garlic cooks . Then, mix in the tomato puree, water, and the crumbled up tofu. Cover with the lid, and let the tomato puree cook and thicken for 6 to 8 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "ground-coriander"
+								},
+								{
+									"ingredient": "kashmiri-chili-powder-2"
+								},
+								{
+									"from": "grinder",
+									"portion": "1/2"
+								},
+								{
+									"ingredient": "green-chili"
+								},
+								{
+									"ingredient": "ginger-garlic-paste"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "tomato-puree"
+								},
+								{
+									"ingredient": "water"
+								},
+								{
+									"from": "bowl2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "Open the lid, and mix in another 1/2 to 1 cup of water or stock. Fold in your crisped up tofu, then cover with the lid again and cook for another 3 to 4 minutes. Once the sauce is pretty thick and coating the tofu, switch off the heat. For a saucier rara chicken curry, you can add in more stock or water or non dairy milk and bring to a boil. Garnish with cilantro and lime juice, and serve with naan, flatbread, or rice.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "water-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cilantro"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "baked",
+			"label": "Baked tofu",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "sheet",
+					"label": "Baking sheet",
+					"kind": "baking-sheet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "paper",
+					"label": "Parchment paper",
+					"kind": "cover",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "skillet",
+					"label": "Large skillet with lid",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "pan",
+					"label": "Small skillet",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "grinder",
+					"label": "Spice grinder",
+					"kind": "grinder",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "bowl",
+					"label": "Mixing bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl2",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl3",
+					"label": "Second small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "Make the rara masala blend",
+					"text": "Add all of the whole spices to a small skillet over medium heat, and cook them until the fennel seeds start to change color. If your bay leaf is too large, you can tear it into 2-3 pieces, so that it toasts up easily, 3 to 4 minutes. Then, transfer the roasted spices to a spice grinder or coffee grinder, add the nutmeg, and grind them up into a powder. The bay leaves will take longer to break down, but you want to powder the bay leaves entirely, otherwise they will be annoying in your mouth.",
+					"adds": [
+						{
+							"into": "pan",
+							"add": [
+								{
+									"ingredient": "black-peppercorns"
+								},
+								{
+									"ingredient": "whole-cloves"
+								},
+								{
+									"ingredient": "cardamom-pods"
+								},
+								{
+									"ingredient": "black-cardamom-pods"
+								},
+								{
+									"ingredient": "bay-leaf"
+								},
+								{
+									"ingredient": "fennel-seeds"
+								}
+							]
+						},
+						{
+							"into": "grinder",
+							"add": [
+								{
+									"from": "pan"
+								},
+								{
+									"ingredient": "nutmeg"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tofu",
+					"text": "Press the tofu, if you haven't already, then tear about 12 ounces of it into 3/4” organic shapes. Crumble the remaining 2 ounces into a separate bowl, and set aside.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "tofu",
+									"portion": "6/7"
+								}
+							]
+						},
+						{
+							"into": "bowl2",
+							"add": [
+								{
+									"ingredient": "tofu",
+									"portion": "1/7"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tofu",
+					"text": "Add the garlic powder, Kashmiri chili powder, salt, half of the rara spice blend, and the cornstarch to a small bowl, and mix really well. Then, sprinkle this over the torn tofu, tossing well to coat.",
+					"adds": [
+						{
+							"into": "bowl3",
+							"add": [
+								{
+									"ingredient": "garlic-powder"
+								},
+								{
+									"ingredient": "kashmiri-chili-powder"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"from": "grinder",
+									"portion": "1/2"
+								},
+								{
+									"ingredient": "cornstarch"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"from": "bowl3"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Spread the coated tofu on a parchment lined baking sheet, drizzle the teaspoon of oil over the pieces, and then bake at 400° F (205° C) for 20 minutes, or until golden.",
+					"adds": [
+						{
+							"into": "sheet",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						},
+						{
+							"into": "sheet",
+							"add": [
+								{
+									"ingredient": "oil-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "To the same skillet, add a teaspoon of oil over medium-high heat. Once the oil is hot, add the cumin seeds and wait for them to change color significantly and darken and get fragrant. This can take anywhere from 1 to 3 minutes. Mix in the black cardamom and cinnamon stick for a few seconds, then add the onion and 1/4 teaspoon of the salt. Mix well, and cook the onion for 6 to 9 minutes, or until evenly golden. (Add splashes of water in between to help the onion brown onions brown evenly. After about 5 minutes of cooking the onion, reduce the heat to medium.)",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cumin-seeds"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "black-cardamom-pods-2"
+								},
+								{
+									"ingredient": "cinnamon-stick"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "1/2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "Once they’re browned, add in another splash of water and add the ground spices, green chili, and ginger garlic paste. Mix in and cook for a minute. If you're using minced ginger and garlic, cook for an extra minute, so that the garlic cooks . Then, mix in the tomato puree, water, and the crumbled up tofu. Cover with the lid, and let the tomato puree cook and thicken for 6 to 8 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "ground-coriander"
+								},
+								{
+									"ingredient": "kashmiri-chili-powder-2"
+								},
+								{
+									"from": "grinder",
+									"portion": "1/2"
+								},
+								{
+									"ingredient": "green-chili"
+								},
+								{
+									"ingredient": "ginger-garlic-paste"
+								},
+								{
+									"ingredient": "salt-2",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "tomato-puree"
+								},
+								{
+									"ingredient": "water"
+								},
+								{
+									"from": "bowl2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce",
+					"text": "Open the lid, and mix in another 1/2 to 1 cup of water or stock. Fold in your crisped up tofu, then cover with the lid again and cook for another 3 to 4 minutes. Once the sauce is pretty thick and coating the tofu, switch off the heat. For a saucier rara chicken curry, you can add in more stock or water or non dairy milk and bring to a boil. Garnish with cilantro and lime juice, and serve with naan, flatbread, or rice.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "water-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "sheet"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cilantro"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [],
+	"notes": "Rara chicken curry is naturally gluten-free and nut-free. To make it soy-free, use chickpea tofu, pumpkin seed tofu, seitan,, chickpeas, or other beans of choice. For the chickpeas and beans, you don’t need to coat them with spices and toast them. Add them directly to the sauce. In place of the crumbled tofu, which is giving you a minced meat texture, use some veggie grounds, cooked lentils, or chopped walnuts to make up the mince. To make this with soy curls, soak them in hot broth, then drain and squeeze out the excess the liquid. Toss with the same cornstarch and spices as the tofu, then either bake them or crisp them up on the skillet. Add them to the sauce where you add the tofu. For more protein: serve this with whole grain flatbread/roti or quinoa. Garnish with hemp seeds or my crispy lentils. Storage: this curry can be made ahead and refrigerated for upto 3 days. Freeze in an airtight container for upto 3 months. Reheat in the microwave or in a skillet.."
+}

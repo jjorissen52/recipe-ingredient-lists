@@ -1,0 +1,739 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "spinach-alfredo-skillet-lasagna",
+	"title": "Spinach Alfredo Skillet Lasagna",
+	"group": "Stovetop Lasagnas",
+	"source": {
+		"url": "https://www.veganricha.com/spinach-alfredo-skillet-lasagna/",
+		"name": "Vegan Richa"
+	},
+	"description": "Vegan Spinach Alfredo Skillet lasagna makes the perfect weeknight dinner ! An easy vegan pasta recipe that is family-friendly, uses just 1 skillet, and is ready to eat in about 45 minutes!",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT35M",
+		"total": "PT45M"
+	},
+	"servings": 6,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "oil",
+			"section": "",
+			"text": "1 tsp oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic",
+			"section": "",
+			"text": "4 cloves garlic (minced)",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "clove"
+					}
+				]
+			],
+			"note": "minced"
+		},
+		{
+			"id": "spinach",
+			"section": "",
+			"text": "6-8 ounces spinach (chopped spinach, or thawed if frozen)",
+			"choices": [
+				[
+					{
+						"item": "spinach",
+						"amount": {
+							"min": 6,
+							"max": 8
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "chopped spinach, or thawed if frozen"
+		},
+		{
+			"id": "salt",
+			"section": "",
+			"text": "1/4 tsp salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "red-pepper-flakes",
+			"section": "",
+			"text": "1/4 tsp pepper flakes",
+			"choices": [
+				[
+					{
+						"item": "red pepper flakes",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cashews",
+			"section": "For the alfredo sauce",
+			"text": "3/4 cup raw cashews (soaked in hot water for 15 mins, drain and use)",
+			"choices": [
+				[
+					{
+						"item": "cashews",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "tofu",
+						"buy": "silken or firm tofu",
+						"amount": {
+							"min": 7,
+							"max": 7
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "soaked in hot water for 15 mins, drain and use"
+		},
+		{
+			"id": "broth",
+			"section": "For the alfredo sauce",
+			"text": "1 1/4 cup broth(veggie stock) or water",
+			"choices": [
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 1.25,
+							"max": 1.25
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 1.25,
+							"max": 1.25
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "lemon-juice",
+			"section": "For the alfredo sauce",
+			"text": "2 tsp lemon juice",
+			"choices": [
+				[
+					{
+						"item": "lemon juice",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "nutritional-yeast",
+			"section": "For the alfredo sauce",
+			"text": "2 tbsp nutritional yeast",
+			"choices": [
+				[
+					{
+						"item": "nutritional yeast",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "italian-herbs",
+			"section": "For the alfredo sauce",
+			"text": "1 tsp Italian herbs such as thyme (oregano, basil)",
+			"choices": [
+				[
+					{
+						"item": "italian herbs",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "oregano, basil"
+		},
+		{
+			"id": "salt-2",
+			"section": "For the alfredo sauce",
+			"text": "1/2 tsp salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "miso",
+			"section": "For the alfredo sauce",
+			"text": "1 tsp Miso",
+			"choices": [
+				[
+					{
+						"item": "miso",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "flour",
+			"section": "For the alfredo sauce",
+			"text": "1 teaspoon all purpose flour (or corn/tapioca starch for glutenfree)",
+			"choices": [
+				[
+					{
+						"item": "flour",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "cornstarch",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "tapioca starch",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or corn/tapioca starch for glutenfree"
+		},
+		{
+			"id": "oil-2",
+			"section": "For the rest of the lasagna",
+			"text": "1 tsp oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion",
+			"section": "For the rest of the lasagna",
+			"text": "1/2 cup sliced onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "mushroom",
+			"section": "For the rest of the lasagna",
+			"text": "1/2 cup thinly sliced mushrooms",
+			"choices": [
+				[
+					{
+						"item": "mushroom",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic-2",
+			"section": "For the rest of the lasagna",
+			"text": "1 clove garlic (minced)",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "clove"
+					}
+				]
+			],
+			"note": "minced"
+		},
+		{
+			"id": "salt-3",
+			"section": "For the rest of the lasagna",
+			"text": "1/8 tsp salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.125,
+							"max": 0.125
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper",
+			"section": "For the rest of the lasagna",
+			"text": "1/8 tsp pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.125,
+							"max": 0.125
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "balsamic-vinegar",
+			"section": "For the rest of the lasagna",
+			"text": "1 tsp balsamic vinegar",
+			"choices": [
+				[
+					{
+						"item": "balsamic vinegar",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "lasagna-sheets",
+			"section": "For the rest of the lasagna",
+			"text": "5-6 regular lasagna sheets broken into pieces, (or 8 no boil lasagna sheets, or use 2 cups dried pasta such as Farfalle)",
+			"choices": [
+				[
+					{
+						"item": "lasagna sheets",
+						"amount": {
+							"min": 5,
+							"max": 6
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "no-boil lasagna sheets",
+						"amount": {
+							"min": 8,
+							"max": 8
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "pasta",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or 8 no boil lasagna sheets, or use 2 cups dried pasta such as Farfalle",
+			"keepSeparate": true
+		},
+		{
+			"id": "water",
+			"section": "For the rest of the lasagna",
+			"text": "2 cups water or broth",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large skillet with lid",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "blender",
+					"label": "Blender",
+					"kind": "blender",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "soak",
+					"label": "Bowl for soaking cashews",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "rest",
+					"label": "Bowl for cooked spinach",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Add oil to a large skillet over medium heat, then add garlic and cook until the garlic is starting to turn golden, then add in the spinach, salt and pepper flakes, and mix well.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "garlic"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "spinach"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "red-pepper-flakes"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Once the spinach is wilted, take off heat, and remove the spinach from the skillet into a bowl. For frozen spinach, just cook until the excess the water has dried out, but the spinach still has a lot of vibrant color.",
+					"adds": [
+						{
+							"into": "rest",
+							"add": [
+								{
+									"from": "skillet"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "For the sauce, blend all of the ingredients until smooth then set aside. You can blend for a minute, then wait for 5 minutes, so that the blended cashews rehydrate, and then blend again, so that the mixture will be smooth.",
+					"adds": [
+						{
+							"into": "soak",
+							"add": [
+								{
+									"ingredient": "cashews"
+								}
+							]
+						},
+						{
+							"into": "blender",
+							"add": [
+								{
+									"from": "soak"
+								},
+								{
+									"ingredient": "broth"
+								},
+								{
+									"ingredient": "lemon-juice"
+								},
+								{
+									"ingredient": "nutritional-yeast"
+								},
+								{
+									"ingredient": "italian-herbs"
+								},
+								{
+									"ingredient": "salt-2"
+								},
+								{
+									"ingredient": "miso"
+								},
+								{
+									"ingredient": "flour"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "For the Skillet Lasagna, heat oil in the same skillet, add the onion, mushroom, garlic, salt, and pepper, and cook until the onion is golden, 6-8 minutes. Stir occasionally in between.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "mushroom"
+								},
+								{
+									"ingredient": "garlic-2"
+								},
+								{
+									"ingredient": "salt-3"
+								},
+								{
+									"ingredient": "black-pepper"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add in the balsamic vinegar, and mix in and cook for another 2 minutes. Then add your broken lasagna sheets, water or broth, and about 3/4 of the blended alfredo sauce (or add just 1/4 of the sauce for faster cooking the. Add the remaining sauce at the next step and bring to a boil), and mix in. cover the skillet and cook for 12-14 minutes. Stir once in between so the sheets don’t stick to each other . If the mixture is thickening too much, add in 2-4 tbsp more water or broth.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "balsamic-vinegar"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "lasagna-sheets"
+								},
+								{
+									"ingredient": "water"
+								},
+								{
+									"from": "blender",
+									"portion": "3/4"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Once the lasagna sheets are cooked to preference, reduce the heat to low medium. Taste and adjust salt and flavor.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Distribute the cooked garlic spinach all over the skillet, and drizzle the remaining alfredo sauce all over as well, then cover and cook for the two minutes, and take off heat.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "rest"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "blender",
+									"portion": "1/4"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Let the skillet sit for a few minutes for the alfredo sauce to thicken a bit more, then serve with some extra pepper flakes on top if you like, or some toasted bread crumbs.",
+					"adds": []
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the ingredients in this recipe that contain gluten.",
+			"swaps": [
+				{
+					"ingredient": "flour",
+					"text": "1 teaspoon corn or tapioca starch",
+					"items": [
+						{
+							"item": "cornstarch",
+							"amount": {
+								"min": 1,
+								"max": 1
+							},
+							"unit": "tsp"
+						}
+					]
+				},
+				{
+					"ingredient": "lasagna-sheets",
+					"text": "5-6 regular gluten-free lasagna sheets broken into pieces, (or 8 no boil sheets, or use 2 cups dried gluten-free pasta)",
+					"items": [
+						{
+							"item": "gluten-free lasagna sheets",
+							"amount": {
+								"min": 5,
+								"max": 6
+							},
+							"unit": null
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "To make the pasta nut-free, you can use my nut-free Alfredo (pumpkin seeds or cauliflower). or use 7 oz silken or firm tofu instead of cashews, like my Spinach Artichoke Pasta Bake • Miso substitute: and to make soyfree, use chickpea miso or 1 tablespoon more nutritional yeast. • To make this Glutenfree, use Glutenfree lasagna or pasta • For cheesier blend in 1/4 vegan cheese of choice with the cashew blend •"
+}

@@ -1,0 +1,841 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "vegan-peanut-butter-noodle-casserole",
+	"title": "Baked Peanut Butter Noodles Casserole",
+	"group": "Bakes",
+	"source": {
+		"url": "https://www.veganricha.com/vegan-peanut-butter-noodle-casserole/",
+		"name": "Vegan Richa"
+	},
+	"description": "This Thai-inspired peanut butter noodle casserole with tofu and a sweet and spicy creamy peanut butter sauce makes for the perfect easy one pot weeknight dinner. Gluten-free.",
+	"times": {
+		"prep": "PT15M",
+		"cook": "PT35M",
+		"total": "PT50M"
+	},
+	"servings": 4,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "oil",
+			"section": "For the tofu",
+			"text": "2 teaspoons oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "tofu",
+			"section": "For the tofu",
+			"text": "7 ounces firm or extra firm tofu , (pressed at least for 15 minutes and then cubed or cut into whatever shapes you like)",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 7,
+							"max": 7
+						},
+						"unit": "oz",
+						"buy": "firm or extra firm tofu"
+					}
+				]
+			],
+			"note": "pressed at least for 15 minutes and then cubed or cut into whatever shapes you like"
+		},
+		{
+			"id": "green-onion",
+			"section": "For the tofu",
+			"text": "2 tablespoons green onion (the white part, keep the green parts for garnish)",
+			"choices": [
+				[
+					{
+						"item": "green onion",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "the white part, keep the green parts for garnish"
+		},
+		{
+			"id": "garlic",
+			"section": "For the tofu",
+			"text": "2 cloves minced garlic",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "clove"
+					}
+				]
+			]
+		},
+		{
+			"id": "ginger",
+			"section": "For the tofu",
+			"text": "2 teaspoons minced ginger",
+			"choices": [
+				[
+					{
+						"item": "ginger",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt",
+			"section": "For the tofu",
+			"text": "1/4 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper",
+			"section": "For the tofu",
+			"text": "1/4 teaspoon black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "carrot",
+			"section": "For the noodles",
+			"text": "1/2 cup thinly sliced carrots",
+			"choices": [
+				[
+					{
+						"item": "carrot",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "bell-pepper",
+			"section": "For the noodles",
+			"text": "1/2 cup thinly sliced bell pepper (red, green or both combined)",
+			"choices": [
+				[
+					{
+						"item": "bell pepper",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "red, green or both combined"
+		},
+		{
+			"id": "peanut-butter",
+			"section": "For the noodles",
+			"text": "4 tablespoons smooth peanut butter (, 1 tablespoon more for drizzling)",
+			"choices": [
+				[
+					{
+						"item": "peanut butter",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "almond butter",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "sunflower seed butter",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "1 tablespoon more for drizzling"
+		},
+		{
+			"id": "soy-sauce",
+			"section": "For the noodles",
+			"text": "1 tablespoon soy sauce (, tamari for Glutenfree)",
+			"choices": [
+				[
+					{
+						"item": "soy sauce",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "tamari for Glutenfree"
+		},
+		{
+			"id": "lime-juice",
+			"section": "For the noodles",
+			"text": "1 tablespoon lime juice",
+			"choices": [
+				[
+					{
+						"item": "lime juice",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "maple-syrup",
+			"section": "For the noodles",
+			"text": "1 tablespoon maple syrup or sugar",
+			"choices": [
+				[
+					{
+						"item": "maple syrup",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "sugar",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "sambal-oelek",
+			"section": "For the noodles",
+			"text": "2 tablespoon sambal oelek or asian chili sauce of choice",
+			"choices": [
+				[
+					{
+						"item": "sambal oelek",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "chili garlic sauce",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "sesame-oil",
+			"section": "For the noodles",
+			"text": "1 teaspoon sesame oil",
+			"choices": [
+				[
+					{
+						"item": "sesame oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "rice-noodles",
+			"section": "For the noodles",
+			"text": "4 ounces rice noodles (I use pad thai noodles or thai rice linguini which are thicker and take longer to cook - the bake time will depend on the noodle used so choose accordingly)",
+			"choices": [
+				[
+					{
+						"item": "rice noodles",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "I use pad thai noodles or thai rice linguini which are thicker and take longer to cook – the bake time will depend on the noodle used so choose accordingly",
+			"keepSeparate": true
+		},
+		{
+			"id": "water",
+			"section": "For the noodles",
+			"text": "2 cups of water",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					},
+					{
+						"item": "coconut milk",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"choiceNotes": {
+				"1": "For the oven version."
+			}
+		},
+		{
+			"id": "green-cabbage",
+			"section": "For the noodles",
+			"text": "1/2 cup thinly sliced green cabbage",
+			"choices": [
+				[
+					{
+						"item": "green cabbage",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "peanuts",
+			"section": "for garnish",
+			"text": "peanuts, green onion for garnish",
+			"choices": [
+				[
+					{
+						"item": "peanuts",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "green onion",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "peanut-butter-2",
+			"section": "for garnish",
+			"text": "optional peanut butter for garnish",
+			"choices": [
+				[
+					{
+						"item": "peanut butter",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "almond butter",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "sunflower seed butter",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"optional": true
+		}
+	],
+	"methods": [
+		{
+			"id": "oven",
+			"label": "Oven-baked",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "dish",
+					"label": "9x11 baking dish",
+					"kind": "baking-dish",
+					"required": true,
+					"specialty": false,
+					"sizeInches": [
+						9,
+						11
+					]
+				},
+				{
+					"id": "bowl",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "paper",
+					"label": "Parchment paper",
+					"kind": "cover",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Add the oil to your baking dish (9 by 11 inch or similar size) and add in the tofu, green onions, garlic, ginger, salt, and pepper. Toss well to coat so that the tofu is coated well with oil, and spread it around. Bake at 400 degrees Fahrenheit (205 c ) for 10 minutes or until the tofu is crisp to preference(depending on the tofu and pan this can take upto 20 mins)",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "oil"
+								},
+								{
+									"ingredient": "tofu"
+								},
+								{
+									"ingredient": "green-onion"
+								},
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "ginger"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "black-pepper"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Then remove the baking dish from the oven. Mix peanut butter in 1 cup warm-hot water until well combined then pour that in slowly.(it’s essential to use warm hot water here, 1 to mix the nut butter,2, you are adding it to a hot dish and pouring in cold mix might crack it.)",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "peanut-butter"
+								},
+								{
+									"ingredient": "water",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add in the carrots, bell pepper, soy sauce, lime juice, maple syrup, sambal oelek, sesame oil, and mix well.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "carrot"
+								},
+								{
+									"ingredient": "bell-pepper"
+								},
+								{
+									"ingredient": "soy-sauce"
+								},
+								{
+									"ingredient": "lime-juice"
+								},
+								{
+									"ingredient": "maple-syrup"
+								},
+								{
+									"ingredient": "sambal-oelek"
+								},
+								{
+									"ingredient": "sesame-oil"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Distribute the noodles all over and drizzle the rest of the 1 cup of the water over the noodles.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "rice-noodles"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "water",
+									"portion": "1/2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Then put the dish back in the oven to bake. Cover the dish with parchment paper and bake for 20-25 minutes.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Check after 20 minutes if the noodles are done or al dente and then remove the dish because the noodles will continue to cook in the hot sauce after you take it out and you don't want to overcook the noodles.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Add in the cabbage and toss well so that the cabbage softens a little bit with the heat of the noodles and the sauce.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "green-cabbage"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Taste and adjust salt and flavor by adding more salt or soy sauce and mix in. Add in some lime juice. Let sit for 2 minutes for the noodles to absorb more sauce then serve. Garnish with peanuts and green onion. Add a drizzle of softened peanut butter for additional peanut flavor if you like.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "peanuts"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "peanut-butter-2"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "stovetop",
+			"label": "Stovetop",
+			"note": "Based on the stovetop instructions in the recipe notes.",
+			"equipment": [
+				{
+					"id": "pot",
+					"label": "Large pot",
+					"kind": "pot",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "skillet",
+					"label": "Large skillet",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"overrides": {
+				"water": {
+					"amount": {
+						"min": 0.5,
+						"max": 0.5
+					},
+					"unit": "cup",
+					"text": "1/2 cup water"
+				}
+			},
+			"steps": [
+				{
+					"section": "",
+					"text": "Cook the noodles according to package directions and set aside.",
+					"adds": [
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "rice-noodles"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "In a skillet, add the oil, tofu, salt and pepper and cook over medium-high until golden. Add the ginger, garlic and carrots and cook for 2–3 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil"
+								},
+								{
+									"ingredient": "tofu"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "black-pepper"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "ginger"
+								},
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "green-onion"
+								},
+								{
+									"ingredient": "carrot"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add the peppers, sauce ingredients and only 1/2 cup water. Mix well and bring to a boil.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "bell-pepper"
+								},
+								{
+									"ingredient": "peanut-butter"
+								},
+								{
+									"ingredient": "soy-sauce"
+								},
+								{
+									"ingredient": "lime-juice"
+								},
+								{
+									"ingredient": "maple-syrup"
+								},
+								{
+									"ingredient": "sambal-oelek"
+								},
+								{
+									"ingredient": "sesame-oil"
+								},
+								{
+									"ingredient": "water"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add the cooked noodles and cabbage and toss well to coat. Take off the heat, taste and adjust, garnish and serve.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "pot"
+								},
+								{
+									"ingredient": "green-cabbage"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "peanuts"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "peanut-butter-2"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the ingredients in this recipe that contain gluten.",
+			"swaps": [
+				{
+					"ingredient": "soy-sauce",
+					"text": "1 tablespoon tamari",
+					"items": [
+						{
+							"item": "tamari",
+							"amount": {
+								"min": 1,
+								"max": 1
+							},
+							"unit": "tbsp"
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "the exact baking time will depend on the type of noodle to use so check accordingly • you can add in any type of veggie you like, thing snow peas, edamame, asparagus, baby spinach • Use 1 cup coconut milk instead of 1 cup water for creamier • Nutfree: use Sunbutter or wow butter . Use almond butter for peanutfree • Stovetop: Cook the noodles according to package directions and set aside. In a skillet add the oil, tofu, salt and pepper and cook over medium high until golden. Then add the ginger garlic and carrots and cook for 2-3 mins. Add in the peppers, sauce ingredients and only 1/2 cup water. Mix well and bring to a boil. Add in the cooked noodles and cabbage and toss well to coat. Take off heat. Taste and adjust, garnish and serve •",
+	"questions": [
+		{
+			"method": "stovetop",
+			"ingredient": "green-onion",
+			"question": "The stovetop version never mentions the green onion whites. I add them with the garlic and ginger."
+		}
+	]
+}

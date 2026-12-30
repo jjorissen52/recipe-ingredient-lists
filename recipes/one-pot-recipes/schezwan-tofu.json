@@ -1,0 +1,721 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "schezwan-tofu",
+	"title": "Schezwan Tofu “Paneer” Indo-Chinese",
+	"group": "Other",
+	"source": {
+		"url": "https://www.veganricha.com/schezwan-tofu/",
+		"name": "Vegan Richa"
+	},
+	"description": "Indo-Chinese Schezwan tofu ”paneer” is a super quick weeknight stir fry which needs just one pan and 30 minutes. This dish uses a few ingredients and is packed with veggies and FLAVOR!",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT20M",
+		"total": "PT30M"
+	},
+	"servings": 4,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "tofu",
+			"section": "For the tofu",
+			"text": "14 ounces firm or extra firm tofu (pressed for at least 15 minutes and then sliced into shapes that you like)",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 14,
+							"max": 14
+						},
+						"unit": "oz",
+						"buy": "firm or extra firm tofu"
+					}
+				]
+			],
+			"note": "pressed for at least 15 minutes and then sliced into shapes that you like"
+		},
+		{
+			"id": "black-pepper",
+			"section": "For the tofu",
+			"text": "1/4 teaspoon black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "kashmiri-chili-powder",
+			"section": "For the tofu",
+			"text": "1/2 teaspoon Kashmiri chili powder (or use paprika)",
+			"choices": [
+				[
+					{
+						"item": "kashmiri chili powder",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "paprika",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or use paprika"
+		},
+		{
+			"id": "salt",
+			"section": "For the tofu",
+			"text": "1/4 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cornstarch",
+			"section": "For the tofu",
+			"text": "2 tablespoons cornstarch (or other starch such  as tapioca or arrowroot)",
+			"choices": [
+				[
+					{
+						"item": "cornstarch",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "tapioca starch",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "arrowroot starch",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or other starch such as tapioca or arrowroot"
+		},
+		{
+			"id": "oil",
+			"section": "For the tofu",
+			"text": "1 teaspoon oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "oil-2",
+			"section": "For the stir fry",
+			"text": "1 teaspoon oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic",
+			"section": "For the stir fry",
+			"text": "2 cloves garlic (minced)",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "clove"
+					}
+				]
+			],
+			"note": "minced"
+		},
+		{
+			"id": "onion",
+			"section": "For the stir fry",
+			"text": "1/4 cup chopped onion (chopped into 3/4” squares or petals or thick slices)",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "chopped into 3/4” squares or petals or thick slices"
+		},
+		{
+			"id": "celery",
+			"section": "For the stir fry",
+			"text": "1/4 cup chopped celery (optional)",
+			"choices": [
+				[
+					{
+						"item": "celery",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"optional": true,
+			"note": "optional"
+		},
+		{
+			"id": "bell-pepper",
+			"section": "For the stir fry",
+			"text": "1/2 or 1 bell pepper (chopped into 3/4” squares or thick slices)",
+			"choices": [
+				[
+					{
+						"item": "bell pepper",
+						"amount": {
+							"min": 0.5,
+							"max": 1
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "chopped into 3/4” squares or thick slices"
+		},
+		{
+			"id": "soy-sauce",
+			"section": "For the Schezwan sauce",
+			"text": "1 tablespoon soy sauce (or use tamari for gluten free)",
+			"choices": [
+				[
+					{
+						"item": "soy sauce",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or use tamari for gluten free"
+		},
+		{
+			"id": "ketchup",
+			"section": "For the Schezwan sauce",
+			"text": "1 tablespoon ketchup",
+			"choices": [
+				[
+					{
+						"item": "ketchup",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "schezwan-sauce",
+			"section": "For the Schezwan sauce",
+			"text": "4 to 5 tablespoons Schezwan sauce (or schezwan chutney  ( see recipe notes for a quick recipe))",
+			"choices": [
+				[
+					{
+						"item": "schezwan sauce",
+						"amount": {
+							"min": 4,
+							"max": 5
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "ginger garlic paste",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					},
+					{
+						"item": "kashmiri chili powder",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					},
+					{
+						"item": "sesame oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					},
+					{
+						"item": "tomato paste",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					},
+					{
+						"item": "white vinegar",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					},
+					{
+						"item": "sambal oelek",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or schezwan chutney ( see recipe notes for a quick recipe)",
+			"choiceNotes": {
+				"0": "Check the label if you need gluten-free.",
+				"1": "Mix with a dash of salt and black pepper and 1 tablespoon water."
+			}
+		},
+		{
+			"id": "maple-syrup",
+			"section": "For the Schezwan sauce",
+			"text": "1 tablespoon maple syrup",
+			"choices": [
+				[
+					{
+						"item": "maple syrup",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "rice-vinegar",
+			"section": "For the Schezwan sauce",
+			"text": "1 tablespoon rice vinegar",
+			"choices": [
+				[
+					{
+						"item": "rice vinegar",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cornstarch-2",
+			"section": "For the Schezwan sauce",
+			"text": "1 teaspoon cornstarch (mixed with 1/2 cup of water)",
+			"choices": [
+				[
+					{
+						"item": "cornstarch",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "mixed with 1/2 cup of water"
+		},
+		{
+			"id": "green-onion",
+			"section": "For garnish",
+			"text": "green onion, sesame seeds, pepper flakes",
+			"choices": [
+				[
+					{
+						"item": "green onion",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "sesame seeds",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "red pepper flakes",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "water",
+			"section": "",
+			"text": "1/2 cup water, to mix with the cornstarch",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt-2",
+			"section": "",
+			"text": "a good pinch of salt for the vegetables",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "pinch"
+					}
+				]
+			]
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large skillet",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl",
+					"label": "Mixing bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "bowl2",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "Make the tofu first",
+					"text": "Press and slice the tofu, if you haven't already, and add to a bowl.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "tofu"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tofu first",
+					"text": "In a small bowl, mix the black pepper, Kashmiri chili powder, cornstarch, and salt. Mix really well, then sprinkle all of that over the tofu. Toss well to coat.",
+					"adds": [
+						{
+							"into": "bowl2",
+							"add": [
+								{
+									"ingredient": "black-pepper"
+								},
+								{
+									"ingredient": "kashmiri-chili-powder"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "cornstarch"
+								}
+							]
+						},
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"from": "bowl2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tofu first",
+					"text": "Heat a teaspoon of oil in a large skillet over medium high heat. Once hot, add the coated tofu and cook until most of the edges of the tofu are golden. Flip the tofu after a few minutes to continue to cook the other edges of the tofu. It will take 5 to 7 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tofu first",
+					"text": "Then remove the tofu from the skillet into a bowl.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"from": "skillet"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Now, make the stir fry and Schezwan sauce",
+					"text": "Add another teaspoon of oil and heat over medium heat. Then, add in the garlic and mix in for a few seconds until it's starting to get translucent.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "garlic"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Now, make the stir fry and Schezwan sauce",
+					"text": "Increase the heat to medium high. Add in the onion, celery, bell pepper, and a good pinch of salt and cook for 2 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "celery"
+								},
+								{
+									"ingredient": "bell-pepper"
+								},
+								{
+									"ingredient": "salt-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Now, make the stir fry and Schezwan sauce",
+					"text": "Add in all of the sauces, except the cornstarch mixture, and bring to a boil. Half a minute",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "soy-sauce"
+								},
+								{
+									"ingredient": "ketchup"
+								},
+								{
+									"ingredient": "schezwan-sauce"
+								},
+								{
+									"ingredient": "maple-syrup"
+								},
+								{
+									"ingredient": "rice-vinegar"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Now, make the stir fry and Schezwan sauce",
+					"text": "Mix the cornstarch into the water, and add that to the skillet. Mix well, and bring to a boil, then add in the crisped up tofu, tossing well to coat. Switch off heat and let the mixture sit for a few minutes.",
+					"adds": [
+						{
+							"into": "bowl2",
+							"add": [
+								{
+									"ingredient": "cornstarch-2"
+								},
+								{
+									"ingredient": "water"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "bowl2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Now, make the stir fry and Schezwan sauce",
+					"text": "Garnish with green onions, sesame seeds, and pepper flakes and serve over rice, noodles, or quinoa.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "green-onion"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients.",
+			"swaps": [
+				{
+					"ingredient": "soy-sauce",
+					"text": "1 tablespoon tamari",
+					"items": [
+						{
+							"item": "tamari",
+							"amount": {
+								"min": 1,
+								"max": 1
+							},
+							"unit": "tbsp"
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "Quick Schezwan sauce: mix 2 tablespoons ginger garlic paste, 2 teaspoons Kashmiri chili power, 1 teaspoon sesame oil, 1 teaspoon tomato paste, 1 teaspoon white vinegar, 2 teaspoons Sambal oelek or any chili sauce, generous dash of salt and black pepper and 1 tablespoon water. This is a nut-free and gluten-free recipe, as long as you use tamari instead of soy sauce for gluten-free. Soyfree-: use chickpea tofu, seitan, or chickpeas instead. Also omit the soy sauce and make sure that the Schezwan sauce is soy-free and use more of it for flavor in place of the soy sauce."
+}

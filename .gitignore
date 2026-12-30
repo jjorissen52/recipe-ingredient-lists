@@ -53,3 +53,6 @@ frontend/public/recipes.json
 # Design tool scratch files
 /.od-frames/
 /screenshot-*.png
+
+# Generated from recipes/ by the site build
+/frontend/static/recipes.json

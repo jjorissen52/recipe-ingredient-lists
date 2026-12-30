@@ -1,0 +1,705 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "vegan-pesto-skillet-lasagna",
+	"title": "Pesto Skillet Lasagna",
+	"group": "Stovetop Lasagnas",
+	"source": {
+		"url": "https://www.veganricha.com/vegan-pesto-skillet-lasagna/",
+		"name": "Vegan Richa"
+	},
+	"description": "This easy Pesto Skillet Lasagna with mushrooms and basil pesto is made on the stove top in 1 Pot! No layering or baking or precooking pasta required. Lasagna noodles cook with browned mushrooms, pesto and broth then topped with pesto and vegan cheese for an excellent lasagna dinner! Soyfree recipe, Options for gluten-free Nutfree. 30 g Protein!",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT25M",
+		"total": "PT35M"
+	},
+	"servings": 2,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "pesto",
+			"section": "",
+			"text": "1/3 to 1/2 cup pesto of choice (divided, you can make my pesto or get a store-bought one (for the recipe see notes))",
+			"choices": [
+				[
+					{
+						"item": "pesto",
+						"amount": {
+							"min": 0.3333,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "divided, you can make my pesto or get a store-bought one (for the recipe see notes)"
+		},
+		{
+			"id": "oil",
+			"section": "For the mushrooms",
+			"text": "2 teaspoons oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic",
+			"section": "For the mushrooms",
+			"text": "2 garlic cloves",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "clove"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion",
+			"section": "For the mushrooms",
+			"text": "1/4 cup chopped white onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup",
+						"buy": "white onion"
+					}
+				]
+			]
+		},
+		{
+			"id": "mushroom",
+			"section": "For the mushrooms",
+			"text": "16 oz thinly sliced mushrooms, ((2 cups or more))",
+			"choices": [
+				[
+					{
+						"item": "mushroom",
+						"amount": {
+							"min": 16,
+							"max": 16
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "(2 cups or more)"
+		},
+		{
+			"id": "green-onion",
+			"section": "For the mushrooms",
+			"text": "2 tbsp chopped green onions",
+			"choices": [
+				[
+					{
+						"item": "green onion",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper",
+			"section": "For the mushrooms",
+			"text": "1/4 tsp black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "red-pepper-flakes",
+			"section": "For the mushrooms",
+			"text": "1/4 tsp pepper flakes",
+			"choices": [
+				[
+					{
+						"item": "red pepper flakes",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt",
+			"section": "For the mushrooms",
+			"text": "1/8 tsp salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.125,
+							"max": 0.125
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "broth",
+			"section": "For the mushrooms",
+			"text": "1/4 cup broth or 2 tbsp white wine",
+			"choices": [
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "white wine",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "broth-2",
+			"section": "For the sauce",
+			"text": "2 ½ cups of broth or water",
+			"choices": [
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 2.5,
+							"max": 2.5
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 2.5,
+							"max": 2.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "nutritional-yeast",
+			"section": "For the sauce",
+			"text": "1 tbsp nutritional yeast or use 1 teaspoon miso",
+			"choices": [
+				[
+					{
+						"item": "nutritional yeast",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "miso",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "dried-thyme",
+			"section": "For the sauce",
+			"text": "1/2 tsp dried thyme",
+			"choices": [
+				[
+					{
+						"item": "dried thyme",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "oregano",
+			"section": "For the sauce",
+			"text": "1/2 tsp oregano",
+			"choices": [
+				[
+					{
+						"item": "oregano",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion-powder",
+			"section": "For the sauce",
+			"text": "1/2 tsp onion powder",
+			"choices": [
+				[
+					{
+						"item": "onion powder",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "mustard",
+			"section": "For the sauce",
+			"text": "1/2 tsp prepared mustard or Dijon mustard",
+			"choices": [
+				[
+					{
+						"item": "mustard",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp",
+						"buy": "dijon mustard"
+					}
+				]
+			]
+		},
+		{
+			"id": "ketchup",
+			"section": "For the sauce",
+			"text": "2 tsp ketchup (optional)",
+			"choices": [
+				[
+					{
+						"item": "ketchup",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"optional": true,
+			"note": "optional"
+		},
+		{
+			"id": "salt-2",
+			"section": "For the sauce",
+			"text": "1/2 tsp salt (use less if using salted broth)",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "use less if using salted broth",
+			"keepSeparate": true
+		},
+		{
+			"id": "no-boil-lasagna-sheets",
+			"section": "For the sauce",
+			"text": "6 no-boil lasagna noodles broken into pieces or 5 regular lasagna noodles (broken into pieces)",
+			"choices": [
+				[
+					{
+						"item": "no-boil lasagna sheets",
+						"amount": {
+							"min": 6,
+							"max": 6
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "lasagna sheets",
+						"amount": {
+							"min": 5,
+							"max": 5
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "pasta",
+						"amount": {
+							"min": 5,
+							"max": 5
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "broken into pieces",
+			"keepSeparate": true
+		},
+		{
+			"id": "vegan-mozzarella",
+			"section": "For the sauce",
+			"text": "1/4 cup of vegan Mozzarella",
+			"choices": [
+				[
+					{
+						"item": "vegan mozzarella",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "pesto-reserved",
+			"section": "For the sauce",
+			"text": "3 tbsp of pesto from above",
+			"madeFrom": "pesto"
+		},
+		{
+			"id": "vegan-parmesan",
+			"section": "For the sauce",
+			"text": "1/4 cup vegan parmesan",
+			"choices": [
+				[
+					{
+						"item": "vegan parmesan",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "red-pepper-flakes-2",
+			"section": "For the sauce",
+			"text": "pepper flakes and remaining pesto (for garnish)",
+			"choices": [
+				[
+					{
+						"item": "red pepper flakes",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "for garnish"
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large thick-bottomed skillet with lid",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "rest",
+					"label": "Bowl for reserved mushrooms",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Make the pesto if you haven’t already and set it aside.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Cook the mushrooms; Add oil to a large skillet over medium heat, add the onion and garlic and cook for 2 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "garlic"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Note: You want to use a large skillet because we will make the lasagna in it as well. If it is too thin then the lasagna sheets tend to stick to the bottom. Hence use a thick bottom large skillet.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Add in the mushrooms, green onion, salt, black pepper, and pepper flakes, and toss well. Cook for 3-5 minutes or until the mushrooms start to get golden around the edges.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "mushroom"
+								},
+								{
+									"ingredient": "green-onion"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "black-pepper"
+								},
+								{
+									"ingredient": "red-pepper-flakes"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Then, add broth or white wine and mix well. Cover the skillet and cook for another 3-5 minutes, depends of thickness of the mushrooms",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "broth"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Once the mushrooms are done to your preference then open the lid and remove half of the mushrooms and keep them for topping.",
+					"adds": [
+						{
+							"into": "rest",
+							"add": [
+								{
+									"from": "skillet",
+									"portion": "1/2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add broth, nutritional yeast, thyme, oregano, mustard, onion powder, ketchup, and salt.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "broth-2"
+								},
+								{
+									"ingredient": "nutritional-yeast"
+								},
+								{
+									"ingredient": "dried-thyme"
+								},
+								{
+									"ingredient": "oregano"
+								},
+								{
+									"ingredient": "onion-powder"
+								},
+								{
+									"ingredient": "mustard"
+								},
+								{
+									"ingredient": "ketchup"
+								},
+								{
+									"ingredient": "salt-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Mix really well and bring it to a boil then, add the broken lasagna noodles and press them into the broth. If there isn't enough broth, you can add in a 1/4 cup of more broth.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "no-boil-lasagna-sheets"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Cover and cook for 15-18 minutes. Stir once in between at 12 minutes, and see if the water isn't evaporating too much and the noodles are not sticking to the bottom. Stir well and dislodge sticking noodles. If there are larger pieces you can break them down.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Open the lid, carefully taste and adjust salt and pepper and check of the lasagna sheets are cooked to preference. add in the mozzarella, some broth (if needed), and 3 to 4 tablespoons of pesto, and mix it in. Let it come to a boil for a minute or two. Then top it with the vegan parmesan, pepper flakes, and the remaining pesto and reserved mushrooms. Cover the lid and switch off the heat.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "vegan-mozzarella"
+								},
+								{
+									"ingredient": "pesto",
+									"portion": "3 tbsp"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "vegan-parmesan"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "red-pepper-flakes-2"
+								},
+								{
+									"ingredient": "pesto",
+									"portion": "rest"
+								},
+								{
+									"from": "rest"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Let it sit for 2-3 minutes for the parmesan and flavors to meld. Open the lid and it is ready to serve.",
+					"adds": []
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the ingredients in this recipe that contain gluten.",
+			"swaps": [
+				{
+					"ingredient": "no-boil-lasagna-sheets",
+					"text": "6 no-boil gluten-free lasagna noodles broken into pieces (or about 5 oz gluten-free pasta)",
+					"items": [
+						{
+							"item": "gluten-free no-boil lasagna sheets",
+							"amount": {
+								"min": 6,
+								"max": 6
+							},
+							"unit": null
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "Pesto recipe here • Glutenfree ; use gluten-free lasagna noodles or pasta. • Use about 5 oz. of pasta as a sub. • Nutfree : Use a mix of pumpkin seeds and hemp seeds to make the pesto • To make it creamier, add vegan cream like 1/2 cup of cashew cream or 1/4 cup of vegan yogurt and vegan mozzarella and bring it to a good simmer until it thickens. • Onion garlic free: Use zucchini or more mushrooms instead of onion. omit onion powder. Use 1 teaspoon miso and 1 teaspoons dried oregano in the pesto instead of garlic. • Tomato free: Omit the ketchup •",
+	"questions": [
+		{
+			"method": "default",
+			"ingredient": "mushroom",
+			"question": "Listed as 16 oz of mushrooms but also \"2 cups or more\", which is only about 6 oz. I kept 16 oz."
+		}
+	]
+}

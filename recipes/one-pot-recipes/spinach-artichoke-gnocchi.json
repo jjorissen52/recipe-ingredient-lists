@@ -1,0 +1,672 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "spinach-artichoke-gnocchi",
+	"title": "Creamy Spinach Artichoke Gnocchi (1 pan, 30 minutes)",
+	"group": "Stovetop Pastas",
+	"source": {
+		"url": "https://www.veganricha.com/spinach-artichoke-gnocchi/",
+		"name": "Vegan Richa"
+	},
+	"description": "Spinach artichoke gnocchi combines the delicious flavors and textures of creamy spinach artichoke dip with crisp, pillowy gnocchi! This easy 1-pan meal is packed with protein and veggies! (gluten-free, soy-free, and nut-free options)",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT20M",
+		"total": "PT30M"
+	},
+	"servings": 3,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "tofu",
+			"section": "For the Cream Sauce",
+			"text": "4 ounces firm or silken tofu",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "oz",
+						"buy": "firm or silken tofu"
+					}
+				]
+			]
+		},
+		{
+			"id": "cashews",
+			"section": "For the Cream Sauce",
+			"text": "1/4 cup raw cashews (or a mix of cashews and hemp seeds)",
+			"choices": [
+				[
+					{
+						"item": "cashews",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "hemp seeds",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or a mix of cashews and hemp seeds"
+		},
+		{
+			"id": "onion-powder",
+			"section": "For the Cream Sauce",
+			"text": "1/2 teaspoon onion powder",
+			"choices": [
+				[
+					{
+						"item": "onion powder",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "mustard-powder",
+			"section": "For the Cream Sauce",
+			"text": "¼ teaspoon ground mustard (or ½ teaspoon prepared natural mustard)",
+			"choices": [
+				[
+					{
+						"item": "mustard powder",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "mustard",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or ½ teaspoon prepared natural mustard"
+		},
+		{
+			"id": "nutritional-yeast",
+			"section": "For the Cream Sauce",
+			"text": "2 tablespoons nutritional yeast",
+			"choices": [
+				[
+					{
+						"item": "nutritional yeast",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "miso",
+			"section": "For the Cream Sauce",
+			"text": "1 teaspoon miso ((use chickpea miso for soyfree))",
+			"choices": [
+				[
+					{
+						"item": "miso",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "(use chickpea miso for soyfree)"
+		},
+		{
+			"id": "dried-basil",
+			"section": "For the Cream Sauce",
+			"text": "1 teaspoon dried basil (or a mix of basil and oregano)",
+			"choices": [
+				[
+					{
+						"item": "dried basil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or a mix of basil and oregano"
+		},
+		{
+			"id": "lemon-juice",
+			"section": "For the Cream Sauce",
+			"text": "1 tablespoon lemon juice",
+			"choices": [
+				[
+					{
+						"item": "lemon juice",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt",
+			"section": "For the Cream Sauce",
+			"text": "½ teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "water",
+			"section": "For the Cream Sauce",
+			"text": "1 cup water (or stock)",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or stock"
+		},
+		{
+			"id": "olive-oil",
+			"section": "For the Gnocchi",
+			"text": "3 teaspoons olive oil (divided)",
+			"choices": [
+				[
+					{
+						"item": "olive oil",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "divided"
+		},
+		{
+			"id": "garlic",
+			"section": "For the Gnocchi",
+			"text": "5 cloves garlic (minced)",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 5,
+							"max": 5
+						},
+						"unit": "clove"
+					}
+				]
+			],
+			"note": "minced"
+		},
+		{
+			"id": "red-pepper-flakes",
+			"section": "For the Gnocchi",
+			"text": "¼ teaspoon red pepper flakes",
+			"choices": [
+				[
+					{
+						"item": "red pepper flakes",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion",
+			"section": "For the Gnocchi",
+			"text": "1 cup chopped red or white onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup",
+						"buy": "red onion"
+					}
+				]
+			]
+		},
+		{
+			"id": "potato-gnocchi",
+			"section": "For the Gnocchi",
+			"text": "8 ounces refrigerated potato gnocchi",
+			"choices": [
+				[
+					{
+						"item": "potato gnocchi",
+						"amount": {
+							"min": 8,
+							"max": 8
+						},
+						"unit": "oz"
+					}
+				]
+			]
+		},
+		{
+			"id": "artichoke-hearts",
+			"section": "For the Gnocchi",
+			"text": "7 ounces marinated artichoke hearts (drained and chopped)",
+			"choices": [
+				[
+					{
+						"item": "artichoke hearts",
+						"amount": {
+							"min": 7,
+							"max": 7
+						},
+						"unit": "oz",
+						"buy": "marinated artichoke hearts"
+					}
+				]
+			],
+			"note": "drained and chopped"
+		},
+		{
+			"id": "spinach",
+			"section": "For the Gnocchi",
+			"text": "5 ounces baby spinach (or chopped spinach)",
+			"choices": [
+				[
+					{
+						"item": "spinach",
+						"amount": {
+							"min": 5,
+							"max": 5
+						},
+						"unit": "oz",
+						"buy": "baby spinach"
+					}
+				]
+			],
+			"note": "or chopped spinach"
+		},
+		{
+			"id": "vegan-mozzarella",
+			"section": "For the Gnocchi",
+			"text": "3 to 4 tablespoons vegan mozzarella (optional)",
+			"choices": [
+				[
+					{
+						"item": "vegan mozzarella",
+						"amount": {
+							"min": 3,
+							"max": 4
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"optional": true,
+			"note": "optional"
+		},
+		{
+			"id": "basil",
+			"section": "For the Gnocchi",
+			"text": "fresh basil (torn, for topping, as needed)",
+			"choices": [
+				[
+					{
+						"item": "basil",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "torn, for topping, as needed"
+		},
+		{
+			"id": "red-pepper-flakes-2",
+			"section": "For the Gnocchi",
+			"text": "red pepper flakes (for topping)",
+			"choices": [
+				[
+					{
+						"item": "red pepper flakes",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "for topping"
+		},
+		{
+			"id": "water-2",
+			"section": "",
+			"text": "about 1/2 cup water, to rinse the blender",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt-2",
+			"section": "",
+			"text": "a generous dash of salt for the onion",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "pinch"
+					}
+				]
+			]
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large oven-safe skillet with lid",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "blender",
+					"label": "Blender",
+					"kind": "blender",
+					"required": true,
+					"specialty": true
+				},
+				{
+					"id": "oven",
+					"label": "Broiler",
+					"kind": "oven",
+					"required": false,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "Make the cream sauce",
+					"text": "Add all the sauce ingredients to a blender and blend for 1 minute. Let that sit for about 5 minutes to rehydrate the cashews or seeds. Then blend again for 30 seconds. If the mixture isn’t smooth yet, blend for another 30 seconds. Set the cream sauce aside.",
+					"adds": [
+						{
+							"into": "blender",
+							"add": [
+								{
+									"ingredient": "tofu"
+								},
+								{
+									"ingredient": "cashews"
+								},
+								{
+									"ingredient": "onion-powder"
+								},
+								{
+									"ingredient": "mustard-powder"
+								},
+								{
+									"ingredient": "nutritional-yeast"
+								},
+								{
+									"ingredient": "miso"
+								},
+								{
+									"ingredient": "dried-basil"
+								},
+								{
+									"ingredient": "lemon-juice"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "water"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the spinach artichoke gnocchi",
+					"text": "Heat a large skillet over medium heat and add 2 teaspoons of the olive oil. Once the oil is hot, reduce the heat to medium-low and mix in the minced garlic. Stir for 10–15 seconds, then mix in the red pepper flakes and mix. Next, add the chopped onion and a generous dash of salt. Increase the heat to medium, and cook, stirring every 2 minutes, until the onions are translucent. (Total 6 mins). You can add a splash of water around the 3 minute mark to help the onions brown and cook evenly.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "olive-oil",
+									"portion": "2/3"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "garlic"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "red-pepper-flakes"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "salt-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the spinach artichoke gnocchi",
+					"text": "Once the onions are translucent, add the gnocchi and the remaining teaspoon of olive oil. Cook 2 to 4 minutes until the gnocchi starts turning toasty and golden. Fold the artichokes and cream sauce into the skillet and mix well. Rinse out the blender with about ½ cup of water, then pour that into the skillet. Mix everything well, then reduce the heat to medium-low.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "potato-gnocchi"
+								},
+								{
+									"ingredient": "olive-oil",
+									"portion": "1/3"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "artichoke-hearts"
+								},
+								{
+									"from": "blender"
+								}
+							]
+						},
+						{
+							"into": "blender",
+							"add": [
+								{
+									"ingredient": "water-2"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"from": "blender"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the spinach artichoke gnocchi",
+					"text": "Bring the mixture to a boil, 3-4 mins, then mix in the spinach. It might not all fit at once, so add as much as you can and cover the skillet with a lid. Let the spinach steam and wilt for a minute or two, then open the lid and fold it into the sauce.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "spinach"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the spinach artichoke gnocchi",
+					"text": "Taste and adjust salt and flavor. Add more salt or tang, if needed. Adjust consistency, add more water or stock for thinner sauce if needed or to make it a creamy soup. Top the creamy gnocchi with vegan mozzarella and fresh basil. Cover the skillet again and cook for another 1 to 2 minutes until the mozzarella melts. If your skillet is oven-safe, you can also place it under the broiler for a minute or so to melt and slightly brown the cheese. Garnish with fresh basil and pepper flakes. Serve creamy and hot with a side of side salad or crisp garlic bread.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "vegan-mozzarella"
+								},
+								{
+									"ingredient": "basil",
+									"portion": "some"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "basil",
+									"portion": "rest"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "red-pepper-flakes-2"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the ingredients in this recipe that contain gluten.",
+			"swaps": [
+				{
+					"ingredient": "potato-gnocchi",
+					"text": "8 ounces gluten-free potato gnocchi",
+					"items": [
+						{
+							"item": "gluten-free potato gnocchi",
+							"amount": {
+								"min": 8,
+								"max": 8
+							},
+							"unit": "oz"
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "For a crispy topping, you can add breadcrumbs along with the mozzarella before broiling. If your skillet isn’t heat-proof, toast the breadcrumbs separately in a small pan with olive oil until golden, then sprinkle on top just before serving. To make this nut-free, replace the cashews with hemp seeds and make sure your cheese is nut-free. For soy-free, replace the tofu with an extra ¼ cup cashews or hemp seeds and make sure that you are using soy-free vegan cheese. For a gluten-free version, use gluten-free gnocchi. For the best texture, toast the gnocchi before adding any liquid to the pan. It improves the flavor and makes it soft and pillowy instead of chewy. You can also mix in other greens, like chopped Swiss chard, mustard greens, amaranth greens, or any leafy greens you like."
+}

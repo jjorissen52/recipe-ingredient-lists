@@ -1,0 +1,725 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "vegan-butter-chicken-lasagna-bake",
+	"title": "Butter Chicken Lasagna Bake",
+	"group": "Bakes",
+	"source": {
+		"url": "https://www.veganricha.com/vegan-butter-chicken-lasagna-bake/",
+		"name": "Vegan Richa"
+	},
+	"description": "Vegan Butter Chicken Lasagna Bake - an easy Indian Italian Fusion recipe the whole family will love! This easy vegan lasagna bake is made in one pan with simple pantry ingredients. Can be made in the skillet, too.",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT55M",
+		"total": "PT65M"
+	},
+	"servings": 4,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "oil",
+			"section": "",
+			"text": "2 tsp oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion",
+			"section": "",
+			"text": "1/2 cup thinly sliced onions",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic",
+			"section": "",
+			"text": "3 cloves of garlic (minced)",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "clove"
+					}
+				]
+			],
+			"note": "minced"
+		},
+		{
+			"id": "green-chili",
+			"section": "",
+			"text": "1 hot green chili such as serrano (finely chopped)",
+			"choices": [
+				[
+					{
+						"item": "green chili",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "finely chopped"
+		},
+		{
+			"id": "ground-coriander",
+			"section": "",
+			"text": "1 tsp ground coriander",
+			"choices": [
+				[
+					{
+						"item": "ground coriander",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cumin",
+			"section": "",
+			"text": "1/2 tsp ground cumin",
+			"choices": [
+				[
+					{
+						"item": "cumin",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cardamom",
+			"section": "",
+			"text": "1/2 tsp ground cardamom",
+			"choices": [
+				[
+					{
+						"item": "cardamom",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper",
+			"section": "",
+			"text": "1/4 tsp black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cayenne",
+			"section": "",
+			"text": "1/3 tsp cayenne (or indian red chili powder)",
+			"choices": [
+				[
+					{
+						"item": "cayenne",
+						"amount": {
+							"min": 0.3333,
+							"max": 0.3333
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "red chili powder",
+						"amount": {
+							"min": 0.3333,
+							"max": 0.3333
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or indian red chili powder"
+		},
+		{
+			"id": "dried-fenugreek-leaves",
+			"section": "",
+			"text": "1/2 tsp dried fenugreek leaves ((optional))",
+			"choices": [
+				[
+					{
+						"item": "dried fenugreek leaves",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"optional": true,
+			"note": "(optional)"
+		},
+		{
+			"id": "mushroom",
+			"section": "",
+			"text": "2 cups chopped mushrooms (or about 4-5 oz. You can also use soy curls here, see notes for details)",
+			"choices": [
+				[
+					{
+						"item": "mushroom",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "soy curls",
+						"amount": {
+							"min": 2,
+							"max": 3
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "or about 4-5 oz. You can also use soy curls here, see notes for details",
+			"choiceNotes": {
+				"1": "Soak in vegetable broth, squeeze out the liquid, and add with the onions."
+			}
+		},
+		{
+			"id": "tomato-puree",
+			"section": "For the Sauce",
+			"text": "16 oz can tomato puree ((also can be called tomato sauce, use unseasoned))",
+			"choices": [
+				[
+					{
+						"item": "tomato puree",
+						"amount": {
+							"min": 16,
+							"max": 16
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "(also can be called tomato sauce, use unseasoned)"
+		},
+		{
+			"id": "coconut-milk",
+			"section": "For the Sauce",
+			"text": "14 oz can coconut milk (or 1 1/4 cup cashew milk)",
+			"choices": [
+				[
+					{
+						"item": "coconut milk",
+						"amount": {
+							"min": 14,
+							"max": 14
+						},
+						"unit": "oz"
+					}
+				],
+				[
+					{
+						"item": "cashew milk",
+						"amount": {
+							"min": 1.25,
+							"max": 1.25
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or 1 1/4 cup cashew milk"
+		},
+		{
+			"id": "water",
+			"section": "For the Sauce",
+			"text": "1 cup water (or broth)",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or broth"
+		},
+		{
+			"id": "lasagna-sheets",
+			"section": "For the Sauce",
+			"text": "7-8 regular lasagna sheets (or 9-10 no boil lasagna sheets)",
+			"choices": [
+				[
+					{
+						"item": "lasagna sheets",
+						"amount": {
+							"min": 7,
+							"max": 8
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "no-boil lasagna sheets",
+						"amount": {
+							"min": 9,
+							"max": 10
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "pasta",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or 9-10 no boil lasagna sheets",
+			"keepSeparate": true
+		},
+		{
+			"id": "salt",
+			"section": "For the Sauce",
+			"text": "1/2 tsp salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cilantro",
+			"section": "For the Sauce",
+			"text": "cilantro (for garnish)",
+			"choices": [
+				[
+					{
+						"item": "cilantro",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "for garnish"
+		},
+		{
+			"id": "vegan-cheese-shreds",
+			"section": "",
+			"text": "vegan cheese shreds, for topping",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "vegan cheese shreds",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "salt-2",
+			"section": "",
+			"text": "a good pinch of salt for the vegetables",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "pinch"
+					}
+				]
+			]
+		}
+	],
+	"methods": [
+		{
+			"id": "oven",
+			"label": "Oven-baked",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "dish",
+					"label": "9x12 baking dish",
+					"kind": "baking-dish",
+					"required": true,
+					"specialty": false,
+					"sizeInches": [
+						9,
+						12
+					]
+				},
+				{
+					"id": "paper",
+					"label": "Parchment paper",
+					"kind": "cover",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "In a 9x12 or similar size baking dish, add the oil and spread all over. Add in the onion, garlic, chili on one side, and sprinkle the spices on, and a good dash of salt and mix well.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "green-chili"
+								},
+								{
+									"ingredient": "ground-coriander"
+								},
+								{
+									"ingredient": "cumin"
+								},
+								{
+									"ingredient": "cardamom"
+								},
+								{
+									"ingredient": "black-pepper"
+								},
+								{
+									"ingredient": "cayenne"
+								},
+								{
+									"ingredient": "dried-fenugreek-leaves"
+								},
+								{
+									"ingredient": "salt-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add the mushrooms on the other side of the baking dish, add a dash of salt, and toss well to coat with the oil, and even it out. If either the mushrooms or onions are not coated enough, add a few sprinkles of water and mix so the spices and oil are evenly distributed",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "mushroom"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Put the baking dish in the oven at 400 degrees F (205 c) for 15 minutes, or until the onion and mushrooms are golden.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Remove the baking dish from the oven, then add in the tomato puree, coconut milk/cashew milk, salt, water, and mix well. Then break your lasagna sheets, and distribute all over so they aren't clumped up together.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "tomato-puree"
+								},
+								{
+									"ingredient": "coconut-milk"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "water"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "lasagna-sheets"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Put the dish back in the oven, and bake for 35-40 minutes. Cover the dish with parchment after 20 mins, so the sauce doesn't burn on the edges.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Check if your lasagna sheets are done, then remove the dish from the oven. Garnish with some vegan cheese shreds if you like. They'll melt with the heat from the dish. Then add some cilantro and serve.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "vegan-cheese-shreds"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "cilantro"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"id": "skillet",
+			"label": "Skillet",
+			"equipment": [
+				{
+					"id": "skillet",
+					"label": "Large skillet with lid",
+					"kind": "skillet",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Pour the oil into a skillet over medium heat, and add the onion, garlic, green chili, and spices and mix well. Cook for 4 minutes, or until the onion is translucent.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "green-chili"
+								},
+								{
+									"ingredient": "ground-coriander"
+								},
+								{
+									"ingredient": "cumin"
+								},
+								{
+									"ingredient": "cardamom"
+								},
+								{
+									"ingredient": "black-pepper"
+								},
+								{
+									"ingredient": "cayenne"
+								},
+								{
+									"ingredient": "dried-fenugreek-leaves"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add in the mushroom, and toss well. Sprinkle in a good pinch of salt, and continue to cook until mushrooms are golden on some edges. This will take a while on the skillet, about 10-12 minutes.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "mushroom"
+								},
+								{
+									"ingredient": "salt-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add in the tomato puree, coconut milk, water, and salt, and mix well. Toss in your lasagna sheets, or pasta, and mix well so that they're not clumped up together, and cover the skillet with a lid.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "tomato-puree"
+								},
+								{
+									"ingredient": "coconut-milk"
+								},
+								{
+									"ingredient": "water"
+								},
+								{
+									"ingredient": "salt"
+								}
+							]
+						},
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "lasagna-sheets"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Cook for 12-15 minutes, or until the pasta is cooked to preference. Garnish and serve.",
+					"adds": [
+						{
+							"into": "skillet",
+							"add": [
+								{
+									"ingredient": "cilantro"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the ingredients in this recipe that contain gluten.",
+			"swaps": [
+				{
+					"ingredient": "lasagna-sheets",
+					"text": "7-8 regular gluten-free lasagna sheets",
+					"items": [
+						{
+							"item": "gluten-free lasagna sheets",
+							"amount": {
+								"min": 7,
+								"max": 8
+							},
+							"unit": null
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "You can also make this with pasta. Use 2 cups of dried pasta such as farfalle, and mix in and bake. • this is a saucy lasagna. Add 1-2 more lasagna sheets for less saucy, esp if not using Soycurls. • To add some soy curls, soak 2-3 oz of soy curls in vegetable broth, then squeeze a bit to remove some excess broth, and add to the baking dish along with the onions. You can add some mushrooms with it, or use soy curls instead of the mushrooms, and bake. The soy curls will get golden, and then you can continue with the step of adding the tomato puree, and so on. •"
+}

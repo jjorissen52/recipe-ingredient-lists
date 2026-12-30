@@ -1,0 +1,517 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "vegan-tofu-parmesan-bake",
+	"title": "Baked Tofu Parmesan",
+	"group": "Bakes",
+	"source": {
+		"url": "https://www.veganricha.com/vegan-tofu-parmesan-bake/",
+		"name": "Vegan Richa"
+	},
+	"description": "This Tofu Parmesan Bake has layers of pressed tofu with spinach, cheese and marinara sauce for the perfect comfort food dinner. Vegan Parmigiana Nutfree. Gluten-free option",
+	"times": {
+		"prep": "PT20M",
+		"cook": "PT25M",
+		"total": "PT45M"
+	},
+	"servings": 4,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "tofu",
+			"section": "",
+			"text": "14 ounces of firm or extra firm tofu (pressed for at least 15 minutes and then sliced into 1/8 inch slices)",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 14,
+							"max": 14
+						},
+						"unit": "oz",
+						"buy": "firm or extra firm tofu"
+					}
+				]
+			],
+			"note": "pressed for at least 15 minutes and then sliced into 1/8 inch slices"
+		},
+		{
+			"id": "olive-oil",
+			"section": "",
+			"text": "2 teaspoons olive oil (for greasing the dish)",
+			"choices": [
+				[
+					{
+						"item": "olive oil",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "for greasing the dish"
+		},
+		{
+			"id": "pasta-sauce",
+			"section": "",
+			"text": "10-14 ounces of marinara sauce or pasta sauce or pizza sauce, (thin out the sauce with 1-2 tablespoon or so water if its too thick)",
+			"choices": [
+				[
+					{
+						"item": "pasta sauce",
+						"buy": "marinara, pasta or pizza sauce",
+						"amount": {
+							"min": 10,
+							"max": 14
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "thin out the sauce with 1-2 tablespoon or so water if its too thick"
+		},
+		{
+			"id": "spinach",
+			"section": "For the spinach cheese filling",
+			"text": "6 to 8 ounces of frozen spinach, (thawed and lightly pressed to remove excess moisture)",
+			"choices": [
+				[
+					{
+						"item": "spinach",
+						"amount": {
+							"min": 6,
+							"max": 8
+						},
+						"unit": "oz",
+						"buy": "frozen spinach"
+					}
+				]
+			],
+			"note": "thawed and lightly pressed to remove excess moisture"
+		},
+		{
+			"id": "vegan-cheese-shreds",
+			"section": "For the spinach cheese filling",
+			"text": "1 cup vegan cheese shreds. (I use mozzarella or mozzarella plus Parmesan cheese and usually use a mix of 2 brand such as violife , Chao original mix, daiya, good planet parm)",
+			"choices": [
+				[
+					{
+						"item": "vegan cheese shreds",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "I use mozzarella or mozzarella plus Parmesan cheese and usually use a mix of 2 brand such as violife , Chao original mix, daiya, good planet parm"
+		},
+		{
+			"id": "italian-herbs",
+			"section": "For the spinach cheese filling",
+			"text": "2 teaspoons Italian seasoning",
+			"choices": [
+				[
+					{
+						"item": "italian herbs",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic-powder",
+			"section": "For the spinach cheese filling",
+			"text": "1 teaspoon garlic powder",
+			"choices": [
+				[
+					{
+						"item": "garlic powder",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion-powder",
+			"section": "For the spinach cheese filling",
+			"text": "1 teaspoon onion powder",
+			"choices": [
+				[
+					{
+						"item": "onion powder",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "red-pepper-flakes",
+			"section": "For the spinach cheese filling",
+			"text": "1/2 teaspoon red pepper flakes",
+			"choices": [
+				[
+					{
+						"item": "red pepper flakes",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt",
+			"section": "For the spinach cheese filling",
+			"text": "1/2 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper",
+			"section": "For the spinach cheese filling",
+			"text": "1/2 teaspoon black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "breadcrumbs",
+			"section": "For the topping",
+			"text": "1/4 cup bread crumbs (use gluten-free breadcrumbs if needed or coarsely crushed oats)",
+			"choices": [
+				[
+					{
+						"item": "breadcrumbs",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "oats",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "use gluten-free breadcrumbs if needed or coarsely crushed oats"
+		},
+		{
+			"id": "olive-oil-2",
+			"section": "For the topping",
+			"text": "1 teaspoon olive oil",
+			"choices": [
+				[
+					{
+						"item": "olive oil",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "vegan-parmesan",
+			"section": "For the topping",
+			"text": "Vegan parmesan, Pepper flakes and fresh basil torn into small pieces for garnish",
+			"choices": [
+				[
+					{
+						"item": "vegan parmesan",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "red pepper flakes",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "basil",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "dish",
+					"label": "8.5x6.5 baking dish",
+					"kind": "baking-dish",
+					"required": true,
+					"specialty": false,
+					"sizeInches": [
+						8.5,
+						6.5
+					]
+				},
+				{
+					"id": "bowl",
+					"label": "Mixing bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Press and slice the tofu if you haven’t already and set aside. (Variation: bake this tofu for 15 mins or so for firmer tofu layer)",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Make the spinach cheese filling by mixing all of the ingredients that are listed under filling until mixed well.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "spinach"
+								},
+								{
+									"ingredient": "vegan-cheese-shreds"
+								},
+								{
+									"ingredient": "italian-herbs"
+								},
+								{
+									"ingredient": "garlic-powder"
+								},
+								{
+									"ingredient": "onion-powder"
+								},
+								{
+									"ingredient": "red-pepper-flakes"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "black-pepper"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Start layering your parmesan bake. Use a small baking dish because this makes a small serving. I used a 8.5 by 6.5-inch baking dish. Brush it with olive oil then add 2 to 3 tablespoons of the pasta sauce and spread evenly. then top it with tofu slices.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "olive-oil"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "pasta-sauce",
+									"portion": "some"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "tofu",
+									"portion": "1/2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Top the tofu with more pasta sauce then add a third or half of the spinach mixture and even it out then add another layer of tofu, some more pasta sauce and repeat.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "pasta-sauce",
+									"portion": "some"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "bowl",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "tofu",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "pasta-sauce",
+									"portion": "some"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "I make 2 layers but you can also make 3. After adding the spinach cheese mixture on top layer, add some of the leftover pasta sauce in small spoonfuls all over. Then top this with breadcrumbs, fresh basil and pepper flakes. Then drizzle with olive oil and bake at 425F(220c) for 25 minutes or until the top is starting to get golden and is bubbly.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "bowl",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "pasta-sauce",
+									"portion": "rest"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "breadcrumbs"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "vegan-parmesan"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "olive-oil-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Broil for one to two minutes until the top is even more golden. Remove from oven, and let it sit for a few minutes then slice and serve. Serve with warm garlic bread or over spaghetti.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Store refrigerated for upto 3 days. Freeze for upto a month",
+					"adds": []
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients.",
+			"swaps": [
+				{
+					"ingredient": "breadcrumbs",
+					"text": "1/4 cup gluten-free breadcrumbs",
+					"items": [
+						{
+							"item": "gluten-free breadcrumbs",
+							"amount": {
+								"min": 0.25,
+								"max": 0.25
+							},
+							"unit": "cup"
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "To make this gluten free just omit the breadcrumb topping or use gluten free breadcrumbs or coarsely crushed oats Vegan cheese substitute: Use my vegan mozzarella. Oilfree: omit the oil. Soyfree: make my Eggplant Parmigiana . Homemade marinara recipe is also on the eggplant parm post."
+}

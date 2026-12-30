@@ -1,0 +1,570 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "baked-vegan-mushroom-rice",
+	"title": "Baked Mushroom Rice",
+	"group": "Bakes",
+	"source": {
+		"url": "https://www.veganricha.com/baked-vegan-mushroom-rice/",
+		"name": "Vegan Richa"
+	},
+	"description": "This Baked Mushroom Rice comes together quickly and easily in one casserole dish. Everything is baked in the oven to fluffy, flavorful perfection. No standing around sautéeing. Glutenfree Nutfree. Soyfree option",
+	"times": {
+		"prep": "PT15M",
+		"cook": "PT65M",
+		"total": "PT80M"
+	},
+	"servings": 4,
+	"glutenFree": "as-written",
+	"ingredients": [
+		{
+			"id": "olive-oil",
+			"section": "",
+			"text": "1.5 tablespoons olive oil",
+			"choices": [
+				[
+					{
+						"item": "olive oil",
+						"amount": {
+							"min": 1.5,
+							"max": 1.5
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "mushroom",
+			"section": "",
+			"text": "14 ounces mushrooms (such as white cremini portabella oyster shittake , sliced into 1/4 inch thick slices,)",
+			"choices": [
+				[
+					{
+						"item": "mushroom",
+						"amount": {
+							"min": 14,
+							"max": 14
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "such as white cremini portabella oyster shittake , sliced into 1/4 inch thick slices"
+		},
+		{
+			"id": "garlic",
+			"section": "",
+			"text": "2 garlic cloves (minced)",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "clove"
+					}
+				]
+			],
+			"note": "minced"
+		},
+		{
+			"id": "onion",
+			"section": "",
+			"text": "1 cup chopped onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "dried-thyme",
+			"section": "",
+			"text": "½ teaspoon dry thyme",
+			"choices": [
+				[
+					{
+						"item": "dried thyme",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "bay-leaf",
+			"section": "",
+			"text": "2 bay leaves, optional",
+			"choices": [
+				[
+					{
+						"item": "bay leaf",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "miso",
+			"section": "",
+			"text": "2 teaspoons mellow miso (,use chickpea miso to keep it soy free)",
+			"choices": [
+				[
+					{
+						"item": "miso",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "use chickpea miso to keep it soy free"
+		},
+		{
+			"id": "molasses",
+			"section": "",
+			"text": "1 teaspoon molasses or vegan worchestershire or sweet soy sauce",
+			"choices": [
+				[
+					{
+						"item": "molasses",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "vegan worcestershire sauce",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				],
+				[
+					{
+						"item": "sweet soy sauce",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"choiceNotes": {
+				"1": "Often contains gluten; molasses does not.",
+				"2": "Often contains gluten; molasses does not."
+			}
+		},
+		{
+			"id": "basmati-rice",
+			"section": "",
+			"text": "1 cup White Indian basmati rice, (washed and soaked for 10 minutes. (I use extra long Indian basmati rice. The general store bought basmati is much shorter and not as fluffy))",
+			"choices": [
+				[
+					{
+						"item": "basmati rice",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "washed and soaked for 10 minutes. (I use extra long Indian basmati rice. The general store bought basmati is much shorter and not as fluffy)"
+		},
+		{
+			"id": "broth",
+			"section": "",
+			"text": "2 ¼ cup of stock, (preferably mushroom stock)",
+			"choices": [
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 2.25,
+							"max": 2.25
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "preferably mushroom stock"
+		},
+		{
+			"id": "salt",
+			"section": "",
+			"text": "½ teaspoon or more of salt (depending on if the stock is salted)",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "depending on if the stock is salted",
+			"keepSeparate": true
+		},
+		{
+			"id": "green-onion",
+			"section": "",
+			"text": "Green onion for garnish",
+			"choices": [
+				[
+					{
+						"item": "green onion",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "salt-2",
+			"section": "",
+			"text": "a generous pinch of salt for the mushrooms",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "pinch"
+					}
+				]
+			]
+		}
+	],
+	"methods": [
+		{
+			"id": "oven",
+			"label": "Oven-baked",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "dish",
+					"label": "8x10 baking dish",
+					"kind": "baking-dish",
+					"required": true,
+					"specialty": false,
+					"sizeInches": [
+						8,
+						10
+					]
+				},
+				{
+					"id": "rest",
+					"label": "Bowl for reserved mushrooms",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "soak",
+					"label": "Bowl for soaking rice",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "paper",
+					"label": "Foil or parchment",
+					"kind": "cover",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "In a 8x10 or similar sized baking dish, add oil. Then add the mushroom, onion, garlic and generous pinch of salt, thyme and bay leaves and toss really well.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "olive-oil"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "mushroom"
+								},
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "garlic"
+								},
+								{
+									"ingredient": "dried-thyme"
+								},
+								{
+									"ingredient": "bay-leaf"
+								},
+								{
+									"ingredient": "salt-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Put the baking dish in oven to bake at 400ºF (205ºC) for 20-30 minutes or Until mushrooms are starting to turn golden. Depending on your baking dish size, the oven and thickness of the mushrooms, this can take anywhere from 20 to 35 minutes.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Once mushrooms are golden, or golden to preference, take the baking dish out of the oven. Remove some of the mushrooms for garnish.",
+					"adds": [
+						{
+							"into": "rest",
+							"add": [
+								{
+									"from": "dish",
+									"portion": "some"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add in miso, molasses and stock and mix in. Mix well so that miso mixes in, by pressing the miso with a spatula.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "miso"
+								},
+								{
+									"ingredient": "molasses"
+								},
+								{
+									"ingredient": "broth"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add in the rice and salt. Mix in to even out. Cover the dish lightly with foil or parchment then put back in baking dish, bake about 30 minutes.",
+					"adds": [
+						{
+							"into": "soak",
+							"add": [
+								{
+									"ingredient": "basmati-rice"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "soak"
+								},
+								{
+									"ingredient": "salt"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Check if the rice is done at 25 mins mark, else continue to bake. Take dish out of oven. Let sit for 5 minutes.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Then remove the cover, fluff really well. Garnish with the rest of mushrooms, green onions and serve immediately.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "rest"
+								},
+								{
+									"ingredient": "green-onion"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "This baked mushroom rice is a great side to serve on any festive occasion. You can serve it with vegan meatloaf, and some mushroom gravy.Store in the fridge in a closed container for upto 3 days. Reheat in the microwave or oven. Sprinkle some water or broth, cover and reheat",
+					"adds": []
+				}
+			]
+		},
+		{
+			"id": "stovetop",
+			"label": "Stovetop",
+			"note": "Based on the stovetop instructions in the recipe notes.",
+			"equipment": [
+				{
+					"id": "pot",
+					"label": "Saucepan with lid",
+					"kind": "pot",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "soak",
+					"label": "Bowl for soaking rice",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Sauté the mushrooms for 6–8 minutes over medium heat. Add the herbs and sauces and sauté for another minute.",
+					"adds": [
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "olive-oil"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "mushroom"
+								},
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "garlic"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "dried-thyme"
+								},
+								{
+									"ingredient": "bay-leaf"
+								},
+								{
+									"ingredient": "miso"
+								},
+								{
+									"ingredient": "molasses"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Add the drained rice and broth, mix, and reduce the heat to low-medium. Partially cover and cook for 16–18 minutes, depending on the rice.",
+					"adds": [
+						{
+							"into": "soak",
+							"add": [
+								{
+									"ingredient": "basmati-rice"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"from": "soak"
+								},
+								{
+									"ingredient": "broth"
+								},
+								{
+									"ingredient": "salt"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Let sit for a few minutes, fluff, garnish and serve.",
+					"adds": [
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "green-onion"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [],
+	"notes": "To make this on stovetop: sauté the mushroom for 6-8 mins over medium heat, then add the herbs and sauces and sauté again for a minute. Then add drained rice and broth. Mix and reduce heat to low- medium. Partially cover and cook for 16-18 mins depending on the rice. To make this with brown rice: Precook the rice until aldente. Add to the baking dish or saucepan which has the golden mushroom. Add 1/4 cup broth, cover and cook for 5 mins. Let sit for another few minutes, then fluff and serve. Low or no oil: use a mix of 1 tsp oil and 2-3 tbsp broth. Or use just 3 tbsp broth. You will have to stir the mushrooms more so that they don’t stick or dry out. Deglaze with more broth if needed.. Partially cover with parchment during baking the mushrooms to reduce frying. Using parchment under the mushroom will help keeping them from sticking to the pan. Add veggies or beans: add quick cookies veggies or cooked beans or pressed cubed tofu with the rice. If you add them earlier with the mushroom then the mushroom won’t caramelize well.",
+	"questions": [
+		{
+			"method": "stovetop",
+			"ingredient": "onion",
+			"question": "The stovetop version never mentions the onion or garlic. I cook them with the mushrooms."
+		}
+	]
+}

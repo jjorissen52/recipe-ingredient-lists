@@ -1,0 +1,825 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "creamy-tortellini-soup",
+	"title": "Creamy Tortellini Soup",
+	"group": "Soups",
+	"source": {
+		"url": "https://www.veganricha.com/creamy-tortellini-soup/",
+		"name": "Vegan Richa"
+	},
+	"description": "Pillowy tortellini and a velvety tomato-cream broth, enriched with my easy homemade sausage spice mix. Bursting with bold Italian flavors and ready in just 30 minutes, it’s your new favorite irresistible soup.",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT20M",
+		"total": "PT30M"
+	},
+	"servings": 4,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "smoked-paprika",
+			"section": "For the Sausagey Spice Mix",
+			"text": "1 teaspoon smoked paprika",
+			"choices": [
+				[
+					{
+						"item": "smoked paprika",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic-powder",
+			"section": "For the Sausagey Spice Mix",
+			"text": "1/2 teaspoon garlic powder",
+			"choices": [
+				[
+					{
+						"item": "garlic powder",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper",
+			"section": "For the Sausagey Spice Mix",
+			"text": "1/2 teaspoon black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "oregano",
+			"section": "For the Sausagey Spice Mix",
+			"text": "1 teaspoon oregano",
+			"choices": [
+				[
+					{
+						"item": "oregano",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "red-pepper-flakes",
+			"section": "For the Sausagey Spice Mix",
+			"text": "1/2 teaspoon pepper flakes",
+			"choices": [
+				[
+					{
+						"item": "red pepper flakes",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "fennel-seeds",
+			"section": "For the Sausagey Spice Mix",
+			"text": "1/2 teaspoon fennel seeds",
+			"choices": [
+				[
+					{
+						"item": "fennel seeds",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "olive-oil",
+			"section": "For the Soup",
+			"text": "2 teaspoons extra virgin olive oil",
+			"choices": [
+				[
+					{
+						"item": "olive oil",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "garlic",
+			"section": "For the Soup",
+			"text": "4 garlic cloves (minced)",
+			"choices": [
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "clove"
+					}
+				]
+			],
+			"note": "minced"
+		},
+		{
+			"id": "vegan-sausage",
+			"section": "For the Soup",
+			"text": "3/4 cup chopped vegan sausage (or other protein, like lentils, walnuts, pecans, chickpeas, sausage patties, vegan sausages, seitan, soy curls, or a combination of these)",
+			"choices": [
+				[
+					{
+						"item": "vegan sausage",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "cooked lentils",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "walnuts",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "pecans",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "chickpeas",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "soy curls",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "seitan",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "vegan sausage patties",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or other protein, like lentils, walnuts, pecans, chickpeas, sausage patties, vegan sausages, seitan, soy curls, or a combination of these"
+		},
+		{
+			"id": "onion",
+			"section": "For the Soup",
+			"text": "1/2 to 3/4 cup chopped yellow or red onion",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 0.5,
+							"max": 0.75
+						},
+						"unit": "cup",
+						"buy": "yellow onion"
+					}
+				]
+			]
+		},
+		{
+			"id": "celery",
+			"section": "For the Soup",
+			"text": "1 celery stalk (chopped)",
+			"choices": [
+				[
+					{
+						"item": "celery",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "stalk"
+					}
+				]
+			],
+			"note": "chopped"
+		},
+		{
+			"id": "carrot",
+			"section": "For the Soup",
+			"text": "3/4 cup chopped carrots (chopped small)",
+			"choices": [
+				[
+					{
+						"item": "carrot",
+						"amount": {
+							"min": 0.75,
+							"max": 0.75
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "chopped small"
+		},
+		{
+			"id": "salt",
+			"section": "For the Soup",
+			"text": "1/2 teaspoon salt (divided)",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "divided"
+		},
+		{
+			"id": "flour",
+			"section": "For the Soup",
+			"text": "1 tablespoon all-purpose flour (or gluten-free flour)",
+			"choices": [
+				[
+					{
+						"item": "flour",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or gluten-free flour"
+		},
+		{
+			"id": "tomato-puree",
+			"section": "For the Soup",
+			"text": "8 ounces tomato purée (or tomato sauce)",
+			"choices": [
+				[
+					{
+						"item": "tomato puree",
+						"amount": {
+							"min": 8,
+							"max": 8
+						},
+						"unit": "oz"
+					}
+				],
+				[
+					{
+						"item": "tomato sauce",
+						"amount": {
+							"min": 8,
+							"max": 8
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "or tomato sauce"
+		},
+		{
+			"id": "broth",
+			"section": "For the Soup",
+			"text": "4 cups vegetable stock",
+			"choices": [
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "italian-herbs",
+			"section": "For the Soup",
+			"text": "1 teaspoon Italian herbs (or a mix of basil, thyme, and sage)",
+			"choices": [
+				[
+					{
+						"item": "italian herbs",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"note": "or a mix of basil, thyme, and sage"
+		},
+		{
+			"id": "vegan-tortellini",
+			"section": "For the Soup",
+			"text": "9 ounces vegan tortellini",
+			"choices": [
+				[
+					{
+						"item": "vegan tortellini",
+						"amount": {
+							"min": 9,
+							"max": 9
+						},
+						"unit": "oz"
+					}
+				],
+				[
+					{
+						"item": "pasta",
+						"amount": {
+							"min": 4,
+							"max": 5
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"keepSeparate": true,
+			"choiceNotes": {
+				"1": "Cook separately until al dente, then add to the soup."
+			}
+		},
+		{
+			"id": "non-dairy-yogurt",
+			"section": "For the Soup",
+			"text": "1/3 to 1/2 cup non-dairy yogurt (or non-dairy cream, or a mix of non-dairy cream cheese and non-dairy yogurt)",
+			"choices": [
+				[
+					{
+						"item": "non-dairy yogurt",
+						"amount": {
+							"min": 0.3333,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "non-dairy cream",
+						"amount": {
+							"min": 0.3333,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "cashews",
+						"amount": {
+							"min": 0.3333,
+							"max": 0.3333
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or non-dairy cream, or a mix of non-dairy cream cheese and non-dairy yogurt",
+			"choiceNotes": {
+				"2": "Soak 10 minutes, drain, and blend with 1/2 cup water."
+			}
+		},
+		{
+			"id": "spinach",
+			"section": "For the Soup",
+			"text": "2 ounces fresh spinach (or other baby greens. Or more, to taste.)",
+			"choices": [
+				[
+					{
+						"item": "spinach",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "or other baby greens. Or more, to taste."
+		},
+		{
+			"id": "vegan-parmesan",
+			"section": "For the Soup",
+			"text": "vegan parmesan (as needed for topping)",
+			"choices": [
+				[
+					{
+						"item": "vegan parmesan",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "as needed for topping"
+		},
+		{
+			"id": "basil",
+			"section": "For the Soup",
+			"text": "fresh basil (for topping)",
+			"choices": [
+				[
+					{
+						"item": "basil",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "for topping"
+		},
+		{
+			"id": "red-pepper-flakes-2",
+			"section": "For the Soup",
+			"text": "crushed red pepper flakes (optional, for topping)",
+			"choices": [
+				[
+					{
+						"item": "red pepper flakes",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true,
+			"note": "optional, for topping"
+		},
+		{
+			"id": "water",
+			"section": "",
+			"text": "1/4 to 1/2 cup water or stock, to cool the soup before the yogurt",
+			"fromSteps": true,
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 0.25,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				],
+				[
+					{
+						"item": "broth",
+						"amount": {
+							"min": 0.25,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "pot",
+					"label": "Large saucepan or Dutch oven",
+					"kind": "pot",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "mortar",
+					"label": "Mortar and pestle or spice grinder",
+					"kind": "grinder",
+					"required": true,
+					"specialty": true
+				}
+			],
+			"steps": [
+				{
+					"section": "Make the spice mix",
+					"text": "Grind the spices with a mortar and pestle into a coarse mixture. If you don’t have one, pulse in a spice grinder or coffee grinder. We need a coarse mixture of spices for bursts of flavor. Set this aside.",
+					"adds": [
+						{
+							"into": "mortar",
+							"add": [
+								{
+									"ingredient": "smoked-paprika"
+								},
+								{
+									"ingredient": "garlic-powder"
+								},
+								{
+									"ingredient": "black-pepper"
+								},
+								{
+									"ingredient": "oregano"
+								},
+								{
+									"ingredient": "red-pepper-flakes"
+								},
+								{
+									"ingredient": "fennel-seeds"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the soup",
+					"text": "Chop all your vegetables and proteins, if you haven’t already. If using a mix of proteins, like walnuts, pecans, chickpeas, sausage patties, etc., chop them together into a coarse mixture. Set these aside.",
+					"adds": []
+				},
+				{
+					"section": "Make the soup",
+					"text": "Heat a large skillet or saucepan over medium heat, and add the olive oil. Once the oil is hot, add the garlic and cook for a few seconds. Then, mix in the protein mixture, cook for a minute, then add 3/4 of the spice mix. Stir well, and cook another minute to toast the spices and the protein.",
+					"adds": [
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "olive-oil"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "garlic"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "vegan-sausage"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"from": "mortar",
+									"portion": "3/4"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the soup",
+					"text": "Add in the onion, carrot, celery, and half of the salt. Cook for 3 to 5 minutes, adding splashes of water as needed so the vegetables cook evenly. Mix in the flour, then add the tomato purée and remaining salt. Cook for 3 to 4 minutes to deepen the flavor and to mix in the flour.",
+					"adds": [
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "onion"
+								},
+								{
+									"ingredient": "carrot"
+								},
+								{
+									"ingredient": "celery"
+								},
+								{
+									"ingredient": "salt",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "flour"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "tomato-puree"
+								},
+								{
+									"ingredient": "salt",
+									"portion": "1/2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the soup",
+					"text": "Mix in the stock and Italian herbs, bring to a boil, then mix in the tortellini. Cook for 3 to 4 minutes. Add 1/4 to 1/2 cup water or stock to cool the mixture slightly, then fold in the non-dairy cream/yogurt and the spinach. Mix well, and bring to a boil again. Taste and adjust salt, flavor, and herbs. Top with the vegan parmesan and fresh basil, and ladle it into your serving bowls. Sprinkle some of the remaining spice mix over the bowls. For extra heat, add crushed red pepper flakes, as well. Serve with toasted bakery bread or garlic bread.",
+					"adds": [
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "broth"
+								},
+								{
+									"ingredient": "italian-herbs"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "vegan-tortellini"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "water"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "non-dairy-yogurt"
+								},
+								{
+									"ingredient": "spinach"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"ingredient": "vegan-parmesan"
+								},
+								{
+									"ingredient": "basil"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
+								{
+									"from": "mortar",
+									"portion": "rest"
+								},
+								{
+									"ingredient": "red-pepper-flakes-2"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients.",
+			"swaps": [
+				{
+					"ingredient": "flour",
+					"text": "1 tablespoon gluten-free flour",
+					"items": [
+						{
+							"item": "gluten-free flour",
+							"amount": {
+								"min": 1,
+								"max": 1
+							},
+							"unit": "tbsp"
+						}
+					]
+				},
+				{
+					"ingredient": "vegan-tortellini",
+					"text": "9 ounces gluten-free vegan tortellini",
+					"items": [
+						{
+							"item": "gluten-free vegan tortellini",
+							"amount": {
+								"min": 9,
+								"max": 9
+							},
+							"unit": "oz"
+						}
+					]
+				},
+				{
+					"ingredient": "vegan-sausage",
+					"text": "3/4 cup chopped gluten-free vegan sausage (or lentils, walnuts, pecans, chickpeas or soy curls)",
+					"items": [
+						{
+							"item": "gluten-free vegan sausage",
+							"amount": {
+								"min": 0.75,
+								"max": 0.75
+							},
+							"unit": "cup"
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "Store refrigerated up-to three days, reheat in microwave or a skillet. To use pasta instead of tortellini Use 4-5 oz of Pasta. • Cook your pasta al-dente separately • Add it to the soup • Flavor Variations: Add 2 tablespoons chopped sun-dried tomato and fresh basil. • Instead of store-bought non-dairy cream, make cashew cream: soak 1/3 cup cashews in warm water 10 minutes, drain, then blend with 1/2 cup water until smooth, and use. • This recipe is nut-free and soy-free if you use nut-free and/or soy-free protein, yogurt, cream, tortellini, and parmesan. To make it gluten-free, use gluten-free protein, tortellini and gluten-free flour"
+}

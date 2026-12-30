@@ -1,0 +1,632 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "baked-mushroom-tofu-stir-fry",
+	"title": "Baked Mushroom Tofu Stir Fry",
+	"group": "Bakes",
+	"source": {
+		"url": "https://www.veganricha.com/baked-mushroom-tofu-stir-fry/",
+		"name": "Vegan Richa"
+	},
+	"description": "Why stand over the stove to make a stir fry when you can bake this sticky, gingery tofu mushroom stir fry in the oven? In just 1 pan and 2 steps! It is absolutely delicious served over rice or noodles or as the filling for lettuce wraps!",
+	"times": {
+		"prep": "PT10M",
+		"cook": "PT40M",
+		"total": "PT50M"
+	},
+	"servings": 3,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "oil",
+			"section": "For the Mushrooms and Tofu",
+			"text": "1 to 2 teaspoons oil",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": {
+							"min": 1,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "mushroom",
+			"section": "For the Mushrooms and Tofu",
+			"text": "12 ounces mushrooms (sliced slightly thicker than 1/8”)",
+			"choices": [
+				[
+					{
+						"item": "mushroom",
+						"amount": {
+							"min": 12,
+							"max": 12
+						},
+						"unit": "oz"
+					}
+				]
+			],
+			"note": "sliced slightly thicker than 1/8”"
+		},
+		{
+			"id": "tofu",
+			"section": "For the Mushrooms and Tofu",
+			"text": "7 ounces firm or extra firm tofu (pressed really well and torn into bite-sized pieces)",
+			"choices": [
+				[
+					{
+						"item": "tofu",
+						"amount": {
+							"min": 7,
+							"max": 7
+						},
+						"unit": "oz",
+						"buy": "firm or extra firm tofu"
+					}
+				]
+			],
+			"note": "pressed really well and torn into bite-sized pieces"
+		},
+		{
+			"id": "sesame-oil",
+			"section": "For the Mushrooms and Tofu",
+			"text": "2 teaspoons sesame oil",
+			"choices": [
+				[
+					{
+						"item": "sesame oil",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "cornstarch",
+			"section": "For the Mushrooms and Tofu",
+			"text": "3 tablespoons cornstarch",
+			"choices": [
+				[
+					{
+						"item": "cornstarch",
+						"amount": {
+							"min": 3,
+							"max": 3
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt",
+			"section": "For the Mushrooms and Tofu",
+			"text": "1/8 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.125,
+							"max": 0.125
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper",
+			"section": "For the Mushrooms and Tofu",
+			"text": "1/4 teaspoon black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "ginger-garlic-paste",
+			"section": "For the Sauce",
+			"text": "2 tablespoons ginger garlic paste (or 5 cloves of garlic minced and 1 inch ginger minced)",
+			"choices": [
+				[
+					{
+						"item": "ginger garlic paste",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "garlic",
+						"amount": {
+							"min": 5,
+							"max": 5
+						},
+						"unit": "clove"
+					},
+					{
+						"item": "ginger",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "inch"
+					}
+				]
+			],
+			"note": "or 5 cloves of garlic minced and 1 inch ginger minced"
+		},
+		{
+			"id": "green-chili",
+			"section": "For the Sauce",
+			"text": "1/2 green chili (like Serrano or Indian chili, minced or use a tablespoon chopped green bell pepper)",
+			"choices": [
+				[
+					{
+						"item": "green chili",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "bell pepper",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "like Serrano or Indian chili, minced or use a tablespoon chopped green bell pepper"
+		},
+		{
+			"id": "bell-pepper",
+			"section": "For the Sauce",
+			"text": "1/4 cup chopped bell pepper, (green or red or both)",
+			"choices": [
+				[
+					{
+						"item": "bell pepper",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "green or red or both"
+		},
+		{
+			"id": "sambal-oelek",
+			"section": "For the Sauce",
+			"text": "1 tablespoon sambal oelek (or other Asian chili garlic sauce or use gochujang)",
+			"choices": [
+				[
+					{
+						"item": "sambal oelek",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "chili garlic sauce",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				],
+				[
+					{
+						"item": "gochujang",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "or other Asian chili garlic sauce or use gochujang",
+			"choiceNotes": {
+				"2": "Often contains wheat; check the label if you need gluten-free."
+			}
+		},
+		{
+			"id": "soy-sauce",
+			"section": "For the Sauce",
+			"text": "1/4 cup soy sauce (or tamari for gluten-free)",
+			"choices": [
+				[
+					{
+						"item": "soy sauce",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "cup"
+					}
+				]
+			],
+			"note": "or tamari for gluten-free"
+		},
+		{
+			"id": "ketchup",
+			"section": "For the Sauce",
+			"text": "1 tablespoon ketchup",
+			"choices": [
+				[
+					{
+						"item": "ketchup",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "white-vinegar",
+			"section": "For the Sauce",
+			"text": "1 tablespoon white vinegar",
+			"choices": [
+				[
+					{
+						"item": "white vinegar",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "maple-syrup",
+			"section": "For the Sauce",
+			"text": "1 tablespoon maple syrup",
+			"choices": [
+				[
+					{
+						"item": "maple syrup",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tbsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt-2",
+			"section": "For the Sauce",
+			"text": "1/4 teaspoon salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.25,
+							"max": 0.25
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "water",
+			"section": "For the Sauce",
+			"text": "1/2 cup water",
+			"choices": [
+				[
+					{
+						"item": "water",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "cornstarch-2",
+			"section": "For the Sauce",
+			"text": "1/2 teaspoon cornstarch",
+			"choices": [
+				[
+					{
+						"item": "cornstarch",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"keepSeparate": true
+		},
+		{
+			"id": "green-onion",
+			"section": "For Garnish",
+			"text": "green onion and sesame seeds",
+			"choices": [
+				[
+					{
+						"item": "green onion",
+						"amount": null,
+						"unit": null
+					},
+					{
+						"item": "sesame seeds",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"optional": true
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "dish",
+					"label": "9x11 baking dish",
+					"kind": "baking-dish",
+					"required": true,
+					"specialty": false,
+					"sizeInches": [
+						9,
+						11
+					]
+				},
+				{
+					"id": "bowl",
+					"label": "Small bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "paper",
+					"label": "Parchment paper",
+					"kind": "cover",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "Make the tofu and mushrooms",
+					"text": "Preheat the oven to 400° F (205° C).",
+					"adds": []
+				},
+				{
+					"section": "Make the tofu and mushrooms",
+					"text": "Grease a 9x11” or similar-sized baking dish with the oil. Or line with parchment. Add the sliced mushrooms on one side and torn tofu to the other side of the baking dish. Then drizzle 1 teaspoon of the sesame oil and toss the mushrooms in it, then drizzle the other teaspoon of the sesame oil on the tofu and toss to coat well.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "oil"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "mushroom"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "sesame-oil",
+									"portion": "1/2"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "tofu"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "sesame-oil",
+									"portion": "1/2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tofu and mushrooms",
+					"text": "In a bowl, mix the cornstarch, salt, and pepper, and then sprinkle 1 1/2 to 2 tablespoons of the cornstarch mixture onto the mushrooms, tossing well to coat. Sprinkle another tablespoon of the cornstarch mixture onto the tofu, and toss well to coat.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "cornstarch"
+								},
+								{
+									"ingredient": "salt"
+								},
+								{
+									"ingredient": "black-pepper"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "bowl",
+									"portion": "1.5-2 tbsp"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "bowl",
+									"portion": "1 tbsp"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the tofu and mushrooms",
+					"text": "Spread the tofu and mushrooms evenly in the baking dish, and bake for 25 to 30 minutes, or until the tofu is crisp and the mushrooms are cooked to about al dente. Then, take the baking dish out of the oven.",
+					"adds": []
+				},
+				{
+					"section": "Make the sauce and finish the oven stir fry",
+					"text": "Add all of the sauce ingredients to a small bowl or directly into the middle of the baking dish. Mix really well, and then toss the tofu and mushrooms in the sauce mixture.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "ginger-garlic-paste"
+								},
+								{
+									"ingredient": "green-chili"
+								},
+								{
+									"ingredient": "bell-pepper"
+								},
+								{
+									"ingredient": "sambal-oelek"
+								},
+								{
+									"ingredient": "soy-sauce"
+								},
+								{
+									"ingredient": "ketchup"
+								},
+								{
+									"ingredient": "white-vinegar"
+								},
+								{
+									"ingredient": "maple-syrup"
+								},
+								{
+									"ingredient": "salt-2"
+								},
+								{
+									"ingredient": "water"
+								},
+								{
+									"ingredient": "cornstarch-2"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "Make the sauce and finish the oven stir fry",
+					"text": "Cover the pan with parchment paper, and put it back in the oven for about 12 to 15 more minutes, or until the sauce is boiling and thickening.",
+					"adds": []
+				},
+				{
+					"section": "Make the sauce and finish the oven stir fry",
+					"text": "Take the baking dish out of the oven, garnish with fresh green onion and sesame seeds, and serve over rice or noodles or in lettuce cups.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "green-onion"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "Uses gluten-free swaps for the flour, pasta, breadcrumbs or soy sauce called for in this recipe. Check packaged ingredients.",
+			"swaps": [
+				{
+					"ingredient": "soy-sauce",
+					"text": "1/4 cup tamari",
+					"items": [
+						{
+							"item": "tamari",
+							"amount": {
+								"min": 0.25,
+								"max": 0.25
+							},
+							"unit": "cup"
+						}
+					]
+				}
+			]
+		}
+	],
+	"notes": "This is a nut-free recipe. For gluten-free, use tamari instead of soy sauce. To make this soy-free, use chickpea tofu or pumpkin seed tofu, and use coconut aminos instead of soy sauce. Also add a little bit of chickpea miso to the sauce for that additional umami flavor."
+}
