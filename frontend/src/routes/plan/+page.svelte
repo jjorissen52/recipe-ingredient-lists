@@ -111,6 +111,7 @@
 					id,
 					variantId: only ? param('variant') : null,
 					prepId: only ? param('prep') : null,
+					pot: only ? param('pot') : null,
 					servings: only ? param('servings') : null,
 					choices: only ? Object.fromEntries(pairs) : {}
 				})
@@ -230,8 +231,12 @@
 
 	function setPreparation(idx, prepId) {
 		selected = selected.map((entry) =>
-			entry.idx === idx ? { ...entry, prepId } : entry
+			entry.idx === idx ? { ...entry, prepId, pot: undefined } : entry
 		);
+	}
+
+	function setPot(idx, pot) {
+		selected = selected.map((entry) => (entry.idx === idx ? { ...entry, pot: pot || undefined } : entry));
 	}
 
 	function setIngredientChoice(idx, id, optionIndex) {
@@ -363,11 +368,11 @@
 							{@const choices = recipe.lines.filter((line) => line.options.length > 1)}
 							<li class="selection-recipe">
 								<div class="selection-recipe__main">
-									<span class="selection-recipe__title">{recipe.title}</span>
+									<a class="selection-recipe__title" href="{base}/{recipe.listName}/{recipe.slug}?list">{recipe.title}</a>
 									<div class="selection-recipe__controls">
 										{#if recipe.variants.length > 1}
 											<label class="selection-control">
-												<span class="selection-control__label">Variant</span>
+												<span class="selection-control__label">Version</span>
 												<select
 													class="selection-control__select"
 													value={recipe.variantId}
@@ -382,7 +387,7 @@
 										{/if}
 										{#if recipe.preparations.length > 1}
 											<label class="selection-control">
-												<span class="selection-control__label">Preparation</span>
+												<span class="selection-control__label">Method</span>
 												<select
 													class="selection-control__select"
 													value={recipe.prepId}
@@ -391,6 +396,20 @@
 												>
 													{#each recipe.preparations as preparation}
 														<option value={preparation.id}>{preparation.label}</option>
+													{/each}
+												</select>
+											</label>
+										{/if}
+										{#if recipe.cookware.length > 1}
+											<label class="selection-control">
+												<span class="selection-control__label">Cook it in</span>
+												<select
+													class="selection-control__select"
+													value={recipe.pot || ''}
+													onchange={(event) => setPot(recipe.idx, event.currentTarget.value)}
+												>
+													{#each recipe.cookware as way}
+														<option value={way.pot || ''}>{way.label}</option>
 													{/each}
 												</select>
 											</label>
@@ -1769,12 +1788,10 @@
 			gap: var(--space-2);
 		}
 
-		.selection-control__label {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			overflow: hidden;
-			clip-path: inset(50%);
+		.selection-control {
+			display: grid;
+			gap: 2px;
+			justify-items: start;
 		}
 
 		.selection-control__select {
@@ -1904,5 +1921,17 @@
 		.empty-state p {
 			font-size: var(--text-base);
 		}
+	}
+
+	a.selection-recipe__title {
+		color: var(--ink);
+		text-decoration: underline;
+		text-decoration-color: var(--line-strong);
+		text-underline-offset: 3px;
+	}
+
+	a.selection-recipe__title:hover {
+		color: var(--green-deep);
+		text-decoration-color: currentColor;
 	}
 </style>

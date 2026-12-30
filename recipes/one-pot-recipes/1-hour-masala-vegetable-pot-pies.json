@@ -612,12 +612,51 @@
 						{
 							"kind": "baking-dish",
 							"label": "9x11 baking dish",
-							"note": "The layer is thinner, so use the full 2 cups of milk for enough sauce. Start checking the pastry a few minutes early, and expect gaps between the circles."
+							"note": "The layer is thinner, so use the full 2 cups of milk for enough sauce. Start checking the pastry a few minutes early, and expect gaps between the circles.",
+							"overrides": {
+								"non-dairy-milk": {
+									"amount": {
+										"min": 2,
+										"max": 2
+									},
+									"unit": "cup",
+									"text": "2 cups non dairy milk (such as unsweetened plain almond milk, oat milk, coconut milk or cashew milk)"
+								}
+							},
+							"stepChanges": [
+								{
+									"step": 3,
+									"from": "your baking dish (8x10 inch or similar size ceramic, glass or stoneware) ",
+									"to": "your 9x11 baking dish (ceramic, glass or stoneware)"
+								},
+								{
+									"step": 4,
+									"from": "arrange the puff pastry cutouts over the top of the casserole.",
+									"to": "spread the puff pastry cutouts evenly over the top of the casserole, with gaps between them."
+								},
+								{
+									"step": 4,
+									"from": "Bake for 17 to 19 minutes until golden.",
+									"to": "Bake for 17 to 19 minutes until golden, checking from 14 minutes."
+								}
+							]
 						},
 						{
 							"kind": "pot",
 							"label": "Dutch oven",
-							"note": "The base is about the same size as the dish. Leave the lid off once the pastry is on. The tall sides slow browning, so it may need extra minutes."
+							"note": "The base is about the same size as the dish. Leave the lid off once the pastry is on. The tall sides slow browning, so it may need extra minutes.",
+							"stepChanges": [
+								{
+									"step": 3,
+									"from": "your baking dish (8x10 inch or similar size ceramic, glass or stoneware) ",
+									"to": "your Dutch oven"
+								},
+								{
+									"step": 4,
+									"from": "Bake for 17 to 19 minutes until golden.",
+									"to": "Bake with the lid off for 17 to 19 minutes until golden. It may need a few minutes more, since the tall sides slow browning."
+								}
+							]
 						}
 					]
 				},
@@ -821,12 +860,46 @@
 						{
 							"kind": "baking-dish",
 							"label": "9x11 baking dish",
-							"note": "The layer is thinner, so use the full 2 cups of milk for enough sauce. The biscuits have more room to expand."
+							"note": "The layer is thinner, so use the full 2 cups of milk for enough sauce. The biscuits have more room to expand.",
+							"overrides": {
+								"non-dairy-milk": {
+									"amount": {
+										"min": 2,
+										"max": 2
+									},
+									"unit": "cup",
+									"text": "2 cups non dairy milk (such as unsweetened plain almond milk, oat milk, coconut milk or cashew milk)"
+								}
+							},
+							"stepChanges": [
+								{
+									"step": 3,
+									"from": "your baking dish (8x10 inch or similar size ceramic, glass or stoneware)",
+									"to": "your 9x11 baking dish (ceramic, glass or stoneware)"
+								},
+								{
+									"step": 4,
+									"from": "Arrange the biscuits on top with enough space for them to expand.",
+									"to": "Spread the biscuits out evenly on top, with space for them to expand."
+								}
+							]
 						},
 						{
 							"kind": "pot",
 							"label": "Dutch oven",
-							"note": "The base is about the same size as the dish. Leave the lid off once the biscuits are on. The tall sides slow browning, so they may need extra minutes."
+							"note": "The base is about the same size as the dish. Leave the lid off once the biscuits are on. The tall sides slow browning, so they may need extra minutes.",
+							"stepChanges": [
+								{
+									"step": 3,
+									"from": "your baking dish (8x10 inch or similar size ceramic, glass or stoneware)",
+									"to": "your Dutch oven"
+								},
+								{
+									"step": 4,
+									"from": "Bake for 25 to 30 minutes, so",
+									"to": "Bake with the lid off for 25 to 30 minutes, or a few minutes more if they are still pale, so"
+								}
+							]
 						}
 					]
 				},
@@ -1004,7 +1077,19 @@
 						{
 							"kind": "pot",
 							"label": "Dutch oven",
-							"note": "The vegetables sit deeper, so stir now and then to keep the floury sauce from sticking. If the sauce is thin, take the lid off for the last few minutes."
+							"note": "The vegetables sit deeper, so stir now and then to keep the floury sauce from sticking. If the sauce is thin, take the lid off for the last few minutes.",
+							"stepChanges": [
+								{
+									"step": 2,
+									"from": "into a large skillet",
+									"to": "into a Dutch oven"
+								},
+								{
+									"step": 2,
+									"from": "or until the veggies are tender",
+									"to": "or until the veggies are tender, stirring now and then so the sauce doesn’t stick"
+								}
+							]
 						}
 					]
 				}

@@ -379,11 +379,12 @@ function saysNoMore(text, choices) {
  * The ingredient list for one version of a recipe: dietary swap, cooking
  * method, ingredient choices and servings all applied together.
  */
-export function resolveIngredients(recipe, { variantId, prepId, choices = {}, scale = 1 } = {}) {
+export function resolveIngredients(recipe, { variantId, prepId, pot, choices = {}, scale = 1 } = {}) {
 	const variants = getRecipeVariants(recipe);
 	const preps = getRecipePreparations(recipe);
 	const swaps = (variants.find((v) => v.id === variantId) || variants[0]).swaps;
-	const overrides = (preps.find((p) => p.id === prepId) || preps[0]).overrides;
+	const prep = preps.find((p) => p.id === prepId) || preps[0];
+	const overrides = { ...prep.overrides, ...findPot(prep, pot)?.overrides };
 
 	// "Use tofu instead, and leave out the water": one pick can remove another line.
 	const dropped = new Set(
@@ -890,6 +891,27 @@ export function findWords(text, words) {
 
 /* The ways to cook a method: the pots it's written for, then each stand-in.
    Always one list, so the page asks one question even when a dish takes two pots. */
+const findPot = (method, label) =>
+	label ? (method.equipment || []).flatMap((item) => item.standIns ?? []).find((pot) => pot.label === label) : undefined;
+
+/** The method as written for another pot or dish: its steps say what to do in that one. */
+export function cookIn(method, label) {
+	const changes = findPot(method, label)?.stepChanges;
+	if (!changes?.length) return method;
+	let n = 0;
+	const steps = method.steps.map((section) => ({
+		...section,
+		steps: section.steps.map((raw) => {
+			n += 1;
+			const mine = changes.filter((change) => change.step === n);
+			if (!mine.length) return raw;
+			const text = mine.reduce((all, { from, to }) => all.replace(from, () => to), typeof raw === 'string' ? raw : raw.text);
+			return typeof raw === 'string' ? text : { ...raw, text };
+		})
+	}));
+	return { ...method, steps };
+}
+
 export function getCookware(method) {
 	const main = method.equipment.find((item) => item.standIns?.length);
 	if (!main) return [];
@@ -903,6 +925,8 @@ export function getCookware(method) {
 			label: gone.length ? `Just the ${pot.label}` : name(used),
 			pot: pot.label,
 			note: pot.note,
+			rewritten: Boolean(pot.stepChanges?.length),
+			changesAmounts: Boolean(pot.overrides),
 			instead: name(pots.filter((label) => label === main.label || gone.includes(label))),
 			equipment: method.equipment.filter((item) => !gone.includes(item.label)).map((item) => (item === main ? { ...item, label: pot.label } : item))
 		};

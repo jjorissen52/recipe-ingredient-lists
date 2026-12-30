@@ -82,7 +82,7 @@
 <SiteHeader active="shop" />
 
 <main class="shop container">
-	<a class="shop__back" href="{base}/plan">Change recipes</a>
+	<a class="shop__back" href="{base}/plan">Change recipes or versions</a>
 	<h1>Shopping checklist</h1>
 
 	{#if missing}
@@ -104,7 +104,14 @@
 		<p class="shop__soft">Your list is empty.</p>
 		<a class="btn btn--primary" href="{base}/plan">Pick recipes</a>
 	{:else}
-		<p class="shop__soft">For {recipes.map((recipe) => recipe.title.replace(/\s*\(.*$/s, '')).join(', ')}</p>
+		<ul class="shop__recipes" aria-label="Recipes on this list">
+			{#each recipes as recipe (recipe.id)}
+				<li>
+					<a href="{base}/{recipe.listName}/{recipe.slug}?list">{recipe.title.replace(/\s*\(.*$/s, '')}</a>
+					<span>{[recipe.variants.length > 1 && recipe.variantLabel, recipe.preparations.length > 1 && recipe.prepLabel, recipe.pot, `serves ${recipe.servings}`].filter(Boolean).join(', ')}</span>
+				</li>
+			{/each}
+		</ul>
 		<div class="shop__bar">
 			<strong aria-live="polite">{left === 0 ? 'You’ve got everything' : `${left} of ${items.length} left`}</strong>
 			<label><input type="checkbox" bind:checked={hideTicked} /> Hide ticked items</label>
@@ -197,5 +204,30 @@
 
 	.shop__end p {
 		width: 100%;
+	}
+
+	.shop__recipes {
+		margin: var(--space-2) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.shop__recipes li {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 var(--space-2);
+	}
+
+	.shop__recipes a {
+		padding-block: 6px;
+		color: var(--ink);
+		font-weight: 600;
+		text-underline-offset: 3px;
+	}
+
+	.shop__recipes span {
+		color: var(--ink-soft);
+		font-size: var(--text-sm);
 	}
 </style>

@@ -1,5 +1,5 @@
 /* The list being planned and what's ticked off, kept in this browser. The planner and the store checklist share them. */
-import { buildTerms, parseServingCount, resolveIngredients } from './recipe-math.js';
+import { buildTerms, getCookware, parseServingCount, resolveIngredients } from './recipe-math.js';
 
 const PLAN_KEY = 'recipe-index:plan:v1';
 const TICKS_KEY = 'recipe-index:shop:v1';
@@ -35,6 +35,8 @@ export function restoreEntry(index, saved) {
 	const recipe = index.find((item) => item.id === saved?.id);
 	if (!recipe) return null;
 	const entry = makeEntry(recipe, saved.variantId, saved.prepId);
+	const method = recipe.preparations.find((option) => option.id === entry.prepId);
+	if (getCookware(method).some((way) => way.pot && way.pot === saved.pot)) entry.pot = saved.pot;
 	if (Number(saved.servings) > 0) entry.servings = clampServings(Number(saved.servings));
 	for (const [id, option] of Object.entries(saved.choices || {})) {
 		if (recipe.ingredients.find((item) => item.id === id)?.choices?.[option]) entry.choices[id] = Number(option);
@@ -76,8 +78,8 @@ export function snapshot() {
 	return () => kept.forEach(([key, value]) => write(key, value));
 }
 
-const settings = ({ id, variantId, prepId, servings, choices }) =>
-	JSON.stringify([id, variantId, prepId, Number(servings), Object.entries(choices ?? {}).filter(([, n]) => Number(n) > 0).map(([k, n]) => [k, Number(n)]).sort()]);
+const settings = ({ id, variantId, prepId, pot, servings, choices }) =>
+	JSON.stringify([id, variantId, prepId, pot || '', Number(servings), Object.entries(choices ?? {}).filter(([, n]) => Number(n) > 0).map(([k, n]) => [k, Number(n)]).sort()]);
 export const sameEntry = (a, b) => settings(a) === settings(b);
 
 /** The day a list was last changed, if that was long enough ago that it may be finished with. */
@@ -107,8 +109,8 @@ export function watchPlan(refresh) {
    People keep these links, so parts can be added but not renamed. */
 export function listQuery(saved) {
 	return saved
-		.map(({ id, variantId, prepId, servings, choices }) => {
-			const parts = [['servings', servings], ['method', prepId], ['version', variantId]].filter(([, value]) => value);
+		.map(({ id, variantId, prepId, pot, servings, choices }) => {
+			const parts = [['servings', servings], ['method', prepId], ['in', pot], ['version', variantId]].filter(([, value]) => value);
 			for (const [line, option] of Object.entries(choices ?? {})) if (Number(option) > 0) parts.push([`swap.${line}`, option]);
 			return `r=${[id, ...parts.map((part) => part.join('='))].map((text) => encodeURIComponent(text).replace(/%2F/g, '/').replace(/%3D/g, '=')).join(':')}`;
 		})
@@ -127,6 +129,7 @@ export function readListQuery(index, search) {
 			const [key, value] = [part.slice(0, at), part.slice(at + 1)];
 			if (key === 'servings') saved.servings = value;
 			if (key === 'method') saved.prepId = value;
+			if (key === 'in') saved.pot = value;
 			if (key === 'version') saved.variantId = value;
 			if (key.startsWith('swap.')) saved.choices[key.slice(5)] = value;
 		}
@@ -145,7 +148,7 @@ export function resolveEntry(index, entry) {
 	const baseServings = parseServingCount(recipe.servings);
 	const servings = Number(entry.servings) || baseServings || 1;
 	const scale = baseServings ? servings / baseServings : 1;
-	const lines = resolveIngredients(recipe, { variantId: variant.id, prepId: preparation.id, choices: entry.choices, scale });
+	const lines = resolveIngredients(recipe, { variantId: variant.id, prepId: preparation.id, pot: entry.pot, choices: entry.choices, scale });
 	return {
 		...recipe,
 		variantId: variant.id,
@@ -153,6 +156,8 @@ export function resolveEntry(index, entry) {
 		variantNote: variant.note,
 		prepId: preparation.id,
 		prepLabel: preparation.label,
+		pot: entry.pot,
+		cookware: getCookware(preparation),
 		equipment: preparation.equipment,
 		steps: preparation.steps,
 		baseServings,

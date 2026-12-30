@@ -53,6 +53,11 @@ export function validateRecipe(r) {
 			for (const x of e.standIns ?? []) if (!x.label || !x.note || !KINDS.includes(x.kind)) add(`${at}: ${e.id} stand-in needs a label, kind and note`);
 			for (const x of e.standIns ?? []) for (const id of x.alsoReplaces ?? []) if (id === e.id || !m.equipment.some((y) => y.id === id)) add(`${at}: ${e.id} stand-in also replaces "${id}", which isn't other equipment here`);
 		}
+		for (const x of m.equipment.flatMap((e) => e.standIns ?? [])) {
+			for (const id of Object.keys(x.overrides ?? {})) if (!byId.has(id)) add(`${at}: ${x.label} override for unknown ingredient ${id}`);
+			for (const { step, from } of x.stepChanges ?? [])
+				if ((m.steps[step - 1]?.text ?? '').split(from).length !== 2) add(`${at}: ${x.label} step ${step} should contain "${from}" exactly once`);
+		}
 		for (const id of Object.keys(m.overrides ?? {})) if (!byId.has(id)) add(`${at}: override for unknown ingredient ${id}`);
 		const filled = new Set();
 		const touched = new Set();

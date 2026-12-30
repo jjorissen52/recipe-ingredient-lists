@@ -6,6 +6,7 @@
 	import FavoriteButton from '$lib/components/FavoriteButton.svelte';
 	import IngredientChoice from '$lib/components/IngredientChoice.svelte';
 	import AddToList from '$lib/components/AddToList.svelte';
+	import { loadSaved } from '$lib/plan-store.js';
 	import AlertSign from '$lib/components/AlertSign.svelte';
 	import SharedBowls from '$lib/components/SharedBowls.svelte';
 	import RecipeTags from '$lib/components/RecipeTags.svelte';
@@ -16,6 +17,7 @@
 		getRecipePreparations,
 		getCookware,
 		getRecipeVariants,
+		cookIn,
 		getSharedBowls,
 		parseServingCount,
 		resolveIngredients,
@@ -36,6 +38,7 @@
 	let desiredServings = $state(baseServings);
 	let choiceSelections = $state({});
 	let potChoices = $state({});
+	let fromList = $state(false);
 
 	let currentVariant = $derived(
 		recipeVariants.find((variant) => variant.id === selectedVariantId) || recipeVariants[0]
@@ -48,16 +51,20 @@
 	let scaleFactor = $derived(
 		baseServings && Number(desiredServings) > 0 ? Number(desiredServings) / baseServings : 1
 	);
+	/* What it can be cooked in: one choice, however many pots it takes. */
+	let cookware = $derived(getCookware(currentPreparation));
+	let cooking = $derived(cookware.find((way) => way.label === potChoices[currentPreparation.id]) || cookware[0]);
 	let lines = $derived(
 		resolveIngredients(recipe, {
 			variantId: selectedVariantId,
 			prepId: selectedPreparationId,
+			pot: cooking?.pot,
 			choices: choiceSelections,
 			scale: scaleFactor
 		})
 	);
 	let bowls = $derived(getSharedBowls(currentPreparation, lines));
-	let sections = $derived(markSteps(currentPreparation, bowls, lines, scaleFactor));
+	let sections = $derived(markSteps(cookIn(currentPreparation, cooking?.pot), bowls, lines, scaleFactor));
 	let stepCount = $derived(sections.reduce((count, section) => count + section.steps.length, 0));
 	/* The ingredient someone is looking for in the steps. */
 	let found = $state(null);
@@ -70,14 +77,12 @@
 			?.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
 	}
 	let looseTips = $derived(getLooseTips(currentPreparation, bowls));
-	/* What it can be cooked in: one choice, however many pots it takes. */
-	let cookware = $derived(getCookware(currentPreparation));
-	let cooking = $derived(cookware.find((way) => way.label === potChoices[currentPreparation.id]) || cookware[0]);
 	let savedPlan = $state([]);
 	let listEntry = $derived({
 		id: recipeId,
 		variantId: selectedVariantId,
 		prepId: selectedPreparationId,
+		...(cooking?.pot ? { pot: cooking.pot } : {}),
 		servings: Number(desiredServings) || baseServings || 1,
 		choices: Object.fromEntries(Object.entries(choiceSelections).filter(([, option]) => Number(option) > 0))
 	});
@@ -119,6 +124,7 @@
 		if (selectedPreparationId !== preparations[0].id) {
 			href += `&prep=${encodeURIComponent(selectedPreparationId)}`;
 		}
+		if (cooking?.pot) href += `&pot=${encodeURIComponent(cooking.pot)}`;
 		if (baseServings && Number(desiredServings) !== baseServings) {
 			href += `&servings=${encodeURIComponent(desiredServings)}`;
 		}
@@ -150,6 +156,17 @@
 		const version = params.get('version');
 		if (preparations.some((item) => item.id === method)) selectedPreparationId = method;
 		if (recipeVariants.some((item) => item.id === version)) selectedVariantId = version;
+		// Opened from the shopping list: show it the way it's set up there.
+		const listed = params.has('list') && loadSaved().find((entry) => entry.id === recipeId);
+		if (listed) {
+			fromList = true;
+			if (recipeVariants.some((item) => item.id === listed.variantId)) selectedVariantId = listed.variantId;
+			if (preparations.some((item) => item.id === listed.prepId)) selectedPreparationId = listed.prepId;
+			if (Number(listed.servings) > 0) desiredServings = Number(listed.servings);
+			choiceSelections = { ...listed.choices };
+			const way = getCookware(currentPreparation).find((item) => item.pot && item.pot === listed.pot);
+			if (way) potChoices = { [currentPreparation.id]: way.label };
+		}
 	});
 
 	/* Keeps the address in step, so copying it shares what's on screen. */
@@ -284,7 +301,7 @@
 <SiteHeader />
 
 <main class="detail container">
-	<a class="back-link" href="{base}/">
+	<a class="back-link" href="{base}/{fromList ? 'plan' : ''}">
 		<svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
 			<path
 				d="M13 8H4M7.5 4 3.5 8l4 4"
@@ -295,7 +312,7 @@
 				stroke-linejoin="round"
 			/>
 		</svg>
-		All recipes
+		{fromList ? 'Shopping list' : 'All recipes'}
 	</a>
 
 	<header class="detail__head" class:has-photo={image}>
@@ -525,6 +542,9 @@
 						{/each}
 					</div>
 				</div>
+				{#if cooking?.note}
+					<p class="detail__variant-note">{cooking.rewritten ? 'The recipe below is now written for this. ' : ''}{cooking.note}</p>
+				{/if}
 			{/if}
 		</div>
 	{/if}
@@ -572,7 +592,7 @@
 					Amounts in the steps match your servings. Pan sizes and times are still for {baseServings}. {batchNote}
 				</p>
 			{/if}
-			{#if cooking?.note}
+			{#if cooking?.note && !cooking.rewritten}
 				<p class="instructions__scaled"><strong>Using the {cooking.pot}{scaleFactor === 1 ? '' : ` (written for ${baseServings} servings)`}:</strong> {cooking.note}</p>
 			{/if}
 			{#if bowls.length > 0 || looseTips.length > 0}

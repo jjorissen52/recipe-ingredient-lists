@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { toSite } from './build-site-data.mjs';
 import {
-	buildRecipeIndex, buildShoppingSummary, buildTerms, findAmounts, describeIncrease, getLooseTips, getMatches, getRecipeImpact, getSharedBowls, getRecipePreparations, getUses, markSteps, isGlutenFree,
+	buildRecipeIndex, cookIn, buildShoppingSummary, buildTerms, findAmounts, describeIncrease, getLooseTips, getMatches, getRecipeImpact, getSharedBowls, getRecipePreparations, getUses, markSteps, isGlutenFree,
 	labelWeight, readAmount, resolveIngredients, scaleSteps, scaleText, searchRecipesByHave, shoppingText, getCookware, getRecipeVariants } from '../../frontend/src/lib/recipe-math.js';
 import { aisleFor, OTHER_AISLE } from '../../frontend/src/lib/aisles.js';
 
@@ -349,4 +349,21 @@ test('every method asks at most one question about what to cook it in', () => {
 		const ways = getCookware(getRecipePreparations(recipe).find((m) => m.id === method.id));
 		assert.equal(new Set(ways.map((w) => w.label)).size, ways.length, name);
 	}
+});
+
+test('picking another dish rewrites the steps and amounts, and nothing goes missing', () => {
+	let rewritten = 0;
+	for (const recipe of recipes) for (const prep of getRecipePreparations(recipe)) for (const way of getCookware(prep).slice(1)) {
+		if (!way.rewritten) continue;
+		rewritten += 1;
+		const other = cookIn(prep, way.pot);
+		assert.notDeepEqual(other.steps, prep.steps);
+		const lines = resolveIngredients(recipe, { prepId: prep.id, pot: way.pot });
+		const named = (method) => markSteps(method, getSharedBowls(prep, lines), lines, 1).flatMap((s) => s.steps).flat().filter((p) => p.named).length;
+		assert.equal(named(other), named(prep), `${recipe.slug} ${way.pot}`);
+	}
+	assert.ok(rewritten);
+	const pie = recipes.find((r) => r.slug === '1-hour-masala-vegetable-pot-pies');
+	const milk = (options) => resolveIngredients(pie, options).find((l) => l.id === 'non-dairy-milk').items[0].amount.min;
+	assert.deepEqual([milk({}), milk({ pot: '9x11 baking dish' }), milk({ pot: '9x11 baking dish', scale: 2 })], [1.75, 2, 4]);
 });
