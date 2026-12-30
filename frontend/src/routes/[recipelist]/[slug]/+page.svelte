@@ -5,6 +5,7 @@
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import FavoriteButton from '$lib/components/FavoriteButton.svelte';
 	import IngredientChoice from '$lib/components/IngredientChoice.svelte';
+	import AddToList from '$lib/components/AddToList.svelte';
 	import AlertSign from '$lib/components/AlertSign.svelte';
 	import SharedBowls from '$lib/components/SharedBowls.svelte';
 	import RecipeTags from '$lib/components/RecipeTags.svelte';
@@ -367,7 +368,16 @@
 	</header>
 
 	<div class="detail__actions">
-		<a class="btn btn--primary" href={planHref}>Find shared recipes</a>
+		<AddToList
+			entry={{
+				id: recipeId,
+				variantId: selectedVariantId,
+				prepId: selectedPreparationId,
+				servings: Number(desiredServings) || baseServings || 1,
+				choices: Object.fromEntries(Object.entries(choiceSelections).filter(([, option]) => Number(option) > 0))
+			}}
+		/>
+		<a class="btn btn--secondary" href={planHref}>Find recipes that share ingredients</a>
 		<button
 			class="btn btn--secondary"
 			type="button"

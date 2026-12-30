@@ -5,6 +5,7 @@
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import ShoppingChecklist from '$lib/components/ShoppingChecklist.svelte';
 	import IngredientChoice from '$lib/components/IngredientChoice.svelte';
+	import ShareList from '$lib/components/ShareList.svelte';
 	import RecipePreview from '$lib/components/RecipePreview.svelte';
 	import { getRecipeImage } from '$lib/recipe-images.js';
 	import {
@@ -31,7 +32,8 @@
 		saveDiet,
 		savePlan,
 		saveTicks,
-		toggleTick
+		toggleTick,
+		watchPlan
 	} from '$lib/plan-store.js';
 
 	let { data } = $props();
@@ -119,6 +121,10 @@
 		diet = loadDiet();
 		ticks = loadTicks();
 		ready = true;
+		return watchPlan(() => {
+			selected = loadPlan(index);
+			ticks = loadTicks();
+		});
 	});
 
 	$effect(() => {
@@ -501,6 +507,7 @@
 							</div>
 							<div class="shopping__actions">
 								<a class="btn btn--primary" href="{base}/shop">Start shopping</a>
+								<ShareList className="shopping__toggle" />
 								<button class="shopping__toggle" type="button" onclick={copyList}>
 									{copyStatus === 'copied' ? 'Copied' : copyStatus === 'error' ? 'Copy failed' : 'Copy list'}
 								</button>

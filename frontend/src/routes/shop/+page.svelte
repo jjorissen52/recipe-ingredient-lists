@@ -2,9 +2,12 @@
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
+	import ShareList from '$lib/components/ShareList.svelte';
 	import ShoppingChecklist from '$lib/components/ShoppingChecklist.svelte';
 	import { buildRecipeIndex, buildShoppingSummary } from '$lib/recipe-math.js';
-	import { isTicked, loadPlan, loadTicks, resolveEntry, savePlan, saveTicks, toggleTick } from '$lib/plan-store.js';
+	import {
+		clearTicks, isTicked, loadPlan, loadTicks, readListQuery, resolveEntry, savePlan, saveTicks, toggleTick, watchPlan
+	} from '$lib/plan-store.js';
 
 	let { data } = $props();
 	const index = buildRecipeIndex(data.recipes);
@@ -14,6 +17,8 @@
 	let hideTicked = $state(false);
 	let confirming = $state(false);
 	let ready = $state(false);
+	let offered = $state(null);
+	let missing = $state(0);
 
 	let recipes = $derived(entries.map((entry) => resolveEntry(index, entry)));
 	let summary = $derived(buildShoppingSummary(recipes));
@@ -27,11 +32,37 @@
 
 	onMount(() => {
 		refresh();
+		const linked = readListQuery(index, window.location.search);
+		missing = linked.missing;
+		if (linked.entries.length) {
+			const mine = JSON.stringify(entries);
+			// Someone's own list is never replaced without asking.
+			if (entries.length && mine !== JSON.stringify(linked.entries)) offered = linked.entries;
+			else take(linked.entries);
+		}
 		ready = true;
-		// The planner may be open in another tab.
-		window.addEventListener('storage', refresh);
-		return () => window.removeEventListener('storage', refresh);
+		return watchPlan(refresh);
 	});
+
+	const titles = (list) => list.map((entry) => index[entry.idx].title).join(', ');
+
+	function take(list) {
+		savePlan(index, list);
+		// Drop the link's list, or a refresh would bring it back after changes.
+		window.history.replaceState(window.history.state, '', window.location.pathname);
+		offered = null;
+		refresh();
+	}
+
+	function useLinked() {
+		clearTicks();
+		take(offered);
+	}
+
+	function addLinked() {
+		const both = new Map([...entries, ...offered].map((entry) => [entry.idx, entry]));
+		take([...both.values()]);
+	}
 
 	function setTicks(next) {
 		ticks = next;
@@ -54,8 +85,21 @@
 	<a class="shop__back" href="{base}/plan">Change recipes</a>
 	<h1>Shopping checklist</h1>
 
+	{#if missing}
+		<p class="shop__soft">{missing === 1 ? 'One recipe' : `${missing} recipes`} in that link couldn’t be found, so check nothing is missing.</p>
+	{/if}
 	{#if !ready}
 		<p class="shop__soft">Loading your list…</p>
+	{:else if offered}
+		<section class="shop__offer">
+			<h2>This link has a list for:</h2>
+			<p>{titles(offered)}</p>
+			<h2>You already have one for:</h2>
+			<p>{titles(entries)}</p>
+			<button class="btn btn--primary" type="button" onclick={addLinked}>Put them together</button>
+			<button class="btn btn--secondary" type="button" onclick={useLinked}>Use the new one instead</button>
+			<button class="btn btn--quiet" type="button" onclick={() => take(entries)}>Keep mine</button>
+		</section>
 	{:else if !recipes.length}
 		<p class="shop__soft">Your list is empty. Pick some recipes first and everything you need will show up here.</p>
 		<a class="btn btn--primary" href="{base}/plan">Pick recipes</a>
@@ -74,6 +118,7 @@
 				<button class="btn btn--primary" type="button" onclick={startOver}>Clear the list</button>
 				<button class="btn btn--quiet" type="button" onclick={() => (confirming = false)}>Keep it</button>
 			{:else}
+				<ShareList />
 				<button class="btn btn--secondary" type="button" onclick={() => (confirming = true)}>Done, start a new list</button>
 				{#if left < items.length}
 					<button class="btn btn--quiet" type="button" onclick={() => setTicks({})}>Untick everything</button>
@@ -138,6 +183,20 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-3);
+	}
+
+	.shop__offer {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	.shop__offer h2 {
+		font-size: var(--text-lg, 1.2rem);
+	}
+
+	.shop__offer p {
+		margin-bottom: var(--space-3);
+		line-height: 1.5;
 	}
 
 	.shop__end p {
