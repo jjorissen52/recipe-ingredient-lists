@@ -7,6 +7,7 @@
 	import IngredientChoice from '$lib/components/IngredientChoice.svelte';
 	import ShareList from '$lib/components/ShareList.svelte';
 	import SuggestRow from '$lib/components/SuggestRow.svelte';
+	import DietPicker from '$lib/components/DietPicker.svelte';
 	import RecipePreview from '$lib/components/RecipePreview.svelte';
 	import {
 		buildRecipeIndex,
@@ -14,7 +15,9 @@
 		describeIncrease,
 		getBestVersions,
 		getMethodPickers,
-		isGlutenFree,
+		DIETS,
+		suitsDiet,
+		versionForDiet,
 		searchRecipesByHave,
 		shoppingText
 	} from '$lib/recipe-math.js';
@@ -40,16 +43,8 @@
 	const index = buildRecipeIndex(data.recipes);
 	// Suggested recipes can be on the list, but aren't offered here until they're approved.
 	const offered = index.filter((recipe) => !recipe.suggested);
-	const categories = [];
-	const categoryCounts = new Map();
-	for (const recipe of offered) {
-		const category = recipe.group || 'Other';
-		if (!categoryCounts.has(category)) {
-			categoryCounts.set(category, 0);
-			categories.push(category);
-		}
-		categoryCounts.set(category, categoryCounts.get(category) + 1);
-	}
+	const categoryOf = (recipe) => recipe.group || 'Other';
+	const categories = [...new Set(offered.map(categoryOf))];
 
 	let selected = $state([]);
 	let mode = $state('overlap');
@@ -72,7 +67,7 @@
 
 	/* Recipes start in the version that suits the diet setting. */
 	function dietVariant(recipe) {
-		return diet === 'gluten-free' && recipe.variants.some((v) => v.id === 'gluten-free') ? 'gluten-free' : undefined;
+		return diet === 'any' ? undefined : versionForDiet(recipe, diet)?.id;
 	}
 
 	function makeSelectionEntry(idx, variantId, prepId) {
@@ -133,6 +128,8 @@
 		saveDiet(diet);
 	});
 
+	let suited = $derived(offered.filter((recipe) => versionForDiet(recipe, diet)));
+	const countIn = (category) => suited.filter((recipe) => categoryOf(recipe) === category).length;
 	let selectedRecipes = $derived(selected.map((entry) => resolveEntry(index, entry)));
 	let selectedSet = $derived(new Set(selected.map((entry) => entry.idx)));
 	let shopping = $derived(buildShoppingSummary(selectedRecipes));
@@ -145,9 +142,8 @@
 
 	let filteredRecipes = $derived.by(() => {
 		const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-		return offered.filter((recipe) => {
-			if (activeCategory !== 'all' && (recipe.group || 'Other') !== activeCategory) return false;
-			if (diet === 'gluten-free' && !recipe.variants.some((variant) => isGlutenFree(recipe, variant.id))) return false;
+		return suited.filter((recipe) => {
+			if (activeCategory !== 'all' && categoryOf(recipe) !== activeCategory) return false;
 			return tokens.every((token) => recipe.searchText.includes(token));
 		});
 	});
@@ -197,8 +193,9 @@
 			havePrepChoices
 		)
 	);
+	let haveResults = $derived(haveSearch.results.filter(({ recipe }) => suited.includes(recipe)));
 	let visibleHaveResults = $derived(
-		showAllHave ? haveSearch.results : haveSearch.results.slice(0, 6)
+		showAllHave ? haveResults : haveResults.slice(0, 6)
 	);
 
 	/* The list above grows as recipes are added. Keep the tapped row where it was. */
@@ -470,12 +467,13 @@
 											</ul>
 										</details>
 									{/if}
-									{#if diet === 'gluten-free' && !isGlutenFree(recipe, recipe.variantId)}
+									{#if diet !== 'omnivore' && !suitsDiet(recipe, recipe.variantId, diet)}
+										{@const better = versionForDiet(recipe, diet, recipe.variantId)}
 										<p class="selection-recipe__warning">
-											This version has gluten.
-											<button type="button" onclick={() => setVariant(recipe.idx, recipe.variantId === 'vegan' ? 'vegan-gluten-free' : 'gluten-free')}>
-												Switch to gluten-free
-											</button>
+											This version isn’t {DIETS.find((option) => option.id === diet).label.toLowerCase().replace(', ', ' and ')}.
+											{#if better}
+												<button type="button" onclick={() => setVariant(recipe.idx, better.id)}>Switch to {better.label.toLowerCase().replace(', ', ' and ')}</button>
+											{/if}
 										</p>
 									{/if}
 									{#if recipe.variantNote}
@@ -567,7 +565,7 @@
 								aria-pressed={activeCategory === 'all'}
 								onclick={() => (activeCategory = 'all')}
 							>
-								All <span>{offered.length}</span>
+								All <span>{suited.length}</span>
 							</button>
 							{#each categories as category}
 								<button
@@ -577,20 +575,13 @@
 									aria-pressed={activeCategory === category}
 									onclick={() => (activeCategory = category)}
 								>
-									{category} <span>{categoryCounts.get(category)}</span>
+									{category} <span>{countIn(category)}</span>
 								</button>
 							{/each}
 						</div>
 					</div>
 
-					<label class="diet-toggle">
-						<input
-							type="checkbox"
-							checked={diet === 'gluten-free'}
-							onchange={(event) => (diet = event.currentTarget.checked ? 'gluten-free' : 'any')}
-						/>
-						<span>Cooking gluten-free</span>
-					</label>
+					<div class="diet-row"><DietPicker bind:value={diet} /></div>
 
 					<div class="picker__search">
 						<label class="visually-hidden" for="recipe-search">Search recipes or ingredients</label>
@@ -715,6 +706,7 @@
 							oninput={() => (showAllHave = false)}
 							placeholder={'16 oz mushrooms\nspinach\n2 cups broth\ntofu'}
 						></textarea>
+						<div class="diet-row"><DietPicker bind:value={diet} /></div>
 						<p class="have-entry__hint">
 							One per line. Add an amount to see what would be left over.
 						</p>
@@ -734,7 +726,7 @@
 					</div>
 
 					<div class="have-results" aria-live="polite">
-						{#if haveSearch.results.length === 0}
+						{#if haveResults.length === 0}
 							<div class="empty-state have-empty">
 								{#if haveSearch.items.length === 0}
 									<p>Recipes that use them will show up here.</p>
@@ -748,7 +740,7 @@
 							</div>
 						{:else}
 							<div class="have-results__head">
-								<h2>{haveSearch.results.length} {haveSearch.results.length === 1 ? 'recipe' : 'recipes'}</h2>
+								<h2>{haveResults.length} {haveResults.length === 1 ? 'recipe' : 'recipes'}</h2>
 								{#if selected.length > 0}
 									<button class="btn btn--quiet btn--small" type="button" onclick={() => (mode = 'overlap')}>
 										{selected.length} on your list
@@ -812,7 +804,7 @@
 								{/each}
 							</ol>
 
-							{#if haveSearch.results.length > 6}
+							{#if haveResults.length > 6}
 								<button
 									class="btn btn--quiet show-all"
 									type="button"
@@ -821,7 +813,7 @@
 								>
 									{showAllHave
 										? 'Show fewer recipes'
-										: `Show all ${haveSearch.results.length} recipes`}
+										: `Show all ${haveResults.length} recipes`}
 								</button>
 							{/if}
 						{/if}
@@ -1438,22 +1430,8 @@
 		cursor: pointer;
 	}
 
-	.diet-toggle {
-		display: flex;
-		align-items: center;
-		gap: var(--space-2);
-		min-height: 44px;
+	.diet-row {
 		margin-top: var(--space-3);
-		font-size: var(--text-sm);
-		font-weight: 600;
-		cursor: pointer;
-	}
-
-	.diet-toggle input {
-		width: 20px;
-		height: 20px;
-		margin: 0;
-		accent-color: var(--green);
 	}
 
 	.more-block {
@@ -1615,7 +1593,7 @@
 			padding: 0 10px;
 		}
 
-		.diet-toggle {
+		.diet-row {
 			margin-top: var(--space-1);
 		}
 

@@ -134,3 +134,7 @@ footer { display: flex; justify-content: space-between; padding-top: 7pt; color:
 .use em { font-size: 7.5pt; font-style: normal; white-space: nowrap; }
 .pages, .swaps { padding-left: 7pt; text-indent: -4pt; }
 .swaps { font-style: italic; }
+
+/* Versions that are only on the site. */
+.online { margin-top: 0.1in; padding: 0.06in 0.1in; border-left: 4px solid #24523f; background: #e6efe9; font-size: 9.5pt; line-height: 1.35; }
+.online p { margin: 0; }

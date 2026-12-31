@@ -1,5 +1,5 @@
 /* The list being planned and what's ticked off, kept in this browser. The planner and the store checklist share them. */
-import { buildTerms, getCookware, parseServingCount, resolveIngredients } from './recipe-math.js';
+import { DIETS, buildTerms, getCookware, parseServingCount, resolveIngredients } from './recipe-math.js';
 
 const PLAN_KEY = 'recipe-index:plan:v1';
 const TICKS_KEY = 'recipe-index:shop:v1';
@@ -181,5 +181,8 @@ export function saveTicks(ticks, summary) {
 	write(TICKS_KEY, Object.fromEntries(Object.entries(ticks).filter(([key]) => wanted.has(key))));
 }
 
-export const loadDiet = () => (read(DIET_KEY, 'any') === 'gluten-free' ? 'gluten-free' : 'any');
+export function loadDiet() {
+	const saved = read(DIET_KEY, 'any');
+	return DIETS.some((diet) => diet.id === saved) ? saved : 'any';
+}
 export const saveDiet = (diet) => write(DIET_KEY, diet);

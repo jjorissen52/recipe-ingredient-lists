@@ -1,12 +1,16 @@
 <script>
+	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
+	import DietPicker from '$lib/components/DietPicker.svelte';
 	import FavoriteButton from '$lib/components/FavoriteButton.svelte';
 	import PreviewToggle from '$lib/components/PreviewToggle.svelte';
 	import RecipePreview from '$lib/components/RecipePreview.svelte';
 	import { formatDuration, formatListName, toAnchorId } from '$lib/format.js';
 	import { getRecipeImage } from '$lib/recipe-images.js';
+	import { loadDiet, saveDiet } from '$lib/plan-store.js';
+	import { DIETS, getRecipeVariants, versionForDiet } from '$lib/recipe-math.js';
 	import { userData } from '$lib/user-data.js';
 
 	let { data } = $props();
@@ -41,6 +45,9 @@
 	const allLists = buildLists(data.recipes);
 	let openPreview = $state(null);
 	let activeFilter = $state('all');
+	// The same setting the shopping list page uses.
+	let diet = $state('any');
+	onMount(() => (diet = loadDiet()));
 	// Recipes that were favorites when that view opened. One you un-heart stays
 	// put, so nothing jumps and a slip is easy to undo.
 	let shownFavorites = $state([]);
@@ -57,8 +64,8 @@
 	);
 
 	let visibleRecipes = $derived.by(() => {
-		if (activeFilter === 'all') return data.recipes;
 		return data.recipes.filter((recipe) => {
+			if (!versionForDiet(recipe, diet)) return false;
 			const id = `${recipe.listName}/${recipe.slug}`;
 			if (activeFilter === 'favorites') return favoriteSet.has(id) || shownFavorites.includes(id);
 			if (activeFilter.startsWith('tag:')) {
@@ -88,6 +95,13 @@
 
 	function recipeId(recipe) {
 		return `${recipe.listName}/${recipe.slug}`;
+	}
+
+	/* Opens on the version that suits the diet. */
+	function hrefFor(recipe) {
+		const version = versionForDiet(recipe, diet);
+		const usual = !version || version.id === getRecipeVariants(recipe)[0].id;
+		return `${base}/${recipe.listName}/${recipe.slug}${usual ? '' : `?version=${version.id}`}`;
 	}
 
 	function recipeTags(recipe) {
@@ -147,8 +161,9 @@
 						{tag}
 					</button>
 				{/each}
+				<DietPicker bind:value={diet} onchange={saveDiet} />
 			</div>
-			{#if activeFilter !== 'all'}
+			{#if activeFilter !== 'all' || diet !== 'any'}
 				<p class="filter-bar__count" aria-live="polite">
 					{visibleRecipes.length} of {data.recipes.length}
 				</p>
@@ -174,14 +189,16 @@
 
 		{#if visibleRecipes.length === 0}
 			<div class="catalogue-empty">
-				{#if activeFilter === 'favorites'}
+				{#if diet !== 'any'}
+					<h3>Nothing here for “{DIETS.find((option) => option.id === diet).label}”.</h3>
+				{:else if activeFilter === 'favorites'}
 					<h3>No favorites yet.</h3>
 					<p>Tap the heart beside any recipe and it will show up here.</p>
 				{:else}
 					<h3>No recipes tagged “{activeFilterLabel}”.</h3>
 					<p>Open a recipe to add a tag to it.</p>
 				{/if}
-				<button class="btn btn--secondary btn--small" type="button" onclick={() => (activeFilter = 'all')}>
+				<button class="btn btn--secondary btn--small" type="button" onclick={() => { activeFilter = 'all'; diet = 'any'; saveDiet(diet); }}>
 					Show all recipes
 				</button>
 			</div>
@@ -208,7 +225,7 @@
 									{@const image = getRecipeImage(recipe.listName, recipe.slug)}
 									{@const key = previewKey(recipe)}
 									{@const previewId = `preview-${toAnchorId(`${recipe.listName}-${recipe.slug}`)}`}
-									{@const detailHref = `${base}/${recipe.listName}/${recipe.slug}`}
+									{@const detailHref = hrefFor(recipe)}
 									{@const isOpen = openPreview === key}
 									{@const tags = recipeTags(recipe)}
 									<li class="recipe-entry">

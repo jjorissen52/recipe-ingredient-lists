@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import QRCode from 'qrcode';
 import { toSite } from '../recipes/tools/build-site-data.mjs';
-import { getCookware, getLooseTips, getRecipePreparations, getRecipeVariants, getSharedBowls, getUses, markSteps, resolveIngredients } from '../frontend/src/lib/recipe-math.js';
+import { getCookware, getLooseTips, getMethodGroups, getRecipePreparations, getRecipeVariants, getSharedBowls, getUses, markSteps, resolveIngredients } from '../frontend/src/lib/recipe-math.js';
 import { formatDuration } from '../frontend/src/lib/format.js';
 import { buildIngredientIndex } from './ingredient-index.mjs';
 
@@ -117,9 +117,25 @@ function stepList(method, bowls, lines) {
 function versionBand(methods, ids, current, page) {
 	if (ids.length < 2) return '';
 	const at = ids.indexOf(current);
-	const label = (id) => methods.find((m) => m.id === id).label;
+	// "Classic · Instant Pot" only needs the pot when the printed versions use different ones.
+	const names = getMethodGroups(methods).flatMap(({ name, ways }) => ways.map((way) => ({ id: way.id, name, way: way.label }))).filter((x) => ids.includes(x.id));
+	const samePot = names[0].name && new Set(names.map((x) => x.way)).size === 1;
+	const label = (id) => (samePot ? names.find((x) => x.id === id).name : methods.find((m) => m.id === id).label);
 	const others = ids.map((id, i) => (i === at ? '' : `<span>${i < at ? '← ' : ''}${esc(label(id))}, page ${page + (i - at) * 2}${i > at ? ' →' : ''}</span>`)).join('');
 	return `<div class="band band-${at % 3}"><b>Version ${at + 1} of ${ids.length}</b><strong>${esc(label(current))}</strong><em>${others}</em></div>`;
+}
+
+/* What the site has that these pages don't, so a page never looks like the only way to make it. */
+function moreOnline(methods, printed) {
+	const groups = getMethodGroups(methods);
+	const has = (way) => printed.includes(way.id);
+	const list = (names) => new Intl.ListFormat('en', { type: 'conjunction' }).format(names);
+	const versions = groups.filter((g) => g.name && !g.ways.some(has)).map((g) => g.name);
+	const shown = new Set(groups.flatMap((g) => g.ways.filter(has).map((way) => way.label)));
+	const ways = groups.some((g) => g.name && g.ways.length === 1 && g.ways[0].label === g.name) ? []
+		: [...new Set(groups.flatMap((g) => g.ways.map((way) => way.label)))].filter((label) => !shown.has(label));
+	const rows = [versions.length && `<b>${versions.length} more ${versions.length === 1 ? 'version' : 'versions'}:</b> ${esc(versions.join('; '))}`, ways.length && `<b>Other ways to cook it:</b> ${esc(list(ways))}`].filter(Boolean);
+	return rows.length ? `<div class="online">${rows.map((row) => `<p>${row}</p>`).join('')}<p>Scan the code on the next page and pick one.</p></div>` : '';
 }
 
 /* Footnotes at the bottom of the method page, so nobody has to go looking. */
@@ -157,6 +173,7 @@ async function spread(entry, methodId, page) {
 	const notes = bowlNotes(method, bowls);
 	const swaps = swapNotes(recipe, method);
 	const version = methods.length > 1 ? method.label : '';
+	const online = moreOnline(methods, [methods[0].id, ...(entry.also ?? []), ...(entry.notes ?? []).map((n) => n.method)]);
 	const band = versionBand(methods, [methods[0].id, ...(entry.also ?? [])], method.id, page);
 	return {
 		slug: recipe.slug, lines, title: recipe.title, group: recipe.group, version, url, isExtra: Boolean(methodId),
@@ -170,6 +187,7 @@ async function spread(entry, methodId, page) {
 			${subtitle ? `<p class="subtitle">${esc(subtitle)}</p>` : ''}
 			<dl>${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 			<p class="gear"><strong>Get out:</strong> ${esc(method.equipment.map((e) => e.label + (e.required === false ? ' (optional)' : '')).join(', '))}</p>
+			${online}
 		</div>
 		${fs.existsSync(photo) ? `<img src="${dataUri(photo, 'image/webp')}" alt="">` : ''}
 	</header>

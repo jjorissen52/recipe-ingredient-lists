@@ -571,14 +571,42 @@ export function getRecipeImpact(recipe, selected, includePantry = false) {
 /** Can this version be cooked for someone avoiding gluten? */
 export const isGlutenFree = (recipe, variantId) => recipe.glutenFree === 'as-written' || /gluten-free$/.test(variantId || '');
 
-/** Every other recipe, in whichever dietary version adds the least to the list. */
+/** The diet filter's choices, shared by every page that has one. */
+export const DIETS = [
+	{ id: 'any', label: 'Any diet' },
+	{ id: 'vegetarian', label: 'Vegetarian' },
+	{ id: 'vegan', label: 'Vegan' },
+	{ id: 'gluten-free', label: 'Gluten-free' },
+	{ id: 'vegan-gluten-free', label: 'Vegan, gluten-free' },
+	{ id: 'omnivore', label: 'Omnivore' }
+];
+const STRICTEST = ['vegan', 'vegetarian', 'omnivore'];
+const versionDiet = (recipe, variantId) => /^(?:vegan|vegetarian|omnivore)\b/.exec(variantId || '')?.[0] || getDiet(recipe);
+
+/** Can someone on this diet eat this version? Vegan food is vegetarian too. "Omnivore" finds the ones with meat. */
+export function suitsDiet(recipe, variantId, diet) {
+	if (diet === 'any') return true;
+	if (/gluten-free$/.test(diet) && !isGlutenFree(recipe, variantId)) return false;
+	const has = versionDiet(recipe, variantId);
+	const wanted = diet.replace(/-?gluten-free$/, '');
+	if (!wanted) return true;
+	return wanted === 'omnivore' ? has === 'omnivore' : STRICTEST.indexOf(has) <= STRICTEST.indexOf(wanted);
+}
+
+/** The version to make for a diet, staying as close as it can to the one in use. */
+export function versionForDiet(recipe, diet, currentId) {
+	const fits = getRecipeVariants(recipe).filter((variant) => suitsDiet(recipe, variant.id, diet));
+	return fits.find((v) => v.id === currentId) || fits.find((v) => currentId && versionDiet(recipe, v.id) === versionDiet(recipe, currentId)) || fits[0];
+}
+
+/** Every other recipe, in whichever dietary version adds the least to the list. Meat is only suggested when asked for. */
 export function getBestVersions(index, selected, diet = 'any') {
 	const taken = new Set(selected.map((recipe) => recipe.idx));
 	return index
 		.filter((recipe) => !taken.has(recipe.idx))
 		.flatMap((recipe) => {
 			const versions = recipe.variants
-				.filter((variant) => diet !== 'gluten-free' || isGlutenFree(recipe, variant.id))
+				.filter((variant) => suitsDiet(recipe, variant.id, diet) && (diet === 'omnivore' || variant === recipe.variants[0] || versionDiet(recipe, variant.id) !== 'omnivore'))
 				.map((variant) => {
 					const lines = variant === recipe.variants[0] ? recipe.lines : resolveIngredients(recipe, { variantId: variant.id });
 					const version = { ...recipe, variantId: variant.id, variantLabel: variant.label, lines, terms: buildTerms(lines) };

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { toSite } from './build-site-data.mjs';
 import {
 	buildRecipeIndex, cookIn, buildShoppingSummary, buildTerms, findAmounts, describeIncrease, getLooseTips, getMatches, getRecipeImpact, getSharedBowls, getRecipePreparations, getUses, markSteps, isGlutenFree,
-	labelWeight, readAmount, resolveIngredients, scaleSteps, scaleText, searchRecipesByHave, shoppingText, getCookware, getRecipeVariants, getMethodGroups, getMethodPickers } from '../../frontend/src/lib/recipe-math.js';
+	labelWeight, readAmount, resolveIngredients, scaleSteps, scaleText, searchRecipesByHave, shoppingText, getCookware, getRecipeVariants, getMethodGroups, getMethodPickers, suitsDiet, versionForDiet, getBestVersions } from '../../frontend/src/lib/recipe-math.js';
 import { aisleFor, OTHER_AISLE } from '../../frontend/src/lib/aisles.js';
 
 const dir = path.join(import.meta.dirname, '../one-pot-recipes');
@@ -461,4 +461,21 @@ test('switching versions keeps the pot when it can', () => {
 	assert.deepEqual(getMethodPickers(methods, 'm0')[0].options.map((o) => o.id), ['m0', 'm2']); // no Instant Pot, so its first
 	assert.deepEqual(getMethodPickers([methods[0]], 'm0'), []);
 	assert.deepEqual(getMethodPickers([{ id: 'a', label: 'Baked', equipment: [{ label: 'Oven' }] }, { id: 'b', label: 'Stovetop', equipment: [] }], 'b').map((p) => p.label), ['Method']);
+});
+
+test('the diet filter finds what someone can eat, and the version to make', () => {
+	const made = (diet, glutenFree, ...ids) => ({ diet, glutenFree, ingredients: [], variants: ids.map((id) => ({ id, label: id, swaps: {} })) });
+	const lasagna = made('vegetarian', 'variant', 'omnivore', 'gluten-free');
+	const stew = made('omnivore', 'variant', 'gluten-free');
+	const soup = made(undefined, 'variant', 'vegan', 'gluten-free');
+	const tofu = made('vegan', 'as-written');
+	const pick = (recipe, diet, now) => versionForDiet(recipe, diet, now)?.id;
+	assert.deepEqual([lasagna, stew, soup, tofu].map((r) => pick(r, 'vegetarian')), ['vegetarian', undefined, 'vegetarian', 'vegan']);
+	assert.deepEqual([lasagna, stew, soup, tofu].map((r) => pick(r, 'vegan')), [undefined, undefined, 'vegan', 'vegan']);
+	assert.deepEqual([lasagna, stew, soup, tofu].map((r) => pick(r, 'gluten-free')), ['gluten-free', 'gluten-free', 'gluten-free', 'vegan']);
+	assert.deepEqual([lasagna, stew, soup, tofu].map((r) => pick(r, 'vegan-gluten-free')), [undefined, undefined, 'vegan-gluten-free', 'vegan']);
+	assert.deepEqual([lasagna, stew, soup, tofu].map((r) => pick(r, 'omnivore')), ['omnivore', 'omnivore', undefined, undefined]);
+	assert.equal(pick(soup, 'gluten-free', 'vegan'), 'vegan-gluten-free'); // stays vegan
+	assert.equal(suitsDiet(soup, 'vegan', 'vegetarian'), true);
+	for (const r of recipes) assert.ok(versionForDiet(r, 'vegetarian'), r.slug);
 });
