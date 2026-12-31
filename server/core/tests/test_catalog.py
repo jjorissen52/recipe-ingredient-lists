@@ -226,3 +226,13 @@ def test_a_password_reset_clears_passkeys(owner, guest):
     guest.passkeys.create(credential_id=b"x", public_key=b"y", name="Lost phone")
     household.redeem(household.invite(owner, "Guest").rstrip("/").split("/")[-1], "", "a long password")
     assert not guest.passkeys.exists()
+
+
+def test_every_page_opens_and_signing_out_lands_somewhere(client, owner):
+    client.force_login(owner)
+    link = household.photo_link(owner, BEANS).split("//")[1].split("/", 1)[1]
+    join = household.invite(owner).split("//")[1].split("/", 1)[1]
+    for path in ("accounts/", link, join, "accounts/login/"):
+        assert client.get(f"/{path}").status_code == 200, path
+    out = client.post("/accounts/logout/", follow=True)
+    assert out.status_code == 200 and b"Use a passkey" in out.content
