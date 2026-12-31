@@ -257,5 +257,12 @@
     "file": "one-pot-recipes/baked-sticky-sesame-mushrooms.webp",
     "width": 480,
     "height": 720
+  },
+  {
+    "listName": "one-pot-recipes",
+    "slug": "hash-brown-casserole",
+    "file": "one-pot-recipes/hash-brown-casserole.webp",
+    "width": 720,
+    "height": 720
   }
 ]

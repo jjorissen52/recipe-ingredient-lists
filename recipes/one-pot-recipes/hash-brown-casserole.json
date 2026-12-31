@@ -101,6 +101,25 @@
 			"note": "made with vegetarian rennet"
 		},
 		{
+			"id": "mozzarella",
+			"section": "",
+			"text": "1/2 cup shredded mozzarella (for the topping)",
+			"choices": [
+				[
+					{
+						"item": "mozzarella",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "cup",
+						"buy": "shredded mozzarella"
+					}
+				]
+			],
+			"note": "for the topping"
+		},
+		{
 			"id": "butter",
 			"section": "",
 			"text": "4 tbsp butter (melted)",
@@ -337,7 +356,7 @@
 				},
 				{
 					"section": "",
-					"text": "Mix all ingredients, reserving some cheese for the topping.",
+					"text": "Mix all ingredients except the mozzarella, reserving some cheddar for the topping.",
 					"adds": [
 						{
 							"into": "bowl",
@@ -393,7 +412,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Mix all ingredients, reserving some cheese for the topping."
 				},
 				{
 					"section": "",
@@ -421,7 +441,7 @@
 				},
 				{
 					"section": "",
-					"text": "Sprinkle the remaining cheese on top.",
+					"text": "Mix the mozzarella into the remaining cheddar, then sprinkle it on top.",
 					"adds": [
 						{
 							"into": "dish",
@@ -429,11 +449,16 @@
 								{
 									"ingredient": "cheddar",
 									"portion": "rest",
-									"said": "remaining cheese"
+									"said": "remaining cheddar"
+								},
+								{
+									"ingredient": "mozzarella",
+									"said": "mozzarella"
 								}
 							]
 						}
-					]
+					],
+					"original": "Sprinkle the remaining cheese on top."
 				},
 				{
 					"section": "",
@@ -509,6 +534,23 @@
 								},
 								"unit": "cup",
 								"buy": "vegan cheddar shreds"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "mozzarella",
+					"text": "1/2 cup vegan mozzarella shreds (for the topping)",
+					"choices": [
+						[
+							{
+								"item": "vegan mozzarella",
+								"amount": {
+									"min": 0.5,
+									"max": 0.5
+								},
+								"unit": "cup",
+								"buy": "vegan shredded mozzarella"
 							}
 						]
 					]
@@ -591,7 +633,7 @@
 	],
 	"notes": "Vegan and gluten-free swaps, the 9x11 dish and the Dutch oven were worked out for this book and have not been cooked.",
 	"questions": [
-		"The recipe says to save \"some\" of the cheese for the top, without an amount.",
+		"The recipe says to save \"some\" of the cheese for the top, without an amount. The household adds \"a bit of\" mozzarella to it; 1/2 cup is a guess.",
 		"No prep time was given."
 	]
 }
