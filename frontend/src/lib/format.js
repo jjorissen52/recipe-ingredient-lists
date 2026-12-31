@@ -35,3 +35,23 @@ export function formatDuration(value) {
 	}
 	return parts.join(' ');
 }
+
+const QUARTERS = ['', ' 1/4', ' 1/2', ' 3/4'];
+function readableMinutes(minutes) {
+	if (minutes < 60) return [`${Math.round(minutes)}`, 'min'];
+	const quarters = Math.round(minutes / 15);
+	return [`${Math.floor(quarters / 4)}${QUARTERS[quarters % 4]}`, 'hr'];
+}
+
+/** { min: 180, max: 210 } -> "3 to 3 1/2 hr". */
+export function formatMinutes({ min, max = min }) {
+	const [[a, unitA], [b, unitB]] = [readableMinutes(min), readableMinutes(max)];
+	if (a === b && unitA === unitB) return `${a} ${unitA}`;
+	return unitA === unitB ? `${a} to ${b} ${unitB}` : `${a} ${unitA} to ${b} ${unitB}`;
+}
+
+/** Start to finish for one way of cooking it. The recipe's own total is for its first method. */
+export function getMethodTime(recipe, method) {
+	if (method.minutes) return formatMinutes(method.minutes);
+	return method.id === recipe.preparations?.[0]?.id ? formatDuration(recipe.totalTime) : '';
+}

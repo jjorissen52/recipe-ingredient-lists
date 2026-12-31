@@ -34,6 +34,8 @@ A swap that only changes what you buy is a choice on the ingredient. A swap that
 
 Each way of cooking the recipe has its own equipment and steps. The first is the default. `overrides` changes or omits an ingredient for that method, by ingredient id: `{"omit": true}`, or any of `text`, `amount` with `unit`, `use` and `optional`. When the amount changes, change the `text` to match.
 
+`minutes` is how long a method takes start to finish, prep included: `{"min": 180, "max": 210}`, or just `min`. It shows on the method's button and in the book, so nobody picks the slow pot without knowing. Give it to every method when one takes much longer than another. Don't put the time in a step or a warning instead.
+
 When a recipe has both versions and ways to cook them, name every method `Version · Way`, like `Classic · Instant Pot`. The page then shows two short pickers instead of one long list. Keep both halves to a few words, and spell each the same way every time.
 
 A step's `scales` lists the amounts in its text, word for word, that grow with the servings. Leave out ones that don't, like "add a splash" or a pan size. `original` keeps the source's wording when a step was reworded.

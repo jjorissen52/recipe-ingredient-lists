@@ -71,6 +71,7 @@ export function validateRecipe(r) {
 			for (const { step, from } of x.stepChanges ?? [])
 				if ((m.steps[step - 1]?.text ?? '').split(from).length !== 2) add(`${at}: ${x.label} step ${step} should contain "${from}" exactly once`);
 		}
+		if (m.minutes && !(m.minutes.min > 0 && (m.minutes.max ?? m.minutes.min) >= m.minutes.min)) add(`${at}: minutes needs a min, and a max that isn't smaller`);
 		for (const id of Object.keys(m.overrides ?? {})) if (!byId.has(id)) add(`${at}: override for unknown ingredient ${id}`);
 		const filled = new Set();
 		const touched = new Set();

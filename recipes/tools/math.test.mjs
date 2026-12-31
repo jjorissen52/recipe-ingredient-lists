@@ -7,6 +7,7 @@ import { toSite } from './build-site-data.mjs';
 import {
 	buildRecipeIndex, cookIn, buildShoppingSummary, buildTerms, findAmounts, describeIncrease, getLooseTips, getMatches, getRecipeImpact, getSharedBowls, getRecipePreparations, getUses, markSteps, isGlutenFree,
 	labelWeight, readAmount, resolveIngredients, scaleSteps, scaleText, searchRecipesByHave, shoppingText, getCookware, getRecipeVariants, getMethodGroups, getMethodPickers, suitsDiet, versionForDiet, getBestVersions } from '../../frontend/src/lib/recipe-math.js';
+import { formatMinutes, getMethodTime } from '../../frontend/src/lib/format.js';
 import { aisleFor, OTHER_AISLE } from '../../frontend/src/lib/aisles.js';
 
 const dir = path.join(import.meta.dirname, '../one-pot-recipes');
@@ -500,4 +501,10 @@ test('a method can measure what is otherwise "as needed", and reword an ingredie
 	assert.match(beef.display, /1 1\/2-inch pieces/);
 	assert.equal(beef.use, '1 1/2-inch pieces');
 	assert.equal(resolveIngredients(stew, { prepId: 'oven', variantId: 'veg' })[0].items[0].amount.min, 0.5);
+});
+
+test('each way of cooking says how long it takes', () => {
+	const recipe = { totalTime: 'PT1H15M', preparations: [{ id: 'a' }, { id: 'b', minutes: { min: 180, max: 210 } }, { id: 'c' }] };
+	assert.deepEqual(recipe.preparations.map((m) => getMethodTime(recipe, m)), ['1 hr 15 min', '3 to 3 1/2 hr', '']);
+	assert.deepEqual([{ min: 45 }, { min: 45, max: 90 }, { min: 40, max: 50 }, { min: 480, max: 540 }].map(formatMinutes), ['45 min', '45 min to 1 1/2 hr', '40 to 50 min', '8 to 9 hr']);
 });

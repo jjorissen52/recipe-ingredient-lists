@@ -50,6 +50,7 @@ Book settings (book_json on save_recipe), all optional:
   notes_leave_out in the answer lists changed steps the note skips: fix those before you're done. If a step truly needs
   no change, say why: "unchanged": {"2": "Only the pot's name differs."}. notes_to_compare shows places where several
   steps became one: read them against your note, and make sure nothing was lost.
+- When pots take very different times, give every method its "minutes" (see "format"). It shows on the buttons and in the book.
 - For a recipe with versions and pots, a good book has each version in "also" for one pot, and a note for each other pot.
 - {"leaveOut": [" An aside, word for word."]} drops asides from the printed page only.
 """,

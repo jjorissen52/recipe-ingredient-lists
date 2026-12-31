@@ -9,7 +9,7 @@ import path from 'node:path';
 import QRCode from 'qrcode';
 import { toSite } from '../recipes/tools/build-site-data.mjs';
 import { getCookware, getLooseTips, getMethodGroups, getRecipePreparations, getRecipeVariants, getSharedBowls, getUses, markSteps, resolveIngredients } from '../frontend/src/lib/recipe-math.js';
-import { formatDuration } from '../frontend/src/lib/format.js';
+import { formatDuration, getMethodTime } from '../frontend/src/lib/format.js';
 import { buildIngredientIndex } from './ingredient-index.mjs';
 import { checkNote } from './note-check.mjs';
 
@@ -119,7 +119,8 @@ function methodNotes(recipe, main, notes) {
 			changed = b.map((text, i) => (text === a[i] ? '' : row(i + 1, short[i + 1] ?? text, warningsAt(other, i)))).join('');
 		}
 		const way = getMethodGroups(getRecipePreparations(recipe)).flatMap((g) => g.ways).find((x) => x.id === id).label;
-		return `<section class="instead"><h3>${esc(way)} instead</h3>${changed}</section>`;
+		const time = other.minutes ? getMethodTime(recipe, other) : '';
+		return `<section class="instead"><h3>${esc(way)} instead${time ? ` · ${esc(time)}` : ''}</h3>${changed}</section>`;
 	});
 	return `<div class="others">${boxes.join('')}</div>`;
 }
@@ -185,9 +186,9 @@ async function spread(entry, methodId, page) {
 	const photo = asset(`recipe-images/${recipe.listName}/${recipe.slug}.webp`);
 	// Long titles keep their explanation as a second, smaller line.
 	const [, title, subtitle] = recipe.title.match(/^(.*?)(?:\s*\((.*)\))?$/s);
-	// The times are for the first method; the others don't have their own yet.
-	const timed = method.id === methods[0].id ? [['Prep', formatDuration(recipe.prepTime)], ['Cook', formatDuration(recipe.cookTime)], ['Total', formatDuration(recipe.totalTime)]] : [];
-	const facts = [['Serves', recipe.servings], ...timed].filter(([, v]) => v);
+	// Prep and cook times are only known for the first method.
+	const timed = method.id === methods[0].id ? [['Prep', formatDuration(recipe.prepTime)], ['Cook', formatDuration(recipe.cookTime)]] : [];
+	const facts = [['Serves', recipe.servings], ...timed, ['Total', getMethodTime(recipe, method)]].filter(([, v]) => v);
 	const notes = bowlNotes(method, bowls);
 	const swaps = swapNotes(recipe, method);
 	const version = methods.length > 1 ? method.label : '';

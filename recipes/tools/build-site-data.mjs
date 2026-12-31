@@ -62,7 +62,7 @@ export function toSite(r) {
 			const used = uses(m);
 			const absent = r.ingredients.filter((x) => x.fromSteps && !used.has(x.id)).map((x) => [x.id, { omit: true }]);
 			return {
-				id: m.id, label: m.label, equipment: chips(m), ...(m.note ? { note: m.note } : {}),
+				id: m.id, label: m.label, equipment: chips(m), ...(m.note ? { note: m.note } : {}), ...(m.minutes ? { minutes: m.minutes } : {}),
 				overrides: { ...Object.fromEntries(absent), ...m.overrides },
 				moments: moments(r, m),
 				...(i ? { steps: sections(m.steps) } : {})

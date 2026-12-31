@@ -2,7 +2,7 @@
 // one version of either. Reads JSON on stdin, prints JSON.
 import { validateRecipe } from './validate.mjs';
 import { toSite } from './build-site-data.mjs';
-import { formatDuration } from '../../frontend/src/lib/format.js';
+import { formatDuration, getMethodTime } from '../../frontend/src/lib/format.js';
 import { listQuery, resolveEntry, restoreEntry } from '../../frontend/src/lib/plan-store.js';
 import { buildRecipeIndex, buildShoppingSummary, buildTerms, cookIn, getCookware, getRecipePreparations, getRecipeVariants, resolveIngredients, scaleSteps, searchRecipesByHave, shoppingText } from '../../frontend/src/lib/recipe-math.js';
 
@@ -49,12 +49,12 @@ const commands = {
 		const kind = pickOne(getRecipeVariants(recipe), version, 'version');
 		const scale = servings ? servings / recipe.servings : 1;
 		const lines = resolveIngredients(recipe, { prepId: how.id, variantId: kind.id, scale });
-		const times = [['prep', recipe.prepTime], ['cook', recipe.cookTime], ['total', recipe.totalTime]].filter(([, t]) => t).map(([k, t]) => `${k} ${formatDuration(t)}`);
+		const times = [...(how.id === recipe.preparations[0].id ? [['prep', formatDuration(recipe.prepTime)], ['cook', formatDuration(recipe.cookTime)]] : []), ['total', getMethodTime(recipe, how)]].filter(([, t]) => t).map(([k, t]) => `${k} ${t}`);
 		const steps = scaleSteps(cookIn(how, getCookware(how)[0]?.pot).steps, scale).flatMap((s) => s.steps);
 		return {
 			id: `${recipe.listName}/${recipe.slug}`, title: recipe.title, category: recipe.group, description: recipe.description, source: recipe.url,
 			serves: servings || recipe.servings, times: times.join(', '), method: how.id, version: kind.id,
-			methods: getRecipePreparations(recipe).map((p) => `${p.id}: ${p.label}`), versions: getRecipeVariants(recipe).map((v) => `${v.id}: ${v.label}`),
+			methods: getRecipePreparations(recipe).map((p) => `${p.id}: ${p.label}${getMethodTime(recipe, p) ? ` (${getMethodTime(recipe, p)})` : ''}`), versions: getRecipeVariants(recipe).map((v) => `${v.id}: ${v.label}`),
 			equipment: how.equipment.map((e) => e.label + (e.required === false ? ' (optional)' : '')),
 			ingredients: lines.map((l) => `${l.section ? `[${l.section}] ` : ''}${l.display ?? l.text}`),
 			steps: steps.map((s, i) => `${i + 1}. ${s.text ?? s}${(s.warnings ?? []).map((w) => ` [Caution: ${w.text}]`).join('')}`)

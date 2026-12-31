@@ -10,7 +10,7 @@
 	import AlertSign from '$lib/components/AlertSign.svelte';
 	import SharedBowls from '$lib/components/SharedBowls.svelte';
 	import RecipeTags from '$lib/components/RecipeTags.svelte';
-	import { formatDuration } from '$lib/format.js';
+	import { formatDuration, getMethodTime } from '$lib/format.js';
 	import { getRecipeImage } from '$lib/recipe-images.js';
 	import {
 		getLooseTips,
@@ -89,7 +89,10 @@
 	});
 	// Long titles keep their explanation as a second, smaller line, like the book.
 	const [, title, subtitle] = (recipe.title || recipe.slug).match(/^(.*?)(?:\s*\(\s*(.*)\))?$/s);
-	let hasTimes = $derived(currentPreparation.id === preparations[0].id && Boolean(recipe.prepTime || recipe.cookTime || recipe.totalTime));
+	// Prep and cook times are only known for the first method.
+	let isFirst = $derived(currentPreparation.id === preparations[0].id);
+	let totalTime = $derived(getMethodTime(recipe, currentPreparation));
+	let showWayTimes = $derived(preparations.some((method) => method.minutes));
 	let gear = $derived(cooking?.equipment || equipmentList);
 	let lineGroups = $derived.by(() => {
 		const groups = [];
@@ -329,25 +332,24 @@
 			{#if recipe.description}
 				<p class="detail__description">{recipe.description}</p>
 			{/if}
-			<!-- The times are for the first method; the others don't have their own yet. -->
-			{#if hasTimes || recipe.servings}
+			{#if isFirst || totalTime || recipe.servings}
 				<dl class="detail__facts">
-					{#if hasTimes && recipe.prepTime}
+					{#if isFirst && recipe.prepTime}
 						<div>
 							<dt>Prep</dt>
 							<dd>{formatDuration(recipe.prepTime)}</dd>
 						</div>
 					{/if}
-					{#if hasTimes && recipe.cookTime}
+					{#if isFirst && recipe.cookTime}
 						<div>
 							<dt>Cook</dt>
 							<dd>{formatDuration(recipe.cookTime)}</dd>
 						</div>
 					{/if}
-					{#if hasTimes && recipe.totalTime}
+					{#if totalTime}
 						<div>
 							<dt>Total</dt>
-							<dd>{formatDuration(recipe.totalTime)}</dd>
+							<dd>{totalTime}</dd>
 						</div>
 					{/if}
 					{#if recipe.servings}
@@ -447,6 +449,7 @@
 					<span class="setting__label" id="recipe-{picker.label}-label">{picker.label}</span>
 					<div class="segmented" role="group" aria-labelledby="recipe-{picker.label}-label">
 						{#each picker.options as option (option.label)}
+							{@const time = showWayTimes && picker.label === 'Method' ? getMethodTime(recipe, preparations.find((method) => method.id === option.id)) : ''}
 							<button
 								class="segmented__option"
 								class:is-selected={picker.value === option.id}
@@ -455,6 +458,7 @@
 								onclick={() => setPreparationChoice(option.id)}
 							>
 								{option.label}
+								{#if time}<span class="segmented__time">{time}</span>{/if}
 							</button>
 						{/each}
 					</div>
@@ -868,6 +872,12 @@
 		transition:
 			background-color var(--duration) var(--ease-out),
 			color var(--duration) var(--ease-out);
+	}
+
+	.segmented__time {
+		display: block;
+		font-size: 0.8em;
+		font-weight: 400;
 	}
 
 	.segmented__option:hover {
