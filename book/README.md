@@ -22,3 +22,7 @@ Print double-sided, flipped on the long edge, at 100% size.
 - `leaveOut`: asides to drop from the printed steps when a page is full, copied exactly. The recipe and the site keep them. Never leave out an amount, a time that matters or a safety warning.
 
 The build uses the biggest type that fits each page. It stops with an error and names the page if a recipe doesn't fit at a readable size, so someone can decide what to trim.
+
+## Ingredient index
+
+A long book ends with an index of every ingredient (`ingredient-index.mjs`), made from the recipes' own ingredient data, so nothing is kept by hand. Spices, and anything in more than 20 recipes, list page numbers only. Its code opens the site's "Use what I have" page (`/plan?have`).

@@ -109,5 +109,27 @@ footer { display: flex; justify-content: space-between; padding-top: 7pt; color:
 .listing h2 { margin-bottom: 0.1in; font-size: 27pt; }
 .listing h3 { margin: 0.14in 0 0; }
 .listing .contents { margin: 0; }
-.listing .contents a { padding: 4pt 0; }
+.listing .contents a { padding: 2.9pt 0; }
 .listing footer { margin-top: auto; }
+
+.how { display: grid; gap: 7pt; margin-top: 9pt; }
+.how li { display: grid; grid-template-columns: 1.6em 1fr; gap: 0.4em; }
+
+/* The ingredient index, in three columns. */
+.index { font-size: 8.5pt; line-height: 1.3; }
+.index h2 { display: block; padding: 0; border: 0; font-size: 27pt; }
+.index header { margin-bottom: 0.12in; padding-bottom: 7pt; border-bottom: 1pt solid var(--ink); }
+.index header p { margin-top: 5pt; font-size: 9.5pt; }
+.index .scan p { width: 1.6in; font-size: 8pt; }
+.index .scan svg { width: 0.75in; height: 0.75in; }
+.entries { flex: 1; min-height: 0; columns: 3; column-gap: 0.2in; column-fill: auto; overflow: hidden; }
+.entry { padding-bottom: 5pt; }
+.entry h3 { margin: 3pt 0 2pt; padding-bottom: 1pt; border-bottom: 0.75pt solid var(--tomato); font: 600 13pt/1.1 Newsreader, serif; letter-spacing: 0; }
+.entry h4 { font-size: 9pt; font-weight: 700; break-after: avoid; }
+.entry p { break-inside: avoid; }
+.entry a { color: inherit; font-weight: 600; text-decoration: none; }
+.use { display: flex; align-items: flex-end; justify-content: space-between; gap: 6pt; padding-left: 7pt; text-indent: -4pt; }
+.use em, .swaps { color: var(--soft); }
+.use em { font-size: 7.5pt; font-style: normal; white-space: nowrap; }
+.pages, .swaps { padding-left: 7pt; text-indent: -4pt; }
+.swaps { font-style: italic; }

@@ -10,6 +10,7 @@ import QRCode from 'qrcode';
 import { toSite } from '../recipes/tools/build-site-data.mjs';
 import { getCookware, getLooseTips, getRecipePreparations, getRecipeVariants, getSharedBowls, getUses, markSteps, resolveIngredients } from '../frontend/src/lib/recipe-math.js';
 import { formatDuration } from '../frontend/src/lib/format.js';
+import { buildIngredientIndex } from './ingredient-index.mjs';
 
 const here = import.meta.dirname;
 const root = path.join(here, '..');
@@ -149,7 +150,7 @@ async function spread(entry, methodId, page) {
 	const version = methods.length > 1 ? method.label : '';
 	const band = versionBand(methods, [methods[0].id, ...(entry.also ?? [])], method.id, page);
 	return {
-		title: recipe.title, group: recipe.group, version, url, isExtra: Boolean(methodId),
+		slug: recipe.slug, lines, title: recipe.title, group: recipe.group, version, url, isExtra: Boolean(methodId),
 		html: `
 <article class="page left" id="page-${page}" data-name="${esc(entry.slug)} ${esc(method.id)} left">
 	${band}
@@ -173,7 +174,7 @@ async function spread(entry, methodId, page) {
 </article>
 <article class="page right" data-name="${esc(entry.slug)} ${esc(method.id)} right">
 	${band}
-	<div class="top"><h2>Method</h2><div class="scan"><p>Scan for this ${version ? 'version' : 'recipe'} on the site.${web ? `<br><b>Preview: opens ${esc(new URL(SITE).hostname)}</b>` : ''}</p><a href="${esc(url)}">${qr}</a></div></div>
+	<div class="top"><h2>Method</h2><div class="scan"><p>Scan to add this ${version ? 'version' : 'recipe'} to your shopping list, or cook from your phone.${web ? `<br><b>Preview: opens ${esc(new URL(SITE).hostname)}</b>` : ''}</p><a href="${esc(url)}">${qr}</a></div></div>
 	<div class="fit">
 		${stepList(method, bowls, lines)}
 		${!methodId && entry.notes?.length ? methodNotes(recipe, method, entry.notes) : ''}
@@ -200,6 +201,77 @@ for (const entry of book.recipes)
 
 const rows = spreads.map((s, i) => ({ ...s, page: firstPage + i * 2 }));
 const contentsRow = (s) => `<li${s.isExtra ? ' class="extra"' : ''}><a href="#page-${s.page}"><span>${s.isExtra ? '' : esc(s.title.replace(/\s*\(.*$/s, ''))}${s.version ? ` <em>${s.isExtra ? 'or ' : ''}${esc(s.version)}</em>` : ''}</span><b>${s.page}</b></a></li>`;
+const shortTitle = (title) => title.replace(/\s*\(.*$/s, '');
+const indexPage = firstPage + spreads.length * 2;
+const pageLink = (n) => `<a href="#page-${n}">${n}</a>`;
+const pageLinks = (list) => list.map(pageLink).join(', ');
+
+/* One long list; fillIndex pours it into as many pages as it needs. */
+async function ingredientIndex() {
+	const entries = buildIngredientIndex(rows.map((s) => ({ slug: s.slug, title: shortTitle(s.title), page: s.page, lines: s.lines })));
+	const url = `${SITE}/plan?have`;
+	const qr = await QRCode.toString(url, { type: 'svg', margin: 0, errorCorrectionLevel: 'M' });
+	let letter = '';
+	const items = entries.map((entry) => {
+		const first = entry.name[0].toUpperCase();
+		const head = first === letter ? '' : `<h3>${first}</h3>`;
+		letter = first;
+		const swaps = entry.swaps.length ? `<p class="swaps">${entry.uses.length ? 'or swap it in: ' : 'as a swap: '}${pageLinks(entry.swaps)}</p>` : '';
+		const uses = entry.brief
+			? (entry.uses.length ? `<p class="pages">${pageLinks(entry.uses.map((use) => use.page))}</p>` : '')
+			: entry.uses.map((use) => `<p class="use"><span>${esc(use.title)}${use.amount ? ` <em>${esc(use.amount)}</em>` : ''}</span>${pageLink(use.page)}</p>`).join('');
+		return `<div class="entry">${head}<h4>${esc(entry.name)}</h4>${uses}${swaps}</div>`;
+	});
+	return `
+<article class="page ${indexPage % 2 ? 'right' : 'left'} index" id="index">
+	<header>
+		<div>
+			<h2>Ingredient index</h2>
+			<p>Got something to use up? Look it up here. The amount is what the recipe needs as written. Salt, water, oil, black pepper and sugar are left out.</p>
+		</div>
+		<div class="scan"><p>Scan to type in several things at once and see what uses the most of them.</p><a href="${esc(url)}">${qr}</a></div>
+	</header>
+	<div class="entries">${items.join('')}</div>
+	<footer></footer>
+</article>`;
+}
+
+/* Runs in the browser, before the pages are measured. */
+function fillIndex(firstNumber) {
+	const first = document.querySelector('#index');
+	if (!first) return 0;
+	const waiting = [...first.querySelectorAll('.entry')];
+	const blank = first.cloneNode(true);
+	blank.removeAttribute('id');
+	blank.querySelector('header').remove();
+	blank.querySelector('.entries').replaceChildren();
+	first.querySelector('.entries').replaceChildren();
+	let sheet = first;
+	let number = firstNumber;
+	const finish = () => {
+		const names = [...sheet.querySelectorAll('h4')].map((h) => h.textContent);
+		const [n, range] = [document.createElement('span'), document.createElement('span')];
+		n.textContent = number;
+		range.textContent = `${names[0]} to ${names.at(-1)}`;
+		sheet.querySelector('footer').replaceChildren(...(number % 2 ? [range, n] : [n, range]));
+	};
+	while (waiting.length) {
+		const box = sheet.querySelector('.entries');
+		box.append(waiting[0]);
+		if (box.scrollWidth > box.clientWidth + 1 && box.children.length > 1) {
+			waiting[0].remove();
+			finish();
+			const next = blank.cloneNode(true);
+			number += 1;
+			next.className = `page ${number % 2 ? 'right' : 'left'} index`;
+			sheet.after(next);
+			sheet = next;
+		} else waiting.shift();
+	}
+	finish();
+	return number - firstNumber + 1;
+}
+
 function contentsPages() {
 	const groups = [...new Set(rows.map((s) => s.group))].map((group) => ({ group, rows: rows.filter((s) => s.group === group) }));
 	// Split between categories, as evenly as they allow.
@@ -210,6 +282,7 @@ function contentsPages() {
 <article class="page ${i ? 'right' : 'left'} listing"${i ? '' : ' id="contents"'}>
 	<h2>${i ? '&nbsp;' : 'Contents'}</h2>
 	${half.map((g) => `<h3>${esc(g.group)}</h3><ol class="contents">${g.rows.map(contentsRow).join('')}</ol>`).join('')}
+	${i ? `<h3>At the back</h3><ol class="contents"><li><a href="#index"><span>Ingredient index</span><b>${indexPage}</b></a></li></ol>` : ''}
 	<footer>${i ? '<span></span>' : ''}<span>${2 + i}</span></footer>
 </article>`).join('');
 }
@@ -227,6 +300,16 @@ const cover = `
 		<p><span class="mark alone">beans</span> Gray goes in on its own.</p>
 		<p>${SIGN}<sup>1</sup> A safety warning. The note with the same number is at the bottom of that page.</p>
 		<p>A colored band across the top means the recipe has more than one set of pages. It says which version you're on and where the others are.</p>
+		${longList ? `<p>Got something to use up? The ingredient index starts on page ${indexPage}.</p>` : ''}
+	</section>
+	<section class="key">
+		<h2>Shopping for several recipes</h2>
+		<ol class="how">
+			<li><b class="step">1</b> <span>Point your phone's camera at the code on a recipe's page, and open the link.</span></li>
+			<li><b class="step">2</b> <span>Tap <strong>Add to shopping list</strong>.</span></li>
+			<li><b class="step">3</b> <span>Scan the next recipe and do the same. It goes on the same list, with matching ingredients added up.</span></li>
+			<li><b class="step">4</b> <span>Tap <strong>See list</strong>, and tick things off at the store.</span></li>
+		</ol>
 	</section>
 </article>${longList ? contentsPages() : ''}`;
 
@@ -259,7 +342,7 @@ function fitPages(smallest) {
 }
 
 /* On screen: facing pages side by side, scaled to the window. Runs in the browser. */
-function showBook(smallest) {
+function showBook(smallest, indexPage) {
 	const book = document.querySelector('main');
 	const button = document.querySelector('.viewer button');
 	let two = innerWidth > innerHeight;
@@ -275,6 +358,7 @@ function showBook(smallest) {
 	button.onclick = () => { two = !two; layout()?.scrollIntoView(); };
 	addEventListener('resize', layout);
 	document.fonts.ready.then(() => {
+		fillIndex(indexPage);
 		window.sizes = fitPages(smallest);
 		layout();
 		if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
@@ -282,7 +366,7 @@ function showBook(smallest) {
 }
 
 const viewer = `
-<nav class="viewer"><span>Book preview, not for printing</span> <a href="#contents">Contents</a> <button type="button">Facing pages</button></nav>`;
+<nav class="viewer"><span>Book preview, not for printing</span> <a href="#contents">Contents</a> <a href="#index">Index</a> <button type="button">Facing pages</button></nav>`;
 const viewerStyle = `
 html { background: #6d756f; }
 main { width: 8.5in; display: grid; row-gap: 0.2in; transform-origin: 0 0; }
@@ -298,12 +382,12 @@ main { width: 8.5in; display: grid; row-gap: 0.2in; transform-origin: 0 0; }
 const html = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>${esc(book.title)}</title><style>
 @font-face { font-family: Newsreader; font-weight: 200 800; src: url(${dataUri(asset('fonts/newsreader-latin.woff2'), 'font/woff2')}); }
 @font-face { font-family: 'Public Sans'; font-weight: 100 900; src: url(${dataUri(asset('fonts/public-sans-latin.woff2'), 'font/woff2')}); }
-${fs.readFileSync(path.join(here, 'book.css'), 'utf8')}${web ? viewerStyle : ''}</style>${web ? viewer : ''}${web ? '<div><main>' : ''}${cover}${spreads.map((s) => s.html).join('')}${web ? `</main></div><script>${fitPages}\n(${showBook})(${SMALLEST});</script>` : ''}`;
+${fs.readFileSync(path.join(here, 'book.css'), 'utf8')}${web ? viewerStyle : ''}</style>${web ? viewer : ''}${web ? '<div><main>' : ''}${cover}${spreads.map((s) => s.html).join('')}${longList ? await ingredientIndex() : ''}${web ? `</main></div><script>${fitPages}\n${fillIndex}\n(${showBook})(${SMALLEST}, ${indexPage});</script>` : ''}`;
 
 if (web) {
 	fs.writeFileSync(path.join(webDir, 'index.html'), html);
 	fs.writeFileSync(path.join(webDir, 'codes.json'), JSON.stringify(rows.map((s) => ({ page: s.page + 1, url: s.url }))));
-	console.log(`${rows.length * 2 + firstPage - 1} pages in ${webDir}`);
+	console.log(`${rows.length * 2 + firstPage - 1} pages and an index in ${webDir}`);
 	process.exit();
 }
 const { chromium } = await import('playwright-core');
@@ -318,13 +402,18 @@ const browser = await chromium.launch({ executablePath: shell });
 const tab = await browser.newPage();
 await tab.setContent(html, { waitUntil: 'load' });
 await tab.evaluate(() => document.fonts.ready);
+const indexPages = await tab.evaluate(fillIndex, indexPage);
 const sizes = await tab.evaluate(fitPages, SMALLEST);
+// Pages that don't size their own text, like the contents, can still run over.
+const over = await tab.evaluate(() => [...document.querySelectorAll('.page')].flatMap((sheet, i) => (sheet.scrollHeight > sheet.clientHeight + 1 ? [i + 1] : [])));
 await tab.pdf({ path: path.join(out, `${name}.pdf`), preferCSSPageSize: true, printBackground: true });
 await browser.close();
 
+if (indexPages) console.log(`Index: ${indexPages} pages from page ${indexPage}`);
 for (const s of sizes) console.log(s.fits ? `${s.size.toFixed(2)}pt${s.tight ? ' tight' : ''}` : 'TOO LONG', s.name);
 fs.writeFileSync(path.join(out, `${name}.json`), JSON.stringify(rows.map((s) => ({ page: s.page + 1, url: s.url })), null, '\t'));
-if (sizes.some((s) => !s.fits)) {
+if (over.length) console.error(`Running off the page: ${over.join(', ')}`);
+if (over.length || sizes.some((s) => !s.fits)) {
 	console.error('These pages need a hand: they do not fit at a readable size.');
 	process.exitCode = 1;
 }

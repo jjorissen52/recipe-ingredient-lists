@@ -110,6 +110,7 @@
 		for (const entry of added) entries.set(entry.idx, entry);
 		selected = [...entries.values()];
 		// Drop the link's settings, or a refresh would undo later changes.
+		if (params.has('have')) mode = 'have'; // The code beside the book's index opens this.
 		if (params.has('with')) {
 			window.history.replaceState(window.history.state, '', window.location.pathname);
 		}
