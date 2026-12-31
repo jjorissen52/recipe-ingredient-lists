@@ -3,11 +3,38 @@
 {% block content %}
   <div class="row"><h1>{{ request.user.username }}</h1>
     <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form></div>
+  <h2>Passkeys</h2>
+  {% for passkey in passkeys %}
+    <form method="post" action="{% url 'passkey_remove' passkey.pk %}" class="row item">{% csrf_token %}<span>{{ passkey.name }} <span class="muted">added {{ passkey.created_at|date:"M j, Y" }}</span></span><button>Remove</button></form>
+  {% empty %}<p>Sign in with your fingerprint, face or password manager instead of typing a password.</p>{% endfor %}
+  <p class="err" id="passkey-problem" role="alert" hidden></p>
+  <button type="button" id="add-passkey" hidden>Add a passkey</button>
+  {% include "passkey_script.html" %}
+  <script>
+    const add = document.querySelector('#add-passkey');
+    add.hidden = !window.PublicKeyCredential;
+    add.onclick = async () => {
+      add.disabled = true;
+      try {
+        const o = await post('/accounts/passkeys/add/options/');
+        const made = await navigator.credentials.create({ publicKey: {
+          ...o, challenge: bytes(o.challenge), user: { ...o.user, id: bytes(o.user.id) },
+          excludeCredentials: (o.excludeCredentials ?? []).map((c) => ({ ...c, id: bytes(c.id) }))
+        } });
+        await post('/accounts/passkeys/add/', { credential: {
+          id: made.id, rawId: text(made.rawId), type: made.type,
+          response: { clientDataJSON: text(made.response.clientDataJSON), attestationObject: text(made.response.attestationObject) }
+        } });
+        location.reload();
+      } catch (error) { say(error); }
+      add.disabled = false;
+    };
+  </script>
   <h2>Connect a chat app</h2>
   <p>Add this as a custom connector, then sign in when it asks:</p>
   <p><code>{{ mcp }}</code></p>
   {% for app in apps %}
-    <form method="post" action="{% url 'disconnect_app' app.pk %}" class="row">{% csrf_token %}<span>{{ app.name|default:"A chat app" }}</span><button>Disconnect</button></form>
+    <form method="post" action="{% url 'disconnect_app' app.pk %}" class="row item">{% csrf_token %}<span>{{ app.name|default:"A chat app" }}</span><button>Disconnect</button></form>
   {% endfor %}
   {% if request.user.is_owner %}
     <h2>Publishing to GitHub Pages</h2>

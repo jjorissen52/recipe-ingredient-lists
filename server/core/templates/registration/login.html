@@ -6,10 +6,42 @@
   <form method="post">
     {% csrf_token %}
     {{ form.non_field_errors }}
-    <label>Your name <input name="username" autocomplete="username" autocapitalize="none" required autofocus /></label>
+    <label>Your name <input name="username" autocomplete="username webauthn" autocapitalize="none" required autofocus /></label>
     <label>Password <input type="password" name="password" autocomplete="current-password" required /></label>
     <input type="hidden" name="next" value="{{ next }}" />
-    <button class="main">Sign in</button>
+    <div class="row" style="justify-content: flex-start"><button class="main">Sign in</button> <button type="button" id="use-passkey" hidden>Use a passkey</button></div>
   </form>
+  <p class="err" id="passkey-problem" role="alert" style="margin-top: 12px" hidden></p>
+  {% include "passkey_script.html" %}
+  <script>
+    const use = document.querySelector('#use-passkey');
+    let waiting; // the offer inside the name box; a click on the button replaces it
+    async function signIn(quietly) {
+      waiting?.abort();
+      const mine = (waiting = new AbortController());
+      try {
+        const o = await post('/accounts/passkeys/sign-in/options/');
+        if (mine.signal.aborted) return;
+        const got = await navigator.credentials.get({
+          publicKey: { ...o, challenge: bytes(o.challenge), allowCredentials: [] },
+          signal: mine.signal, ...(quietly ? { mediation: 'conditional' } : {})
+        });
+        const r = got.response;
+        const done = await post('/accounts/passkeys/sign-in/', {
+          next: document.querySelector('[name=next]').value,
+          credential: { id: got.id, rawId: text(got.rawId), type: got.type, response: {
+            clientDataJSON: text(r.clientDataJSON), authenticatorData: text(r.authenticatorData), signature: text(r.signature),
+            userHandle: r.userHandle ? text(r.userHandle) : null
+          } }
+        });
+        location.href = done.go;
+      } catch (error) { say(error); }
+    }
+    if (window.PublicKeyCredential) {
+      use.hidden = false;
+      use.onclick = () => signIn(false);
+      PublicKeyCredential.isConditionalMediationAvailable?.().then((can) => can && !waiting && signIn(true));
+    }
+  </script>
   <p class="muted" style="margin-top: 20px">Forgot your password, or need an account? Ask the owner for a link.</p>
 {% endblock content %}

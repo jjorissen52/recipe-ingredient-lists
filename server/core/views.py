@@ -1,6 +1,8 @@
 """The few pages people need: joining, signing in, connecting GitHub, and sending a photo."""
 
+import json
 import re
+from collections.abc import Callable
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
@@ -16,11 +18,12 @@ from django.core.exceptions import ValidationError
 from django.http import FileResponse, Http404, HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 from oauth2_provider.models import get_access_token_model, get_application_model, get_refresh_token_model
 
 from core.models import Photo, Snapshot, User
-from core.services import builds, catalog, household, photos, publish
+from core.services import builds, catalog, household, passkeys, photos, publish
 from core.services.errors import RecipeError
 
 TRIES, WINDOW = 10, 15 * 60
@@ -55,6 +58,59 @@ class SignInView(LoginView):
         ids = parse_qs(urlsplit(self.get_redirect_url()).query).get("client_id", [""])
         app = get_application_model().objects.filter(client_id=ids[0]).first()
         return {**context, "client_name": app.name if app else ""}
+
+
+def _passkey_step(request: HttpRequest, work: Callable[[dict[str, Any]], dict[str, Any]]) -> JsonResponse:
+    try:
+        sent = json.loads(request.body or b"{}")
+        if not isinstance(sent, dict):
+            raise ValueError
+        return JsonResponse(work(sent))
+    except ValueError:
+        return JsonResponse({"problem": "That didn't come through. Try again."}, status=400)
+    except RecipeError as e:
+        return JsonResponse({"problem": str(e)}, status=400)
+
+
+@require_POST
+def passkey_sign_in_options(request: HttpRequest) -> JsonResponse:
+    return _passkey_step(request, lambda sent: passkeys.start_sign_in(request.session))
+
+
+@require_POST
+def passkey_sign_in(request: HttpRequest) -> JsonResponse:
+    def work(sent: dict[str, Any]) -> dict[str, Any]:
+        user = passkeys.sign_in(request.session, sent.get("credential") or {})
+        login(request, user, backend="django.contrib.auth.backends.ModelBackend")
+        go = str(sent.get("next") or "")
+        safe = url_has_allowed_host_and_scheme(go, {request.get_host()}, require_https=request.is_secure())
+        return {"go": go if safe else settings.LOGIN_REDIRECT_URL}
+
+    return _passkey_step(request, work)
+
+
+@require_POST
+@login_required
+def passkey_add_options(request: HttpRequest) -> JsonResponse:
+    return _passkey_step(request, lambda sent: passkeys.start_adding(request.user, request.session))
+
+
+@require_POST
+@login_required
+def passkey_add(request: HttpRequest) -> JsonResponse:
+    device = passkeys.device_name(request.headers.get("User-Agent", ""))
+    return _passkey_step(
+        request,
+        lambda sent: {"name": passkeys.add(request.user, request.session, sent.get("credential") or {}, device).name},
+    )
+
+
+@require_POST
+@login_required
+def passkey_remove(request: HttpRequest, pk: int) -> HttpResponse:
+    if request.user.passkeys.filter(pk=pk).delete()[0]:
+        catalog.log(request.user, "removed passkey")
+    return redirect("account")
 
 
 class JoinForm(forms.Form):
@@ -118,6 +174,7 @@ def account(request: HttpRequest) -> HttpResponse:
     )
     context = {
         "apps": apps,
+        "passkeys": request.user.passkeys.all(),
         "github": publish.connected(),
         "problem": problem,
         "mcp": f"{settings.PUBLIC_URL}/mcp",

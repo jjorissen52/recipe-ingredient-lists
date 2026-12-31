@@ -205,3 +205,24 @@ def test_sign_in_slows_guessing(client, guest):
 def test_a_recipe_keeps_its_field_order(guest):
     s = catalog.save(guest, dict(reversed(beans().items())))
     assert list(Suggestion.objects.get(pk=s.pk).recipe) == list(beans())[::-1]
+
+
+def test_passkey_steps_refuse_nonsense(client, guest):
+    post = lambda path, body="{}": client.post(f"/accounts/passkeys/{path}", body, content_type="application/json")  # noqa: E731
+    assert post("add/options/").status_code == 302  # signed out
+    assert post("sign-in/").status_code == 400  # no challenge asked for
+    options = post("sign-in/options/").json()
+    assert not options.get("allowCredentials")  # says nothing about who has an account
+    for body in ("[]", "nope", '{"credential": {"id": "AAAA"}}', '{"credential": 5}'):
+        assert post("sign-in/", body).status_code == 400
+        post("sign-in/options/")
+    client.force_login(guest)
+    assert post("add/options/").json()["rp"]["id"] == "localhost"
+    assert post("add/", '{"credential": {"id": "AAAA"}}').status_code == 400
+    assert not guest.passkeys.exists()
+
+
+def test_a_password_reset_clears_passkeys(owner, guest):
+    guest.passkeys.create(credential_id=b"x", public_key=b"y", name="Lost phone")
+    household.redeem(household.invite(owner, "Guest").rstrip("/").split("/")[-1], "", "a long password")
+    assert not guest.passkeys.exists()

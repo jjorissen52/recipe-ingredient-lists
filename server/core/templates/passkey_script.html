@@ -1,0 +1,22 @@
+<script>
+  // Password managers sometimes stand in for the browser here and leave out its
+  // JSON helpers, so the conversions are done by hand.
+  const bytes = (text) => Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+  const text = (buffer) => btoa(String.fromCharCode(...new Uint8Array(buffer))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  async function post(address, data) {
+    const answer = await fetch(address, {
+      method: 'POST', credentials: 'same-origin', body: JSON.stringify(data ?? {}),
+      headers: { 'Content-Type': 'application/json', 'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value }
+    });
+    const result = await answer.json().catch(() => ({}));
+    if (!answer.ok) throw new Error(result.problem || "That didn't work. Reload the page and try again.");
+    return result;
+  }
+  function say(error) {
+    // Closing the passkey window isn't a mistake worth shouting about.
+    if (error.name === 'NotAllowedError' || error.name === 'AbortError') return;
+    const box = document.querySelector('#passkey-problem');
+    box.textContent = error.name === 'InvalidStateError' ? 'You already have a passkey there.' : error.message;
+    box.hidden = false;
+  }
+</script>

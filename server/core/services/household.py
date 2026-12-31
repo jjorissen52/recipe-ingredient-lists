@@ -61,6 +61,7 @@ def redeem(token: str, username: str, password: str) -> User:
         user.set_password(password)
         user.is_active = True
         user.save()
+        user.passkeys.all().delete()  # whoever had the old way in shouldn't keep it
         disconnect(user)
     else:
         user = User.objects.create_user(username=username, password=password, is_owner=kind == "owner")

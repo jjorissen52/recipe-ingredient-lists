@@ -122,3 +122,16 @@ class Event(models.Model):
 
     class Meta:
         ordering = ["-id"]
+
+
+class Passkey(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="passkeys")
+    credential_id = models.BinaryField(max_length=1024, unique=True)
+    public_key = models.BinaryField()
+    uses = models.BigIntegerField(default=0)  # stays 0 for synced passkeys
+    name = models.CharField(max_length=40)
+    created_at = models.DateTimeField(auto_now_add=True)
+    last_used = models.DateTimeField(null=True)
+
+    class Meta:
+        ordering = ["id"]
