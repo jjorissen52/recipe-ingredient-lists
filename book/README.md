@@ -18,7 +18,7 @@ Print double-sided, flipped on the long edge, at 100% size.
 
 - `slug`: the recipe. Its first method goes on the main two pages.
 - `also`: other methods that get their own two pages, right after the main ones. Their QR codes open the site with that method selected.
-- `notes`: methods that only change a few steps. Just those steps are printed, in a box under the main method. `short` holds shorter wording for a step when space is tight. When the steps don't line up, `instead` holds the whole note, by step number of the printed version. A note goes with the printed version it's another way to cook.
+- `notes`: methods that only change a few steps. Just those steps are printed, in a box under the main method. `short` holds shorter wording for a step when space is tight. When the steps don't line up, `instead` holds the whole note, by step number of the printed version. A note goes with the printed version it's another way to cook. The build lists changed steps an `instead` note skips; `unchanged` gives the reason for leaving one out.
 - `leaveOut`: asides to drop from the printed steps when a page is full, copied exactly. The recipe and the site keep them. Never leave out an amount, a time that matters or a safety warning.
 
 The build uses the biggest type that fits each page. It stops with an error and names the page if a recipe doesn't fit at a readable size, so someone can decide what to trim.

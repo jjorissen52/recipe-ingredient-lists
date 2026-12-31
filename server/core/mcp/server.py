@@ -331,7 +331,12 @@ async def review_suggestion(suggestion: int) -> str:
     def work() -> dict[str, Any]:
         _user(write=False)
         s = catalog.get_suggestion(suggestion)
-        return {**catalog.review(suggestion), **({"preview": builds.preview_url(s)} if s.recipe else {})}
+        result = {**catalog.review(suggestion), **({"preview": builds.preview_url(s)} if s.recipe else {})}
+        if s.recipe and s.status == Suggestion.Status.WAITING:
+            pages = builds.fits_in_book(s.recipe, s.book)
+            if not pages["fits"] or "notes_leave_out" in pages:
+                result["book_check"] = pages
+        return result
 
     return await _call(work)
 

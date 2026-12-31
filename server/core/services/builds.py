@@ -196,8 +196,19 @@ def fits_in_book(recipe: dict[str, Any], book: dict[str, Any]) -> dict[str, Any]
         )
     pages = re.findall(r"^(TOO LONG|[\d.]+pt(?: tight)?) \S+ (\S+ (?:left|right))$", done.stdout, re.M)
     if not pages:
-        return {"fits": False, "problem": done.stderr.strip().split("Node.js")[0][-600:]}
-    return {"fits": done.returncode == 0, "type_size_by_page": {page: size for size, page in pages}}
+        said = re.search(r"^\w*Error: (.+)$", done.stderr, re.M)
+        return {"fits": False, "problem": said[1] if said else done.stderr.strip()[-600:]}
+    result: dict[str, Any] = {"fits": done.returncode == 0, "type_size_by_page": {page: size for size, page in pages}}
+    notes = [json.loads(line) for line in re.findall(r"^NOTE (.+)$", done.stdout, re.M)]
+    if missing := [{"method": n["method"], "left_out": n["missing"]} for n in notes if n["missing"]]:
+        result["notes_leave_out"] = missing
+        result["fix_notes"] = (
+            'These steps change in that method, but its note doesn\'t say so. Add them to "instead", or, if a step really '
+            'needs no change, give the reason under "unchanged" by step number. Then save again.'
+        )
+    if compare := [{"method": n["method"], "read_again": n["compare"]} for n in notes if n["compare"]]:
+        result["notes_to_compare"] = compare  # several steps became one, which only a reader can judge
+    return result
 
 
 def book_file(token: str) -> Path | None:

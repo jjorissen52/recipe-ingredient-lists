@@ -1,13 +1,14 @@
 import copy
 import io
 import json
+import subprocess
 
 import httpx
 import pytest
 from PIL import Image
 
 from core.models import Snapshot, Suggestion, User
-from core.services import catalog, household, photos, publish
+from core.services import builds, catalog, household, photos, publish
 from core.services.errors import RecipeError
 
 pytestmark = pytest.mark.django_db
@@ -287,3 +288,17 @@ def test_a_name_that_leads_home_is_refused(monkeypatch):
     )
     with pytest.raises(RecipeError, match="public web"):
         photos.fetch("https://sneaky.example/a.jpg")
+
+
+def test_a_book_note_says_what_it_leaves_out(monkeypatch, settings, tmp_path):
+    out = 'NOTE {"recipe":"r","method":"oven","missing":[{"steps":[4]}],"compare":[]}\n12.50pt r default left\n'
+    done = lambda **kw: lambda *a, **k: subprocess.CompletedProcess(a, 0, **{"stdout": "", "stderr": "", **kw})  # noqa: E731
+    recipe = beans()  # before subprocess is replaced, which reading the recipes uses too
+    settings.DATA_DIR = tmp_path
+    for folder in ("recipes/one-pot-recipes", "book/books"):
+        (tmp_path / "work-check" / folder).mkdir(parents=True)
+    monkeypatch.setattr(builds.subprocess, "run", done(stdout=out))
+    pages = builds.fits_in_book(recipe, {})
+    assert pages["fits"] and pages["notes_leave_out"] == [{"method": "oven", "left_out": [{"steps": [4]}]}]
+    monkeypatch.setattr(builds.subprocess, "run", done(stderr="file.mjs:1\n  ^\n\nError: use steps 1 to 6\n    at x"))
+    assert builds.fits_in_book(recipe, {}) == {"fits": False, "problem": "use steps 1 to 6"}

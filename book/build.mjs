@@ -11,6 +11,7 @@ import { toSite } from '../recipes/tools/build-site-data.mjs';
 import { getCookware, getLooseTips, getMethodGroups, getRecipePreparations, getRecipeVariants, getSharedBowls, getUses, markSteps, resolveIngredients } from '../frontend/src/lib/recipe-math.js';
 import { formatDuration } from '../frontend/src/lib/format.js';
 import { buildIngredientIndex } from './ingredient-index.mjs';
+import { checkNote } from './note-check.mjs';
 
 const here = import.meta.dirname;
 const root = path.join(here, '..');
@@ -93,11 +94,12 @@ function swapNotes(recipe, method) {
 const warningsAt = (method, i) => method.steps.flatMap((s) => s.steps)[i].warnings ?? [];
 const stepTexts = (method) => method.steps.flatMap((s) => s.steps).map((s) => s.text ?? s);
 
+const noteChecks = []; // what the hand-written notes leave out
 /* A way to cook it that's close enough to be a note: only the steps that change.
    `short` holds hand-shortened wording for a step, to save room. `instead` holds
    the whole note by step of the printed page, for when the steps don't line up. */
 function methodNotes(recipe, main, notes) {
-	const boxes = notes.map(({ method: id, short = {}, instead }) => {
+	const boxes = notes.map(({ method: id, short = {}, instead, unchanged }) => {
 		const other = getRecipePreparations(recipe).find((p) => p.id === id);
 		if (!other) throw new Error(`${recipe.slug} has no version called "${id}"`);
 		const [a, b] = [stepTexts(main), stepTexts(other)];
@@ -106,6 +108,8 @@ function methodNotes(recipe, main, notes) {
 		if (instead) {
 			const steps = Object.keys(instead).map(Number).sort((x, y) => x - y);
 			if (!steps.length || steps.some((n) => !a[n - 1])) throw new Error(`${recipe.slug}: "instead" for "${id}" has to use step numbers from 1 to ${a.length}`);
+			const found = checkNote(a, b, instead, unchanged);
+			if (found.missing.length || found.compare.length) noteChecks.push({ recipe: recipe.slug, method: id, ...found });
 			// Its own warnings go with the last change, except the ones the page already has.
 			const known = new Set(a.flatMap((_, i) => warningsAt(main, i)).map((w) => w.text));
 			const extra = b.flatMap((_, i) => warningsAt(other, i)).filter((w) => !known.has(w.text));
@@ -458,6 +462,7 @@ const over = await tab.evaluate(() => [...document.querySelectorAll('.page')].fl
 await tab.pdf({ path: path.join(out, `${name}.pdf`), preferCSSPageSize: true, printBackground: true });
 await browser.close();
 
+for (const found of noteChecks) if (name === 'check' || found.missing.length) console.log(`NOTE ${JSON.stringify(found)}`);
 if (indexPages) console.log(`Index: ${indexPages} pages from page ${indexPage}`);
 for (const s of sizes) console.log(s.fits ? `${s.size.toFixed(2)}pt${s.tight ? ' tight' : ''}` : 'TOO LONG', s.name);
 fs.writeFileSync(path.join(out, `${name}.json`), JSON.stringify(rows.map((s) => ({ page: s.page + 1, url: s.url })), null, '\t'));
