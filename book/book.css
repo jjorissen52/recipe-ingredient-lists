@@ -1,11 +1,11 @@
-/* US Letter, printed on both sides. The ring side gets the wide margin. */
+/* US Letter, printed on both sides. The spiral side gets the wide margin: coil holes take about 0.4in. */
 @page { size: 8.5in 11in; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root { --ink: #1b2821; --soft: #4b5a51; --line: #c9cfc8; --tomato: #a8321f; --fs: 12.5pt; }
 body { color: var(--ink); font-family: 'Public Sans', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .page { width: 8.5in; height: 11in; padding: 0.5in 0.55in 0.4in; display: flex; flex-direction: column; break-after: page; overflow: hidden; font-size: var(--fs); line-height: 1.42; }
-.left { padding-right: 0.95in; }
-.right { padding-left: 0.95in; }
+.left { padding-right: 0.75in; }
+.right { padding-left: 0.75in; }
 .fit { flex: 1; min-height: 0; overflow: hidden; }
 
 h1 { font: 600 27pt/1.05 Newsreader, serif; letter-spacing: -0.01em; text-wrap: balance; }

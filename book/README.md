@@ -1,6 +1,6 @@
 # Printed recipe book
 
-Turns the recipe files into a US Letter PDF for a double-sided ring notebook. Each recipe opens on two facing pages: what to get out on the left, what to do on the right.
+Turns the recipe files into a US Letter PDF for a double-sided, spiral bound book. Each recipe opens on two facing pages: what to get out on the left, what to do on the right.
 
 ```bash
 npm install

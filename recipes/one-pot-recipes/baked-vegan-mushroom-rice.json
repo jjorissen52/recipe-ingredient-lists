@@ -302,12 +302,12 @@
 						{
 							"kind": "baking-dish",
 							"label": "9x11 baking dish",
-							"note": "The mushrooms brown faster, so check them early. The rice layer is thinner and can dry out: push it all under the broth, cover snugly, and check it early."
+							"note": "The mushrooms brown faster, so check them early. The rice layer is thinner and can dry out: push it all under the stock, cover snugly, and check it early."
 						},
 						{
 							"kind": "pot",
 							"label": "Dutch oven",
-							"note": "Roast the mushrooms uncovered, stirring once. Use the lid instead of foil for the rice. It seals tighter, so hold back 1/4 cup of broth and add only if needed."
+							"note": "Roast the mushrooms uncovered, stirring once. Use the lid instead of foil for the rice. It seals tighter, so hold back 1/4 cup of stock and add only if needed."
 						}
 					]
 				},
@@ -429,7 +429,7 @@
 									"said": "stock"
 								}
 							],
-							"tip": "Whisk the miso smooth in the broth before adding."
+							"tip": "Whisk the miso smooth in the stock before adding."
 						}
 					],
 					"warnings": [
@@ -491,7 +491,7 @@
 				},
 				{
 					"section": "",
-					"text": "This baked mushroom rice is a great side to serve on any festive occasion. You can serve it with veggie meatloaf, and some mushroom gravy.Store in the fridge in a closed container for upto 3 days. Reheat in the microwave or oven. Sprinkle some water or broth, cover and reheat",
+					"text": "This baked mushroom rice is a great side to serve on any festive occasion. You can serve it with veggie meatloaf, and some mushroom gravy.Store in the fridge in a closed container for upto 3 days. Reheat in the microwave or oven. Sprinkle some water or stock, cover and reheat",
 					"adds": [],
 					"warnings": [
 						{
@@ -518,7 +518,7 @@
 						{
 							"kind": "pot",
 							"label": "Dutch oven",
-							"note": "The wide base browns the mushrooms better but spreads the rice thin. Turn the heat to low once it simmers and keep it mostly covered so the broth stays in."
+							"note": "The wide base browns the mushrooms better but spreads the rice thin. Turn the heat to low once it simmers and keep it mostly covered so the stock stays in."
 						}
 					]
 				},
@@ -587,7 +587,7 @@
 				},
 				{
 					"section": "",
-					"text": "Add the drained rice, broth and the rest of the salt, mix, and reduce the heat to low-medium. Partially cover and cook for 16–18 minutes, depending on the rice.",
+					"text": "Add the drained rice, stock and the rest of the salt, mix, and reduce the heat to low-medium. Partially cover and cook for 16–18 minutes, depending on the rice.",
 					"adds": [
 						{
 							"into": "soak",
@@ -606,7 +606,7 @@
 								},
 								{
 									"ingredient": "broth",
-									"said": "broth"
+									"said": "stock"
 								},
 								{
 									"ingredient": "salt",

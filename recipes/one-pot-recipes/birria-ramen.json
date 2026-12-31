@@ -371,7 +371,7 @@
 		{
 			"id": "orange-juice",
 			"section": "For the birria ramen broth",
-			"text": "1/2 cup orange juice (or use more broth and add 1 tablespoon rice vinegar or lime juice)",
+			"text": "1/2 cup orange juice (or use more stock and add 1 tablespoon rice vinegar or lime juice)",
 			"choices": [
 				[
 					{
@@ -420,7 +420,7 @@
 					}
 				]
 			],
-			"note": "or use more broth and add 1 tablespoon rice vinegar or lime juice"
+			"note": "or use more stock and add 1 tablespoon rice vinegar or lime juice"
 		},
 		{
 			"id": "udon-noodles",
@@ -607,7 +607,7 @@
 				},
 				{
 					"section": "",
-					"text": "Remove half or more of this tofu/mushroom mixture to use as a topping later on. To the remaining mixture, add the ginger-garlic paste, tomato paste, the remaining spice mixture, and flour, and mix really well. Add 1/2 cup of broth and mix in so that the flour dissolves and there are no lumps.",
+					"text": "Remove half or more of this tofu/mushroom mixture to use as a topping later on. To the remaining mixture, add the ginger-garlic paste, tomato paste, the remaining spice mixture, and flour, and mix really well. Add 1/2 cup of the water or stock and mix in so that the flour dissolves and there are no lumps.",
 					"adds": [
 						{
 							"into": "rest",
@@ -645,18 +645,19 @@
 								{
 									"ingredient": "water",
 									"portion": "1/9",
-									"said": "1/2 cup of broth"
+									"said": "1/2 cup of the water or stock"
 								}
 							]
 						}
 					],
 					"scales": [
 						"1/2 cup"
-					]
+					],
+					"original": "Remove half or more of this tofu/mushroom mixture to use as a topping later on. To the remaining mixture, add the ginger-garlic paste, tomato paste, the remaining spice mixture, and flour, and mix really well. Add 1/2 cup of broth and mix in so that the flour dissolves and there are no lumps."
 				},
 				{
 					"section": "",
-					"text": "Continue to cook for a minute to cook the flour. Then add in the salt, broth, and orange juice and mix really well. Bring the mixture to a rolling boil and add the noodles and mix them in. Continue to cook until the noodles are cooked to your preference. This can take anywhere from 3-7 minutes. Check the noodles in between to see if they are done. Carefully taste the broth and adjust salt and tang as needed. Switch off the heat.",
+					"text": "Continue to cook for a minute to cook the flour. Then add in the salt, the rest of the water or stock, and orange juice and mix really well. Bring the mixture to a rolling boil and add the noodles and mix them in. Continue to cook until the noodles are cooked to your preference. This can take anywhere from 3-7 minutes. Check the noodles in between to see if they are done. Carefully taste the broth and adjust salt and tang as needed. Switch off the heat.",
 					"adds": [
 						{
 							"into": "pot",
@@ -668,7 +669,7 @@
 								{
 									"ingredient": "water",
 									"portion": "8/9",
-									"said": "broth"
+									"said": "the rest of the water or stock"
 								},
 								{
 									"ingredient": "orange-juice",
@@ -685,7 +686,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Continue to cook for a minute to cook the flour. Then add in the salt, broth, and orange juice and mix really well. Bring the mixture to a rolling boil and add the noodles and mix them in. Continue to cook until the noodles are cooked to your preference. This can take anywhere from 3-7 minutes. Check the noodles in between to see if they are done. Carefully taste the broth and adjust salt and tang as needed. Switch off the heat."
 				},
 				{
 					"section": "",

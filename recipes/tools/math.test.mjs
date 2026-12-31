@@ -412,3 +412,12 @@ test('the shopping list says stock when the recipe says stock, and broth when it
 	const soup = shop(pick('creamy-tortellini-soup'), pick('vegan-french-onion-soup'));
 	assert.deepEqual([soup.stock.label, soup.broth.label], ['Vegetable stock', 'Vegetable broth']);
 });
+
+test('steps call stock and broth what the ingredient list calls them', () => {
+	const other = { stock: /\bbroth\b/i, broth: /\bstock\b/i };
+	for (const recipe of recipes) for (const method of getRecipePreparations(recipe)) for (const step of method.steps) for (const { add } of step.adds ?? []) for (const { ingredient, said } of add) {
+		const items = recipe.ingredients.find((x) => x.id === ingredient)?.choices?.flat().map((x) => x.item) ?? [];
+		const word = ['stock', 'broth'].filter((x) => items.includes(x));
+		if (word.length === 1 && said) assert.doesNotMatch(said, other[word[0]], `${recipe.slug}: ${said}`);
+	}
+});
