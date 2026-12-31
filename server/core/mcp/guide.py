@@ -28,7 +28,8 @@ and in the printed book, and the owner publishes it to a public GitHub Pages sit
 3. check_recipe finds problems without saving. save_recipe saves a suggestion. For a small change to an existing
    recipe, use edit_recipe.
 4. Read book_pages in the answer. If the pages don't fit, shorten asides or use the book settings (below).
-5. Give the person the preview link, and photo_link's link if there's no photo yet.
+5. Give the person the preview link. If they attached a photo to the chat, use add_photo. Otherwise ask for one, or
+   give them photo_link's link. A photo changes the suggestion, so review it again before approving.
 6. Never guess at something the source or the person didn't say. Ask, or note it under "questions".
 
 House style:

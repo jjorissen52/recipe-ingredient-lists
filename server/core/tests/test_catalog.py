@@ -245,3 +245,30 @@ def test_a_saved_recipe_has_to_say_its_diet(guest):
     with pytest.raises(RecipeError, match="look vegetarian"):
         catalog.save(guest, {**plain, "diet": "vegan"})
     assert catalog.save(guest, {**plain, "diet": "vegetarian"}).recipe["diet"] == "vegetarian"
+
+
+def test_a_photo_for_an_approved_recipe_needs_nothing_else(guest):
+    raw = io.BytesIO()
+    Image.new("RGB", (800, 800), "green").save(raw, "PNG")
+    s = catalog.set_photo(guest, "one-pot-recipes/schezwan-tofu", photos.store(raw.getvalue()))  # says no diet
+    assert s.note == "New photo" and not catalog.review(s.pk)["changes"] and not catalog.review(s.pk)["out_of_date"]
+
+
+@pytest.mark.parametrize(
+    "url",
+    ["http://example.com/a.jpg", "https://127.0.0.1/a", "https://localhost/a", "https://10.0.0.5/a", "https://169.254.169.254/x",
+     "https://[::1]/a", "https://[::ffff:10.0.0.5]/a", "https://example.com:8443/a", "https://me@example.com/a", "file:///etc/passwd", ""],
+)  # fmt: skip
+def test_photos_are_never_fetched_from_this_network(url):
+    with pytest.raises(RecipeError):
+        photos.fetch(url)
+
+
+def test_a_name_that_leads_home_is_refused(monkeypatch):
+    monkeypatch.setattr(
+        photos.socket,
+        "getaddrinfo",
+        lambda *a, **k: [(0, 0, 0, "", ("93.184.216.34", 443)), (0, 0, 0, "", ("192.168.1.4", 443))],
+    )
+    with pytest.raises(RecipeError, match="public web"):
+        photos.fetch("https://sneaky.example/a.jpg")

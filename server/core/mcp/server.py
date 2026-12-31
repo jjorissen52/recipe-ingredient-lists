@@ -9,7 +9,7 @@ import asyncio
 import json
 import re
 from collections.abc import Callable
-from typing import Any
+from typing import Annotated, Any
 
 from django.conf import settings
 from django.db import close_old_connections
@@ -18,18 +18,30 @@ from mcp.server.auth.middleware.auth_context import get_access_token
 from mcp.server.auth.settings import AuthSettings
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import CallToolResult, TextContent, ToolAnnotations
-from pydantic import AnyHttpUrl
+from pydantic import AnyHttpUrl, WithJsonSchema
 
 from core.mcp import guide
 from core.mcp.tokens import DotTokenVerifier
 from core.models import Event, Snapshot, Suggestion, User
-from core.services import builds, catalog, household, node, publish
+from core.services import builds, catalog, household, node, photos, publish
 from core.services.errors import RecipeError
 
 READ = ToolAnnotations(read_only_hint=True)
 WRITE = ToolAnnotations(read_only_hint=False, destructive_hint=False)
 DECISION = ToolAnnotations(read_only_hint=False, destructive_hint=True)
 SITE = settings.PUBLIC_URL + settings.SITE_PATH
+# The shape ChatGPT fills in for a file attached to the chat, named in the tool's "openai/fileParams".
+AttachedFile = Annotated[
+    dict[str, Any],
+    WithJsonSchema(
+        {
+            "type": "object",
+            "properties": {name: {"type": "string"} for name in ("download_url", "file_id", "mime_type", "file_name")},
+            "required": ["download_url", "file_id"],
+            "additionalProperties": False,
+        }
+    ),
+]
 
 
 async def _call(fn: Callable[..., Any], *args: Any, **kwargs: Any) -> str:
@@ -261,10 +273,26 @@ async def edit_recipe(recipe: str, changes_json: str, note: str = "") -> str:
     return await _call(lambda: _saved(catalog.edit(_user(), recipe, _json(changes_json, "changes_json", list), note)))
 
 
+@mcp.tool(annotations=WRITE, structured_output=False, meta={"openai/fileParams": ["photo"]})
+async def add_photo(recipe: str, photo: AttachedFile) -> str:
+    """Puts a photo the person attached to this chat on a recipe. It joins the recipe's waiting suggestion, or makes one
+    for a recipe in the main list, and replaces a photo sent before. If your app can't pass attached files, use photo_link."""
+
+    def work() -> dict[str, Any]:
+        user, rid = _user(), catalog.full_id(recipe)
+        if not catalog.waiting_for(rid):
+            _find(rid)
+        s = catalog.set_photo(user, rid, photos.store(photos.fetch(str(photo.get("download_url", "")))))
+        builds.site.changed()
+        return {"photo_added": True, **_summary(s), "next": "The preview page shows it in about 20 seconds."}
+
+    return await _call(work)
+
+
 @mcp.tool(annotations=WRITE, structured_output=False)
 async def photo_link(recipe: str) -> str:
-    """A link for the person to open on their phone and pick a photo. Works once, for a day. The photo joins the
-    recipe's waiting suggestion, or makes one."""
+    """For when add_photo can't be used: a link for the person to open and pick a photo themselves. Give them the whole
+    link; don't open it. Works once, for a day. The photo joins the recipe's waiting suggestion, or makes one."""
 
     def work() -> dict[str, Any]:
         user, rid = _user(), catalog.full_id(recipe)

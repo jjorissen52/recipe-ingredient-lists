@@ -282,7 +282,15 @@ def set_photo(user: User, recipe_id: str, photo: Photo) -> Suggestion:
     if not (s := waiting_for(recipe_id)):
         if not (recipe := _approved_recipe(recipe_id)):
             raise RecipeError(f"there is no recipe {recipe_id}")
-        s = save(user, recipe, "New photo")
+        # The recipe itself is already approved, so it isn't checked again.
+        s = Suggestion(
+            recipe_id=recipe_id,
+            kind=Suggestion.Kind.CHANGE,
+            recipe=recipe,
+            base=digest(recipe),
+            note="New photo",
+            created_by=user,
+        )
     _may_edit(user, s)
     if s.kind == Suggestion.Kind.REMOVE:
         raise RecipeError("that recipe has a removal waiting")

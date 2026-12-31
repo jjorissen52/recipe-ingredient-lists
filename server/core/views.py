@@ -205,7 +205,7 @@ def photo_page(request: HttpRequest, token: str) -> HttpResponse:
         try:
             if not sent:
                 raise RecipeError("Pick a photo first.")
-            if sent.size > 25 * 1024 * 1024:
+            if sent.size > photos.BIGGEST:
                 raise RecipeError("That photo is over 25 MB.")
             catalog.set_photo(link.user, link.recipe_id, photos.store(sent.read()))
         except RecipeError as e:
