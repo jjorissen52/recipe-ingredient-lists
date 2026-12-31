@@ -93,15 +93,29 @@ function swapNotes(recipe, method) {
 const warningsAt = (method, i) => method.steps.flatMap((s) => s.steps)[i].warnings ?? [];
 const stepTexts = (method) => method.steps.flatMap((s) => s.steps).map((s) => s.text ?? s);
 
-/* A version close enough to the main one to be a note: only the steps that change.
-   `short` holds hand-shortened wording for a step, to save room. */
+/* A way to cook it that's close enough to be a note: only the steps that change.
+   `short` holds hand-shortened wording for a step, to save room. `instead` holds
+   the whole note by step of the printed page, for when the steps don't line up. */
 function methodNotes(recipe, main, notes) {
-	const boxes = notes.map(({ method: id, short = {} }) => {
+	const boxes = notes.map(({ method: id, short = {}, instead }) => {
 		const other = getRecipePreparations(recipe).find((p) => p.id === id);
+		if (!other) throw new Error(`${recipe.slug} has no version called "${id}"`);
 		const [a, b] = [stepTexts(main), stepTexts(other)];
-		if (a.length !== b.length) throw new Error(`${recipe.slug}: "${id}" has a different number of steps, so give it its own pages`);
-		const changed = b.map((text, i) => (text === a[i] ? '' : `<p><b class="step">${i + 1}</b> ${esc(short[i + 1] ?? text)}${warningsAt(other, i).map((w) => ` ${SIGN} <strong>${esc(w.text)}</strong>`).join('')}</p>`)).join('');
-		return `<section class="instead"><h3>${esc(other.label)} instead</h3>${changed}</section>`;
+		const row = (n, text, warnings) => `<p><b class="step">${n}</b> ${esc(text)}${warnings.map((w) => ` ${SIGN} <strong>${esc(w.text)}</strong>`).join('')}</p>`;
+		let changed;
+		if (instead) {
+			const steps = Object.keys(instead).map(Number).sort((x, y) => x - y);
+			if (!steps.length || steps.some((n) => !a[n - 1])) throw new Error(`${recipe.slug}: "instead" for "${id}" has to use step numbers from 1 to ${a.length}`);
+			// Its own warnings go with the last change, except the ones the page already has.
+			const known = new Set(a.flatMap((_, i) => warningsAt(main, i)).map((w) => w.text));
+			const extra = b.flatMap((_, i) => warningsAt(other, i)).filter((w) => !known.has(w.text));
+			changed = steps.map((n, i) => row(n, instead[n], i === steps.length - 1 ? extra : [])).join('');
+		} else {
+			if (a.length !== b.length) throw new Error(`${recipe.slug}: "${id}" has a different number of steps, so write its note with "instead", or give it its own pages`);
+			changed = b.map((text, i) => (text === a[i] ? '' : row(i + 1, short[i + 1] ?? text, warningsAt(other, i)))).join('');
+		}
+		const way = getMethodGroups(getRecipePreparations(recipe)).flatMap((g) => g.ways).find((x) => x.id === id).label;
+		return `<section class="instead"><h3>${esc(way)} instead</h3>${changed}</section>`;
 	});
 	return `<div class="others">${boxes.join('')}</div>`;
 }
@@ -173,6 +187,11 @@ async function spread(entry, methodId, page) {
 	const notes = bowlNotes(method, bowls);
 	const swaps = swapNotes(recipe, method);
 	const version = methods.length > 1 ? method.label : '';
+	// A note belongs with the printed version it's a way to cook.
+	const groups = getMethodGroups(methods);
+	const groupOf = (id) => groups.find((g) => g.ways.some((way) => way.id === id));
+	const pages = [methods[0].id, ...(entry.also ?? [])];
+	const notesHere = (entry.notes ?? []).filter((n) => (pages.find((id) => groupOf(id) === groupOf(n.method)) ?? pages[0]) === method.id);
 	const online = moreOnline(methods, [methods[0].id, ...(entry.also ?? []), ...(entry.notes ?? []).map((n) => n.method)]);
 	const band = versionBand(methods, [methods[0].id, ...(entry.also ?? [])], method.id, page);
 	return {
@@ -204,7 +223,7 @@ async function spread(entry, methodId, page) {
 	<div class="top"><h2>Method</h2><div class="scan"><p>Scan to add this ${version ? 'version' : 'recipe'} to your shopping list, or cook from your phone.${web ? `<br><b>Preview: opens ${esc(new URL(SITE).hostname)}</b>` : ''}</p><a href="${esc(url)}">${qr}</a></div></div>
 	<div class="fit">
 		${stepList(method, bowls, lines)}
-		${!methodId && entry.notes?.length ? methodNotes(recipe, method, entry.notes) : ''}
+		${notesHere.length ? methodNotes(recipe, method, notesHere) : ''}
 		<div class="jot"><h3>Notes</h3></div>
 	</div>
 	${warningNotes(method, bowls, lines)}

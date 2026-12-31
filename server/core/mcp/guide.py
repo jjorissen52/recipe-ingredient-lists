@@ -44,6 +44,10 @@ House style:
 Book settings (book_json on save_recipe), all optional:
 - {"also": ["stovetop"]} gives another method its own two pages.
 - {"notes": [{"method": "baked", "short": {"3": "Shorter wording for step 3."}}]} prints a method as a short note.
+  Only the steps that differ are shown, so both need the same number of steps. When they don't, write the note yourself,
+  by step of the printed version: {"notes": [{"method": "dutch-oven", "instead": {"1": "Heat the oven to 325 F first.",
+  "5": "Cover and braise for 2 hours."}}]}. Cover everything that changes, in few words.
+- For a recipe with versions and pots, a good book has each version in "also" for one pot, and a note for each other pot.
 - {"leaveOut": [" An aside, word for word."]} drops asides from the printed page only.
 """,
     "approving": """\
