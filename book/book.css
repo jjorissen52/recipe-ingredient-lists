@@ -71,8 +71,9 @@ ol { list-style: none; }
 .warnings p { display: grid; grid-template-columns: auto 0.7em 1fr; column-gap: 3pt; }
 .warnings p + p { margin-top: 3pt; }
 
-.jot { margin-top: 24px; background: repeating-linear-gradient(transparent 0 25px, var(--line) 25px 26px); }
-.jot h3 { display: inline-block; padding-right: 6pt; background: #fff; }
+.jot { position: relative; margin-top: 24px; }
+.jot i { display: block; height: 26px; border-bottom: 0.75pt solid var(--line); }
+.jot h3 { position: absolute; top: 5px; left: 0; margin: 0; }
 
 .tight { line-height: 1.34; }
 .tight header { margin-bottom: 0.1in; }

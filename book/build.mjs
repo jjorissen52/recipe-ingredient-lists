@@ -345,6 +345,8 @@ function fitPages(smallest) {
 		const spare = box.getBoundingClientRect().bottom - last;
 		if (jot && spare > 140) {
 			jot.style.height = `${spare - 24}px`;
+			// Real lines: some PDF software drops a patterned background.
+			for (let y = 26; y <= spare - 24; y += 26) jot.append(document.createElement('i'));
 			box.append(jot);
 		}
 		return { name: sheet.dataset.name, size: Math.max(size, smallest), fits: ok, tight: sheet.classList.contains('tight') };
