@@ -13,6 +13,7 @@
 		buildShoppingSummary,
 		describeIncrease,
 		getBestVersions,
+		getMethodPickers,
 		isGlutenFree,
 		searchRecipesByHave,
 		shoppingText
@@ -37,9 +38,11 @@
 	let { data } = $props();
 
 	const index = buildRecipeIndex(data.recipes);
+	// Suggested recipes can be on the list, but aren't offered here until they're approved.
+	const offered = index.filter((recipe) => !recipe.suggested);
 	const categories = [];
 	const categoryCounts = new Map();
-	for (const recipe of index) {
+	for (const recipe of offered) {
 		const category = recipe.group || 'Other';
 		if (!categoryCounts.has(category)) {
 			categoryCounts.set(category, 0);
@@ -137,12 +140,12 @@
 
 	/* How well every other recipe fits the list, in the version that adds the least. */
 	let impacts = $derived(
-		new Map(selected.length ? getBestVersions(index, selectedRecipes, diet).map((match) => [match.recipe.idx, match]) : [])
+		new Map(selected.length ? getBestVersions(offered, selectedRecipes, diet).map((match) => [match.recipe.idx, match]) : [])
 	);
 
 	let filteredRecipes = $derived.by(() => {
 		const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-		return index.filter((recipe) => {
+		return offered.filter((recipe) => {
 			if (activeCategory !== 'all' && (recipe.group || 'Other') !== activeCategory) return false;
 			if (diet === 'gluten-free' && !recipe.variants.some((variant) => isGlutenFree(recipe, variant.id))) return false;
 			return tokens.every((token) => recipe.searchText.includes(token));
@@ -151,13 +154,13 @@
 
 	/* Best fit first: shares something, then fewest new ingredients. Ones already on the list go last. */
 	let bestOrder = $derived.by(() => {
-		if (!selected.length) return index.map((recipe) => recipe.idx);
+		if (!selected.length) return offered.map((recipe) => recipe.idx);
 		const rank = (idx) => {
 			const fit = impacts.get(idx);
 			if (!fit) return [2, 0, 0];
 			return [fit.coveredCount || fit.possibleCount ? 0 : 1, fit.newCount, -fit.coveredCount];
 		};
-		return index
+		return offered
 			.map((recipe) => ({ idx: recipe.idx, by: rank(recipe.idx) }))
 			.sort((a, b) => a.by[0] - b.by[0] || a.by[1] - b.by[1] || a.by[2] - b.by[2])
 			.map(({ idx }) => idx);
@@ -188,7 +191,7 @@
 
 	let haveSearch = $derived(
 		searchRecipesByHave(
-			index,
+			offered,
 			haveInput,
 			{ ...Object.fromEntries(index.map((recipe) => [recipe.idx, dietVariant(recipe)])), ...haveVariantChoices },
 			havePrepChoices
@@ -370,7 +373,7 @@
 									<div class="selection-recipe__controls">
 										{#if recipe.variants.length > 1}
 											<label class="selection-control">
-												<span class="selection-control__label">Version</span>
+												<span class="selection-control__label">Made as</span>
 												<select
 													class="selection-control__select"
 													value={recipe.variantId}
@@ -383,21 +386,21 @@
 												</select>
 											</label>
 										{/if}
-										{#if recipe.preparations.length > 1}
+										{#each getMethodPickers(recipe.preparations, recipe.prepId) as picker (picker.label)}
 											<label class="selection-control">
-												<span class="selection-control__label">Method</span>
+												<span class="selection-control__label">{picker.label}</span>
 												<select
 													class="selection-control__select"
-													value={recipe.prepId}
+													value={picker.value}
 													onchange={(event) =>
 														setPreparation(recipe.idx, event.currentTarget.value)}
 												>
-													{#each recipe.preparations as preparation}
-														<option value={preparation.id}>{preparation.label}</option>
+													{#each picker.options as option (option.label)}
+														<option value={option.id}>{option.label}</option>
 													{/each}
 												</select>
 											</label>
-										{/if}
+										{/each}
 										{#if recipe.cookware.length > 1}
 											<label class="selection-control">
 												<span class="selection-control__label">Cook it in</span>
@@ -564,7 +567,7 @@
 								aria-pressed={activeCategory === 'all'}
 								onclick={() => (activeCategory = 'all')}
 							>
-								All <span>{index.length}</span>
+								All <span>{offered.length}</span>
 							</button>
 							{#each categories as category}
 								<button
@@ -772,7 +775,7 @@
 									<div class="choices">
 										{#if result.recipe.variants.length > 1}
 											<label>
-												<span>Variant</span>
+												<span>Made as</span>
 												<select
 													value={result.variantId}
 													onchange={(event) => {
@@ -786,22 +789,22 @@
 												</select>
 											</label>
 										{/if}
-										{#if result.recipe.preparations.length > 1}
+										{#each getMethodPickers(result.recipe.preparations, result.preparationId) as picker (picker.label)}
 											<label>
-												<span>Preparation</span>
+												<span>{picker.label}</span>
 												<select
-													value={result.preparationId}
+													value={picker.value}
 													onchange={(event) => {
 														havePrepChoices = { ...havePrepChoices, [result.recipe.idx]: event.currentTarget.value };
 														setPreparation(result.recipe.idx, event.currentTarget.value); // if it's already on the list
 													}}
 												>
-													{#each result.recipe.preparations as preparation}
-														<option value={preparation.id}>{preparation.label}</option>
+													{#each picker.options as option (option.label)}
+														<option value={option.id}>{option.label}</option>
 													{/each}
 												</select>
 											</label>
-										{/if}
+										{/each}
 									</div>
 										{/if}
 										<RecipePreview recipe={result.recipe} compact />

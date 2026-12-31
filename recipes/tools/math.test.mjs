@@ -6,7 +6,7 @@ import path from 'node:path';
 import { toSite } from './build-site-data.mjs';
 import {
 	buildRecipeIndex, cookIn, buildShoppingSummary, buildTerms, findAmounts, describeIncrease, getLooseTips, getMatches, getRecipeImpact, getSharedBowls, getRecipePreparations, getUses, markSteps, isGlutenFree,
-	labelWeight, readAmount, resolveIngredients, scaleSteps, scaleText, searchRecipesByHave, shoppingText, getCookware, getRecipeVariants, getMethodGroups } from '../../frontend/src/lib/recipe-math.js';
+	labelWeight, readAmount, resolveIngredients, scaleSteps, scaleText, searchRecipesByHave, shoppingText, getCookware, getRecipeVariants, getMethodGroups, getMethodPickers } from '../../frontend/src/lib/recipe-math.js';
 import { aisleFor, OTHER_AISLE } from '../../frontend/src/lib/aisles.js';
 
 const dir = path.join(import.meta.dirname, '../one-pot-recipes');
@@ -452,4 +452,13 @@ test('dividing something added to taste shows no amounts', () => {
 	const uses = (amount) => getUses({ id: 's', items: [{ item: 'salt', amount, unit: amount ? 'tsp' : null }] }, { moments }, []).map((u) => u.text);
 	assert.deepEqual(uses(null), ['', '']);
 	assert.match(uses({ min: 1, max: 1 })[0], /1\/2 tsp/);
+});
+
+test('switching versions keeps the pot when it can', () => {
+	const methods = ['Classic · Instant Pot', 'Classic · Dutch oven', 'Tomato · Dutch oven', 'Tomato · Slow cooker'].map((label, i) => ({ id: `m${i}`, label }));
+	const [versions, ways] = getMethodPickers(methods, 'm1');
+	assert.deepEqual([versions.value, versions.options.map((o) => o.id), ways.options.map((o) => o.id)], ['m1', ['m1', 'm2'], ['m0', 'm1']]);
+	assert.deepEqual(getMethodPickers(methods, 'm0')[0].options.map((o) => o.id), ['m0', 'm2']); // no Instant Pot, so its first
+	assert.deepEqual(getMethodPickers([methods[0]], 'm0'), []);
+	assert.deepEqual(getMethodPickers([{ id: 'a', label: 'Baked', equipment: [{ label: 'Oven' }] }, { id: 'b', label: 'Stovetop', equipment: [] }], 'b').map((p) => p.label), ['Method']);
 });

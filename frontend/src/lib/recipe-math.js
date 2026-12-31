@@ -403,6 +403,16 @@ export function getMethodGroups(methods) {
 	return [...groups].map(([name, ways]) => ({ name, ways }));
 }
 
+/** The pickers to show for the method in use. Every option is a method's id, and another version keeps the pot if it can. */
+export function getMethodPickers(methods, currentId) {
+	const groups = getMethodGroups(methods);
+	const now = groups.find((group) => group.ways.some((way) => way.id === currentId)) || groups[0];
+	const way = now.ways.find((x) => x.id === currentId) || now.ways[0];
+	const versions = groups.map((group) => ({ id: (group === now ? way : group.ways.find((x) => x.label === way.label) || group.ways[0]).id, label: group.name }));
+	return [{ label: 'Version', options: versions }, { label: 'Method', options: now.ways }]
+		.filter(({ options }) => options.length > 1).map((picker) => ({ ...picker, value: way.id }));
+}
+
 /* True when the buttons already say everything the line does. */
 function saysNoMore(text, choices) {
 	const words = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').match(/[a-z]+/g) || [];

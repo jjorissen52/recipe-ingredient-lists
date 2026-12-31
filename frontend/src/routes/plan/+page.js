@@ -7,6 +7,6 @@ export async function load({ fetch }) {
 	const recipes = await response.json();
 
 	return {
-		recipes: recipes.filter((recipe) => !recipe.suggested)
+		recipes // the page needs the suggested ones too, in case one is on the list
 	};
 }
