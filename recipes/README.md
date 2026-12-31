@@ -64,9 +64,9 @@ Anything that could hurt someone or break a dish goes in the step's `warnings`, 
 
 A piece of equipment can have `standIns`: a `label`, a `kind` and a `note` on what to do differently in this dish. Sizes assume the household's 5 quart Dutch oven and its dishes: two 9x11 and one 9x13. Only one piece of equipment per method can have them, so the site asks one question. If one pot does the job of two, list the other's id in `alsoReplaces` and write the note for cooking the whole dish in it. When someone picks a stand-in, its `overrides` change ingredient amounts (same shape as a method's) and its `stepChanges` (`step`, `from`, `to`) reword the steps. The note still has to make sense alone, because the book prints only the note.
 
-## Gluten-free
+## Diets
 
-`glutenFree` is `as-written`, or `variant` when the recipe has a gluten-free entry in `variants` that swaps ingredients. Recipes are written with regular dairy. The `vegan` entry in `variants` holds the original dairy-free wording, with `choices` where there is more than one pick. A recipe without that entry has no dairy and is vegan as written. The site adds a combined vegan and gluten-free version by itself; a gluten-free swap that contains dairy carries its own `vegan` wording. `originalTitle` keeps the name a recipe came with. Miso, stock and similar products vary by brand, so check labels.
+`glutenFree` is `as-written`, or `variant` when the recipe has a gluten-free entry in `variants` that swaps ingredients. Recipes are written with regular dairy. The `vegan` entry in `variants` holds the original dairy-free wording, with `choices` where there is more than one pick. `diet` says what the recipe is as written: `vegan`, `vegetarian` (dairy, egg or honey, no meat) or `omnivore`. A recipe without a `vegan` entry has to have it. The badge on the site comes from it. The site adds a combined vegan and gluten-free version by itself; a gluten-free swap that contains dairy carries its own `vegan` wording. `originalTitle` keeps the name a recipe came with. Miso, stock and similar products vary by brand, so check labels.
 
 ## Open questions
 

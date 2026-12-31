@@ -236,3 +236,12 @@ def test_every_page_opens_and_signing_out_lands_somewhere(client, owner):
         assert client.get(f"/{path}").status_code == 200, path
     out = client.post("/accounts/logout/", follow=True)
     assert out.status_code == 200 and b"Use a passkey" in out.content
+
+
+def test_a_saved_recipe_has_to_say_its_diet(guest):
+    plain = beans(variants=[])
+    with pytest.raises(RecipeError, match="say what it is"):
+        catalog.save(guest, plain)
+    with pytest.raises(RecipeError, match="look vegetarian"):
+        catalog.save(guest, {**plain, "diet": "vegan"})
+    assert catalog.save(guest, {**plain, "diet": "vegetarian"}).recipe["diet"] == "vegetarian"

@@ -355,12 +355,27 @@ export function getSharedBowls(preparation, lines) {
 
 /* -------------------------------------- One recipe, with everything chosen --- */
 
+const PLANT = /\b(?:non-dairy|dairy-free|vegan|vegetarian|plant-based|plant|meatless|egg-free|almond|cashew|coconut|oat|soy|rice|hemp|peanut|nut|seed|sunflower|cocoa|shea)\b/i;
+const MEAT = /\b(?:meat|meatloaf|meatballs?|beef|veal|pork|ham|bacon|prosciutto|pancetta|salami|pepperoni|chorizo|sausages?|lamb|chicken|turkey|duck|fish|salmon|tuna|cod|anchov(?:y|ies)|shrimp|prawns?|crab|clams?|oysters?|gelatin|lard|worcestershire(?: sauce)?)\b/i;
+const DAIRY_OR_EGG = /\b(?:milk|half-and-half|cream|creme|butter|buttermilk|ghee|yogurt|cheese|parmesan|mozzarella|ricotta|cheddar|feta|gruyere|provolone|mascarpone|paneer|eggs?|mayonnaise|mayo|honey|whey)\b/i;
+
+/** What a recipe is as written: what it says, or else the strictest diet its ingredients allow. */
+export function getDiet(recipe) {
+	if (recipe.diet) return recipe.diet;
+	const items = (recipe.ingredients || []).flatMap((x) => (x.choices?.[0] || []).map((i) => i.item)).filter((item) => !PLANT.test(item));
+	if (items.some((item) => MEAT.test(item))) return 'omnivore';
+	if ((recipe.variants || []).some((v) => v.id === 'vegan') || items.some((item) => DAIRY_OR_EGG.test(item))) return 'vegetarian';
+	return 'vegan';
+}
+const DIET_LABELS = { vegan: 'Vegan', vegetarian: 'Vegetarian', omnivore: 'With meat' };
+
 export function getRecipeVariants(recipe) {
 	const variants = recipe.variants || [];
 	// Recipes prepared for the planner already carry the version they are written as.
 	if (variants.some((variant) => variant.asWritten)) return variants;
 	const vegan = variants.find((variant) => variant.id === 'vegan');
-	const usual = vegan ? { id: 'vegetarian', label: 'Vegetarian' } : { id: 'vegan', label: 'Vegan' };
+	const diet = getDiet(recipe);
+	const usual = { id: diet, label: DIET_LABELS[diet] };
 	const glutenFree = variants.find((variant) => variant.id === 'gluten-free');
 	// One pick covers both diets, so nobody has to choose between them.
 	const both = vegan && glutenFree ? [{

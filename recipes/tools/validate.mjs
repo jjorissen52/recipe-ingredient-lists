@@ -1,5 +1,5 @@
 // Checks one recipe. Returns a list of problems; empty means it is safe to publish.
-import { findWords } from '../../frontend/src/lib/recipe-math.js';
+import { findWords, getDiet } from '../../frontend/src/lib/recipe-math.js';
 
 const FRACTION = /^(\d+)\/(\d+)$/;
 const KINDS = ['air-fryer', 'baking-dish', 'baking-sheet', 'blender', 'bowl', 'cover', 'grinder', 'oven', 'pan', 'pot', 'pressure-cooker', 'serving', 'skillet', 'strainer'];
@@ -26,6 +26,14 @@ export function validateRecipe(r) {
 
 	if (!['as-written', 'variant'].includes(r.glutenFree)) add('glutenFree must be "as-written" or "variant"');
 	if (r.glutenFree === 'variant' && !r.variants?.some((v) => v.id === 'gluten-free')) add('no gluten-free variant');
+
+	const DIETS = ['vegan', 'vegetarian', 'omnivore'];
+	if (r.diet !== undefined && !DIETS.includes(r.diet)) add(`diet must be ${DIETS.join(', ')}`);
+	else if (r.diet) {
+		const found = getDiet({ ...r, diet: undefined });
+		if (DIETS.indexOf(r.diet) < DIETS.indexOf(found)) add(`diet says ${r.diet}, but the ingredients look ${found}. If one is a plant version, say so in its item, like "vegan butter"`);
+		if (r.variants?.some((v) => v.id === r.diet)) add(`diet is already ${r.diet}, so it can't have a ${r.diet} variant too`);
+	}
 
 	const usedAnywhere = new Set();
 	const byId = new Map();

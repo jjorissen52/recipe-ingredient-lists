@@ -421,3 +421,15 @@ test('steps call stock and broth what the ingredient list calls them', () => {
 		if (word.length === 1 && said) assert.doesNotMatch(said, other[word[0]], `${recipe.slug}: ${said}`);
 	}
 });
+
+test('a recipe is only called vegan when it is', () => {
+	const made = (items, more = {}) => ({ ingredients: [{ id: 'a', text: 'x', choices: [items.map((item) => ({ item }))] }], ...more });
+	const badge = (recipe) => getRecipeVariants(recipe)[0].label;
+	assert.equal(badge(made(['ricotta', 'egg', 'vegan sausage'])), 'Vegetarian');
+	assert.equal(badge(made(['vegan butter', 'coconut milk', 'peanut butter', 'eggplant', 'butternut squash', 'cashew cream'])), 'Vegan');
+	assert.equal(badge(made(['ground beef (80% lean)', 'vegan sausage'])), 'With meat');
+	assert.equal(badge(made(['tofu'], { diet: 'vegetarian' })), 'Vegetarian');
+	assert.equal(badge(made(['tofu'], { variants: [{ id: 'vegan', swaps: {} }] })), 'Vegetarian');
+	// Every recipe from before keeps the badge it had.
+	for (const r of recipes) assert.equal(badge(r), (r.variants ?? []).some((v) => v.id === 'vegan') ? 'Vegetarian' : 'Vegan', r.slug);
+});

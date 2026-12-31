@@ -17,6 +17,9 @@ const commands = {
 		let problems;
 		try { problems = validateRecipe(recipe); if (!problems.length) toSite(recipe); }
 		catch (error) { problems = [...(problems ?? []), `the recipe's shape is wrong: ${error.message}`]; }
+		// Older recipes are worked out from their ingredients. Anything saved now has to say.
+		if (recipe?.ingredients && !recipe.diet && !recipe.variants?.some((v) => v.id === 'vegan'))
+			problems.push('say what it is as written: "diet": "vegan", "vegetarian" (dairy, egg or honey, no meat) or "omnivore"');
 		return { problems };
 	},
 

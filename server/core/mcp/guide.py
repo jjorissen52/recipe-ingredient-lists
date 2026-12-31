@@ -33,6 +33,7 @@ and in the printed book, and the owner publishes it to a public GitHub Pages sit
 
 House style:
 - Regular dairy is the default, and the cooking is vegetarian. Keep a "vegan" variant when the source was vegan.
+  Without one, set "diet" to what the recipe is as written: vegan, vegetarian or omnivore.
 - Short dish names. Use an existing category from list_recipes unless none fits.
 - Stock and broth are different ingredients. Use the recipe's word in the ingredients and in the steps.
 - Safety warnings are light heads-ups. They never contradict the step.
