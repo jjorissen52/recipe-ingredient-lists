@@ -341,7 +341,10 @@ export function getSharedBowls(preparation, lines) {
 			if (!line || apart.includes(id)) return [];
 			const measured = line.items.filter((x) => x.amount && !x.can); // a can gets poured, not measured
 			const part = portion?.match(/^(\d+)\/(\d+)$/);
-			if (portion && !part) return portion === 'rest' ? measured.map((x) => ({ id, text: `the rest of the ${itemName({ ...x, amount: null })}` })) : [];
+			if (portion && !part) {
+				const share = { rest: 'the rest', most: 'most' }[portion];
+				return share ? measured.map((x) => ({ id, text: `${share} of the ${itemName({ ...x, amount: null })}` })) : [];
+			}
 			// The recipe's own words say how to prepare it: "1 cup finely chopped onion".
 			if (!part && measured.length && line.options.length < 2 && measured.length === line.items.length) return [{ id, text: line.display }];
 			return measured.map((x) => ({ id, text: describe(part ? scaleItem(x, part[1] / part[2]) : x) }));

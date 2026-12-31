@@ -384,3 +384,10 @@ test('recipes use regular dairy, and the vegan version has none', () => {
 	const pie = recipes.find((r) => r.slug === '1-hour-masala-vegetable-pot-pies');
 	assert.equal(resolveIngredients(pie, { variantId: 'vegan', pot: '9x11 baking dish' }).find((l) => l.id === 'non-dairy-milk').items[0].amount.min, 2);
 });
+
+test('most of an ingredient shares the bowl it goes into', () => {
+	const recipe = recipes.find((r) => r.slug === 'hash-brown-casserole');
+	const [prep] = getRecipePreparations(recipe);
+	const bowls = getSharedBowls(prep, resolveIngredients(recipe));
+	assert.deepEqual(bowls.map((b) => b.items.find((i) => i.id === 'cheddar').text), ['most of the shredded sharp cheddar', 'the rest of the shredded sharp cheddar']);
+});
