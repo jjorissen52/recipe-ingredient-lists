@@ -367,7 +367,7 @@ export function getDiet(recipe) {
 	if ((recipe.variants || []).some((v) => v.id === 'vegan') || items.some((item) => DAIRY_OR_EGG.test(item))) return 'vegetarian';
 	return 'vegan';
 }
-const DIET_LABELS = { vegan: 'Vegan', vegetarian: 'Vegetarian', omnivore: 'With meat' };
+const DIET_LABELS = { vegan: 'Vegan', vegetarian: 'Vegetarian', omnivore: 'Omnivore' };
 
 export function getRecipeVariants(recipe) {
 	const variants = recipe.variants || [];
