@@ -125,7 +125,7 @@
 				],
 				[
 					{
-						"item": "broth",
+						"item": "stock",
 						"amount": {
 							"min": 4,
 							"max": 4

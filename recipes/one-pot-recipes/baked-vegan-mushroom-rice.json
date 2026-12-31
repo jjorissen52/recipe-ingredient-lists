@@ -211,12 +211,13 @@
 			"choices": [
 				[
 					{
-						"item": "broth",
+						"item": "stock",
 						"amount": {
 							"min": 2.25,
 							"max": 2.25
 						},
-						"unit": "cup"
+						"unit": "cup",
+						"buy": "mushroom or vegetable stock"
 					}
 				]
 			],

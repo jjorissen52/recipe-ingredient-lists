@@ -372,7 +372,7 @@
 				],
 				[
 					{
-						"item": "broth",
+						"item": "stock",
 						"amount": {
 							"min": 1.5,
 							"max": 1.5
@@ -390,7 +390,7 @@
 						"unit": "cup"
 					},
 					{
-						"item": "broth",
+						"item": "stock",
 						"amount": {
 							"min": 0.75,
 							"max": 0.75

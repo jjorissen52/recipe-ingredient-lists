@@ -5,7 +5,7 @@ import { aisleFor } from '../frontend/src/lib/aisles.js';
 const COMMON = 20; // In more recipes than this, a list of names is no help.
 
 /* "Dried basil" belongs beside "Fresh basil", under B. */
-const LEADING = /^((?:(?:plain|unsweetened|non-dairy|vegan|raw|shelled|dried|fresh|ground|whole|cooked|diced|green|red|white|black|baby|split|no-boil|pickled|smoked|sweet|mixed|sun-dried|refrigerated|shredded|potato|vegetable) )+)(.+)$/i;
+const LEADING = /^((?:(?:plain|frozen|unsweetened|non-dairy|vegan|raw|shelled|dried|fresh|ground|whole|cooked|diced|green|red|white|black|baby|split|no-boil|pickled|smoked|sweet|mixed|sun-dried|refrigerated|shredded|potato|vegetable) )+)(.+)$/i;
 const KEEP = /^(white wine|red wine|white beans|black pepper|green beans|green onions|sweet potatoes|black salt|red pepper flakes|baby greens|white vinegar|vegan chicken)$/i;
 export function indexName(label) {
 	const [, before, main] = (!KEEP.test(label) && label.match(LEADING)) || [];

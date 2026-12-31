@@ -353,7 +353,7 @@
 				],
 				[
 					{
-						"item": "broth",
+						"item": "stock",
 						"amount": {
 							"min": 4.5,
 							"max": 4.5
@@ -385,7 +385,7 @@
 				],
 				[
 					{
-						"item": "broth",
+						"item": "stock",
 						"amount": {
 							"min": 0.5,
 							"max": 0.5
@@ -403,7 +403,7 @@
 				],
 				[
 					{
-						"item": "broth",
+						"item": "stock",
 						"amount": {
 							"min": 0.5,
 							"max": 0.5

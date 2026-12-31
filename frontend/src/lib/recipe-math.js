@@ -169,7 +169,7 @@ export const formatTermLabel = (key) => capital(itemName({ item: key }));
 
 /* What to reach for in the store when the plain name could mean the wrong jar. */
 const STORE = {
-	broth: 'vegetable broth', 'hash browns': 'frozen shredded hash browns', yogurt: 'plain yogurt', cream: 'heavy cream', 'non-dairy yogurt': 'plain unsweetened non-dairy yogurt', 'non-dairy cream': 'unsweetened non-dairy cream', 'pumpkin seeds': 'raw shelled pumpkin seeds',
+	broth: 'vegetable broth', stock: 'vegetable stock', 'hash browns': 'frozen shredded hash browns', yogurt: 'plain yogurt', cream: 'heavy cream', 'non-dairy yogurt': 'plain unsweetened non-dairy yogurt', 'non-dairy cream': 'unsweetened non-dairy cream', 'pumpkin seeds': 'raw shelled pumpkin seeds',
 	cumin: 'ground cumin', cardamom: 'ground cardamom', oregano: 'dried oregano', basil: 'fresh basil', 'cardamom pods': 'green cardamom pods',
 	cashews: 'raw cashews', 'italian herbs': 'italian seasoning', 'non-dairy milk': 'unsweetened non-dairy milk', 'shredded coconut': 'unsweetened shredded coconut',
 	'basmati rice': 'white basmati rice', 'red chili powder': 'Indian red chili powder', 'green chili': 'fresh green chili', 'red chili': 'fresh red chili'
@@ -693,7 +693,7 @@ export function shoppingText(summary) {
 /* --------------------------------------------- Using up what you have --- */
 
 const SAME_AS = {
-	scallion: 'green onion', 'spring onion': 'green onion', stock: 'broth', bouillon: 'broth', marinara: 'pasta sauce', 'spaghetti sauce': 'pasta sauce',
+	scallion: 'green onion', 'spring onion': 'green onion', bouillon: 'broth', marinara: 'pasta sauce', 'spaghetti sauce': 'pasta sauce',
 	passata: 'tomato puree', pepper: 'black pepper', peppercorn: 'black peppercorns', lentil: 'cooked lentils', scallions: 'green onion',
 	'kasoori methi': 'dried fenugreek leaves', methi: 'dried fenugreek leaves', 'chili flake': 'red pepper flakes', 'pepper flake': 'red pepper flakes',
 	'corn starch': 'cornstarch', tamari: 'soy sauce', spaghetti: 'pasta', macaroni: 'pasta', penne: 'pasta', noodle: 'rice noodles', coriander: 'ground coriander',

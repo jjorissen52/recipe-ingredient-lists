@@ -131,7 +131,7 @@ test('choices, swaps and methods change the list together', () => {
 	assert.equal(puree['tomato puree'].amount, '16 oz (weight)');
 	assert.equal(puree['pasta sauce'], undefined);
 	const stroganoff = shop(pick('vegan-mushroom-stroganoff', { prepId: 'no-pasta', variantId: 'gluten-free' }));
-	assert.equal(stroganoff.broth.amount, '1 cup');
+	assert.equal(stroganoff.stock.amount, '1 cup');
 	assert.ok(!Object.keys(stroganoff).some((key) => /pasta/.test(key)));
 	assert.ok(stroganoff.tamari && !stroganoff['soy sauce']);
 });
@@ -158,7 +158,7 @@ test('using up what you have', () => {
 	assert.match(line('4 oz mushrooms', 'vegan-pesto-skillet-lasagna'), /need 4 oz \(weight\) more/);
 	assert.match(line('8 oz mushrooms', 'vegan-pesto-skillet-lasagna'), /uses it all/);
 	assert.match(line('2 cups mushrooms', 'vegan-pesto-skillet-lasagna'), /need about 3 oz/);
-	const names = { scallions: 'green onion', 'leftover vegetable stock': 'broth', carrots: 'carrot', potatoes: 'potato', 'bay leaves': 'bay leaf', 'red onion': 'onion', 'cherry tomatoes': 'tomato', 'kasoori methi': 'dried fenugreek leaves', rice: 'basmati rice', jalapeño: 'jalapeno', cashews: 'cashews' };
+	const names = { scallions: 'green onion', 'leftover vegetable stock': 'stock', carrots: 'carrot', potatoes: 'potato', 'bay leaves': 'bay leaf', 'red onion': 'onion', 'cherry tomatoes': 'tomato', 'kasoori methi': 'dried fenugreek leaves', rice: 'basmati rice', jalapeño: 'jalapeno', cashews: 'cashews' };
 	for (const [typed, key] of Object.entries(names)) assert.deepEqual(find(typed).items[0]?.keys, [key], typed);
 	assert.deepEqual(find('motor oil change').items, []);
 	assert.ok(find('vinegar').items[0].keys.length > 1);
@@ -400,4 +400,15 @@ test('the shopping list says how an ingredient ends up, for the choice made', ()
 	assert.match(shoppingText({ main, pantry: [] }), /Carrots: 3\/4 cup, chopped small/);
 	const ginger = (choice) => resolveIngredients(recipes.find((r) => r.slug === 'kali-mirch-beans'), { choices: { 'ginger-garlic-paste': choice } }).find((l) => l.id === 'ginger-garlic-paste').use;
 	assert.deepEqual([ginger(0), ginger(1)], ['', 'minced']);
+});
+
+test('the shopping list says stock when the recipe says stock, and broth when it says broth', () => {
+	for (const recipe of recipes) for (const { id } of getRecipeVariants(recipe)) for (const line of resolveIngredients(recipe, { variantId: id })) {
+		const items = line.options.flat().map((x) => x.item);
+		const source = getRecipeVariants(recipe).find((v) => v.id === id).swaps[line.id]?.text ?? recipe.ingredients.find((x) => x.id === line.id).text;
+		if (items.includes('stock') && !/more broth/.test(source)) assert.match(source, /\bstock\b/i, `${recipe.slug} ${line.id}`);
+		if (items.includes('broth')) assert.match(source, /broth/i, `${recipe.slug} ${line.id}`);
+	}
+	const soup = shop(pick('creamy-tortellini-soup'), pick('vegan-french-onion-soup'));
+	assert.deepEqual([soup.stock.label, soup.broth.label], ['Vegetable stock', 'Vegetable broth']);
 });

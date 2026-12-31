@@ -217,8 +217,8 @@
 			"choices": [
 				[
 					{
-						"item": "broth",
-						"buy": "mushroom broth",
+						"item": "stock",
+						"buy": "mushroom stock",
 						"amount": {
 							"min": 2.5,
 							"max": 2.5
