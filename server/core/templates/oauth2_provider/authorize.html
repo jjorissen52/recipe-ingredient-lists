@@ -1,0 +1,30 @@
+{% extends "oauth2_provider/base.html" %}
+{% block title %}Connect · Recipes{% endblock title %}
+{% block content %}
+  {% if error %}
+    <h1>Couldn't connect</h1>
+    <p>This link expired or was already used. Go back to your chat app and connect again.</p>
+    <p class="muted">{{ error.error }} {{ error.description }}</p>
+  {% else %}
+    <h1>Connect {{ application.name }}?</h1>
+    <p>It will act as you, {{ request.user.username }}. It can:</p>
+    <ul>
+      {% if "recipes:read" in scopes %}<li>See recipes and suggestions, and make shopping lists</li>{% endif %}
+      {% if "recipes:write" in scopes %}
+        <li>Suggest new recipes and changes</li>
+        {% if request.user.is_owner %}<li>Approve suggestions, publish to GitHub Pages, and invite or remove people, because you're the owner</li>{% endif %}
+      {% endif %}
+    </ul>
+    <p class="muted">It sends you back to {{ redirect_uri }}</p>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}{% if field.is_hidden %}{{ field }}{% endif %}{% endfor %}
+      {{ form.errors }}
+      <div class="row"><button type="submit">Cancel</button><button type="submit" name="allow" value="Authorize" class="main">Connect</button></div>
+    </form>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}" />
+      <p class="muted" style="margin-top: 20px">Not {{ request.user.username }}? <button type="submit">Sign out</button></p>
+    </form>
+  {% endif %}
+{% endblock content %}

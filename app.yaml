@@ -1,9 +1,17 @@
 # The recipe site on boiwonder: https://recipes.mtb-crew.com
-# GitHub Pages is separate, and only changes when master is pushed.
+# GitHub Pages is separate. It changes when the owner publishes, or when master is pushed.
 name: recipes
 
 frontend:
   target: frontend
   port: 80
 
-database: false
+backends:
+  api:
+    target: api
+    port: 8000
+    health_check: /api/health
+
+database: true
+# Phone photos. Keep in step with client_max_body_size in nginx.conf.
+max_body_size: 30m

@@ -301,6 +301,9 @@
 <SiteHeader />
 
 <main class="detail container">
+	{#if recipe.suggested}
+		<p class="suggested-note"><strong>{recipe.suggested.label}</strong> Not in the main list yet. {recipe.suggested.note}</p>
+	{/if}
 	<a class="back-link" href="{base}/{fromList ? 'plan' : ''}">
 		<svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
 			<path
@@ -672,6 +675,15 @@
 <SiteFooter />
 
 <style>
+	.suggested-note {
+		margin: var(--space-3) 0;
+		padding: var(--space-2) var(--space-3);
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius);
+		background: var(--green-tint);
+		font-size: var(--text-sm);
+	}
+
 	.detail {
 		padding-top: var(--space-2);
 	}

@@ -62,3 +62,15 @@ book/out/
 
 # Deploy sign-in for this machine
 .mise.local.toml
+
+# Written by the recipe server and the publish job
+/recipes/suggestions.json
+/frontend/static/snapshot/
+/secrets/*
+!/secrets/manifest.yaml
+!/secrets/secrets.lock
+__pycache__/
+.venv/
+/server/.data/
+.pytest_cache/
+.ruff_cache/

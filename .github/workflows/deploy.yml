@@ -4,7 +4,13 @@ on:
   push:
     branches:
       - master
+  # The recipe server starts this with the recipes that were approved there.
   workflow_dispatch:
+    inputs:
+      snapshot:
+        description: "sha256 of the approved recipes (blank: rebuild what is public now)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -33,6 +39,11 @@ jobs:
         run: |
           cd frontend
           npm ci
+
+      - name: Get the recipes to publish
+        env:
+          SNAPSHOT: ${{ inputs.snapshot }}
+        run: node recipes/tools/fetch-snapshot.mjs
 
       - name: Build
         env:

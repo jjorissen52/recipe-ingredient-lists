@@ -7,6 +7,7 @@ export async function load({ fetch }) {
 	const recipes = await response.json();
 
 	return {
-		recipes
+		recipes: recipes.filter((recipe) => !recipe.suggested),
+		waiting: recipes.filter((recipe) => recipe.suggested).length
 	};
 }

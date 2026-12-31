@@ -1,6 +1,8 @@
 # Recipes
 
-One JSON file per recipe, at `<list>/<slug>.json`. These files are the only place to edit a recipe; the website's data is generated from them on every build, and the build stops if a recipe has a problem.
+One JSON file per recipe, at `<list>/<slug>.json`. The website and the book are built from them, and the build stops if a recipe has a problem.
+
+The recipe server (`server/`) holds the current recipes. The files here are what it started from, and it doesn't read them again, so change recipes through its MCP tools, not in git.
 
 - Check recipes: `node recipes/tools/build-site-data.mjs`
 - Test the checker: `node --test recipes/tools/*.test.mjs`

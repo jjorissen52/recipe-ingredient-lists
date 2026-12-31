@@ -1,0 +1,29 @@
+{% extends "oauth2_provider/base.html" %}
+{% block title %}Your account · Recipes{% endblock title %}
+{% block content %}
+  <div class="row"><h1>{{ request.user.username }}</h1>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form></div>
+  <h2>Connect a chat app</h2>
+  <p>Add this as a custom connector, then sign in when it asks:</p>
+  <p><code>{{ mcp }}</code></p>
+  {% for app in apps %}
+    <form method="post" action="{% url 'disconnect_app' app.pk %}" class="row">{% csrf_token %}<span>{{ app.name|default:"A chat app" }}</span><button>Disconnect</button></form>
+  {% endfor %}
+  {% if request.user.is_owner %}
+    <h2>Publishing to GitHub Pages</h2>
+    {% if github %}<p>Connected. Paste a new token below to replace it.</p>{% endif %}
+    {% if problem %}<p class="err">{{ problem }}</p>{% endif %}
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">a new token on GitHub</a>.</li>
+      <li>Under Repository access, choose <strong>Only select repositories</strong>, then {{ repo }}.</li>
+      <li>Under Permissions, add <strong>Actions</strong> and set it to <strong>Read and write</strong>. Add nothing else.</li>
+      <li>Generate it, copy it, and paste it here.</li>
+    </ol>
+    <form method="post">
+      {% csrf_token %}
+      <label>GitHub token <input type="password" name="github_token" autocomplete="off" required /></label>
+      <button class="main">Save</button>
+    </form>
+    <p class="muted" style="margin-top: 12px">It can start and stop this repository's jobs. It can't change any files, and a token that can is refused here.</p>
+  {% endif %}
+{% endblock content %}

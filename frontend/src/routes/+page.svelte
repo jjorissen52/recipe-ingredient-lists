@@ -112,6 +112,9 @@
 			<h1 id="page-title">Recipes</h1>
 			<a class="btn btn--primary" href="{base}/plan">Build a shopping list</a>
 		</header>
+		{#if data.waiting}
+			<p class="waiting"><a href="{base}/suggested">{data.waiting} suggested {data.waiting === 1 ? 'recipe' : 'recipes'} to look at</a></p>
+		{/if}
 
 		<div class="filter-bar" role="group" aria-label="Filter recipes">
 			<div class="filter-bar__options">
@@ -265,6 +268,11 @@
 <SiteFooter />
 
 <style>
+	.waiting {
+		margin: 0 0 var(--space-2);
+		font-size: var(--text-sm);
+	}
+
 	.filter-bar {
 		display: flex;
 		flex-wrap: wrap;

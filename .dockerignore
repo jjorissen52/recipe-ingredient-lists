@@ -11,3 +11,13 @@
 /frontend/build
 /frontend/.svelte-kit
 **/.env*
+!/server
+/server/.venv
+/server/.data
+/server/core/tests
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+/recipes/suggestions.json
+/frontend/static/snapshot
+/frontend/static/recipes.json

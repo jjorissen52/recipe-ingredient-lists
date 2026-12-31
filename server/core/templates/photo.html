@@ -1,0 +1,12 @@
+{% extends "oauth2_provider/base.html" %}
+{% block title %}Add a photo · Recipes{% endblock title %}
+{% block content %}
+  <h1>Add a photo</h1>
+  <p>For <strong>{{ link.recipe_id }}</strong>. It gets cropped square, and its location is removed.</p>
+  {% if problem %}<p class="err">{{ problem }}</p>{% endif %}
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label>Photo <input type="file" name="photo" accept="image/*" required /></label>
+    <button class="main">Send</button>
+  </form>
+{% endblock content %}

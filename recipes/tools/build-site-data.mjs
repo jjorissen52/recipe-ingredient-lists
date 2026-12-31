@@ -87,8 +87,14 @@ function build() {
 
 	const rank = (r) => { const i = order.indexOf(`${r.list}/${r.slug}`); return i < 0 ? order.length : i; };
 	const sorted = recipes.map((x) => x.r).sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
-	fs.writeFileSync(out, JSON.stringify(sorted.map(toSite)));
-	console.log(`Recipe data OK: ${sorted.length} recipes`);
+	// Only the recipe server writes this file. GitHub Pages never has suggestions.
+	const waiting = path.join(root, 'suggestions.json');
+	const suggestions = fs.existsSync(waiting) ? JSON.parse(fs.readFileSync(waiting, 'utf8')) : [];
+	fs.writeFileSync(out, JSON.stringify([
+		...sorted.map(toSite),
+		...suggestions.map(({ recipe, about }) => ({ ...toSite(recipe), suggested: about }))
+	]));
+	console.log(`Recipe data OK: ${sorted.length} recipes${suggestions.length ? `, ${suggestions.length} suggested` : ''}`);
 }
 
 if (process.argv[1] === import.meta.filename) build();
