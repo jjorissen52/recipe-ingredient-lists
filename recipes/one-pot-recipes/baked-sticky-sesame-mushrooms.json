@@ -34,6 +34,7 @@
 					}
 				]
 			],
+			"use": "portobello, oyster, white or cremini, sliced 1/4 inch thick",
 			"note": "Oyster, white mushrooms or cremini mushrooms sliced into 1/4 inch thick slices"
 		},
 		{
@@ -123,7 +124,8 @@
 						"unit": "tsp"
 					}
 				]
-			]
+			],
+			"use": "minced"
 		},
 		{
 			"id": "garlic",
@@ -140,7 +142,8 @@
 						"unit": "clove"
 					}
 				]
-			]
+			],
+			"use": "minced"
 		},
 		{
 			"id": "soy-sauce",

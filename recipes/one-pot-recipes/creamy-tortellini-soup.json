@@ -152,6 +152,7 @@
 					}
 				]
 			],
+			"use": "minced",
 			"note": "minced"
 		},
 		{
@@ -258,7 +259,8 @@
 						"buy": "yellow onion"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "celery",
@@ -276,6 +278,7 @@
 					}
 				]
 			],
+			"use": "chopped",
 			"note": "chopped"
 		},
 		{
@@ -294,6 +297,7 @@
 					}
 				]
 			],
+			"use": "chopped small",
 			"note": "chopped small"
 		},
 		{

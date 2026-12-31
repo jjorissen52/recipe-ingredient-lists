@@ -172,7 +172,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "mushroom",
@@ -189,7 +190,8 @@
 						"unit": "oz"
 					}
 				]
-			]
+			],
+			"use": "sliced"
 		},
 		{
 			"id": "salt",

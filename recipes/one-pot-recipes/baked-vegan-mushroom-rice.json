@@ -51,6 +51,7 @@
 					}
 				]
 			],
+			"use": "any kind, sliced 1/4 inch thick",
 			"note": "such as white cremini portabella oyster shittake , sliced into 1/4 inch thick slices"
 		},
 		{
@@ -69,6 +70,7 @@
 					}
 				]
 			],
+			"use": "minced",
 			"note": "minced"
 		},
 		{
@@ -86,7 +88,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "dried-thyme",

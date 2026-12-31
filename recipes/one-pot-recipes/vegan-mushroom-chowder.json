@@ -60,7 +60,8 @@
 						"unit": "clove"
 					}
 				]
-			]
+			],
+			"use": "minced"
 		},
 		{
 			"id": "onion",
@@ -77,7 +78,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "celery",
@@ -94,7 +96,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "mushroom",
@@ -111,7 +114,8 @@
 						"unit": "oz"
 					}
 				]
-			]
+			],
+			"use": "baby bella, quartered"
 		},
 		{
 			"id": "bay-leaf",
@@ -285,7 +289,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"use": "in small cubes"
 		},
 		{
 			"id": "vegan-worcestershire-sauce",

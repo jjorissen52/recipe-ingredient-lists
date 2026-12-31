@@ -103,14 +103,14 @@
 		{
 			"id": "mozzarella",
 			"section": "",
-			"text": "1/2 cup shredded mozzarella (for the topping)",
+			"text": "1/4 cup shredded mozzarella (for the topping)",
 			"choices": [
 				[
 					{
 						"item": "mozzarella",
 						"amount": {
-							"min": 0.5,
-							"max": 0.5
+							"min": 0.25,
+							"max": 0.25
 						},
 						"unit": "cup",
 						"buy": "shredded mozzarella"
@@ -153,6 +153,7 @@
 					}
 				]
 			],
+			"use": "finely diced",
 			"note": "finely diced"
 		},
 		{
@@ -356,7 +357,7 @@
 				},
 				{
 					"section": "",
-					"text": "Mix all ingredients except the mozzarella, reserving some cheddar for the topping.",
+					"text": "Mix all ingredients except the mozzarella, reserving 1/4 cup of the cheddar for the topping.",
 					"adds": [
 						{
 							"into": "bowl",
@@ -376,7 +377,7 @@
 								{
 									"ingredient": "cheddar",
 									"said": "all ingredients",
-									"portion": "most"
+									"portion": "7/8"
 								},
 								{
 									"ingredient": "butter",
@@ -413,7 +414,10 @@
 							]
 						}
 					],
-					"original": "Mix all ingredients, reserving some cheese for the topping."
+					"original": "Mix all ingredients, reserving some cheese for the topping.",
+					"scales": [
+						"1/4 cup"
+					]
 				},
 				{
 					"section": "",
@@ -448,7 +452,7 @@
 							"add": [
 								{
 									"ingredient": "cheddar",
-									"portion": "rest",
+									"portion": "1/8",
 									"said": "remaining cheddar"
 								},
 								{
@@ -540,14 +544,14 @@
 				},
 				{
 					"ingredient": "mozzarella",
-					"text": "1/2 cup vegan mozzarella shreds (for the topping)",
+					"text": "1/4 cup vegan mozzarella shreds (for the topping)",
 					"choices": [
 						[
 							{
 								"item": "vegan mozzarella",
 								"amount": {
-									"min": 0.5,
-									"max": 0.5
+									"min": 0.25,
+									"max": 0.25
 								},
 								"unit": "cup",
 								"buy": "vegan shredded mozzarella"
@@ -633,7 +637,7 @@
 	],
 	"notes": "Vegan and gluten-free swaps, the 9x11 dish and the Dutch oven were worked out for this book and have not been cooked.",
 	"questions": [
-		"The recipe says to save \"some\" of the cheese for the top, without an amount. The household adds \"a bit of\" mozzarella to it; 1/2 cup is a guess.",
+		"The source says to save \"some\" of the cheese for the top. The household mixes in about 7/8 and saves the rest, plus \"a bit of\" mozzarella; 1/4 cup of that is a guess.",
 		"No prep time was given."
 	]
 }

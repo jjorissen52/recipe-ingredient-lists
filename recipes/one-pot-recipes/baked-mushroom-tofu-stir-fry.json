@@ -51,6 +51,7 @@
 					}
 				]
 			],
+			"use": "sliced a bit thicker than 1/8 inch",
 			"note": "sliced slightly thicker than 1/8”"
 		},
 		{
@@ -70,6 +71,7 @@
 					}
 				]
 			],
+			"use": "torn into bite-size pieces",
 			"note": "pressed really well and torn into bite-sized pieces"
 		},
 		{
@@ -174,6 +176,10 @@
 					}
 				]
 			],
+			"use": [
+				null,
+				"minced"
+			],
 			"note": "or 5 cloves of garlic minced and 1 inch ginger minced"
 		},
 		{
@@ -202,6 +208,10 @@
 					}
 				]
 			],
+			"use": [
+				"minced",
+				"chopped"
+			],
 			"note": "like Serrano or Indian chili, minced or use a tablespoon chopped green bell pepper"
 		},
 		{
@@ -220,6 +230,7 @@
 					}
 				]
 			],
+			"use": "chopped, any color",
 			"note": "green or red or both"
 		},
 		{

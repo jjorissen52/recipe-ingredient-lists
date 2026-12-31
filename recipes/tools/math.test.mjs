@@ -385,9 +385,19 @@ test('recipes use regular dairy, and the vegan version has none', () => {
 	assert.equal(resolveIngredients(pie, { variantId: 'vegan', pot: '9x11 baking dish' }).find((l) => l.id === 'non-dairy-milk').items[0].amount.min, 2);
 });
 
-test('most of an ingredient shares the bowl it goes into', () => {
+test('hash brown casserole says how much cheddar goes on top, at any size', () => {
 	const recipe = recipes.find((r) => r.slug === 'hash-brown-casserole');
 	const [prep] = getRecipePreparations(recipe);
-	const bowls = getSharedBowls(prep, resolveIngredients(recipe));
-	assert.deepEqual(bowls.map((b) => b.items.find((i) => i.id === 'cheddar').text), ['most of the shredded sharp cheddar', 'the rest of the shredded sharp cheddar']);
+	const cheddar = (scale) => getSharedBowls(prep, resolveIngredients(recipe, { scale })).map((b) => b.items.find((i) => i.id === 'cheddar').text);
+	assert.deepEqual(cheddar(1), ['1 3/4 cups shredded sharp cheddar', '1/4 cup shredded sharp cheddar']);
+	assert.deepEqual(cheddar(2), ['3 1/2 cups shredded sharp cheddar', '1/2 cup shredded sharp cheddar']);
+});
+
+test('the shopping list says how an ingredient ends up, for the choice made', () => {
+	const carrots = shop(pick('creamy-tortellini-soup'), pick('vegan-peanut-butter-noodle-casserole')).carrot;
+	assert.deepEqual(carrots.split.map((part) => part.use), ['chopped small', 'thinly sliced']);
+	const { main } = buildShoppingSummary([pick('creamy-tortellini-soup')]);
+	assert.match(shoppingText({ main, pantry: [] }), /Carrots: 3\/4 cup, chopped small/);
+	const ginger = (choice) => resolveIngredients(recipes.find((r) => r.slug === 'kali-mirch-beans'), { choices: { 'ginger-garlic-paste': choice } }).find((l) => l.id === 'ginger-garlic-paste').use;
+	assert.deepEqual([ginger(0), ginger(1)], ['', 'minced']);
 });

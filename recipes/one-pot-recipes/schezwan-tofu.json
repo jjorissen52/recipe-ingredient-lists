@@ -35,6 +35,7 @@
 					}
 				]
 			],
+			"use": "sliced",
 			"note": "pressed for at least 15 minutes and then sliced into shapes that you like"
 		},
 		{
@@ -187,6 +188,7 @@
 					}
 				]
 			],
+			"use": "minced",
 			"note": "minced"
 		},
 		{
@@ -205,6 +207,7 @@
 					}
 				]
 			],
+			"use": "in 3/4 inch squares or thick slices",
 			"note": "chopped into 3/4” squares or petals or thick slices"
 		},
 		{
@@ -223,6 +226,7 @@
 					}
 				]
 			],
+			"use": "chopped",
 			"optional": true,
 			"note": "optional"
 		},
@@ -242,6 +246,7 @@
 					}
 				]
 			],
+			"use": "in 3/4 inch squares or thick slices",
 			"note": "chopped into 3/4” squares or thick slices"
 		},
 		{

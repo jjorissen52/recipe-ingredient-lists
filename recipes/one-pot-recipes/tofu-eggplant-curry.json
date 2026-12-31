@@ -34,6 +34,7 @@
 					}
 				]
 			],
+			"use": "torn into bite-size pieces",
 			"note": "pressed for at least 15 minutes and then torn into bite-sized pieces"
 		},
 		{
@@ -54,6 +55,7 @@
 					}
 				]
 			],
+			"use": "sliced",
 			"note": "(baby eggplant preferred)"
 		},
 		{
@@ -97,6 +99,10 @@
 						"unit": "tsp"
 					}
 				]
+			],
+			"use": [
+				null,
+				"minced"
 			],
 			"note": "or 3 cloves of garlic, minced and 1/2” piece of ginger, minced"
 		},
@@ -313,6 +319,7 @@
 					}
 				]
 			],
+			"use": "chopped small",
 			"note": "Red onion, chopped small"
 		},
 		{
@@ -400,6 +407,10 @@
 						"unit": "inch"
 					}
 				]
+			],
+			"use": [
+				null,
+				"minced"
 			],
 			"note": "or 5 cloves of garlic minced, 1 inch ginger minced",
 			"keepSeparate": true

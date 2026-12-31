@@ -51,6 +51,7 @@
 					}
 				]
 			],
+			"use": "chopped",
 			"note": "chopped"
 		},
 		{
@@ -69,6 +70,7 @@
 					}
 				]
 			],
+			"use": "finely chopped",
 			"note": "finely chopped"
 		},
 		{
@@ -165,7 +167,8 @@
 						"buy": "small head of cauliflower"
 					}
 				]
-			]
+			],
+			"use": "in 1/4 inch slices"
 		},
 		{
 			"id": "potato",
@@ -183,6 +186,7 @@
 					}
 				]
 			],
+			"use": "Yukon or russet, sliced 1/8 inch thick",
 			"note": "1/8 inch thick"
 		},
 		{
@@ -511,6 +515,7 @@
 					}
 				]
 			],
+			"use": "minced",
 			"optional": true
 		},
 		{

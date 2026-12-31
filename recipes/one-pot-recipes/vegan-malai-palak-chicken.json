@@ -236,7 +236,8 @@
 						"buy": "red onion"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "garlic",
@@ -254,6 +255,7 @@
 					}
 				]
 			],
+			"use": "minced",
 			"note": "minced"
 		},
 		{
@@ -272,6 +274,7 @@
 					}
 				]
 			],
+			"use": "minced",
 			"note": "minced"
 		},
 		{
@@ -300,6 +303,7 @@
 					}
 				]
 			],
+			"use": "minced",
 			"note": "minced, or use a mild green chili or 1 tablespoon chopped green bell pepper instead"
 		},
 		{

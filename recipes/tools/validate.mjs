@@ -35,6 +35,8 @@ export function validateRecipe(r) {
 		if (!x.text) add(`${x.id}: no text`);
 		if (x.madeFrom) continue;
 		if (!x.choices?.length) add(`${x.id}: no choices`);
+		if (Array.isArray(x.use) && x.use.length > (x.choices?.length ?? 0)) add(`${x.id}: more uses than choices`);
+		for (const use of [x.use ?? []].flat()) if (use && use.length > 60) add(`${x.id}: use is too long for the shopping list`);
 		x.choices?.forEach((items, i) => checkItems(items, `${x.id} choice ${i + 1}`, problems));
 	}
 	if (!byId.size) add('no ingredients');

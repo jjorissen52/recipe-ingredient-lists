@@ -87,7 +87,8 @@
 						"buy": "white onion"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "mushroom",
@@ -106,6 +107,7 @@
 					}
 				]
 			],
+			"use": "thinly sliced",
 			"note": "(2 cups or more)"
 		},
 		{
@@ -123,7 +125,8 @@
 						"unit": "tbsp"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "black-pepper",

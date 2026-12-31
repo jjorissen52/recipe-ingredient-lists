@@ -50,7 +50,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"use": "thinly sliced"
 		},
 		{
 			"id": "garlic",
@@ -68,6 +69,7 @@
 					}
 				]
 			],
+			"use": "minced",
 			"note": "minced"
 		},
 		{
@@ -86,6 +88,7 @@
 					}
 				]
 			],
+			"use": "finely chopped",
 			"note": "finely chopped"
 		},
 		{
@@ -231,6 +234,7 @@
 					}
 				]
 			],
+			"use": "chopped",
 			"note": "or about 4-5 oz. You can also use soy curls here, see notes for details",
 			"choiceNotes": {
 				"1": "Soak in vegetable broth, squeeze out the liquid, and add with the onions."

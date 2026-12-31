@@ -50,7 +50,7 @@ export function toSite(r) {
 	return {
 		listName: r.list, slug: r.slug, group: r.group, url: r.source?.url, title: r.title, description: r.description,
 		prepTime: r.times?.prep, cookTime: r.times?.cook, totalTime: r.times?.total, servings: r.servings,
-		ingredients: r.ingredients.map((x) => pick(x, ['id', 'section', 'text', 'choices', 'madeFrom', 'optional', 'choiceNotes', 'choiceDrops', 'alsoScale', 'fromSteps'])),
+		ingredients: r.ingredients.map((x) => pick(x, ['id', 'section', 'text', 'choices', 'use', 'madeFrom', 'optional', 'choiceNotes', 'choiceDrops', 'alsoScale', 'fromSteps'])),
 		instructions: sections(r.methods[0].steps),
 		...pick(r, ['glutenFree', 'bigBatch', 'smallBatch']),
 		variants: (r.variants ?? []).map((v) => ({

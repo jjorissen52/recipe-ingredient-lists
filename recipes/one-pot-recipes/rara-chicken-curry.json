@@ -154,6 +154,7 @@
 					}
 				]
 			],
+			"use": "torn into 3/4 inch pieces, some crumbled",
 			"note": "pressed for at least 15 minutes"
 		},
 		{
@@ -315,7 +316,8 @@
 						"buy": "red onion"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "salt-2",
@@ -386,6 +388,7 @@
 					}
 				]
 			],
+			"use": "finely chopped",
 			"note": "such as serrano or Indian, finely chopped"
 		},
 		{
@@ -421,6 +424,10 @@
 						"unit": "inch"
 					}
 				]
+			],
+			"use": [
+				null,
+				"minced"
 			],
 			"note": "or use 4 cloves of garlic and 1” of ginger, all minced"
 		},

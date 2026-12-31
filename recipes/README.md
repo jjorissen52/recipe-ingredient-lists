@@ -13,6 +13,7 @@ One JSON file per recipe, at `<list>/<slug>.json`. These files are the only plac
 - `original`: the source's wording, kept when `text` is a household change. To record a preference, put it first in `choices` and leave the source's options after it.
 - `choices`: what to buy. The first is the default, the rest are swaps. Each choice is a list of items, because a swap can be several things ("3 cloves garlic + 1 inch ginger").
 - `item`: the plain name used to match ingredients across recipes ("onion"). `buy`: the wording for the shopping list when it matters ("red onion").
+- `use`: a few words on how it ends up ("thinly sliced"), plus the kinds that suit when the recipe says, so the shopping list can help someone choose. One text for every choice, or a list by position.
 - `amount`: `{min, max}`, equal unless the source gives a range. `null` means "to taste" or "for garnish".
 - `unit`: `oz` is always weight and `fl oz` is always volume. The website labels weights for you, so leave `text` alone. When a source just says "oz", assume weight unless something else in the line contradicts it, and then record a question.
 - `choiceNotes`: what changes in the method if that choice (by position) is used.

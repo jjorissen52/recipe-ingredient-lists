@@ -51,6 +51,7 @@
 					}
 				]
 			],
+			"use": "minced",
 			"note": "minced"
 		},
 		{
@@ -69,6 +70,7 @@
 					}
 				]
 			],
+			"use": "chopped",
 			"note": "chopped spinach, or thawed if frozen"
 		},
 		{
@@ -318,7 +320,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"use": "sliced"
 		},
 		{
 			"id": "mushroom",
@@ -335,7 +338,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"use": "thinly sliced"
 		},
 		{
 			"id": "garlic-2",
@@ -353,6 +357,7 @@
 					}
 				]
 			],
+			"use": "minced",
 			"note": "minced"
 		},
 		{

@@ -52,6 +52,7 @@
 					}
 				]
 			],
+			"use": "torn into bite-size pieces",
 			"note": "pressed for at least 15 minutes, torn into bite-sized pieces. Use chickpea tofu or pumpkin seed tofu for soy-free."
 		},
 		{
@@ -189,7 +190,8 @@
 						"buy": "red onion"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "garlic",
@@ -207,6 +209,7 @@
 					}
 				]
 			],
+			"use": "finely chopped",
 			"note": "finely chopped"
 		},
 		{
@@ -235,6 +238,9 @@
 						"unit": "tbsp"
 					}
 				]
+			],
+			"use": [
+				"finely chopped"
 			],
 			"note": "finely chopped, or 2 tablespoons ginger-garlic paste in place of the ginger and garlic",
 			"choiceNotes": {
@@ -328,6 +334,7 @@
 					}
 				]
 			],
+			"use": "chopped",
 			"note": "chopped, about 1 cup",
 			"alsoScale": [
 				"1 cup"

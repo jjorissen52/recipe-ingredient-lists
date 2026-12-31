@@ -9,7 +9,11 @@
 			.map((group) => ({ ...group, items: group.items.filter((item) => !hideTicked || !isTicked(ticks, item)) }))
 			.filter((group) => group.items.length)
 	);
-	const extras = (item) => [item.about, ...item.detail].filter(Boolean).join(' · ');
+	// With one recipe, how it's used fits on the same line.
+	const extras = (item) => {
+		const text = [item.about, ...item.detail, item.split.length === 1 && item.split[0].use].filter(Boolean).join(' · ');
+		return text.charAt(0).toUpperCase() + text.slice(1);
+	};
 </script>
 
 <div class="checklist" class:checklist--large={large}>
@@ -30,7 +34,7 @@
 								{#if extras(item)}<span class="check__more">{extras(item)}</span>{/if}
 								{#if item.split.length > 1}
 									<span class="check__more">
-										For {item.split.map((part) => `${part.title.replace(/\s*\(.*$/s, '')} (${part.amount.toLowerCase()})`).join(' and ')}
+										For {item.split.map((part) => `${part.title.replace(/\s*\(.*$/s, '')} (${[part.amount.toLowerCase(), part.use].filter(Boolean).join(', ')})`).join(' and ')}
 									</span>
 								{/if}
 							</span>

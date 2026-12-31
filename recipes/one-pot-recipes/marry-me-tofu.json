@@ -35,6 +35,7 @@
 					}
 				]
 			],
+			"use": "in thin slices",
 			"note": "pressed for at least 15 minutes and sliced into 12 or more slices",
 			"alsoScale": [
 				"12 or more"
@@ -84,7 +85,8 @@
 						"buy": "firm tofu"
 					}
 				]
-			]
+			],
+			"use": "blended into the sauce"
 		},
 		{
 			"id": "pasta-sauce",
@@ -191,7 +193,8 @@
 						"buy": "firm tofu"
 					}
 				]
-			]
+			],
+			"use": "crumbled into the filling"
 		},
 		{
 			"id": "vegan-mozzarella",
@@ -426,6 +429,7 @@
 					}
 				]
 			],
+			"use": "sliced",
 			"optional": true,
 			"note": "or thinly sliced vegetables such as peppers or zucchini"
 		},

@@ -181,7 +181,8 @@
 						"unit": "tbsp"
 					}
 				]
-			]
+			],
+			"use": "minced"
 		},
 		{
 			"id": "garlic",
@@ -198,7 +199,8 @@
 						"unit": "clove"
 					}
 				]
-			]
+			],
+			"use": "minced"
 		},
 		{
 			"id": "green-chili",
@@ -226,6 +228,7 @@
 					}
 				]
 			],
+			"use": "finely chopped",
 			"note": "finely chopped"
 		},
 		{
@@ -262,6 +265,7 @@
 					}
 				]
 			],
+			"use": "cubed",
 			"note": "cubed ( 3/4 of the 14 oz slab)"
 		},
 		{
@@ -299,6 +303,7 @@
 					}
 				]
 			],
+			"use": "chopped",
 			"note": "heaped"
 		},
 		{
@@ -333,7 +338,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"use": "thinly sliced"
 		},
 		{
 			"id": "peanuts",

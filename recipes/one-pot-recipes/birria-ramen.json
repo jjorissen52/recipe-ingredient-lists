@@ -181,7 +181,8 @@
 						"buy": "red onion"
 					}
 				]
-			]
+			],
+			"use": "sliced"
 		},
 		{
 			"id": "bell-pepper",
@@ -199,6 +200,7 @@
 					}
 				]
 			],
+			"use": "sliced, red or green",
 			"note": "sliced (red or green or mixed bell peppers)"
 		},
 		{
@@ -217,6 +219,7 @@
 					}
 				]
 			],
+			"use": "sliced",
 			"note": "sliced"
 		},
 		{
@@ -236,6 +239,7 @@
 					}
 				]
 			],
+			"use": "cubed",
 			"note": "pressed and cubed"
 		},
 		{
@@ -271,6 +275,10 @@
 						"unit": "inch"
 					}
 				]
+			],
+			"use": [
+				null,
+				"minced"
 			],
 			"note": "or use 3 cloves garlic , 1/2 inch ginger minced"
 		},

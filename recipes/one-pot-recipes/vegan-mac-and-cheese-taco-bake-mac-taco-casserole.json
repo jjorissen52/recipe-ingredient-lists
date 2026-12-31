@@ -350,7 +350,8 @@
 						"unit": "clove"
 					}
 				]
-			]
+			],
+			"use": "blended into the sauce"
 		},
 		{
 			"id": "salt-2",
@@ -474,7 +475,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "water-2",

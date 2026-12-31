@@ -341,10 +341,7 @@ export function getSharedBowls(preparation, lines) {
 			if (!line || apart.includes(id)) return [];
 			const measured = line.items.filter((x) => x.amount && !x.can); // a can gets poured, not measured
 			const part = portion?.match(/^(\d+)\/(\d+)$/);
-			if (portion && !part) {
-				const share = { rest: 'the rest', most: 'most' }[portion];
-				return share ? measured.map((x) => ({ id, text: `${share} of the ${itemName({ ...x, amount: null })}` })) : [];
-			}
+			if (portion && !part) return portion === 'rest' ? measured.map((x) => ({ id, text: `the rest of the ${itemName({ ...x, amount: null })}` })) : [];
 			// The recipe's own words say how to prepare it: "1 cup finely chopped onion".
 			if (!part && measured.length && line.options.length < 2 && measured.length === line.items.length) return [{ id, text: line.display }];
 			return measured.map((x) => ({ id, text: describe(part ? scaleItem(x, part[1] / part[2]) : x) }));
@@ -442,6 +439,8 @@ export function resolveIngredients(recipe, { variantId, prepId, pot, choices = {
 			compact,
 			labels: optionLabels(scaled, compact),
 			note: scaleText(source.choiceNotes?.[selected] || '', (source.alsoScale || []).map(readAmount), scale),
+			// How it ends up in the dish, to help choose at the store.
+			use: swap ? '' : (Array.isArray(source.use) ? source.use[selected] : source.use) || '',
 			optional: Boolean(source.optional),
 			fromSteps: Boolean(source.fromSteps),
 			madeFrom: Boolean(source.madeFrom)
@@ -472,7 +471,7 @@ export function buildTerms(lines) {
 		if (!term) terms.set(x.item, (term = { key: x.item, label: formatTermLabel(x.item), pantry: PANTRY_KEYS.has(x.item), confirmed: false, uses: [] }));
 		if (!possible) term.confirmed = true;
 		if (term.uses.some((u) => u.lineId === line.id && u.possible === possible && u.item === x)) return;
-		term.uses.push({ lineId: line.id, item: x, text: possible ? `Swap: ${describe(x)}` : line.text, possible, optional: line.optional });
+		term.uses.push({ lineId: line.id, item: x, text: possible ? `Swap: ${describe(x)}` : line.text, possible, optional: line.optional, use: possible ? '' : line.use });
 	};
 	for (const line of lines) {
 		if (line.madeFrom) continue;
@@ -667,7 +666,8 @@ export function buildShoppingSummary(selected) {
 			detail: only ? [] : [...kinds].map(([name, list]) => `${name}: ${formatUses(key, addUses(list)).amount.toLowerCase()}`),
 			split: [...new Set(uses.map((use) => use.recipe))].map((title) => ({
 				title,
-				amount: formatUses(key, addUses(uses.filter((use) => use.recipe === title))).amount
+				amount: formatUses(key, addUses(uses.filter((use) => use.recipe === title))).amount,
+				use: [...new Set(uses.filter((use) => use.recipe === title).map((use) => use.use).filter(Boolean))].join(' and ')
 			}))
 		};
 	}).sort((a, b) => a.label.localeCompare(b.label));
@@ -681,8 +681,12 @@ export function buildShoppingSummary(selected) {
 
 /** Plain text for pasting into a notes app, one thing to buy per line. */
 export function shoppingText(summary) {
+	const cuts = (item) => {
+		const all = [...new Set(item.split.map((part) => part.use).filter(Boolean))];
+		return all.length ? `, ${all.join('; ')}` : '';
+	};
 	const line = (item) =>
-		`${item.label}: ${item.amount}${item.about ? ` (${item.about})` : ''}${item.detail.length ? ` [${item.detail.join('; ')}]` : ''}${item.optional ? ' (optional)' : ''}`;
+		`${item.label}: ${item.amount}${item.about ? ` (${item.about})` : ''}${item.detail.length ? ` [${item.detail.join('; ')}]` : ''}${item.optional ? ' (optional)' : ''}${cuts(item)}`;
 	return [...summary.main.map(line), ...(summary.pantry.length ? ['', 'Check you have:', ...summary.pantry.map(line)] : [])].join('\n');
 }
 

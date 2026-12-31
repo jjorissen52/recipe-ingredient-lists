@@ -48,6 +48,7 @@
 					}
 				]
 			],
+			"use": "cubed",
 			"note": "pressed for 15 mins and cubed (see notes for subs )",
 			"choiceNotes": {
 				"1": "Skip the browning step and add with the sauce."
@@ -210,6 +211,7 @@
 					}
 				]
 			],
+			"use": "minced",
 			"note": "minced"
 		},
 		{
@@ -227,7 +229,8 @@
 						"unit": "tbsp"
 					}
 				]
-			]
+			],
+			"use": "minced"
 		},
 		{
 			"id": "onion",
@@ -244,7 +247,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"use": "finely chopped"
 		},
 		{
 			"id": "green-chili",
@@ -272,6 +276,7 @@
 					}
 				]
 			],
+			"use": "chopped",
 			"note": "chopped (use 1/4 cup bell pepper for less heat)"
 		},
 		{

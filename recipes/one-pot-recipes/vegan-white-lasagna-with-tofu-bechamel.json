@@ -62,7 +62,8 @@
 						"unit": "clove"
 					}
 				]
-			]
+			],
+			"use": "minced"
 		},
 		{
 			"id": "onion",
@@ -80,7 +81,8 @@
 						"buy": "white onion"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "mushroom",
@@ -98,7 +100,8 @@
 						"buy": "baby bella mushrooms"
 					}
 				]
-			]
+			],
+			"use": "sliced"
 		},
 		{
 			"id": "red-pepper-flakes",
@@ -342,6 +345,7 @@
 					}
 				]
 			],
+			"use": "blended into the sauce",
 			"note": "(see notes for substitute)"
 		},
 		{

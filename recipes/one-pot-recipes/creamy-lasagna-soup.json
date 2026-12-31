@@ -50,7 +50,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "garlic",
@@ -68,6 +69,7 @@
 					}
 				]
 			],
+			"use": "minced",
 			"note": "minced"
 		},
 		{
@@ -86,6 +88,7 @@
 					}
 				]
 			],
+			"use": "any kind, sliced",
 			"note": "or more to taste. Use white, cremini, baby portobello, or any other type that you like."
 		},
 		{

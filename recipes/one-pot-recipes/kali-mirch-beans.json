@@ -181,7 +181,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"use": "finely chopped"
 		},
 		{
 			"id": "ginger-garlic-paste",
@@ -216,6 +217,10 @@
 						"unit": "inch"
 					}
 				]
+			],
+			"use": [
+				null,
+				"minced"
 			],
 			"note": "or 3 cloves of garlic, minced and 1/2” of ginger, minced"
 		},

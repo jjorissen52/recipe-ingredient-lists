@@ -51,7 +51,8 @@
 						"buy": "red onion"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "green-chili",
@@ -69,6 +70,7 @@
 					}
 				]
 			],
+			"use": "finely chopped",
 			"note": "such as Serrano, finely chopped or use Indian or Thai chilies, or jalapeño"
 		},
 		{
@@ -87,6 +89,7 @@
 					}
 				]
 			],
+			"use": "chopped, red and green",
 			"note": "I use a mix of red and green"
 		},
 		{
@@ -237,6 +240,7 @@
 					}
 				]
 			],
+			"use": "torn into bite-size pieces",
 			"note": "pressed for at least 10 minutes then torn into bite-sized pieces"
 		},
 		{
@@ -290,6 +294,10 @@
 						"unit": "clove"
 					}
 				]
+			],
+			"use": [
+				null,
+				"minced"
 			],
 			"note": "or use 1/2” ginger, minced, and 4 cloves of garlic, minced"
 		},

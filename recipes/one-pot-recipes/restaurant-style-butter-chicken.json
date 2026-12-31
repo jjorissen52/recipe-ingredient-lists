@@ -35,6 +35,7 @@
 					}
 				]
 			],
+			"use": "torn into bite-size pieces",
 			"note": "pressed for at least 15 minutes, then torn into 3/4” bite-sized pieces"
 		},
 		{
@@ -107,6 +108,10 @@
 						"unit": "tsp"
 					}
 				]
+			],
+			"use": [
+				null,
+				"minced"
 			],
 			"note": "or use 3 cloves minced garlic and 1/2” ginger, minced plus 1 teaspoon lemon juice."
 		},
@@ -324,7 +329,8 @@
 						"buy": "red onion"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "salt-2",
@@ -377,6 +383,10 @@
 						"unit": "inch"
 					}
 				]
+			],
+			"use": [
+				null,
+				"minced"
 			],
 			"note": "or use chopped 6 cloves garlic, 1 inch ginger"
 		},

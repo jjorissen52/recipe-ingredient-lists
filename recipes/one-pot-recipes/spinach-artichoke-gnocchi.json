@@ -34,7 +34,8 @@
 						"buy": "firm or silken tofu"
 					}
 				]
-			]
+			],
+			"use": "blended into the sauce"
 		},
 		{
 			"id": "cashews",
@@ -262,6 +263,7 @@
 					}
 				]
 			],
+			"use": "minced",
 			"note": "minced"
 		},
 		{
@@ -297,7 +299,8 @@
 						"buy": "red or white onion"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "potato-gnocchi",

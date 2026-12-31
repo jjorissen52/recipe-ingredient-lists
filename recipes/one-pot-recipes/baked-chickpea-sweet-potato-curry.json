@@ -50,7 +50,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "garlic",
@@ -67,7 +68,8 @@
 						"unit": "clove"
 					}
 				]
-			]
+			],
+			"use": "minced"
 		},
 		{
 			"id": "ginger",
@@ -84,7 +86,8 @@
 						"unit": "tsp"
 					}
 				]
-			]
+			],
+			"use": "minced"
 		},
 		{
 			"id": "ground-coriander",
@@ -376,6 +379,7 @@
 					}
 				]
 			],
+			"use": "cubed",
 			"note": "use other veggies such as potatoes, cauliflower, butternut squash, zucchini or a combination for variation",
 			"alsoScale": [
 				"2 1/2 cups"

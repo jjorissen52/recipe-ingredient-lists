@@ -245,6 +245,7 @@
 					}
 				]
 			],
+			"use": "torn into bite-size pieces",
 			"note": "pressed for at least 15 minutes, then torn into bite-sized, 3/4” pieces"
 		},
 		{
@@ -357,7 +358,8 @@
 						"buy": "red onion"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "green-chili",
@@ -376,6 +378,7 @@
 					}
 				]
 			],
+			"use": "chopped",
 			"optional": true,
 			"note": "such as serrano, or Indian. chopped or omit for less heat"
 		},
@@ -448,7 +451,8 @@
 						"buy": "red onion"
 					}
 				]
-			]
+			],
+			"use": "chopped"
 		},
 		{
 			"id": "salt-2",

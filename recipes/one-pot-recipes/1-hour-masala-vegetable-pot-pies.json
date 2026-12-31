@@ -121,6 +121,9 @@
 					}
 				]
 			],
+			"use": [
+				"blended into the sauce"
+			],
 			"note": "or 3/4 teaspoons garlic powder"
 		},
 		{
@@ -138,7 +141,8 @@
 						"unit": "inch"
 					}
 				]
-			]
+			],
+			"use": "blended into the sauce"
 		},
 		{
 			"id": "onion-powder",
@@ -179,6 +183,9 @@
 						"unit": null
 					}
 				]
+			],
+			"use": [
+				"blended into the sauce"
 			],
 			"note": "or use cayenne to preference"
 		},
@@ -427,6 +434,7 @@
 					}
 				]
 			],
+			"use": "in small pieces",
 			"choiceNotes": {
 				"1": "Such as cauliflower, green beans, carrot, peas, zucchini or broccoli."
 			},
@@ -461,6 +469,10 @@
 						"unit": "cup"
 					}
 				]
+			],
+			"use": [
+				null,
+				"cubed"
 			],
 			"optional": true,
 			"note": "optional"
