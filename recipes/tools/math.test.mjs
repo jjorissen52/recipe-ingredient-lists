@@ -479,3 +479,25 @@ test('the diet filter finds what someone can eat, and the version to make', () =
 	assert.equal(suitsDiet(soup, 'vegan', 'vegetarian'), true);
 	for (const r of recipes) assert.ok(versionForDiet(r, 'vegetarian'), r.slug);
 });
+
+test('a method can measure what is otherwise "as needed", and reword an ingredient', () => {
+	const stew = {
+		slug: 'stew', servings: 4, instructions: [],
+		ingredients: [
+			{ id: 'more', text: 'Extra broth, as needed', optional: true, choices: [[{ item: 'broth', amount: null, unit: null }]] },
+			{ id: 'beef', text: '2 pounds beef, in 1-inch pieces', use: '1-inch pieces', choices: [[{ item: 'beef', amount: { min: 32, max: 32 }, unit: 'oz' }]] }
+		],
+		variants: [{ id: 'default', label: 'As written', swaps: {} }, { id: 'veg', label: 'Veg', swaps: { more: { text: 'Extra veg broth', items: [{ item: 'veg broth', amount: null, unit: null }] } } }],
+		preparations: [
+			{ id: 'pot', label: 'Pot', equipment: [] },
+			{ id: 'oven', label: 'Oven', equipment: [], overrides: { more: { text: '1/2 cup broth, kept hot', amount: { min: 0.5, max: 0.5 }, unit: 'cup', optional: false }, beef: { text: '2 pounds beef, in 1 1/2-inch pieces', use: '1 1/2-inch pieces' } } }
+		]
+	};
+	const [plain] = resolveIngredients(stew, { prepId: 'pot' });
+	assert.deepEqual([plain.display, plain.optional, plain.items[0].amount], ['Extra broth, as needed', true, null]);
+	const [more, beef] = resolveIngredients(stew, { prepId: 'oven', scale: 2 });
+	assert.deepEqual([more.display, more.items[0].amount.min, more.items[0].unit, more.optional], ['1 cup broth, kept hot', 1, 'cup', false]);
+	assert.match(beef.display, /1 1\/2-inch pieces/);
+	assert.equal(beef.use, '1 1/2-inch pieces');
+	assert.equal(resolveIngredients(stew, { prepId: 'oven', variantId: 'veg' })[0].items[0].amount.min, 0.5);
+});

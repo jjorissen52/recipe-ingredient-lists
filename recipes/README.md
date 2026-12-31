@@ -32,7 +32,7 @@ The recipe server (`server/`) holds the current recipes. The files here are what
 
 A swap that only changes what you buy is a choice on the ingredient. A swap that also changes the cooking (brown rice needs an hour, not 25 minutes) gets its own method.
 
-Each way of cooking the recipe has its own equipment and steps. The first is the default. `overrides` changes or omits an ingredient for that method.
+Each way of cooking the recipe has its own equipment and steps. The first is the default. `overrides` changes or omits an ingredient for that method, by ingredient id: `{"omit": true}`, or any of `text`, `amount` with `unit`, `use` and `optional`. When the amount changes, change the `text` to match.
 
 When a recipe has both versions and ways to cook them, name every method `Version · Way`, like `Classic · Instant Pot`. The page then shows two short pickers instead of one long list. Keep both halves to a few words, and spell each the same way every time.
 

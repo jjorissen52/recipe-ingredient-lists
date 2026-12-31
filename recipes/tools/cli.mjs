@@ -4,7 +4,7 @@ import { validateRecipe } from './validate.mjs';
 import { toSite } from './build-site-data.mjs';
 import { formatDuration } from '../../frontend/src/lib/format.js';
 import { listQuery, resolveEntry, restoreEntry } from '../../frontend/src/lib/plan-store.js';
-import { buildRecipeIndex, buildShoppingSummary, cookIn, getCookware, getRecipePreparations, getRecipeVariants, resolveIngredients, scaleSteps, searchRecipesByHave, shoppingText } from '../../frontend/src/lib/recipe-math.js';
+import { buildRecipeIndex, buildShoppingSummary, buildTerms, cookIn, getCookware, getRecipePreparations, getRecipeVariants, resolveIngredients, scaleSteps, searchRecipesByHave, shoppingText } from '../../frontend/src/lib/recipe-math.js';
 
 const pickOne = (list, id, what) => {
 	const found = id ? list.find((x) => x.id === id) : list[0];
@@ -12,10 +12,29 @@ const pickOne = (list, id, what) => {
 	return found;
 };
 
+/** Works the recipe out in every version, way and size, as the site will, so nothing that breaks a page gets saved. */
+function tryEverything(recipe) {
+	const problems = [];
+	const [entry] = buildRecipeIndex([recipe]);
+	for (const how of getRecipePreparations(recipe))
+		for (const kind of getRecipeVariants(recipe))
+			for (const pot of [undefined, ...getCookware(how).map((c) => c.pot)])
+				for (const scale of [1, 0.5, 3])
+					try {
+						const lines = resolveIngredients(recipe, { prepId: how.id, variantId: kind.id, pot, scale });
+						scaleSteps(cookIn(how, pot).steps, scale);
+						buildShoppingSummary([{ ...entry, lines, terms: buildTerms(lines) }]);
+					} catch (error) {
+						const said = `${how.label}, ${kind.label}${pot ? `, ${pot}` : ''}: the site can't work this version out (${error.message})`;
+						if (!problems.includes(said)) problems.push(said);
+					}
+	return problems;
+}
+
 const commands = {
 	validate({ recipe }) {
 		let problems;
-		try { problems = validateRecipe(recipe); if (!problems.length) toSite(recipe); }
+		try { problems = validateRecipe(recipe); if (!problems.length) problems = tryEverything(toSite(recipe)); }
 		catch (error) { problems = [...(problems ?? []), `the recipe's shape is wrong: ${error.message}`]; }
 		// Older recipes are worked out from their ingredients. Anything saved now has to say.
 		if (recipe?.ingredients && !recipe.diet && !recipe.variants?.some((v) => v.id === 'vegan'))

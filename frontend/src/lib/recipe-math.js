@@ -444,18 +444,20 @@ export function resolveIngredients(recipe, { variantId, prepId, pot, choices = {
 		const override = overrides[source.id];
 		if (override?.omit) continue;
 		const swap = swaps[source.id];
-		let text = swap?.text || source.text;
+		let text = swap?.text || override?.text || source.text;
 		let options = swap ? swap.choices || [swap.items] : source.choices || [];
 
 		if (override?.amount) {
 			// The method changes how much; keep that in proportion for swaps and alternatives.
 			const base = source.choices[0][0];
-			const ratio = override.amount.min / base.amount.min;
-			const same = (x) => x.amount && toBucket(x.amount, x.unit).bucket === toBucket(base.amount, base.unit).bucket;
+			// "As needed" has no amount to be in proportion to, so it takes the method's own.
+			const ratio = base.amount ? override.amount.min / base.amount.min : 1;
+			const measure = (x) => ({ ...x, amount: override.amount, unit: override.unit ?? null });
+			const same = (x) => x.amount && base.amount && toBucket(x.amount, x.unit).bucket === toBucket(base.amount, base.unit).bucket;
 			options = options.map((items, i) =>
-				items.map((x) => (i === 0 && x === source.choices[0][0] ? { ...x, amount: override.amount, unit: override.unit } : same(x) ? scaleItem(x, ratio) : x))
+				items.map((x) => ((i === 0 && x === base) || (!base.amount && !x.amount && items.length === 1) ? measure(x) : same(x) ? scaleItem(x, ratio) : x))
 			);
-			text = swap ? options[0].map(describe).join(' + ') : override.text;
+			text = swap ? options[0].map(describe).join(' + ') : override.text || options[0].map(describe).join(' + ');
 		}
 
 		const wanted = choices[source.id];
@@ -479,8 +481,8 @@ export function resolveIngredients(recipe, { variantId, prepId, pot, choices = {
 			labels: optionLabels(scaled, compact),
 			note: scaleText(source.choiceNotes?.[selected] || '', (source.alsoScale || []).map(readAmount), scale),
 			// How it ends up in the dish, to help choose at the store.
-			use: swap ? '' : (Array.isArray(source.use) ? source.use[selected] : source.use) || '',
-			optional: Boolean(source.optional),
+			use: swap ? '' : override?.use || (Array.isArray(source.use) ? source.use[selected] : source.use) || '',
+			optional: Boolean(override?.optional ?? source.optional),
 			fromSteps: Boolean(source.fromSteps),
 			madeFrom: Boolean(source.madeFrom)
 		});
