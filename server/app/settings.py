@@ -20,7 +20,9 @@ def secret(name: str, default: str = "") -> str:
     return value or default
 
 
-SECRET_KEY = secret("RECIPES_SECRET_KEY", "" if DEPLOYED else "dev-secret-key")  # Django refuses to start on ""
+SECRET_KEY = secret("RECIPES_SECRET_KEY", "" if DEPLOYED else "dev-secret-key")
+if not SECRET_KEY:
+    raise RuntimeError("RECIPES_SECRET_KEY is missing. Is secrets/manifest.yaml in the deploy?")
 # Makes the first account. Does nothing once there is an owner.
 OWNER_SETUP_TOKEN = secret("RECIPES_OWNER_SETUP_TOKEN")
 DEBUG = not DEPLOYED

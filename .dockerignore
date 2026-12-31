@@ -12,6 +12,11 @@
 /frontend/.svelte-kit
 **/.env*
 !/server
+# The platform reads these two. The secrets themselves never leave this machine this way.
+!/secrets
+/secrets/*
+!/secrets/manifest.yaml
+!/secrets/secrets.lock
 /server/.venv
 /server/.data
 /server/core/tests
