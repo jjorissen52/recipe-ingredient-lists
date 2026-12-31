@@ -1,0 +1,597 @@
+{
+	"schema": 1,
+	"list": "one-pot-recipes",
+	"slug": "hash-brown-casserole",
+	"title": "Hash Brown Casserole",
+	"group": "Casseroles",
+	"source": {
+		"name": "ChatGPT"
+	},
+	"description": "Cheesy, creamy hash browns mixed in one bowl and baked until bubbling and golden brown.",
+	"times": {
+		"cook": "PT60M"
+	},
+	"servings": 8,
+	"glutenFree": "variant",
+	"ingredients": [
+		{
+			"id": "hash-browns",
+			"section": "",
+			"text": "30 to 32 oz frozen shredded hash browns (thawed)",
+			"choices": [
+				[
+					{
+						"item": "hash browns",
+						"amount": {
+							"min": 30,
+							"max": 32
+						},
+						"unit": "oz",
+						"buy": "frozen shredded hash browns"
+					}
+				]
+			],
+			"note": "thawed"
+		},
+		{
+			"id": "cream-soup",
+			"section": "",
+			"text": "10.5 oz can vegetarian cream of mushroom or cream of celery soup",
+			"choices": [
+				[
+					{
+						"item": "cream of mushroom soup",
+						"amount": {
+							"min": 10.5,
+							"max": 10.5
+						},
+						"unit": "oz",
+						"can": 10.5,
+						"buy": "vegetarian cream of mushroom soup"
+					}
+				],
+				[
+					{
+						"item": "cream of celery soup",
+						"amount": {
+							"min": 10.5,
+							"max": 10.5
+						},
+						"unit": "oz",
+						"can": 10.5,
+						"buy": "vegetarian cream of celery soup"
+					}
+				]
+			]
+		},
+		{
+			"id": "sour-cream",
+			"section": "",
+			"text": "1 cup sour cream",
+			"choices": [
+				[
+					{
+						"item": "sour cream",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "cup"
+					}
+				]
+			]
+		},
+		{
+			"id": "cheddar",
+			"section": "",
+			"text": "2 cups shredded sharp cheddar (made with vegetarian rennet)",
+			"choices": [
+				[
+					{
+						"item": "shredded cheese",
+						"amount": {
+							"min": 2,
+							"max": 2
+						},
+						"unit": "cup",
+						"buy": "shredded sharp cheddar"
+					}
+				]
+			],
+			"note": "made with vegetarian rennet"
+		},
+		{
+			"id": "butter",
+			"section": "",
+			"text": "4 tbsp butter (melted)",
+			"choices": [
+				[
+					{
+						"item": "butter",
+						"amount": {
+							"min": 4,
+							"max": 4
+						},
+						"unit": "tbsp"
+					}
+				]
+			],
+			"note": "melted"
+		},
+		{
+			"id": "onion",
+			"section": "",
+			"text": "1/2 medium onion (finely diced)",
+			"choices": [
+				[
+					{
+						"item": "onion",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": null
+					}
+				]
+			],
+			"note": "finely diced"
+		},
+		{
+			"id": "garlic-powder",
+			"section": "",
+			"text": "1 tsp garlic powder",
+			"choices": [
+				[
+					{
+						"item": "garlic powder",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "onion-powder",
+			"section": "",
+			"text": "1 tsp onion powder",
+			"choices": [
+				[
+					{
+						"item": "onion powder",
+						"amount": {
+							"min": 1,
+							"max": 1
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "smoked-paprika",
+			"section": "",
+			"text": "1/2 tsp smoked paprika",
+			"choices": [
+				[
+					{
+						"item": "smoked paprika",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "black-pepper",
+			"section": "",
+			"text": "1/2 tsp black pepper",
+			"choices": [
+				[
+					{
+						"item": "black pepper",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "salt",
+			"section": "",
+			"text": "1/2 tsp salt",
+			"choices": [
+				[
+					{
+						"item": "salt",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			]
+		},
+		{
+			"id": "msg",
+			"section": "",
+			"text": "1/2 tsp MSG (optional)",
+			"choices": [
+				[
+					{
+						"item": "msg",
+						"amount": {
+							"min": 0.5,
+							"max": 0.5
+						},
+						"unit": "tsp"
+					}
+				]
+			],
+			"optional": true
+		},
+		{
+			"id": "grease",
+			"section": "",
+			"text": "oil or butter, for greasing the dish",
+			"choices": [
+				[
+					{
+						"item": "oil",
+						"amount": null,
+						"unit": null
+					}
+				],
+				[
+					{
+						"item": "butter",
+						"amount": null,
+						"unit": null
+					}
+				]
+			],
+			"fromSteps": true
+		}
+	],
+	"methods": [
+		{
+			"id": "default",
+			"label": "Standard",
+			"equipment": [
+				{
+					"id": "oven",
+					"label": "Oven",
+					"kind": "oven",
+					"required": true,
+					"specialty": false
+				},
+				{
+					"id": "dish",
+					"label": "9x13 baking dish",
+					"kind": "baking-dish",
+					"required": true,
+					"specialty": false,
+					"sizeInches": [
+						9,
+						13
+					],
+					"standIns": [
+						{
+							"kind": "baking-dish",
+							"label": "9x11 baking dish",
+							"note": "It all fits, just a little deeper. Give it 5 to 10 minutes more, until the middle bubbles.",
+							"stepChanges": [
+								{
+									"step": 3,
+									"from": "9x13-inch baking dish",
+									"to": "9x11 baking dish"
+								},
+								{
+									"step": 5,
+									"from": "for 50 to 60 minutes, until bubbling and golden brown",
+									"to": "for 55 to 70 minutes, until the middle is bubbling and the top is golden brown"
+								}
+							]
+						},
+						{
+							"kind": "pot",
+							"label": "Dutch oven",
+							"note": "It sits much deeper, so expect 65 to 80 minutes with the lid off, until the middle bubbles. There is less crispy top.",
+							"stepChanges": [
+								{
+									"step": 3,
+									"from": "9x13-inch baking dish",
+									"to": "Dutch oven"
+								},
+								{
+									"step": 5,
+									"from": "uncovered for 50 to 60 minutes, until bubbling and golden brown",
+									"to": "with the lid off for 65 to 80 minutes, until the middle is bubbling and the top is golden brown"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "bowl",
+					"label": "Large mixing bowl",
+					"kind": "bowl",
+					"required": true,
+					"specialty": false
+				}
+			],
+			"steps": [
+				{
+					"section": "",
+					"text": "Preheat the oven to 350°F.",
+					"adds": []
+				},
+				{
+					"section": "",
+					"text": "Mix all ingredients, reserving some cheese for the topping.",
+					"adds": [
+						{
+							"into": "bowl",
+							"add": [
+								{
+									"ingredient": "hash-browns",
+									"said": "all ingredients"
+								},
+								{
+									"ingredient": "cream-soup",
+									"said": "all ingredients"
+								},
+								{
+									"ingredient": "sour-cream",
+									"said": "all ingredients"
+								},
+								{
+									"ingredient": "cheddar",
+									"said": "all ingredients",
+									"portion": "most"
+								},
+								{
+									"ingredient": "butter",
+									"said": "all ingredients"
+								},
+								{
+									"ingredient": "onion",
+									"said": "all ingredients"
+								},
+								{
+									"ingredient": "garlic-powder",
+									"said": "all ingredients"
+								},
+								{
+									"ingredient": "onion-powder",
+									"said": "all ingredients"
+								},
+								{
+									"ingredient": "smoked-paprika",
+									"said": "all ingredients"
+								},
+								{
+									"ingredient": "black-pepper",
+									"said": "all ingredients"
+								},
+								{
+									"ingredient": "salt",
+									"said": "all ingredients"
+								},
+								{
+									"ingredient": "msg",
+									"said": "all ingredients"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Spread evenly in a greased 9x13-inch baking dish.",
+					"original": "Spread evenly in a greased 9 × 13-inch baking dish.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "grease",
+									"said": "greased"
+								}
+							]
+						},
+						{
+							"into": "dish",
+							"add": [
+								{
+									"from": "bowl"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Sprinkle the remaining cheese on top.",
+					"adds": [
+						{
+							"into": "dish",
+							"add": [
+								{
+									"ingredient": "cheddar",
+									"portion": "rest",
+									"said": "remaining cheese"
+								}
+							]
+						}
+					]
+				},
+				{
+					"section": "",
+					"text": "Bake uncovered for 50 to 60 minutes, until bubbling and golden brown.",
+					"original": "Bake uncovered for 50–60 minutes, until bubbling and golden brown.",
+					"adds": []
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "cream-soup",
+					"text": "10.5 oz can vegan cream of mushroom or cream of celery soup",
+					"choices": [
+						[
+							{
+								"item": "vegan cream of mushroom soup",
+								"amount": {
+									"min": 10.5,
+									"max": 10.5
+								},
+								"unit": "oz",
+								"can": 10.5,
+								"buy": "vegan cream of mushroom soup"
+							}
+						],
+						[
+							{
+								"item": "vegan cream of celery soup",
+								"amount": {
+									"min": 10.5,
+									"max": 10.5
+								},
+								"unit": "oz",
+								"can": 10.5,
+								"buy": "vegan cream of celery soup"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "sour-cream",
+					"text": "1 cup non-dairy sour cream",
+					"choices": [
+						[
+							{
+								"item": "non-dairy sour cream",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "cheddar",
+					"text": "2 cups vegan cheddar shreds",
+					"choices": [
+						[
+							{
+								"item": "vegan cheese shreds",
+								"amount": {
+									"min": 2,
+									"max": 2
+								},
+								"unit": "cup",
+								"buy": "vegan cheddar shreds"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "butter",
+					"text": "4 tbsp vegan butter (melted)",
+					"choices": [
+						[
+							{
+								"item": "vegan butter",
+								"amount": {
+									"min": 4,
+									"max": 4
+								},
+								"unit": "tbsp"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "grease",
+					"text": "oil or vegan butter, for greasing the dish",
+					"choices": [
+						[
+							{
+								"item": "oil",
+								"amount": null,
+								"unit": null
+							}
+						],
+						[
+							{
+								"item": "vegan butter",
+								"amount": null,
+								"unit": null
+							}
+						]
+					]
+				}
+			]
+		},
+		{
+			"id": "gluten-free",
+			"label": "Gluten-free",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "cream-soup",
+					"text": "10.5 oz can gluten-free vegetarian cream of mushroom soup",
+					"items": [
+						{
+							"item": "gluten-free cream of mushroom soup",
+							"amount": {
+								"min": 10.5,
+								"max": 10.5
+							},
+							"unit": "oz",
+							"can": 10.5,
+							"buy": "gluten-free vegetarian cream of mushroom soup"
+						}
+					],
+					"vegan": {
+						"text": "10.5 oz can gluten-free vegan cream of mushroom soup",
+						"items": [
+							{
+								"item": "gluten-free vegan cream of mushroom soup",
+								"amount": {
+									"min": 10.5,
+									"max": 10.5
+								},
+								"unit": "oz",
+								"can": 10.5
+							}
+						]
+					}
+				}
+			]
+		}
+	],
+	"notes": "Vegan and gluten-free swaps, the 9x11 dish and the Dutch oven were worked out for this book and have not been cooked.",
+	"questions": [
+		"The recipe says to save \"some\" of the cheese for the top, without an amount.",
+		"No prep time was given."
+	]
+}

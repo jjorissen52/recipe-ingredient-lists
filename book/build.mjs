@@ -190,7 +190,7 @@ async function spread(entry, methodId, page) {
 		<div class="jot"><h3>Notes</h3></div>
 	</div>
 	${warningNotes(method, bowls, lines)}
-	<footer><span>From ${esc(new URL(recipe.url).hostname.replace('www.', ''))}</span><span>${page + 1}</span></footer>
+	<footer><span>${recipe.url ? `From ${esc(new URL(recipe.url).hostname.replace('www.', ''))}` : ''}</span><span>${page + 1}</span></footer>
 </article>`
 	};
 }

@@ -155,7 +155,7 @@ export function labelWeight(text) {
 
 /* ---------------------------------------------------------------- Names --- */
 
-const PROPER = { italian: 'Italian', kashmiri: 'Kashmiri', worcestershire: 'Worcestershire', dijon: 'Dijon', mexican: 'Mexican', cajun: 'Cajun', tajin: 'Tajín' };
+const PROPER = { italian: 'Italian', kashmiri: 'Kashmiri', worcestershire: 'Worcestershire', dijon: 'Dijon', mexican: 'Mexican', cajun: 'Cajun', tajin: 'Tajín', msg: 'MSG' };
 const COUNTABLE = {
 	mushroom: 'mushrooms', carrot: 'carrots', potato: 'potatoes', 'sweet potato': 'sweet potatoes', tomato: 'tomatoes',
 	'sun-dried tomato': 'sun-dried tomatoes', onion: 'onions', 'green onion': 'green onions', 'bell pepper': 'bell peppers',
@@ -169,7 +169,7 @@ export const formatTermLabel = (key) => capital(itemName({ item: key }));
 
 /* What to reach for in the store when the plain name could mean the wrong jar. */
 const STORE = {
-	broth: 'vegetable broth', yogurt: 'plain yogurt', cream: 'heavy cream', 'non-dairy yogurt': 'plain unsweetened non-dairy yogurt', 'non-dairy cream': 'unsweetened non-dairy cream', 'pumpkin seeds': 'raw shelled pumpkin seeds',
+	broth: 'vegetable broth', 'hash browns': 'frozen shredded hash browns', yogurt: 'plain yogurt', cream: 'heavy cream', 'non-dairy yogurt': 'plain unsweetened non-dairy yogurt', 'non-dairy cream': 'unsweetened non-dairy cream', 'pumpkin seeds': 'raw shelled pumpkin seeds',
 	cumin: 'ground cumin', cardamom: 'ground cardamom', oregano: 'dried oregano', basil: 'fresh basil', 'cardamom pods': 'green cardamom pods',
 	cashews: 'raw cashews', 'italian herbs': 'italian seasoning', 'non-dairy milk': 'unsweetened non-dairy milk', 'shredded coconut': 'unsweetened shredded coconut',
 	'basmati rice': 'white basmati rice', 'red chili powder': 'Indian red chili powder', 'green chili': 'fresh green chili', 'red chili': 'fresh red chili'
