@@ -453,8 +453,27 @@
 					"standIns": [
 						{
 							"kind": "baking-dish",
+							"label": "9x13 baking dish",
+							"note": "Barely bigger, so cook it the same way. Push the lasagna pieces under the sauce, since it sits a touch shallower.",
+							"stepChanges": [
+								{
+									"step": 1,
+									"from": "In a 9x12 or similar size baking dish",
+									"to": "In a 9x13 baking dish"
+								}
+							]
+						},
+						{
+							"kind": "baking-dish",
 							"label": "9x11 baking dish",
-							"note": "Only slightly smaller, so the sauce sits a little deeper. Push the lasagna pieces under the sauce, and check the ones in the middle are tender before you stop baking."
+							"note": "Only slightly smaller, so the sauce sits a little deeper. Push the lasagna pieces under the sauce, and check the ones in the middle are tender before you stop baking.",
+							"stepChanges": [
+								{
+									"step": 1,
+									"from": "In a 9x12 or similar size baking dish",
+									"to": "In a 9x11 baking dish"
+								}
+							]
 						}
 					]
 				},
@@ -823,7 +842,7 @@
 	],
 	"notes": "You can also make this with pasta. Use 2 cups of dried pasta such as farfalle, and mix in and bake. • this is a saucy lasagna. Add 1-2 more lasagna sheets for less saucy, esp if not using Soycurls. • To add some soy curls, soak 2-3 oz of soy curls in vegetable broth, then squeeze a bit to remove some excess broth, and add to the baking dish along with the onions. You can add some mushrooms with it, or use soy curls instead of the mushrooms, and bake. The soy curls will get golden, and then you can continue with the step of adding the tomato puree, and so on. •",
 	"bigBatch": {
-		"oven": "Use two 9x12 dishes. One won’t hold it.",
+		"oven": "Use the 9x13 and a 9x11. One won’t hold it.",
 		"skillet": "Use two skillets. One won’t hold it."
 	}
 }

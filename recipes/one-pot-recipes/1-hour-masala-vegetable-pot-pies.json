@@ -1371,8 +1371,8 @@
 		}
 	],
 	"bigBatch": {
-		"oven": "Use two 8x10 dishes. One won’t hold the filling.",
+		"oven": "Use two 9x11 dishes. One won’t hold the filling.",
 		"stovetop": "Use a large pot or two skillets.",
-		"biscuits": "Use two 8x10 dishes. One won’t hold the filling."
+		"biscuits": "Use two 9x11 dishes. One won’t hold the filling."
 	}
 }

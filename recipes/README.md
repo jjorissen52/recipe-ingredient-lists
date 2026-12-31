@@ -59,7 +59,7 @@ Anything that could hurt someone or break a dish goes in the step's `warnings`, 
 
 ### Pots that can stand in
 
-A piece of equipment can have `standIns`: a `label`, a `kind` and a `note` on what to do differently in this dish. Sizes assume the household's 5 quart Dutch oven and its 9x11 and 9x13 dishes. Only one piece of equipment per method can have them, so the site asks one question. If one pot does the job of two, list the other's id in `alsoReplaces` and write the note for cooking the whole dish in it. When someone picks a stand-in, its `overrides` change ingredient amounts (same shape as a method's) and its `stepChanges` (`step`, `from`, `to`) reword the steps. The note still has to make sense alone, because the book prints only the note.
+A piece of equipment can have `standIns`: a `label`, a `kind` and a `note` on what to do differently in this dish. Sizes assume the household's 5 quart Dutch oven and its dishes: two 9x11 and one 9x13. Only one piece of equipment per method can have them, so the site asks one question. If one pot does the job of two, list the other's id in `alsoReplaces` and write the note for cooking the whole dish in it. When someone picks a stand-in, its `overrides` change ingredient amounts (same shape as a method's) and its `stepChanges` (`step`, `from`, `to`) reword the steps. The note still has to make sense alone, because the book prints only the note.
 
 ## Gluten-free
 
