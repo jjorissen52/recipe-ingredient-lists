@@ -2,13 +2,14 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "vegan-butter-chicken-lasagna-bake",
-	"title": "Butter Chicken Lasagna Bake",
-	"group": "Bakes",
+	"title": "Butter Chicken Lasagna",
+	"originalTitle": "Butter Chicken Lasagna Bake",
+	"group": "Lasagnas",
 	"source": {
 		"url": "https://www.veganricha.com/vegan-butter-chicken-lasagna-bake/",
 		"name": "Vegan Richa"
 	},
-	"description": "Vegan Butter Chicken Lasagna Bake - an easy Indian Italian Fusion recipe the whole family will love! This easy vegan lasagna bake is made in one pan with simple pantry ingredients. Can be made in the skillet, too.",
+	"description": "Butter Chicken Lasagna Bake - an easy Indian Italian Fusion recipe the whole family will love! This easy lasagna bake is made in one pan with simple pantry ingredients. Can be made in the skillet, too.",
 	"times": {
 		"prep": "PT10M",
 		"cook": "PT55M",
@@ -390,18 +391,19 @@
 		{
 			"id": "vegan-cheese-shreds",
 			"section": "",
-			"text": "vegan cheese shreds, for topping",
+			"text": "shredded cheese, for topping",
 			"fromSteps": true,
 			"choices": [
 				[
 					{
-						"item": "vegan cheese shreds",
+						"item": "shredded cheese",
 						"amount": null,
 						"unit": null
 					}
 				]
 			],
-			"optional": true
+			"optional": true,
+			"original": "vegan cheese shreds, for topping"
 		},
 		{
 			"id": "salt-2",
@@ -594,14 +596,14 @@
 				},
 				{
 					"section": "",
-					"text": "Check if your lasagna sheets are done, then remove the dish from the oven. Garnish with some vegan cheese shreds if you like. They'll melt with the heat from the dish. Then add some cilantro and serve.",
+					"text": "Check if your lasagna sheets are done, then remove the dish from the oven. Garnish with some shredded cheese if you like. They'll melt with the heat from the dish. Then add some cilantro and serve.",
 					"adds": [
 						{
 							"into": "dish",
 							"add": [
 								{
 									"ingredient": "vegan-cheese-shreds",
-									"said": "vegan cheese shreds"
+									"said": "shredded cheese"
 								}
 							]
 						},
@@ -614,7 +616,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Check if your lasagna sheets are done, then remove the dish from the oven. Garnish with some vegan cheese shreds if you like. They'll melt with the heat from the dish. Then add some cilantro and serve."
 				}
 			]
 		},
@@ -772,6 +775,26 @@
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "vegan-cheese-shreds",
+					"text": "vegan cheese shreds, for topping",
+					"choices": [
+						[
+							{
+								"item": "vegan cheese shreds",
+								"amount": null,
+								"unit": null
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",

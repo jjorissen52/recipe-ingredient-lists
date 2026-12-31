@@ -2,13 +2,14 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "vegan-scalloped-potatoes-cauliflower-jamaican-curry-spices",
-	"title": "Scalloped Potatoes and Cauliflower with Jamaican Curry Spices",
-	"group": "Bakes",
+	"title": "Jamaican Curry Scalloped Potatoes",
+	"originalTitle": "Scalloped Potatoes and Cauliflower with Jamaican Curry Spices",
+	"group": "Casseroles",
 	"source": {
 		"url": "https://www.veganricha.com/vegan-scalloped-potatoes-cauliflower-jamaican-curry-spices/",
 		"name": "Vegan Richa"
 	},
-	"description": "Vegan Scalloped Potatoes and Cauliflower with Jamaican Curry Spices. Curried Scalloped Potatoes. Creamy flavorful Vegan Potato Gratin. Easily made gluten-free and nut-free. Makes 1 10 inch skillet or 9 by 9 inch or similar size baking dish. Easily doubled.",
+	"description": "Scalloped Potatoes and Cauliflower with Jamaican Curry Spices. Curried Scalloped Potatoes. Creamy flavorful Potato Gratin. Easily made gluten-free and nut-free. Makes 1 10 inch skillet or 9 by 9 inch or similar size baking dish. Easily doubled.",
 	"times": {
 		"prep": "PT15M",
 		"cook": "PT45M",
@@ -73,7 +74,7 @@
 		{
 			"id": "flour",
 			"section": "Gratin",
-			"text": "3.5 tbsp flour (Use rice flour to make it gluten-free, or use 1/4 cup cashews blended into the non dairy milk below)",
+			"text": "3.5 tbsp flour (Use rice flour to make it gluten-free, or use 1/4 cup cashews blended into the milk below)",
 			"choices": [
 				[
 					{
@@ -96,7 +97,7 @@
 					}
 				]
 			],
-			"note": "Use rice flour to make it gluten-free, or use 1/4 cup cashews blended into the non dairy milk below",
+			"note": "Use rice flour to make it gluten-free, or use 1/4 cup cashews blended into the milk below",
 			"choiceNotes": {
 				"1": "Blend into the milk instead of adding with the spices; needs a blender."
 			}
@@ -114,12 +115,12 @@
 		{
 			"id": "non-dairy-milk",
 			"section": "Gratin",
-			"text": "2 cups unsweetened non dairy milk such as almond milk. Use coconut or soy for nut-free, cashew milk for richer sauce",
+			"text": "2 cups milk (whole milk makes a richer sauce)",
 			"original": "2 cups unsweetened non dairy milk such as almond milk. Use coconut (soy for nut-free, cashew milk for richer sauce)",
 			"choices": [
 				[
 					{
-						"item": "non-dairy milk",
+						"item": "milk",
 						"amount": {
 							"min": 2,
 							"max": 2
@@ -735,14 +736,14 @@
 				},
 				{
 					"section": "",
-					"text": "Add non dairy milk and mix well. Continue to cook until the mixture thickens. Taste carefully and adjust salt and spice and mix in. You can also fold in some nutritional yeast for cheesier flavor.",
+					"text": "Add milk and mix well. Continue to cook until the mixture thickens. Taste carefully and adjust salt and spice and mix in. You can also fold in some nutritional yeast for cheesier flavor.",
 					"adds": [
 						{
 							"into": "skillet",
 							"add": [
 								{
 									"ingredient": "non-dairy-milk",
-									"said": "non dairy milk"
+									"said": "milk"
 								},
 								{
 									"ingredient": "salt",
@@ -750,7 +751,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Add non dairy milk and mix well. Continue to cook until the mixture thickens. Taste carefully and adjust salt and spice and mix in. You can also fold in some nutritional yeast for cheesier flavor."
 				},
 				{
 					"section": "",
@@ -826,7 +828,7 @@
 				},
 				{
 					"section": "",
-					"text": "Make the breadcrumb mixture by mixing everything in a bowl. Uncover the baking dish, sprinkle breadcrumb mixture on top. Alternatively, Sprinkle some paprika, salt, minced garlic and vegan parmesan.",
+					"text": "Make the breadcrumb mixture by mixing everything in a bowl. Uncover the baking dish, sprinkle breadcrumb mixture on top. Alternatively, Sprinkle some paprika, salt, minced garlic and parmesan.",
 					"adds": [
 						{
 							"into": "bowl2",
@@ -865,7 +867,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Make the breadcrumb mixture by mixing everything in a bowl. Uncover the baking dish, sprinkle breadcrumb mixture on top. Alternatively, Sprinkle some paprika, salt, minced garlic and vegan parmesan."
 				},
 				{
 					"section": "",
@@ -876,6 +879,29 @@
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "non-dairy-milk",
+					"text": "2 cups unsweetened non dairy milk such as almond milk. Use coconut or soy for nut-free, cashew milk for richer sauce",
+					"choices": [
+						[
+							{
+								"item": "non-dairy milk",
+								"amount": {
+									"min": 2,
+									"max": 2
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",

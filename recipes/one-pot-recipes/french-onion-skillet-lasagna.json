@@ -2,13 +2,14 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "french-onion-skillet-lasagna",
-	"title": "French Onion Skillet Lasagna",
-	"group": "Stovetop Lasagnas",
+	"title": "French Onion Lasagna",
+	"originalTitle": "French Onion Skillet Lasagna",
+	"group": "Lasagnas",
 	"source": {
 		"url": "https://www.veganricha.com/french-onion-skillet-lasagna/",
 		"name": "Vegan Richa"
 	},
-	"description": "Vegan French Onion Skillet Lasagna – that’s sweet and savory caramelized onion, spinach, and vegan bechamel cooked on the stove alongside lasagna sheet pasta! No baking required! An easy one-skillet dinner your family will love!",
+	"description": "French Onion Skillet Lasagna – that’s sweet and savory caramelized onion, spinach, and bechamel cooked on the stove alongside lasagna sheet pasta! No baking required! An easy one-skillet dinner your family will love!",
 	"times": {
 		"prep": "PT10M",
 		"cook": "PT40M",
@@ -39,11 +40,11 @@
 		{
 			"id": "vegan-butter",
 			"section": "Caramelized French Onions",
-			"text": "2 Tbsp vegan butter",
+			"text": "2 Tbsp butter",
 			"choices": [
 				[
 					{
-						"item": "vegan butter",
+						"item": "butter",
 						"amount": {
 							"min": 2,
 							"max": 2
@@ -51,7 +52,8 @@
 						"unit": "tbsp"
 					}
 				]
-			]
+			],
+			"original": "2 Tbsp vegan butter"
 		},
 		{
 			"id": "garlic",
@@ -685,6 +687,29 @@
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "vegan-butter",
+					"text": "2 Tbsp vegan butter",
+					"choices": [
+						[
+							{
+								"item": "vegan butter",
+								"amount": {
+									"min": 2,
+									"max": 2
+								},
+								"unit": "tbsp"
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",

@@ -62,7 +62,7 @@ A piece of equipment can have `standIns`: a `label`, a `kind` and a `note` on wh
 
 ## Gluten-free
 
-`glutenFree` is `as-written`, or `variant` when the recipe has a gluten-free entry in `variants` that swaps ingredients. All recipes are vegan. Miso, stock and similar products vary by brand, so check labels.
+`glutenFree` is `as-written`, or `variant` when the recipe has a gluten-free entry in `variants` that swaps ingredients. Recipes are written with regular dairy. The `vegan` entry in `variants` holds the original dairy-free wording, with `choices` where there is more than one pick. A recipe without that entry has no dairy and is vegan as written. The site adds a combined vegan and gluten-free version by itself; a gluten-free swap that contains dairy carries its own `vegan` wording. `originalTitle` keeps the name a recipe came with. Miso, stock and similar products vary by brand, so check labels.
 
 ## Open questions
 

@@ -2,7 +2,8 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "creamy-lasagna-soup",
-	"title": "Creamy Lasagna Soup",
+	"title": "Lasagna Soup",
+	"originalTitle": "Creamy Lasagna Soup",
 	"group": "Soups",
 	"source": {
 		"url": "https://www.veganricha.com/creamy-lasagna-soup/",
@@ -306,11 +307,11 @@
 		{
 			"id": "vegan-parmesan",
 			"section": "For the Soup",
-			"text": "1/4 cup vegan parmesan",
+			"text": "1/4 cup parmesan",
 			"choices": [
 				[
 					{
-						"item": "vegan parmesan",
+						"item": "parmesan",
 						"amount": {
 							"min": 0.25,
 							"max": 0.25
@@ -318,16 +319,17 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"original": "1/4 cup vegan parmesan"
 		},
 		{
 			"id": "non-dairy-sour-cream",
 			"section": "For the Soup",
-			"text": "1/3 cup non-dairy sour cream (or non-dairy yogurt, or use a 1/2 cup of cashew cream. You can use more for creamier.)",
+			"text": "1/3 cup sour cream (or yogurt, or use a 1/2 cup of cashew cream. You can use more for creamier.)",
 			"choices": [
 				[
 					{
-						"item": "non-dairy sour cream",
+						"item": "sour cream",
 						"amount": {
 							"min": 0.3333,
 							"max": 0.3333
@@ -337,7 +339,7 @@
 				],
 				[
 					{
-						"item": "non-dairy yogurt",
+						"item": "yogurt",
 						"amount": {
 							"min": 0.3333,
 							"max": 0.3333
@@ -356,16 +358,17 @@
 					}
 				]
 			],
-			"note": "or non-dairy yogurt, or use a 1/2 cup of cashew cream. You can use more for creamier."
+			"note": "or yogurt, or use a 1/2 cup of cashew cream. You can use more for creamier.",
+			"original": "1/3 cup non-dairy sour cream (or non-dairy yogurt, or use a 1/2 cup of cashew cream. You can use more for creamier.)"
 		},
 		{
 			"id": "vegan-mozzarella",
 			"section": "For Topping",
-			"text": "1/4 cup vegan mozzarella (or more, to taste)",
+			"text": "1/4 cup mozzarella (or more, to taste)",
 			"choices": [
 				[
 					{
-						"item": "vegan mozzarella",
+						"item": "mozzarella",
 						"amount": {
 							"min": 0.25,
 							"max": 0.25
@@ -374,7 +377,8 @@
 					}
 				]
 			],
-			"note": "or more, to taste"
+			"note": "or more, to taste",
+			"original": "1/4 cup vegan mozzarella (or more, to taste)"
 		},
 		{
 			"id": "veggie-grounds",
@@ -636,7 +640,7 @@
 				},
 				{
 					"section": "",
-					"text": "Mix in the tomato puree, vegan parmesan, and non-dairy sour cream. Bring to a boil again, then taste and adjust flavor and also check that the lasagna sheets are cooked. If they’re not done to your preference, cover the pan and continue to cook for another few minutes.",
+					"text": "Mix in the tomato puree and parmesan. Bring to a boil again, then taste and adjust flavor and also check that the lasagna sheets are cooked. If they’re not done to your preference, cover the pan and continue to cook for another few minutes. Turn the heat to low and stir in the sour cream. Don’t let it boil after that, because regular sour cream can split.",
 					"adds": [
 						{
 							"into": "pot",
@@ -647,19 +651,25 @@
 								},
 								{
 									"ingredient": "vegan-parmesan",
-									"said": "vegan parmesan"
-								},
+									"said": "parmesan"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
 								{
 									"ingredient": "non-dairy-sour-cream",
-									"said": "non-dairy sour cream"
+									"said": "sour cream"
 								}
 							]
 						}
-					]
+					],
+					"original": "Mix in the tomato puree, vegan parmesan, and non-dairy sour cream. Bring to a boil again, then taste and adjust flavor and also check that the lasagna sheets are cooked. If they’re not done to your preference, cover the pan and continue to cook for another few minutes."
 				},
 				{
 					"section": "",
-					"text": "You can do this next step either with the soup in an ovenproof dish or ladled into individual, oven-safe bowls. Top the soup with the vegan mozzarella, basil, Tajin, and veggie crumbles, and put it under the broiler for 2 to 4 minutes for the cheese to melt and start to get a little golden, then serve. If you don’t want to put the pan into the oven, then cook your veggie grounds on a skillet for a few minutes with a pinch of salt and the Tajin or pepper flakes and dried basil. Mix and cook until the veggie grounds are crisp to your preference, then sprinkle over the hot soup in the pot. Top it with the vegan mozzarella, and cover it with the lid. Do this while the soup is still hot, and you have just switched off the heat, so that the cheese will melt on top.",
+					"text": "You can do this next step either with the soup in an ovenproof dish or ladled into individual, oven-safe bowls. Top the soup with the mozzarella, basil, Tajin, and veggie crumbles, and put it under the broiler for 2 to 4 minutes for the cheese to melt and start to get a little golden, then serve. If you don’t want to put the pan into the oven, then cook your veggie grounds on a skillet for a few minutes with a pinch of salt and the Tajin or pepper flakes and dried basil. Mix and cook until the veggie grounds are crisp to your preference, then sprinkle over the hot soup in the pot. Top it with the mozzarella, and cover it with the lid. Do this while the soup is still hot, and you have just switched off the heat, so that the cheese will melt on top.",
 					"adds": [
 						{
 							"into": "bowls",
@@ -674,7 +684,7 @@
 							"add": [
 								{
 									"ingredient": "vegan-mozzarella",
-									"said": "vegan mozzarella"
+									"said": "mozzarella"
 								},
 								{
 									"ingredient": "dried-basil-2",
@@ -696,7 +706,8 @@
 							"at": "put it under the broiler",
 							"text": "Check that your dish or bowls can take a broiler. Some glass and ceramic can shatter, even if it's oven-safe."
 						}
-					]
+					],
+					"original": "You can do this next step either with the soup in an ovenproof dish or ladled into individual, oven-safe bowls. Top the soup with the vegan mozzarella, basil, Tajin, and veggie crumbles, and put it under the broiler for 2 to 4 minutes for the cheese to melt and start to get a little golden, then serve. If you don’t want to put the pan into the oven, then cook your veggie grounds on a skillet for a few minutes with a pinch of salt and the Tajin or pepper flakes and dried basil. Mix and cook until the veggie grounds are crisp to your preference, then sprinkle over the hot soup in the pot. Top it with the vegan mozzarella, and cover it with the lid. Do this while the soup is still hot, and you have just switched off the heat, so that the cheese will melt on top."
 				},
 				{
 					"section": "",
@@ -823,7 +834,7 @@
 				},
 				{
 					"section": "",
-					"text": "Mix in the tomato puree, vegan parmesan, and non-dairy sour cream. Bring to a boil again, then taste and adjust flavor and also check that the lasagna sheets are cooked. If they’re not done to your preference, cover the pan and continue to cook for another few minutes.",
+					"text": "Mix in the tomato puree and parmesan. Bring to a boil again, then taste and adjust flavor and also check that the lasagna sheets are cooked. If they’re not done to your preference, cover the pan and continue to cook for another few minutes. Turn the heat to low and stir in the sour cream. Don’t let it boil after that, because regular sour cream can split.",
 					"adds": [
 						{
 							"into": "pot",
@@ -834,15 +845,21 @@
 								},
 								{
 									"ingredient": "vegan-parmesan",
-									"said": "vegan parmesan"
-								},
+									"said": "parmesan"
+								}
+							]
+						},
+						{
+							"into": "pot",
+							"add": [
 								{
 									"ingredient": "non-dairy-sour-cream",
-									"said": "non-dairy sour cream"
+									"said": "sour cream"
 								}
 							]
 						}
-					]
+					],
+					"original": "Mix in the tomato puree, vegan parmesan, and non-dairy sour cream. Bring to a boil again, then taste and adjust flavor and also check that the lasagna sheets are cooked. If they’re not done to your preference, cover the pan and continue to cook for another few minutes."
 				},
 				{
 					"section": "",
@@ -873,7 +890,7 @@
 				},
 				{
 					"section": "",
-					"text": "Sprinkle them over the hot soup in the pot as soon as you switch off the heat. Top with the vegan mozzarella and cover with the lid so the cheese melts.",
+					"text": "Sprinkle them over the hot soup in the pot as soon as you switch off the heat. Top with the mozzarella and cover with the lid so the cheese melts.",
 					"adds": [
 						{
 							"into": "pot",
@@ -888,11 +905,12 @@
 							"add": [
 								{
 									"ingredient": "vegan-mozzarella",
-									"said": "vegan mozzarella"
+									"said": "mozzarella"
 								}
 							]
 						}
-					]
+					],
+					"original": "Sprinkle them over the hot soup in the pot as soon as you switch off the heat. Top with the vegan mozzarella and cover with the lid so the cheese melts."
 				},
 				{
 					"section": "",
@@ -903,6 +921,81 @@
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "vegan-parmesan",
+					"text": "1/4 cup vegan parmesan",
+					"choices": [
+						[
+							{
+								"item": "vegan parmesan",
+								"amount": {
+									"min": 0.25,
+									"max": 0.25
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "non-dairy-sour-cream",
+					"text": "1/3 cup non-dairy sour cream (or non-dairy yogurt, or use a 1/2 cup of cashew cream. You can use more for creamier.)",
+					"choices": [
+						[
+							{
+								"item": "non-dairy sour cream",
+								"amount": {
+									"min": 0.3333,
+									"max": 0.3333
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "non-dairy yogurt",
+								"amount": {
+									"min": 0.3333,
+									"max": 0.3333
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "cashew cream",
+								"amount": {
+									"min": 0.5,
+									"max": 0.5
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "vegan-mozzarella",
+					"text": "1/4 cup vegan mozzarella (or more, to taste)",
+					"choices": [
+						[
+							{
+								"item": "vegan mozzarella",
+								"amount": {
+									"min": 0.25,
+									"max": 0.25
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",

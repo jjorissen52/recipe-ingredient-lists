@@ -2,7 +2,8 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "vegan-malai-palak-chicken",
-	"title": "Indian Malai Palak Chicken ( Spinach Soycurls in Indian White Curry)",
+	"title": "Malai Palak Soy Curls",
+	"originalTitle": "Indian Malai Palak Chicken ( Spinach Soycurls in Indian White Curry)",
 	"group": "Curries",
 	"source": {
 		"url": "https://www.veganricha.com/vegan-malai-palak-chicken/",
@@ -89,7 +90,7 @@
 			"choices": [
 				[
 					{
-						"item": "non-dairy yogurt",
+						"item": "yogurt",
 						"amount": {
 							"min": 0.25,
 							"max": 0.25
@@ -97,7 +98,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"original": "1/4 cup yogurt"
 		},
 		{
 			"id": "ground-coriander",
@@ -436,11 +438,11 @@
 		{
 			"id": "non-dairy-yogurt-2",
 			"section": "For the sauce",
-			"text": "1/3 cup non-dairy yogurt",
+			"text": "1/3 cup yogurt",
 			"choices": [
 				[
 					{
-						"item": "non-dairy yogurt",
+						"item": "yogurt",
 						"amount": {
 							"min": 0.3333,
 							"max": 0.3333
@@ -448,12 +450,13 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"original": "1/3 cup non-dairy yogurt"
 		},
 		{
 			"id": "water-2",
 			"section": "For the sauce",
-			"text": "1/2 cup water or non-dairy milk",
+			"text": "1/2 cup water or milk",
 			"choices": [
 				[
 					{
@@ -467,7 +470,7 @@
 				],
 				[
 					{
-						"item": "non-dairy milk",
+						"item": "milk",
 						"amount": {
 							"min": 0.5,
 							"max": 0.5
@@ -475,7 +478,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"original": "1/2 cup water or non-dairy milk"
 		},
 		{
 			"id": "spinach",
@@ -731,7 +735,7 @@
 				},
 				{
 					"section": "For the sauce",
-					"text": "Remove the baking dish from the oven then add in the coconut milk, yogurt, salt, sugar, water, and mix really well. Then add in the spinach or other greens that you're planning to use. Toss well so that the spinach is covered evenly with the milk mixture. Even it out and put it back in the oven. Bake for 15 minutes or until the mixture is boiling really well.",
+					"text": "Remove the baking dish from the oven then whisk the yogurt into the coconut milk, which helps keep regular yogurt smooth. Add them with the salt, sugar and water, and mix really well. Then add in the spinach or other greens that you're planning to use. Toss well so that the spinach is covered evenly with the milk mixture. Even it out and put it back in the oven. Bake for 15 minutes or until the mixture is boiling really well.",
 					"adds": [
 						{
 							"into": "dish",
@@ -774,7 +778,8 @@
 							"at": "Remove the baking dish from the oven",
 							"text": "Set the hot dish on a dry towel or rack, and add cool liquid slowly. Sudden cold can shatter some glass dishes."
 						}
-					]
+					],
+					"original": "Remove the baking dish from the oven then add in the coconut milk, yogurt, salt, sugar, water, and mix really well. Then add in the spinach or other greens that you're planning to use. Toss well so that the spinach is covered evenly with the milk mixture. Even it out and put it back in the oven. Bake for 15 minutes or until the mixture is boiling really well."
 				},
 				{
 					"section": "For the sauce",
@@ -783,7 +788,7 @@
 				},
 				{
 					"section": "For the sauce",
-					"text": "Taste and adjust salt and flavor. For saucier, add in some more hot non Dairy milk and mix in. Garnish with Garam masala and pepper flakes and serve.",
+					"text": "Taste and adjust salt and flavor. For saucier, add in some more hot milk and mix in. Garnish with Garam masala and pepper flakes and serve.",
 					"adds": [
 						{
 							"into": "dish",
@@ -794,7 +799,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Taste and adjust salt and flavor. For saucier, add in some more hot non Dairy milk and mix in. Garnish with Garam masala and pepper flakes and serve."
 				}
 			]
 		},
@@ -1002,7 +1008,7 @@
 				},
 				{
 					"section": "",
-					"text": "Add the coconut milk, yogurt, water, sugar, remaining salt and spinach and mix in. Add the soy curls back.",
+					"text": "Whisk the yogurt into the coconut milk, which helps keep regular yogurt smooth. Add them with the water, sugar, remaining salt and spinach, and mix in. Add the soy curls back.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -1066,7 +1072,73 @@
 			]
 		}
 	],
-	"variants": [],
+	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "non-dairy-yogurt",
+					"text": "1/4 cup yogurt",
+					"choices": [
+						[
+							{
+								"item": "non-dairy yogurt",
+								"amount": {
+									"min": 0.25,
+									"max": 0.25
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "non-dairy-yogurt-2",
+					"text": "1/3 cup non-dairy yogurt",
+					"choices": [
+						[
+							{
+								"item": "non-dairy yogurt",
+								"amount": {
+									"min": 0.3333,
+									"max": 0.3333
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "water-2",
+					"text": "1/2 cup water or non-dairy milk",
+					"choices": [
+						[
+							{
+								"item": "water",
+								"amount": {
+									"min": 0.5,
+									"max": 0.5
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "non-dairy milk",
+								"amount": {
+									"min": 0.5,
+									"max": 0.5
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				}
+			]
+		}
+	],
 	"notes": "Cook on stovetop: Heat a skillet over medium high heat. Add a teaspoon oil. Add marinated soycurls and cook until golden on most edges(flip/stir every 2 mins). Remove from the skillet. Add 2 teaspoons oil, add the whole and ground spices and onion ginger garlic chilies and 1/4 teaspoon salt. Cook stirring occasionally until onion is golden. Then add in the milk, yogurt, water, remaining salt and spinach and mix in. Add the soycurls back. Reduce heat to medium low, cover and cook for 12-15 mins. Adjust flavor and consistency and simmer for another few and switch off heat To make this with tofu, press and cube 14 ounce firm or extra firm tofu and then marinate it in the marinade(omit the water). Just use yogurt and spices and then put it on one side of the baking dish to bake along with the onion mixture. To make it with roasted vegetables, use quick cooking vegetables chopped small such as cauliflower, peppers, zucchini, and other vegetables of choice. Marinate them in the yogurt, and spices and no water, and put them to bake with onion on one side. After adding sauce ingredients and baking for 15 mins , Once the sauce is boiling rapidly, check the vegetables for doneness and if they’re not completely done, you can bake them for another 5-10 minutes. To make with chickpeas or beans: skip the marinade step. Add in the cooked beans with the spinach.",
 	"questions": [
 		{

@@ -2,13 +2,14 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "vegan-stovetop-meat-lasagna",
-	"title": "Easy Skillet Lasagna",
-	"group": "Stovetop Lasagnas",
+	"title": "Lasagna Bolognese",
+	"originalTitle": "Easy Skillet Lasagna",
+	"group": "Lasagnas",
 	"source": {
 		"url": "https://www.veganricha.com/vegan-stovetop-meat-lasagna/",
 		"name": "Vegan Richa"
 	},
-	"description": "Vegan Skillet Lasagna Bolognese – a vegan spin on classic Italian Meat Lasagna cooked on the stove! No baking required, no bechamel sauce either! An easy One Skillet pasta dinner your family will love! Gluten-free option included.",
+	"description": "Skillet Lasagna Bolognese – a meatless spin on classic Italian Meat Lasagna cooked on the stove! No baking required, no bechamel sauce either! An easy One Skillet pasta dinner your family will love! Gluten-free option included.",
 	"times": {
 		"prep": "PT15M",
 		"cook": "PT25M",
@@ -342,11 +343,11 @@
 		{
 			"id": "vegan-cheese-shreds",
 			"section": "For the rest of the lasagna",
-			"text": "1 cup or more of vegan cheese shreds (or use a cup of my cashew mozzarella.)",
+			"text": "1 cup or more of shredded cheese (or mozzarella)",
 			"choices": [
 				[
 					{
-						"item": "vegan cheese shreds",
+						"item": "shredded cheese",
 						"amount": {
 							"min": 1,
 							"max": 1
@@ -356,7 +357,7 @@
 				],
 				[
 					{
-						"item": "vegan mozzarella",
+						"item": "mozzarella",
 						"amount": {
 							"min": 1,
 							"max": 1
@@ -365,7 +366,8 @@
 					}
 				]
 			],
-			"note": "or use a cup of my cashew mozzarella."
+			"note": "or use a cup of my cashew mozzarella.",
+			"original": "1 cup or more of vegan cheese shreds (or use a cup of my cashew mozzarella.)"
 		},
 		{
 			"id": "spinach",
@@ -558,7 +560,7 @@
 				},
 				{
 					"section": "",
-					"text": "Open the lid, check the noodles and taste for salt and adjust, add in spinach if using and fold in. Then sprinkle the rest of the veggie crumbles, and top it with the vegan cheese, cover, and cook for another 2-4 minutes, to melt the cheese",
+					"text": "Open the lid, check the noodles and taste for salt and adjust, add in spinach if using and fold in. Then sprinkle the rest of the veggie crumbles, and top it with the cheese, cover, and cook for another 2-4 minutes, to melt the cheese",
 					"adds": [
 						{
 							"into": "skillet",
@@ -582,11 +584,12 @@
 							"add": [
 								{
 									"ingredient": "vegan-cheese-shreds",
-									"said": "vegan cheese"
+									"said": "cheese"
 								}
 							]
 						}
-					]
+					],
+					"original": "Open the lid, check the noodles and taste for salt and adjust, add in spinach if using and fold in. Then sprinkle the rest of the veggie crumbles, and top it with the vegan cheese, cover, and cook for another 2-4 minutes, to melt the cheese"
 				},
 				{
 					"section": "",
@@ -616,6 +619,39 @@
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "vegan-cheese-shreds",
+					"text": "1 cup or more of vegan cheese shreds (or use a cup of my cashew mozzarella.)",
+					"choices": [
+						[
+							{
+								"item": "vegan cheese shreds",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "vegan mozzarella",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",

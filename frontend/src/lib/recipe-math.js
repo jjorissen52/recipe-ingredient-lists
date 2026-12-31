@@ -169,7 +169,7 @@ export const formatTermLabel = (key) => capital(itemName({ item: key }));
 
 /* What to reach for in the store when the plain name could mean the wrong jar. */
 const STORE = {
-	broth: 'vegetable broth', 'non-dairy yogurt': 'plain unsweetened non-dairy yogurt', 'non-dairy cream': 'unsweetened non-dairy cream', 'pumpkin seeds': 'raw shelled pumpkin seeds',
+	broth: 'vegetable broth', yogurt: 'plain yogurt', cream: 'heavy cream', 'non-dairy yogurt': 'plain unsweetened non-dairy yogurt', 'non-dairy cream': 'unsweetened non-dairy cream', 'pumpkin seeds': 'raw shelled pumpkin seeds',
 	cumin: 'ground cumin', cardamom: 'ground cardamom', oregano: 'dried oregano', basil: 'fresh basil', 'cardamom pods': 'green cardamom pods',
 	cashews: 'raw cashews', 'italian herbs': 'italian seasoning', 'non-dairy milk': 'unsweetened non-dairy milk', 'shredded coconut': 'unsweetened shredded coconut',
 	'basmati rice': 'white basmati rice', 'red chili powder': 'Indian red chili powder', 'green chili': 'fresh green chili', 'red chili': 'fresh red chili'
@@ -357,9 +357,17 @@ export function getSharedBowls(preparation, lines) {
 
 export function getRecipeVariants(recipe) {
 	const variants = recipe.variants || [];
-	// Recipes prepared for the planner already carry the vegan version.
-	if (variants.some((variant) => variant.id === 'vegan')) return variants;
-	return [{ id: 'vegan', label: 'Vegan', swaps: {} }, ...variants];
+	// Recipes prepared for the planner already carry the version they are written as.
+	if (variants.some((variant) => variant.asWritten)) return variants;
+	const vegan = variants.find((variant) => variant.id === 'vegan');
+	const usual = vegan ? { id: 'vegetarian', label: 'Vegetarian' } : { id: 'vegan', label: 'Vegan' };
+	const glutenFree = variants.find((variant) => variant.id === 'gluten-free');
+	// One pick covers both diets, so nobody has to choose between them.
+	const both = vegan && glutenFree ? [{
+		id: 'vegan-gluten-free', label: 'Vegan, gluten-free', combined: true,
+		swaps: { ...vegan.swaps, ...Object.fromEntries(Object.entries(glutenFree.swaps).map(([id, swap]) => [id, swap.vegan || swap])) }
+	}] : [];
+	return [{ ...usual, swaps: {}, asWritten: true }, ...variants, ...both];
 }
 
 export function getRecipePreparations(recipe) {
@@ -388,7 +396,7 @@ export function resolveIngredients(recipe, { variantId, prepId, pot, choices = {
 
 	// "Use tofu instead, and leave out the water": one pick can remove another line.
 	const dropped = new Set(
-		recipe.ingredients.flatMap((x) => (swaps[x.id] || overrides[x.id]?.omit ? [] : x.choiceDrops?.[choices[x.id] ?? 0] || []))
+		recipe.ingredients.flatMap((x) => ((swaps[x.id] && !swaps[x.id].choices) || overrides[x.id]?.omit ? [] : x.choiceDrops?.[choices[x.id] ?? 0] || []))
 	);
 
 	const lines = [];
@@ -398,7 +406,7 @@ export function resolveIngredients(recipe, { variantId, prepId, pot, choices = {
 		if (override?.omit) continue;
 		const swap = swaps[source.id];
 		let text = swap?.text || source.text;
-		let options = swap ? [swap.items] : source.choices || [];
+		let options = swap ? swap.choices || [swap.items] : source.choices || [];
 
 		if (override?.amount) {
 			// The method changes how much; keep that in proportion for swaps and alternatives.
@@ -520,7 +528,7 @@ export function getRecipeImpact(recipe, selected, includePantry = false) {
 }
 
 /** Can this version be cooked for someone avoiding gluten? */
-export const isGlutenFree = (recipe, variantId) => recipe.glutenFree === 'as-written' || variantId === 'gluten-free';
+export const isGlutenFree = (recipe, variantId) => recipe.glutenFree === 'as-written' || /gluten-free$/.test(variantId || '');
 
 /** Every other recipe, in whichever dietary version adds the least to the list. */
 export function getBestVersions(index, selected, diet = 'any') {
@@ -682,7 +690,7 @@ const SAME_AS = {
 	passata: 'tomato puree', pepper: 'black pepper', peppercorn: 'black peppercorns', lentil: 'cooked lentils', scallions: 'green onion',
 	'kasoori methi': 'dried fenugreek leaves', methi: 'dried fenugreek leaves', 'chili flake': 'red pepper flakes', 'pepper flake': 'red pepper flakes',
 	'corn starch': 'cornstarch', tamari: 'soy sauce', spaghetti: 'pasta', macaroni: 'pasta', penne: 'pasta', noodle: 'rice noodles', coriander: 'ground coriander',
-	clove: 'whole cloves', yogurt: 'non-dairy yogurt', milk: 'non-dairy milk', parmesan: 'vegan parmesan', mozzarella: 'vegan mozzarella', butter: 'vegan butter',
+	clove: 'whole cloves', 'parmesan cheese': 'parmesan', parm: 'parmesan', 'mozzarella cheese': 'mozzarella', cheddar: 'shredded cheese', 'cheddar cheese': 'shredded cheese', tortellini: 'cheese tortellini',
 	bean: 'white beans', rice: 'basmati rice', kale: 'baby greens', chili: 'green chili', serrano: 'green chili', 'garbanzo bean': 'chickpeas'
 };
 const FILLER = new Set(['a', 'an', 'the', 'of', 'some', 'my', 'fresh', 'frozen', 'canned', 'can', 'cooked', 'raw', 'chopped', 'sliced', 'diced', 'minced', 'leftover', 'large', 'small', 'medium', 'bag', 'jar', 'package', 'pack', 'box', 'bunch', 'head', 'block', 'half']);

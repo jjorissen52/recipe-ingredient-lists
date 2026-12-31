@@ -75,6 +75,15 @@ function swapNotes(recipe, method) {
 	for (const way of getCookware(method).slice(1))
 		out.push(`<p><strong>${esc(way.pot)} instead of the ${esc(way.instead.toLowerCase())}:</strong> ${esc(way.note)}</p>`);
 	for (const variant of getRecipeVariants(recipe).slice(1)) {
+		if (variant.combined) continue;
+		if (variant.id === 'vegan') {
+			const names = Object.values(variant.swaps).flatMap((s) => {
+				const standIns = s.choices.map((items) => items.map((x) => x.item).filter((item) => /^(non-dairy|vegan) /.test(item)));
+				return standIns.find((list) => list.length) || [];
+			});
+			out.push(`<p><strong>Vegan:</strong> use ${esc([...new Set(names)].join(', '))}.</p>`);
+			continue;
+		}
 		const swaps = Object.values(variant.swaps).map((s) => s.text).filter(Boolean);
 		if (swaps.length) out.push(`<p><strong>${esc(variant.label)}:</strong> use ${esc(swaps.join('; '))}.</p>`);
 	}
@@ -300,6 +309,7 @@ const cover = `
 		<p><span class="mark alone">beans</span> Gray goes in on its own.</p>
 		<p>${SIGN}<sup>1</sup> A safety warning. The note with the same number is at the bottom of that page.</p>
 		<p>A colored band across the top means the recipe has more than one set of pages. It says which version you're on and where the others are.</p>
+		<p>Recipes use regular dairy. To make one vegan, look for the <strong>Vegan</strong> line on its first page. Some parmesan is made with animal rennet, so check the label if that matters.</p>
 		${longList ? `<p>Got something to use up? The ingredient index starts on page ${indexPage}.</p>` : ''}
 	</section>
 	<section class="key">

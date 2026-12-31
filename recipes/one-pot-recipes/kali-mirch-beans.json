@@ -2,7 +2,8 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "kali-mirch-beans",
-	"title": "Kali Mirch Beans (Beans in Indian Black Pepper Cream sauce)",
+	"title": "Kali Mirch Beans",
+	"originalTitle": "Kali Mirch Beans (Beans in Indian Black Pepper Cream sauce)",
 	"group": "Curries",
 	"source": {
 		"url": "https://www.veganricha.com/kali-mirch-beans/",
@@ -239,11 +240,11 @@
 		{
 			"id": "non-dairy-yogurt",
 			"section": "",
-			"text": "1/3 cup non-dairy yogurt (or non-dairy cream or 1 to 1 1/2 cups of thick non-dairy milk)",
+			"text": "1/3 cup yogurt (or cream, or 1 to 1 1/2 cups of milk)",
 			"choices": [
 				[
 					{
-						"item": "non-dairy yogurt",
+						"item": "yogurt",
 						"amount": {
 							"min": 0.3333,
 							"max": 0.3333
@@ -253,7 +254,7 @@
 				],
 				[
 					{
-						"item": "non-dairy cream",
+						"item": "cream",
 						"amount": {
 							"min": 0.3333,
 							"max": 0.3333
@@ -263,7 +264,7 @@
 				],
 				[
 					{
-						"item": "non-dairy milk",
+						"item": "milk",
 						"amount": {
 							"min": 1,
 							"max": 1.5
@@ -272,10 +273,11 @@
 					}
 				]
 			],
-			"note": "or non-dairy cream or 1 to 1 1/2 cups of thick non-dairy milk",
+			"note": "or cream or 1 to 1 1/2 cups of thick milk",
 			"choiceNotes": {
 				"2": "Hold back the water and add only as much as you need."
-			}
+			},
+			"original": "1/3 cup non-dairy yogurt (or non-dairy cream or 1 to 1 1/2 cups of thick non-dairy milk)"
 		},
 		{
 			"id": "spinach",
@@ -299,7 +301,7 @@
 		{
 			"id": "water",
 			"section": "",
-			"text": "1 cup water (or stock or non dairy milk)",
+			"text": "1 cup water (or stock or milk)",
 			"choices": [
 				[
 					{
@@ -323,7 +325,7 @@
 				],
 				[
 					{
-						"item": "non-dairy milk",
+						"item": "milk",
 						"amount": {
 							"min": 1,
 							"max": 1
@@ -332,7 +334,8 @@
 					}
 				]
 			],
-			"note": "or stock or non dairy milk"
+			"note": "or stock or milk",
+			"original": "1 cup water (or stock or non dairy milk)"
 		},
 		{
 			"id": "white-beans",
@@ -379,7 +382,7 @@
 		{
 			"id": "red-pepper-flakes",
 			"section": "",
-			"text": "red pepper flakes, black pepper, cilantro, and vegan parmesan (for garnish)",
+			"text": "red pepper flakes, black pepper, cilantro, and parmesan (for garnish)",
 			"choices": [
 				[
 					{
@@ -398,14 +401,15 @@
 						"unit": null
 					},
 					{
-						"item": "vegan parmesan",
+						"item": "parmesan",
 						"amount": null,
 						"unit": null
 					}
 				]
 			],
 			"optional": true,
-			"note": "for garnish"
+			"note": "for garnish",
+			"original": "red pepper flakes, black pepper, cilantro, and vegan parmesan (for garnish)"
 		}
 	],
 	"methods": [
@@ -516,14 +520,14 @@
 				},
 				{
 					"section": "",
-					"text": "Now, mix in the non-dairy yogurt, remaining 1/4 teaspoon of salt, spinach, and water or stock or non dairy milk, and bring to a boil. Then, stir in the beans. Taste and adjust the salt and flavor. You can add in more black pepper for more heat at this point and more salt, if needed, or some non dairy cream or cheese for creamier. Then partially cover and simmer for 5 minutes. Switch off the heat, then garnish with the red pepper flakes, black pepper, cilantro, and vegan parmesan and serve.",
+					"text": "Now, mix in the yogurt, remaining 1/4 teaspoon of salt, spinach, and water or stock or milk, and bring slowly to a gentle simmer, stirring, because regular yogurt can split at a hard boil. Then, stir in the beans. Taste and adjust the salt and flavor. You can add in more black pepper for more heat at this point and more salt, if needed, or some cream or cheese for creamier. Then partially cover and simmer for 5 minutes. Switch off the heat, then garnish with the red pepper flakes, black pepper, cilantro, and parmesan and serve.",
 					"adds": [
 						{
 							"into": "skillet",
 							"add": [
 								{
 									"ingredient": "non-dairy-yogurt",
-									"said": "non-dairy yogurt"
+									"said": "yogurt"
 								},
 								{
 									"ingredient": "salt",
@@ -536,7 +540,7 @@
 								},
 								{
 									"ingredient": "water",
-									"said": "water or stock or non dairy milk"
+									"said": "water or stock or milk"
 								}
 							],
 							"apart": [
@@ -558,14 +562,15 @@
 							"add": [
 								{
 									"ingredient": "red-pepper-flakes",
-									"said": "red pepper flakes, black pepper, cilantro, and vegan parmesan"
+									"said": "red pepper flakes, black pepper, cilantro, and parmesan"
 								}
 							]
 						}
 					],
 					"scales": [
 						"1/4 teaspoon"
-					]
+					],
+					"original": "Now, mix in the non-dairy yogurt, remaining 1/4 teaspoon of salt, spinach, and water or stock or non dairy milk, and bring to a boil. Then, stir in the beans. Taste and adjust the salt and flavor. You can add in more black pepper for more heat at this point and more salt, if needed, or some non dairy cream or cheese for creamier. Then partially cover and simmer for 5 minutes. Switch off the heat, then garnish with the red pepper flakes, black pepper, cilantro, and vegan parmesan and serve."
 				},
 				{
 					"section": "",
@@ -575,7 +580,115 @@
 			]
 		}
 	],
-	"variants": [],
+	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "non-dairy-yogurt",
+					"text": "1/3 cup non-dairy yogurt (or non-dairy cream or 1 to 1 1/2 cups of thick non-dairy milk)",
+					"choices": [
+						[
+							{
+								"item": "non-dairy yogurt",
+								"amount": {
+									"min": 0.3333,
+									"max": 0.3333
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "non-dairy cream",
+								"amount": {
+									"min": 0.3333,
+									"max": 0.3333
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "non-dairy milk",
+								"amount": {
+									"min": 1,
+									"max": 1.5
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "water",
+					"text": "1 cup water (or stock or non dairy milk)",
+					"choices": [
+						[
+							{
+								"item": "water",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "broth",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "non-dairy milk",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "red-pepper-flakes",
+					"text": "red pepper flakes, black pepper, cilantro, and vegan parmesan (for garnish)",
+					"choices": [
+						[
+							{
+								"item": "red pepper flakes",
+								"amount": null,
+								"unit": null
+							},
+							{
+								"item": "black pepper",
+								"amount": null,
+								"unit": null
+							},
+							{
+								"item": "cilantro",
+								"amount": null,
+								"unit": null
+							},
+							{
+								"item": "vegan parmesan",
+								"amount": null,
+								"unit": null
+							}
+						]
+					]
+				}
+			]
+		}
+	],
 	"notes": "This recipe is naturally gluten-free. It’s soy-free and nut-free as long as you use soy-free and/or nut-free non-dairy yogurt and vegan parmesan. Use other proteins, if you prefer, like other types of beans, chickpeas, chickpea tofu, crisped up or baked tofu, seitan, soy curls, or other vegan chicken substitutes that you like. If you’re using tofu or any other larger protein, marinate it in about 1/2 teaspoon of black pepper and some salt, garlic, and oil, then bake or pan fry it before adding to the sauce.",
 	"bigBatch": "Use a large, wide pan so the sauce still thickens in time."
 }

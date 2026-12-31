@@ -133,7 +133,8 @@ export function validateRecipe(r) {
 
 	for (const v of r.variants ?? []) for (const s of v.swaps) {
 		if (!byId.has(s.ingredient)) add(`variant ${v.id}: unknown ingredient ${s.ingredient}`);
-		checkItems(s.items, `variant ${v.id} ${s.ingredient}`, problems);
+		for (const items of s.choices ?? [s.items]) checkItems(items, `variant ${v.id} ${s.ingredient}`, problems);
+		if (s.vegan) checkItems(s.vegan.items, `variant ${v.id} ${s.ingredient}, vegan`, problems);
 	}
 	return problems;
 }

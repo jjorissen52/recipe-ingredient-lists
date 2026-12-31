@@ -2,13 +2,14 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "vegan-pesto-skillet-lasagna",
-	"title": "Pesto Skillet Lasagna",
-	"group": "Stovetop Lasagnas",
+	"title": "Pesto Mushroom Lasagna",
+	"originalTitle": "Pesto Skillet Lasagna",
+	"group": "Lasagnas",
 	"source": {
 		"url": "https://www.veganricha.com/vegan-pesto-skillet-lasagna/",
 		"name": "Vegan Richa"
 	},
-	"description": "This easy Pesto Skillet Lasagna with mushrooms and basil pesto is made on the stove top in 1 Pot! No layering or baking or precooking pasta required. Lasagna noodles cook with browned mushrooms, pesto and broth then topped with pesto and vegan cheese for an excellent lasagna dinner! Soyfree recipe, Options for gluten-free Nutfree. 30 g Protein!",
+	"description": "This easy Pesto Skillet Lasagna with mushrooms and basil pesto is made on the stove top in 1 Pot! No layering or baking or precooking pasta required. Lasagna noodles cook with browned mushrooms, pesto and broth then topped with pesto and cheese for an excellent lasagna dinner! Soyfree recipe, Options for gluten-free Nutfree. 30 g Protein!",
 	"times": {
 		"prep": "PT10M",
 		"cook": "PT25M",
@@ -405,11 +406,11 @@
 		{
 			"id": "vegan-mozzarella",
 			"section": "For the sauce",
-			"text": "1/4 cup of vegan Mozzarella",
+			"text": "1/4 cup of Mozzarella",
 			"choices": [
 				[
 					{
-						"item": "vegan mozzarella",
+						"item": "mozzarella",
 						"amount": {
 							"min": 0.25,
 							"max": 0.25
@@ -417,7 +418,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"original": "1/4 cup of vegan Mozzarella"
 		},
 		{
 			"id": "pesto-reserved",
@@ -431,11 +433,11 @@
 		{
 			"id": "vegan-parmesan",
 			"section": "For the sauce",
-			"text": "1/4 cup vegan parmesan",
+			"text": "1/4 cup parmesan",
 			"choices": [
 				[
 					{
-						"item": "vegan parmesan",
+						"item": "parmesan",
 						"amount": {
 							"min": 0.25,
 							"max": 0.25
@@ -443,7 +445,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"original": "1/4 cup vegan parmesan"
 		},
 		{
 			"id": "red-pepper-flakes-2",
@@ -658,7 +661,7 @@
 				},
 				{
 					"section": "",
-					"text": "Open the lid, carefully taste and adjust salt and pepper and check of the lasagna sheets are cooked to preference. add in the mozzarella, some broth (if needed), and 3 to 4 tablespoons of pesto, and mix it in. Let it come to a boil for a minute or two. Then top it with the vegan parmesan, pepper flakes, and the remaining pesto and reserved mushrooms. Cover the lid and switch off the heat.",
+					"text": "Open the lid, carefully taste and adjust salt and pepper and check of the lasagna sheets are cooked to preference. add in the mozzarella, some broth (if needed), and 3 to 4 tablespoons of pesto, and mix it in. Let it come to a boil for a minute or two. Then top it with the parmesan, pepper flakes, and the remaining pesto and reserved mushrooms. Cover the lid and switch off the heat.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -680,7 +683,7 @@
 							"add": [
 								{
 									"ingredient": "vegan-parmesan",
-									"said": "vegan parmesan"
+									"said": "parmesan"
 								}
 							]
 						},
@@ -704,7 +707,8 @@
 					],
 					"scales": [
 						"3 to 4 tablespoons"
-					]
+					],
+					"original": "Open the lid, carefully taste and adjust salt and pepper and check of the lasagna sheets are cooked to preference. add in the mozzarella, some broth (if needed), and 3 to 4 tablespoons of pesto, and mix it in. Let it come to a boil for a minute or two. Then top it with the vegan parmesan, pepper flakes, and the remaining pesto and reserved mushrooms. Cover the lid and switch off the heat."
 				},
 				{
 					"section": "",
@@ -715,6 +719,45 @@
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "vegan-mozzarella",
+					"text": "1/4 cup of vegan Mozzarella",
+					"choices": [
+						[
+							{
+								"item": "vegan mozzarella",
+								"amount": {
+									"min": 0.25,
+									"max": 0.25
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "vegan-parmesan",
+					"text": "1/4 cup vegan parmesan",
+					"choices": [
+						[
+							{
+								"item": "vegan parmesan",
+								"amount": {
+									"min": 0.25,
+									"max": 0.25
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",

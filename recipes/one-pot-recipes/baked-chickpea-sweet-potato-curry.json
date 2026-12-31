@@ -2,8 +2,9 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "baked-chickpea-sweet-potato-curry",
-	"title": "Baked Chickpea Sweet Potato Curry",
-	"group": "Bakes",
+	"title": "Chickpea Sweet Potato Curry",
+	"originalTitle": "Baked Chickpea Sweet Potato Curry",
+	"group": "Curries",
 	"source": {
 		"url": "https://www.veganricha.com/baked-chickpea-sweet-potato-curry/",
 		"name": "Vegan Richa"

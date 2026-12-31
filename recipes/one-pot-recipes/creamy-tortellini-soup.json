@@ -410,11 +410,11 @@
 		{
 			"id": "vegan-tortellini",
 			"section": "For the Soup",
-			"text": "9 ounces vegan tortellini",
+			"text": "9 ounces cheese tortellini",
 			"choices": [
 				[
 					{
-						"item": "vegan tortellini",
+						"item": "cheese tortellini",
 						"amount": {
 							"min": 9,
 							"max": 9
@@ -436,16 +436,17 @@
 			"keepSeparate": true,
 			"choiceNotes": {
 				"1": "Cook separately until al dente, then add to the soup."
-			}
+			},
+			"original": "9 ounces vegan tortellini"
 		},
 		{
 			"id": "non-dairy-yogurt",
 			"section": "For the Soup",
-			"text": "1/3 to 1/2 cup non-dairy yogurt (or non-dairy cream, or a mix of non-dairy cream cheese and non-dairy yogurt)",
+			"text": "1/3 to 1/2 cup yogurt (or cream, or a mix of cream cheese and yogurt)",
 			"choices": [
 				[
 					{
-						"item": "non-dairy yogurt",
+						"item": "yogurt",
 						"amount": {
 							"min": 0.3333,
 							"max": 0.5
@@ -455,7 +456,7 @@
 				],
 				[
 					{
-						"item": "non-dairy cream",
+						"item": "cream",
 						"amount": {
 							"min": 0.3333,
 							"max": 0.5
@@ -474,13 +475,14 @@
 					}
 				]
 			],
-			"note": "or non-dairy cream, or a mix of non-dairy cream cheese and non-dairy yogurt",
+			"note": "or cream, or a mix of cream cheese and yogurt",
 			"choiceNotes": {
 				"2": "Soak 10 minutes, drain, and blend with 1/2 cup water."
 			},
 			"alsoScale": [
 				"1/2 cup"
-			]
+			],
+			"original": "1/3 to 1/2 cup non-dairy yogurt (or non-dairy cream, or a mix of non-dairy cream cheese and non-dairy yogurt)"
 		},
 		{
 			"id": "spinach",
@@ -503,18 +505,19 @@
 		{
 			"id": "vegan-parmesan",
 			"section": "For the Soup",
-			"text": "vegan parmesan (as needed for topping)",
+			"text": "parmesan (as needed for topping)",
 			"choices": [
 				[
 					{
-						"item": "vegan parmesan",
+						"item": "parmesan",
 						"amount": null,
 						"unit": null
 					}
 				]
 			],
 			"optional": true,
-			"note": "as needed for topping"
+			"note": "as needed for topping",
+			"original": "vegan parmesan (as needed for topping)"
 		},
 		{
 			"id": "basil",
@@ -734,7 +737,7 @@
 				},
 				{
 					"section": "Make the soup",
-					"text": "Mix in the stock and Italian herbs, bring to a boil, then mix in the tortellini. Cook for 3 to 4 minutes. Add 1/4 to 1/2 cup water or stock to cool the mixture slightly, then fold in the non-dairy cream/yogurt and the spinach. Mix well, and bring to a boil again. Taste and adjust salt, flavor, and herbs. Top with the vegan parmesan and fresh basil, and ladle it into your serving bowls. Sprinkle some of the remaining spice mix over the bowls. For extra heat, add crushed red pepper flakes, as well. Serve with toasted bakery bread or garlic bread.",
+					"text": "Mix in the stock and Italian herbs, bring to a boil, then mix in the tortellini. Cook for 3 to 4 minutes. Add 1/4 to 1/2 cup water or stock to cool the mixture slightly, then fold in the cream/yogurt and the spinach. Mix well, and warm it gently until the spinach wilts. Don’t let it boil, because regular yogurt can split. Taste and adjust salt, flavor, and herbs. Top with the parmesan and fresh basil, and ladle it into your serving bowls. Sprinkle some of the remaining spice mix over the bowls. For extra heat, add crushed red pepper flakes, as well. Serve with toasted bakery bread or garlic bread.",
 					"adds": [
 						{
 							"into": "pot",
@@ -772,7 +775,7 @@
 							"add": [
 								{
 									"ingredient": "non-dairy-yogurt",
-									"said": "non-dairy cream/yogurt"
+									"said": "cream/yogurt"
 								},
 								{
 									"ingredient": "spinach",
@@ -788,7 +791,7 @@
 							"add": [
 								{
 									"ingredient": "vegan-parmesan",
-									"said": "vegan parmesan"
+									"said": "parmesan"
 								},
 								{
 									"ingredient": "basil",
@@ -812,12 +815,95 @@
 					],
 					"scales": [
 						"1/4 to 1/2 cup"
-					]
+					],
+					"original": "Mix in the stock and Italian herbs, bring to a boil, then mix in the tortellini. Cook for 3 to 4 minutes. Add 1/4 to 1/2 cup water or stock to cool the mixture slightly, then fold in the non-dairy cream/yogurt and the spinach. Mix well, and bring to a boil again. Taste and adjust salt, flavor, and herbs. Top with the vegan parmesan and fresh basil, and ladle it into your serving bowls. Sprinkle some of the remaining spice mix over the bowls. For extra heat, add crushed red pepper flakes, as well. Serve with toasted bakery bread or garlic bread."
 				}
 			]
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "vegan-tortellini",
+					"text": "9 ounces vegan tortellini",
+					"choices": [
+						[
+							{
+								"item": "vegan tortellini",
+								"amount": {
+									"min": 9,
+									"max": 9
+								},
+								"unit": "oz"
+							}
+						],
+						[
+							{
+								"item": "pasta",
+								"amount": {
+									"min": 4,
+									"max": 5
+								},
+								"unit": "oz"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "non-dairy-yogurt",
+					"text": "1/3 to 1/2 cup non-dairy yogurt (or non-dairy cream, or a mix of non-dairy cream cheese and non-dairy yogurt)",
+					"choices": [
+						[
+							{
+								"item": "non-dairy yogurt",
+								"amount": {
+									"min": 0.3333,
+									"max": 0.5
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "non-dairy cream",
+								"amount": {
+									"min": 0.3333,
+									"max": 0.5
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "cashews",
+								"amount": {
+									"min": 0.3333,
+									"max": 0.3333
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "vegan-parmesan",
+					"text": "vegan parmesan (as needed for topping)",
+					"choices": [
+						[
+							{
+								"item": "vegan parmesan",
+								"amount": null,
+								"unit": null
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",
@@ -839,17 +925,30 @@
 				},
 				{
 					"ingredient": "vegan-tortellini",
-					"text": "9 ounces gluten-free vegan tortellini",
+					"text": "9 ounces gluten-free cheese tortellini",
 					"items": [
 						{
-							"item": "gluten-free vegan tortellini",
+							"item": "gluten-free cheese tortellini",
 							"amount": {
 								"min": 9,
 								"max": 9
 							},
 							"unit": "oz"
 						}
-					]
+					],
+					"vegan": {
+						"text": "9 ounces gluten-free vegan tortellini",
+						"items": [
+							{
+								"item": "gluten-free vegan tortellini",
+								"amount": {
+									"min": 9,
+									"max": 9
+								},
+								"unit": "oz"
+							}
+						]
+					}
 				},
 				{
 					"ingredient": "vegan-sausage",

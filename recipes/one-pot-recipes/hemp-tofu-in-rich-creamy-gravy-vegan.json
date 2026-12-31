@@ -2,7 +2,8 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "hemp-tofu-in-rich-creamy-gravy-vegan",
-	"title": "Tofu Pasanda (Tofu with Velvety Pepita Poppy Seed Sauce)",
+	"title": "Tofu Pasanda",
+	"originalTitle": "Tofu Pasanda (Tofu with Velvety Pepita Poppy Seed Sauce)",
 	"group": "Curries",
 	"source": {
 		"url": "https://www.veganricha.com/hemp-tofu-in-rich-creamy-gravy-vegan/",
@@ -335,7 +336,7 @@
 		{
 			"id": "coconut-milk",
 			"section": "For the Sauce",
-			"text": "1 cup coconut milk (or other non-dairy milk)",
+			"text": "1 cup coconut milk (or other milk)",
 			"choices": [
 				[
 					{
@@ -349,7 +350,7 @@
 				],
 				[
 					{
-						"item": "non-dairy milk",
+						"item": "milk",
 						"amount": {
 							"min": 1,
 							"max": 1
@@ -358,7 +359,8 @@
 					}
 				]
 			],
-			"note": "or other non-dairy milk"
+			"note": "or other milk",
+			"original": "1 cup coconut milk (or other non-dairy milk)"
 		},
 		{
 			"id": "water",
@@ -461,7 +463,7 @@
 		{
 			"id": "cilantro",
 			"section": "For the Sauce",
-			"text": "cilantro and non dairy cream for garnish",
+			"text": "cilantro and cream for garnish",
 			"choices": [
 				[
 					{
@@ -470,13 +472,14 @@
 						"unit": null
 					},
 					{
-						"item": "non-dairy cream",
+						"item": "cream",
 						"amount": null,
 						"unit": null
 					}
 				]
 			],
-			"optional": true
+			"optional": true,
+			"original": "cilantro and non dairy cream for garnish"
 		},
 		{
 			"id": "lemon-juice",
@@ -692,7 +695,7 @@
 				},
 				{
 					"section": "Make the curry",
-					"text": "Pour the blended mixture back into the skillet over medium heat and bring it to a boil. Add the tofu, water, paprika, cayenne, the remaining salt, and the sugar. Mix well, then reduce the heat to medium-low. Cook, stirring occasionally, until the sauce thickens and the tofu picks up some of the color of the sauce, about 15 to 20 minutes. Switch off the heat, and let it sit for a few minutes before garnishing with non-dairy cream, cilantro, or a squeeze of lemon juice. Serve the dish with naan, flatbread, rice, quinoa, or use it as a filling for wraps or pizza.",
+					"text": "Pour the blended mixture back into the skillet over medium heat and bring it to a boil. Add the tofu, water, paprika, cayenne, the remaining salt, and the sugar. Mix well, then reduce the heat to medium-low. Cook, stirring occasionally, until the sauce thickens and the tofu picks up some of the color of the sauce, about 15 to 20 minutes. Switch off the heat, and let it sit for a few minutes before garnishing with cream, cilantro, or a squeeze of lemon juice. Serve the dish with naan, flatbread, rice, quinoa, or use it as a filling for wraps or pizza.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -736,7 +739,7 @@
 							"add": [
 								{
 									"ingredient": "cilantro",
-									"said": "non-dairy cream, cilantro"
+									"said": "cream, cilantro"
 								},
 								{
 									"ingredient": "lemon-juice",
@@ -744,12 +747,65 @@
 								}
 							]
 						}
+					],
+					"original": "Pour the blended mixture back into the skillet over medium heat and bring it to a boil. Add the tofu, water, paprika, cayenne, the remaining salt, and the sugar. Mix well, then reduce the heat to medium-low. Cook, stirring occasionally, until the sauce thickens and the tofu picks up some of the color of the sauce, about 15 to 20 minutes. Switch off the heat, and let it sit for a few minutes before garnishing with non-dairy cream, cilantro, or a squeeze of lemon juice. Serve the dish with naan, flatbread, rice, quinoa, or use it as a filling for wraps or pizza."
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "coconut-milk",
+					"text": "1 cup coconut milk (or other non-dairy milk)",
+					"choices": [
+						[
+							{
+								"item": "coconut milk",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "non-dairy milk",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "cilantro",
+					"text": "cilantro and non dairy cream for garnish",
+					"choices": [
+						[
+							{
+								"item": "cilantro",
+								"amount": null,
+								"unit": null
+							},
+							{
+								"item": "non-dairy cream",
+								"amount": null,
+								"unit": null
+							}
+						]
 					]
 				}
 			]
 		}
 	],
-	"variants": [],
 	"notes": "This sauce cooks a bit longer to cook out the poppyseed flavor. They can add a grassy flavor if they’re not cooked properly. Low and slow is the game of the game. You want it really flavorful and creamy without any strong flavors from any of the individual spices or the poppyseeds. I usually cook it for about 25 minutes or so. Store: Leftovers keep for 3 or more days in the refrigerator. Or freeze for months. This recipe is naturally gluten-free and nut-free. For soy-free, use hemp tofu or pumpkinseed tofu. Whole spices substitute: Use equal amounts of ground spices(and 1/8 tsp ground clove), add with ginger and garlic.",
 	"questions": [
 		{

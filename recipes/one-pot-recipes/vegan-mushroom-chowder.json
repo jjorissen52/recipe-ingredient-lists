@@ -8,7 +8,7 @@
 		"url": "https://www.veganricha.com/vegan-mushroom-chowder/",
 		"name": "Vegan Richa"
 	},
-	"description": "Vegan Mushroom Chowder - forget the canned stuff! This vegan mushroom soup is dairy-free thanks to cashew cream and so easy to make! Glutenfree , Nutfree option",
+	"description": "Mushroom Chowder - forget the canned stuff! This mushroom soup gets its creaminess from cashews and is so easy to make! Glutenfree , Nutfree option",
 	"times": {
 		"prep": "PT15M",
 		"cook": "PT25M",
@@ -20,7 +20,7 @@
 		{
 			"id": "oil",
 			"section": "",
-			"text": "1 tablespoon oil or vegan butter",
+			"text": "1 tablespoon oil or butter",
 			"choices": [
 				[
 					{
@@ -34,7 +34,7 @@
 				],
 				[
 					{
-						"item": "vegan butter",
+						"item": "butter",
 						"amount": {
 							"min": 1,
 							"max": 1
@@ -42,7 +42,8 @@
 						"unit": "tbsp"
 					}
 				]
-			]
+			],
+			"original": "1 tablespoon oil or vegan butter"
 		},
 		{
 			"id": "garlic",
@@ -316,7 +317,7 @@
 		{
 			"id": "cashews",
 			"section": "",
-			"text": "3/4 cup cashew cream, (1/2 cup raw cashews blended with 3/4 cup water or use any other thick non dairy cream or you can also use 1/3 cup vegan cream cheese)",
+			"text": "3/4 cup cashew cream, (1/2 cup raw cashews blended with 3/4 cup water or use any other thick cream or you can also use 1/3 cup cream cheese)",
 			"choices": [
 				[
 					{
@@ -330,7 +331,7 @@
 				],
 				[
 					{
-						"item": "non-dairy cream",
+						"item": "cream",
 						"amount": {
 							"min": 0.75,
 							"max": 0.75
@@ -340,7 +341,7 @@
 				],
 				[
 					{
-						"item": "vegan cream cheese",
+						"item": "cream cheese",
 						"amount": {
 							"min": 0.3333,
 							"max": 0.3333
@@ -360,7 +361,7 @@
 					}
 				]
 			],
-			"note": "1/2 cup raw cashews blended with 3/4 cup water or use any other thick non dairy cream or you can also use 1/3 cup vegan cream cheese",
+			"note": "1/2 cup raw cashews blended with 3/4 cup water or use any other thick cream or you can also use 1/3 cup cream cheese",
 			"choiceNotes": {
 				"1": "Goes straight into the pot, so no blender or extra water.",
 				"2": "Goes straight into the pot. Add a bit more broth as needed.",
@@ -376,7 +377,8 @@
 				"3": [
 					"water"
 				]
-			}
+			},
+			"original": "3/4 cup cashew cream, (1/2 cup raw cashews blended with 3/4 cup water or use any other thick non dairy cream or you can also use 1/3 cup vegan cream cheese)"
 		},
 		{
 			"id": "green-onion",
@@ -451,14 +453,14 @@
 			"steps": [
 				{
 					"section": "",
-					"text": "Heat the oil or vegan butter over high-medium heat in a large sauce pan. Once hot, add the garlic, onion, and celery, and a good pinch of salt and cook until the onion is starting to turn golden. 6-9 mins",
+					"text": "Heat the oil or butter over high-medium heat in a large sauce pan. Once hot, add the garlic, onion, and celery, and a good pinch of salt and cook until the onion is starting to turn golden. 6-9 mins",
 					"adds": [
 						{
 							"into": "pot",
 							"add": [
 								{
 									"ingredient": "oil",
-									"said": "oil or vegan butter"
+									"said": "oil or butter"
 								}
 							]
 						},
@@ -479,7 +481,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Heat the oil or vegan butter over high-medium heat in a large sauce pan. Once hot, add the garlic, onion, and celery, and a good pinch of salt and cook until the onion is starting to turn golden. 6-9 mins"
 				},
 				{
 					"section": "",
@@ -628,6 +631,86 @@
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "oil",
+					"text": "1 tablespoon oil or vegan butter",
+					"choices": [
+						[
+							{
+								"item": "oil",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "tbsp"
+							}
+						],
+						[
+							{
+								"item": "vegan butter",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "tbsp"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "cashews",
+					"text": "3/4 cup cashew cream, (1/2 cup raw cashews blended with 3/4 cup water or use any other thick non dairy cream or you can also use 1/3 cup vegan cream cheese)",
+					"choices": [
+						[
+							{
+								"item": "cashews",
+								"amount": {
+									"min": 0.5,
+									"max": 0.5
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "non-dairy cream",
+								"amount": {
+									"min": 0.75,
+									"max": 0.75
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "vegan cream cheese",
+								"amount": {
+									"min": 0.3333,
+									"max": 0.3333
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "tofu",
+								"buy": "firm or silken tofu",
+								"amount": {
+									"min": 0.75,
+									"max": 0.75
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",

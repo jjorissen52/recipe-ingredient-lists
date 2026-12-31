@@ -470,7 +470,7 @@
 									{#if diet === 'gluten-free' && !isGlutenFree(recipe, recipe.variantId)}
 										<p class="selection-recipe__warning">
 											This version has gluten.
-											<button type="button" onclick={() => setVariant(recipe.idx, 'gluten-free')}>
+											<button type="button" onclick={() => setVariant(recipe.idx, recipe.variantId === 'vegan' ? 'vegan-gluten-free' : 'gluten-free')}>
 												Switch to gluten-free
 											</button>
 										</p>

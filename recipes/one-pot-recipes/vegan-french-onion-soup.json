@@ -8,7 +8,7 @@
 		"url": "https://www.veganricha.com/vegan-french-onion-soup/",
 		"name": "Vegan Richa"
 	},
-	"description": "Learn how to make Vegan French Onion Soup in the Instant Pot. The easiest and most hands-off way of making this French Bistro Classic without compromising one the flavor! No standing around sautéing for hours! Stovetop version included.",
+	"description": "Learn how to make French Onion Soup in the Instant Pot. The easiest and most hands-off way of making this French Bistro Classic without compromising one the flavor! No standing around sautéing for hours! Stovetop version included.",
 	"times": {
 		"prep": "PT20M",
 		"cook": "PT80M",
@@ -153,11 +153,11 @@
 		{
 			"id": "vegan-butter",
 			"section": "",
-			"text": "1 tablespoon melted vegan butter",
+			"text": "1 tablespoon melted butter",
 			"choices": [
 				[
 					{
-						"item": "vegan butter",
+						"item": "butter",
 						"amount": {
 							"min": 1,
 							"max": 1
@@ -165,7 +165,8 @@
 						"unit": "tbsp"
 					}
 				]
-			]
+			],
+			"original": "1 tablespoon melted vegan butter"
 		},
 		{
 			"id": "balsamic-vinegar",
@@ -302,18 +303,19 @@
 		{
 			"id": "vegan-mozzarella",
 			"section": "Sides",
-			"text": "vegan mozzarella (as needed)",
+			"text": "mozzarella (as needed)",
 			"choices": [
 				[
 					{
-						"item": "vegan mozzarella",
+						"item": "mozzarella",
 						"amount": null,
 						"unit": null
 					}
 				]
 			],
 			"optional": true,
-			"note": "as needed"
+			"note": "as needed",
+			"original": "vegan mozzarella (as needed)"
 		},
 		{
 			"id": "herbs",
@@ -334,12 +336,12 @@
 		{
 			"id": "vegan-butter-2",
 			"section": "",
-			"text": "melted vegan butter or oil, for brushing the toast",
+			"text": "melted butter or oil, for brushing the toast",
 			"fromSteps": true,
 			"choices": [
 				[
 					{
-						"item": "vegan butter",
+						"item": "butter",
 						"amount": null,
 						"unit": null
 					}
@@ -352,7 +354,8 @@
 					}
 				]
 			],
-			"optional": true
+			"optional": true,
+			"original": "melted vegan butter or oil, for brushing the toast"
 		}
 	],
 	"methods": [
@@ -429,7 +432,7 @@
 				},
 				{
 					"section": "",
-					"text": "Add the rest of the ingredients and toss to coat the onions really well. If some onions are still dry add a teaspoon more vegan melted butter or oil. Close the inner pan with either foil or the lid that comes with it.",
+					"text": "Add the rest of the ingredients and toss to coat the onions really well. If some onions are still dry add a teaspoon more melted butter or oil. Close the inner pan with either foil or the lid that comes with it.",
 					"adds": [
 						{
 							"into": "pan",
@@ -468,7 +471,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Add the rest of the ingredients and toss to coat the onions really well. If some onions are still dry add a teaspoon more vegan melted butter or oil. Close the inner pan with either foil or the lid that comes with it."
 				},
 				{
 					"section": "",
@@ -546,7 +550,7 @@
 				},
 				{
 					"section": "",
-					"text": "You can serve the soup with some garlic bread on the side or make some cheesy sourdough or baguette. Or make individual bowls with the slices if you are serving the soup immediately.For individual bowls: add the soup to oven-proof soup bowls or dishes and then place the sourdough bread (toast it lightly if you like) on top of the soup, top the bread with some vegan mozzarella. Broil it for 3-5 minutes or until the mozzarella is melty and slightly browned. Serve immediately.Only do this if you are planning to serve the soup immediately because the bread will get soggy if it sits too long in the soups.",
+					"text": "You can serve the soup with some garlic bread on the side or make some cheesy sourdough or baguette. Or make individual bowls with the slices if you are serving the soup immediately.For individual bowls: add the soup to oven-proof soup bowls or dishes and then place the sourdough bread (toast it lightly if you like) on top of the soup, top the bread with some mozzarella. Broil it for 3-5 minutes or until the mozzarella is melty and slightly browned. Start watching at 2 minutes, because it browns fast. Serve immediately.Only do this if you are planning to serve the soup immediately because the bread will get soggy if it sits too long in the soups.",
 					"adds": [
 						{
 							"into": "bowls",
@@ -572,7 +576,7 @@
 								{
 									"ingredient": "vegan-mozzarella",
 									"portion": "some",
-									"said": "vegan mozzarella"
+									"said": "mozzarella"
 								}
 							]
 						}
@@ -582,11 +586,12 @@
 							"at": "Broil it for 3-5 minutes",
 							"text": "Check that your bowls can take a broiler. Some glass and ceramic can shatter, even if it's oven-safe."
 						}
-					]
+					],
+					"original": "You can serve the soup with some garlic bread on the side or make some cheesy sourdough or baguette. Or make individual bowls with the slices if you are serving the soup immediately.For individual bowls: add the soup to oven-proof soup bowls or dishes and then place the sourdough bread (toast it lightly if you like) on top of the soup, top the bread with some vegan mozzarella. Broil it for 3-5 minutes or until the mozzarella is melty and slightly browned. Serve immediately.Only do this if you are planning to serve the soup immediately because the bread will get soggy if it sits too long in the soups."
 				},
 				{
 					"section": "",
-					"text": "To serve with cheese topped sourdough on the side, Place the sliced sourdough or baguette on a sheet pan, brush some oil or melted vegan butter on it, top it with some vegan mozzarella cheese and herbs such as thyme or oregano, and then broil it for 3-4 minutes or until the mozzarella is melty and slightly browned. Then serve them on the side with the French onion soup.",
+					"text": "To serve with cheese topped sourdough on the side, Place the sliced sourdough or baguette on a sheet pan, brush some oil or melted butter on it, top it with some mozzarella cheese and herbs such as thyme or oregano, and then broil it for 3-4 minutes or until the mozzarella is melty and slightly browned. Start watching at 2 minutes, because it browns fast. Then serve them on the side with the French onion soup.",
 					"adds": [
 						{
 							"into": "tray",
@@ -603,7 +608,7 @@
 							"add": [
 								{
 									"ingredient": "vegan-butter-2",
-									"said": "oil or melted vegan butter"
+									"said": "oil or melted butter"
 								}
 							]
 						},
@@ -613,7 +618,7 @@
 								{
 									"ingredient": "vegan-mozzarella",
 									"portion": "rest",
-									"said": "vegan mozzarella cheese"
+									"said": "mozzarella cheese"
 								},
 								{
 									"ingredient": "herbs",
@@ -621,7 +626,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "To serve with cheese topped sourdough on the side, Place the sliced sourdough or baguette on a sheet pan, brush some oil or melted vegan butter on it, top it with some vegan mozzarella cheese and herbs such as thyme or oregano, and then broil it for 3-4 minutes or until the mozzarella is melty and slightly browned. Then serve them on the side with the French onion soup."
 				},
 				{
 					"section": "",
@@ -691,14 +697,14 @@
 			"steps": [
 				{
 					"section": "",
-					"text": "Melt the vegan butter in a large skillet over medium heat. Add the onion, salt and sugar and cook for 14–16 minutes. Stir occasionally and deglaze with splashes of broth if needed.",
+					"text": "Melt the butter in a large skillet over medium heat. Add the onion, salt and sugar and cook for 14–16 minutes. Stir occasionally and deglaze with splashes of broth if needed.",
 					"adds": [
 						{
 							"into": "skillet",
 							"add": [
 								{
 									"ingredient": "vegan-butter",
-									"said": "vegan butter"
+									"said": "butter"
 								}
 							]
 						},
@@ -719,7 +725,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Melt the vegan butter in a large skillet over medium heat. Add the onion, salt and sugar and cook for 14–16 minutes. Stir occasionally and deglaze with splashes of broth if needed."
 				},
 				{
 					"section": "",
@@ -823,7 +830,7 @@
 				},
 				{
 					"section": "",
-					"text": "You can serve the soup with some garlic bread on the side or make some cheesy sourdough or baguette. Or make individual bowls with the slices if you are serving the soup immediately.For individual bowls: add the soup to oven-proof soup bowls or dishes and then place the sourdough bread (toast it lightly if you like) on top of the soup, top the bread with some vegan mozzarella. Broil it for 3-5 minutes or until the mozzarella is melty and slightly browned. Serve immediately.Only do this if you are planning to serve the soup immediately because the bread will get soggy if it sits too long in the soups.",
+					"text": "You can serve the soup with some garlic bread on the side or make some cheesy sourdough or baguette. Or make individual bowls with the slices if you are serving the soup immediately.For individual bowls: add the soup to oven-proof soup bowls or dishes and then place the sourdough bread (toast it lightly if you like) on top of the soup, top the bread with some mozzarella. Broil it for 3-5 minutes or until the mozzarella is melty and slightly browned. Start watching at 2 minutes, because it browns fast. Serve immediately.Only do this if you are planning to serve the soup immediately because the bread will get soggy if it sits too long in the soups.",
 					"adds": [
 						{
 							"into": "bowls",
@@ -849,7 +856,7 @@
 								{
 									"ingredient": "vegan-mozzarella",
 									"portion": "some",
-									"said": "vegan mozzarella"
+									"said": "mozzarella"
 								}
 							]
 						}
@@ -859,11 +866,12 @@
 							"at": "Broil it for 3-5 minutes",
 							"text": "Check that your bowls can take a broiler. Some glass and ceramic can shatter, even if it's oven-safe."
 						}
-					]
+					],
+					"original": "You can serve the soup with some garlic bread on the side or make some cheesy sourdough or baguette. Or make individual bowls with the slices if you are serving the soup immediately.For individual bowls: add the soup to oven-proof soup bowls or dishes and then place the sourdough bread (toast it lightly if you like) on top of the soup, top the bread with some vegan mozzarella. Broil it for 3-5 minutes or until the mozzarella is melty and slightly browned. Serve immediately.Only do this if you are planning to serve the soup immediately because the bread will get soggy if it sits too long in the soups."
 				},
 				{
 					"section": "",
-					"text": "To serve with cheese topped sourdough on the side, Place the sliced sourdough or baguette on a sheet pan, brush some oil or melted vegan butter on it, top it with some vegan mozzarella cheese and herbs such as thyme or oregano, and then broil it for 3-4 minutes or until the mozzarella is melty and slightly browned. Then serve them on the side with the French onion soup.",
+					"text": "To serve with cheese topped sourdough on the side, Place the sliced sourdough or baguette on a sheet pan, brush some oil or melted butter on it, top it with some mozzarella cheese and herbs such as thyme or oregano, and then broil it for 3-4 minutes or until the mozzarella is melty and slightly browned. Start watching at 2 minutes, because it browns fast. Then serve them on the side with the French onion soup.",
 					"adds": [
 						{
 							"into": "tray",
@@ -880,7 +888,7 @@
 							"add": [
 								{
 									"ingredient": "vegan-butter-2",
-									"said": "oil or melted vegan butter"
+									"said": "oil or melted butter"
 								}
 							]
 						},
@@ -890,7 +898,7 @@
 								{
 									"ingredient": "vegan-mozzarella",
 									"portion": "rest",
-									"said": "vegan mozzarella cheese"
+									"said": "mozzarella cheese"
 								},
 								{
 									"ingredient": "herbs",
@@ -898,7 +906,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "To serve with cheese topped sourdough on the side, Place the sliced sourdough or baguette on a sheet pan, brush some oil or melted vegan butter on it, top it with some vegan mozzarella cheese and herbs such as thyme or oregano, and then broil it for 3-4 minutes or until the mozzarella is melty and slightly browned. Then serve them on the side with the French onion soup."
 				}
 			],
 			"overrides": {
@@ -908,12 +917,68 @@
 						"max": 1
 					},
 					"unit": "tbsp",
-					"text": "1 tablespoon vegan butter"
+					"text": "1 tablespoon butter"
 				}
 			}
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "vegan-butter",
+					"text": "1 tablespoon melted vegan butter",
+					"choices": [
+						[
+							{
+								"item": "vegan butter",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "tbsp"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "vegan-mozzarella",
+					"text": "vegan mozzarella (as needed)",
+					"choices": [
+						[
+							{
+								"item": "vegan mozzarella",
+								"amount": null,
+								"unit": null
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "vegan-butter-2",
+					"text": "melted vegan butter or oil, for brushing the toast",
+					"choices": [
+						[
+							{
+								"item": "vegan butter",
+								"amount": null,
+								"unit": null
+							}
+						],
+						[
+							{
+								"item": "oil",
+								"amount": null,
+								"unit": null
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",

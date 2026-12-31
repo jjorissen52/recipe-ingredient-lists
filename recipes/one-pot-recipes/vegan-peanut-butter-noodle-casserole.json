@@ -2,8 +2,9 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "vegan-peanut-butter-noodle-casserole",
-	"title": "Baked Peanut Butter Noodles Casserole",
-	"group": "Bakes",
+	"title": "Peanut Butter Noodles",
+	"originalTitle": "Baked Peanut Butter Noodles Casserole",
+	"group": "Pasta & noodles",
 	"source": {
 		"url": "https://www.veganricha.com/vegan-peanut-butter-noodle-casserole/",
 		"name": "Vegan Richa"

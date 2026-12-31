@@ -469,11 +469,11 @@
 		{
 			"id": "non-dairy-yogurt",
 			"section": "For the sauce",
-			"text": "1/4 cup non-dairy yogurt (or used non-dairy cream of choice)",
+			"text": "1/4 cup yogurt (or cream)",
 			"choices": [
 				[
 					{
-						"item": "non-dairy yogurt",
+						"item": "yogurt",
 						"amount": {
 							"min": 0.25,
 							"max": 0.25
@@ -483,7 +483,7 @@
 				],
 				[
 					{
-						"item": "non-dairy cream",
+						"item": "cream",
 						"amount": {
 							"min": 0.25,
 							"max": 0.25
@@ -492,7 +492,8 @@
 					}
 				]
 			],
-			"note": "or used non-dairy cream of choice"
+			"note": "or used cream of choice",
+			"original": "1/4 cup non-dairy yogurt (or used non-dairy cream of choice)"
 		},
 		{
 			"id": "water",
@@ -725,7 +726,7 @@
 				},
 				{
 					"section": "",
-					"text": "Add in the almond flour, shredded coconut, ginger-garlic paste, cayenne, and coriander. Mix and press and to break down any almond flour lumps as well as to mix the ginger-garlic paste. Cook for a minute or two to roast the almond flour and shredded coconut, then add in the tomato paste and yogurt. Mix the tomato paste in, adding in a few tablespoons of water, if needed, to help the tomato paste mix in.",
+					"text": "Add in the almond flour, shredded coconut, ginger-garlic paste, cayenne, and coriander. Mix and press and to break down any almond flour lumps as well as to mix the ginger-garlic paste. Cook for a minute or two to roast the almond flour and shredded coconut, then turn the heat to low and add in the tomato paste and yogurt, stirring the whole time so the yogurt doesn’t split. Mix the tomato paste in, adding in a few tablespoons of water, if needed, to help the tomato paste mix in.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -765,7 +766,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Add in the almond flour, shredded coconut, ginger-garlic paste, cayenne, and coriander. Mix and press and to break down any almond flour lumps as well as to mix the ginger-garlic paste. Cook for a minute or two to roast the almond flour and shredded coconut, then add in the tomato paste and yogurt. Mix the tomato paste in, adding in a few tablespoons of water, if needed, to help the tomato paste mix in."
 				},
 				{
 					"section": "",
@@ -784,7 +786,7 @@
 				},
 				{
 					"section": "",
-					"text": "Open the lid, taste and adjust salt and flavor. I usually add another bit of salt at this point. If the sauce is too thick, you can add in more water or some non-dairy milk. Then, fold in the tofu and eggplant. (I usually fold in about two thirds of the tofu and eggplant, then put the rest of the tofu and eggplant on top of the sauce for serving. It also looks great this way!) Simmer for a minute, then switch off the heat.",
+					"text": "Open the lid, taste and adjust salt and flavor. I usually add another bit of salt at this point. If the sauce is too thick, you can add in more water or some milk. Then, fold in the tofu and eggplant. (I usually fold in about two thirds of the tofu and eggplant, then put the rest of the tofu and eggplant on top of the sauce for serving. It also looks great this way!) Simmer for a minute, then switch off the heat.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -794,7 +796,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Open the lid, taste and adjust salt and flavor. I usually add another bit of salt at this point. If the sauce is too thick, you can add in more water or some non-dairy milk. Then, fold in the tofu and eggplant. (I usually fold in about two thirds of the tofu and eggplant, then put the rest of the tofu and eggplant on top of the sauce for serving. It also looks great this way!) Simmer for a minute, then switch off the heat."
 				},
 				{
 					"section": "",
@@ -824,7 +827,41 @@
 			]
 		}
 	],
-	"variants": [],
+	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "non-dairy-yogurt",
+					"text": "1/4 cup non-dairy yogurt (or used non-dairy cream of choice)",
+					"choices": [
+						[
+							{
+								"item": "non-dairy yogurt",
+								"amount": {
+									"min": 0.25,
+									"max": 0.25
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "non-dairy cream",
+								"amount": {
+									"min": 0.25,
+									"max": 0.25
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				}
+			]
+		}
+	],
 	"notes": "Japanese eggplant or baby eggplant works best in this recipe. Eggplant and tofu curry is naturally gluten-free. To make this nut-free, omit the almond flour and use a nut-free nondairy yogurt. To make this soy-free use chickpea tofu, pumpkin seed tofu, soy-free tempeh, or cooked chickpeas instead and use a soy-free non-dairy yogurt.",
 	"bigBatch": "Fry the tofu and eggplant in two batches so they crisp.",
 	"smallBatch": "Keep at least 1 teaspoon of oil for crisping the tofu and eggplant."

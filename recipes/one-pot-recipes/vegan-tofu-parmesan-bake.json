@@ -2,13 +2,14 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "vegan-tofu-parmesan-bake",
-	"title": "Baked Tofu Parmesan",
-	"group": "Bakes",
+	"title": "Tofu Parmesan",
+	"originalTitle": "Baked Tofu Parmesan",
+	"group": "Casseroles",
 	"source": {
 		"url": "https://www.veganricha.com/vegan-tofu-parmesan-bake/",
 		"name": "Vegan Richa"
 	},
-	"description": "This Tofu Parmesan Bake has layers of pressed tofu with spinach, cheese and marinara sauce for the perfect comfort food dinner. Vegan Parmigiana Nutfree. Gluten-free option",
+	"description": "This Tofu Parmesan Bake has layers of pressed tofu with spinach, cheese and marinara sauce for the perfect comfort food dinner. Parmigiana Nutfree. Gluten-free option",
 	"times": {
 		"prep": "PT20M",
 		"cook": "PT25M",
@@ -98,11 +99,11 @@
 		{
 			"id": "vegan-cheese-shreds",
 			"section": "For the spinach cheese filling",
-			"text": "1 cup vegan cheese shreds. (I use mozzarella or mozzarella plus Parmesan cheese and usually use a mix of 2 brand such as violife, Chao original mix, daiya, good planet parm)",
+			"text": "1 cup shredded cheese (mozzarella, or mozzarella plus parmesan)",
 			"choices": [
 				[
 					{
-						"item": "vegan cheese shreds",
+						"item": "shredded cheese",
 						"amount": {
 							"min": 1,
 							"max": 1
@@ -111,7 +112,8 @@
 					}
 				]
 			],
-			"note": "I use mozzarella or mozzarella plus Parmesan cheese and usually use a mix of 2 brand such as violife , Chao original mix, daiya, good planet parm"
+			"note": "I use mozzarella or mozzarella plus Parmesan cheese and usually use a mix of 2 brand such as violife , Chao original mix, daiya, good planet parm",
+			"original": "1 cup vegan cheese shreds. (I use mozzarella or mozzarella plus Parmesan cheese and usually use a mix of 2 brand such as violife, Chao original mix, daiya, good planet parm)"
 		},
 		{
 			"id": "italian-herbs",
@@ -263,11 +265,11 @@
 		{
 			"id": "vegan-parmesan",
 			"section": "For the topping",
-			"text": "Vegan parmesan, Pepper flakes and fresh basil torn into small pieces for garnish",
+			"text": "Parmesan, Pepper flakes and fresh basil torn into small pieces for garnish",
 			"choices": [
 				[
 					{
-						"item": "vegan parmesan",
+						"item": "parmesan",
 						"amount": null,
 						"unit": null
 					},
@@ -283,7 +285,8 @@
 					}
 				]
 			],
-			"optional": true
+			"optional": true,
+			"original": "Vegan parmesan, Pepper flakes and fresh basil torn into small pieces for garnish"
 		}
 	],
 	"methods": [
@@ -529,6 +532,52 @@
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "vegan-cheese-shreds",
+					"text": "1 cup vegan cheese shreds. (I use mozzarella or mozzarella plus Parmesan cheese and usually use a mix of 2 brand such as violife, Chao original mix, daiya, good planet parm)",
+					"choices": [
+						[
+							{
+								"item": "vegan cheese shreds",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "vegan-parmesan",
+					"text": "Vegan parmesan, Pepper flakes and fresh basil torn into small pieces for garnish",
+					"choices": [
+						[
+							{
+								"item": "vegan parmesan",
+								"amount": null,
+								"unit": null
+							},
+							{
+								"item": "red pepper flakes",
+								"amount": null,
+								"unit": null
+							},
+							{
+								"item": "basil",
+								"amount": null,
+								"unit": null
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",

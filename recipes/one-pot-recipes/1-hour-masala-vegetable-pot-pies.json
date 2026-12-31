@@ -3,7 +3,7 @@
 	"list": "one-pot-recipes",
 	"slug": "1-hour-masala-vegetable-pot-pies",
 	"title": "Masala Vegetable Pot Pie",
-	"group": "Bakes",
+	"group": "Casseroles",
 	"source": {
 		"url": "https://www.veganricha.com/1-hour-masala-vegetable-pot-pies/",
 		"name": "Vegan Richa"
@@ -20,12 +20,12 @@
 		{
 			"id": "non-dairy-milk",
 			"section": "For the Masala Sauce",
-			"text": "1 3/4 cups non dairy milk (such as unsweetened plain almond milk, oat milk, coconut milk or cashew milk. Use 2 cups for more sauce)",
+			"text": "1 3/4 cups milk (use 2 cups for more sauce)",
 			"original": "1 3/4 cups non dairy milk (such as unsweetened plain almond milk, oat milk, coconut milk or cashew milk . Use 2 cups for more sauce)",
 			"choices": [
 				[
 					{
-						"item": "non-dairy milk",
+						"item": "milk",
 						"amount": {
 							"min": 1.75,
 							"max": 1.75
@@ -488,7 +488,7 @@
 		{
 			"id": "puff-pastry",
 			"section": "For the Pot Pie",
-			"text": "1 sheet puff pastry (rolled out and then cut into 2.5\" circles with a biscuit cutter or cookie cutter, or use vegan biscuit dough)",
+			"text": "1 sheet puff pastry (rolled out and then cut into 2.5\" circles with a biscuit cutter or cookie cutter, or use biscuit dough)",
 			"choices": [
 				[
 					{
@@ -502,13 +502,14 @@
 				],
 				[
 					{
-						"item": "vegan biscuit dough",
+						"item": "biscuit dough",
 						"amount": null,
 						"unit": null
 					}
 				]
 			],
-			"note": "rolled out and then cut into 2.5\" circles with a biscuit cutter or cookie cutter, or use vegan biscuit dough"
+			"note": "rolled out and then cut into 2.5\" circles with a biscuit cutter or cookie cutter, or use biscuit dough",
+			"original": "1 sheet puff pastry (rolled out and then cut into 2.5\" circles with a biscuit cutter or cookie cutter, or use vegan biscuit dough)"
 		},
 		{
 			"id": "biscuits",
@@ -550,11 +551,11 @@
 		{
 			"id": "non-dairy-milk-2",
 			"section": "For the Pot Pie",
-			"text": "1 tablespoon non-dairy milk (optional)",
+			"text": "1 tablespoon milk (optional)",
 			"choices": [
 				[
 					{
-						"item": "non-dairy milk",
+						"item": "milk",
 						"amount": {
 							"min": 1,
 							"max": 1
@@ -564,7 +565,8 @@
 				]
 			],
 			"optional": true,
-			"note": "optional"
+			"note": "optional",
+			"original": "1 tablespoon non-dairy milk (optional)"
 		},
 		{
 			"id": "cayenne",
@@ -620,7 +622,7 @@
 										"max": 2
 									},
 									"unit": "cup",
-									"text": "2 cups non dairy milk (such as unsweetened plain almond milk, oat milk, coconut milk or cashew milk)"
+									"text": "2 cups milk"
 								}
 							},
 							"stepChanges": [
@@ -785,7 +787,7 @@
 				},
 				{
 					"section": "",
-					"text": "If using puff pastry, arrange the puff pastry cutouts over the top of the casserole. Then quickly Mix the maple syrup and non-dairy milk, and brush it onto the tops of the puff pastry(optional). Immediately Put dish back in the oven, Bake for 17 to 19 minutes until golden. If using biscuit dough that is not already in biscuit shape, pat down into 3/4 inch thick rectangle, use cookie cutter to cut biscuits, place biscuit dough in the casserole over the veggies. Put the dish back in the oven for 18 minutes or until golden. Cool for a few minutes, add a dash of cayenne and serve.",
+					"text": "If using puff pastry, arrange the puff pastry cutouts over the top of the casserole. Then quickly Mix the maple syrup and milk, and brush it onto the tops of the puff pastry(optional). Immediately Put dish back in the oven, Bake for 17 to 19 minutes until golden. If using biscuit dough that is not already in biscuit shape, pat down into 3/4 inch thick rectangle, use cookie cutter to cut biscuits, place biscuit dough in the casserole over the veggies. Put the dish back in the oven for 18 minutes or until golden. Cool for a few minutes, add a dash of cayenne and serve.",
 					"adds": [
 						{
 							"into": "dish",
@@ -805,7 +807,7 @@
 								},
 								{
 									"ingredient": "non-dairy-milk-2",
-									"said": "non-dairy milk"
+									"said": "milk"
 								}
 							]
 						},
@@ -826,7 +828,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "If using puff pastry, arrange the puff pastry cutouts over the top of the casserole. Then quickly Mix the maple syrup and non-dairy milk, and brush it onto the tops of the puff pastry(optional). Immediately Put dish back in the oven, Bake for 17 to 19 minutes until golden. If using biscuit dough that is not already in biscuit shape, pat down into 3/4 inch thick rectangle, use cookie cutter to cut biscuits, place biscuit dough in the casserole over the veggies. Put the dish back in the oven for 18 minutes or until golden. Cool for a few minutes, add a dash of cayenne and serve."
 				}
 			],
 			"overrides": {
@@ -868,7 +871,7 @@
 										"max": 2
 									},
 									"unit": "cup",
-									"text": "2 cups non dairy milk (such as unsweetened plain almond milk, oat milk, coconut milk or cashew milk)"
+									"text": "2 cups milk"
 								}
 							},
 							"stepChanges": [
@@ -1222,6 +1225,68 @@
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "non-dairy-milk",
+					"text": "1 3/4 cups non dairy milk (such as unsweetened plain almond milk, oat milk, coconut milk or cashew milk. Use 2 cups for more sauce)",
+					"choices": [
+						[
+							{
+								"item": "non-dairy milk",
+								"amount": {
+									"min": 1.75,
+									"max": 1.75
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "puff-pastry",
+					"text": "1 sheet puff pastry (rolled out and then cut into 2.5\" circles with a biscuit cutter or cookie cutter, or use vegan biscuit dough)",
+					"choices": [
+						[
+							{
+								"item": "puff pastry",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "sheet"
+							}
+						],
+						[
+							{
+								"item": "vegan biscuit dough",
+								"amount": null,
+								"unit": null
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "non-dairy-milk-2",
+					"text": "1 tablespoon non-dairy milk (optional)",
+					"choices": [
+						[
+							{
+								"item": "non-dairy milk",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "tbsp"
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",

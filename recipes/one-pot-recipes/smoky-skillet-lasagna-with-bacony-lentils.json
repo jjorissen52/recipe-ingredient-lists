@@ -2,8 +2,9 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "smoky-skillet-lasagna-with-bacony-lentils",
-	"title": "Smoky Skillet Lasagna with Crispy Lentils",
-	"group": "Stovetop Lasagnas",
+	"title": "Smoky Lentil Lasagna",
+	"originalTitle": "Smoky Skillet Lasagna with Crispy Lentils",
+	"group": "Lasagnas",
 	"source": {
 		"url": "https://www.veganricha.com/smoky-skillet-lasagna-with-bacony-lentils/",
 		"name": "Vegan Richa"
@@ -452,11 +453,11 @@
 		{
 			"id": "vegan-parmesan",
 			"section": "For the pasta",
-			"text": "3 tablespoons vegan parmesan",
+			"text": "3 tablespoons parmesan",
 			"choices": [
 				[
 					{
-						"item": "vegan parmesan",
+						"item": "parmesan",
 						"amount": {
 							"min": 3,
 							"max": 3
@@ -464,7 +465,8 @@
 						"unit": "tbsp"
 					}
 				]
-			]
+			],
+			"original": "3 tablespoons vegan parmesan"
 		},
 		{
 			"id": "spinach",
@@ -488,11 +490,11 @@
 		{
 			"id": "vegan-parmesan-2",
 			"section": "For garnish",
-			"text": "more vegan parmesan, black pepper, fresh herbs such as basil, oregano",
+			"text": "more parmesan, black pepper, fresh herbs such as basil, oregano",
 			"choices": [
 				[
 					{
-						"item": "vegan parmesan",
+						"item": "parmesan",
 						"amount": null,
 						"unit": null
 					},
@@ -509,7 +511,8 @@
 					}
 				]
 			],
-			"optional": true
+			"optional": true,
+			"original": "more vegan parmesan, black pepper, fresh herbs such as basil, oregano"
 		},
 		{
 			"id": "liquid-smoke",
@@ -778,7 +781,7 @@
 				},
 				{
 					"section": "Make the pasta",
-					"text": "Once the lasagna noodles are cooked to preference, add in the pepper flakes, vegan parmesan, and spinach and mix in. Cover the lid, reduce the heat to low and simmer for 2 minutes or so, then turn off the heat.",
+					"text": "Once the lasagna noodles are cooked to preference, add in the pepper flakes, parmesan, and spinach and mix in. Cover the lid, reduce the heat to low and simmer for 2 minutes or so, then turn off the heat.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -789,7 +792,7 @@
 								},
 								{
 									"ingredient": "vegan-parmesan",
-									"said": "vegan parmesan"
+									"said": "parmesan"
 								},
 								{
 									"ingredient": "spinach",
@@ -798,11 +801,12 @@
 							],
 							"tip": "Squeeze the thawed spinach dry first so the parmesan doesn't clump."
 						}
-					]
+					],
+					"original": "Once the lasagna noodles are cooked to preference, add in the pepper flakes, vegan parmesan, and spinach and mix in. Cover the lid, reduce the heat to low and simmer for 2 minutes or so, then turn off the heat."
 				},
 				{
 					"section": "Make the pasta",
-					"text": "Then, let the skillet sit for a few minutes, open the lid, and either or transfer the lasagna into serving bowls and top those bowls with the crispy lentils or top the skillet itself with the crispy lentils and some fresh herbs, black pepper, and more vegan parmesan, and serve.",
+					"text": "Then, let the skillet sit for a few minutes, open the lid, and either or transfer the lasagna into serving bowls and top those bowls with the crispy lentils or top the skillet itself with the crispy lentils and some fresh herbs, black pepper, and more parmesan, and serve.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -812,11 +816,12 @@
 								},
 								{
 									"ingredient": "vegan-parmesan-2",
-									"said": "some fresh herbs, black pepper, and more vegan parmesan"
+									"said": "some fresh herbs, black pepper, and more parmesan"
 								}
 							]
 						}
-					]
+					],
+					"original": "Then, let the skillet sit for a few minutes, open the lid, and either or transfer the lasagna into serving bowls and top those bowls with the crispy lentils or top the skillet itself with the crispy lentils and some fresh herbs, black pepper, and more vegan parmesan, and serve."
 				},
 				{
 					"section": "Make the pasta",
@@ -827,6 +832,53 @@
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "vegan-parmesan",
+					"text": "3 tablespoons vegan parmesan",
+					"choices": [
+						[
+							{
+								"item": "vegan parmesan",
+								"amount": {
+									"min": 3,
+									"max": 3
+								},
+								"unit": "tbsp"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "vegan-parmesan-2",
+					"text": "more vegan parmesan, black pepper, fresh herbs such as basil, oregano",
+					"choices": [
+						[
+							{
+								"item": "vegan parmesan",
+								"amount": null,
+								"unit": null
+							},
+							{
+								"item": "black pepper",
+								"amount": null,
+								"unit": null
+							},
+							{
+								"item": "herbs",
+								"amount": null,
+								"unit": null,
+								"buy": "fresh basil or oregano"
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",

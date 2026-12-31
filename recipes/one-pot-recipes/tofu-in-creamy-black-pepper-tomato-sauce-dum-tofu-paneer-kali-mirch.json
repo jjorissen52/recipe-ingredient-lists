@@ -2,7 +2,8 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "tofu-in-creamy-black-pepper-tomato-sauce-dum-tofu-paneer-kali-mirch",
-	"title": "Tofu in Creamy Black Pepper Tomato Sauce ( Dum Tofu Paneer Kali Mirch)",
+	"title": "Kali Mirch Tofu",
+	"originalTitle": "Tofu in Creamy Black Pepper Tomato Sauce ( Dum Tofu Paneer Kali Mirch)",
 	"group": "Curries",
 	"source": {
 		"url": "https://www.veganricha.com/tofu-in-creamy-black-pepper-tomato-sauce-dum-tofu-paneer-kali-mirch/",
@@ -711,7 +712,7 @@
 				},
 				{
 					"section": "",
-					"text": "Sprinkle in more garam masala and cayenne for additional flavor. Fold in 1 tbsp kasoori methi(dried fenugreek leaves for flavor variation. Remove from heat. Let it sit for another few mins for flavors to meld. Garnish with cilantro and pepper flakes.The sauce thickens as it sits. Add 1/2 cup of water or non-dairy milk if needed when reheating. Serve with flatbread or rice or add to a bowl.",
+					"text": "Sprinkle in more garam masala and cayenne for additional flavor. Fold in 1 tbsp kasoori methi(dried fenugreek leaves for flavor variation. Remove from heat. Let it sit for another few mins for flavors to meld. Garnish with cilantro and pepper flakes.The sauce thickens as it sits. Add 1/2 cup of water or milk if needed when reheating. Serve with flatbread or rice or add to a bowl.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -746,7 +747,8 @@
 					],
 					"scales": [
 						"1 tbsp"
-					]
+					],
+					"original": "Sprinkle in more garam masala and cayenne for additional flavor. Fold in 1 tbsp kasoori methi(dried fenugreek leaves for flavor variation. Remove from heat. Let it sit for another few mins for flavors to meld. Garnish with cilantro and pepper flakes.The sauce thickens as it sits. Add 1/2 cup of water or non-dairy milk if needed when reheating. Serve with flatbread or rice or add to a bowl."
 				}
 			]
 		},
@@ -951,7 +953,7 @@
 				},
 				{
 					"section": "",
-					"text": "Sprinkle in more garam masala and cayenne for additional flavor. Fold in 1 tbsp kasoori methi(dried fenugreek leaves for flavor variation. Remove from heat. Let it sit for another few mins for flavors to meld. Garnish with cilantro and pepper flakes.The sauce thickens as it sits. Add 1/2 cup of water or non-dairy milk if needed when reheating. Serve with flatbread or rice or add to a bowl.",
+					"text": "Sprinkle in more garam masala and cayenne for additional flavor. Fold in 1 tbsp kasoori methi(dried fenugreek leaves for flavor variation. Remove from heat. Let it sit for another few mins for flavors to meld. Garnish with cilantro and pepper flakes.The sauce thickens as it sits. Add 1/2 cup of water or milk if needed when reheating. Serve with flatbread or rice or add to a bowl.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -986,7 +988,8 @@
 					],
 					"scales": [
 						"1 tbsp"
-					]
+					],
+					"original": "Sprinkle in more garam masala and cayenne for additional flavor. Fold in 1 tbsp kasoori methi(dried fenugreek leaves for flavor variation. Remove from heat. Let it sit for another few mins for flavors to meld. Garnish with cilantro and pepper flakes.The sauce thickens as it sits. Add 1/2 cup of water or non-dairy milk if needed when reheating. Serve with flatbread or rice or add to a bowl."
 				}
 			]
 		}

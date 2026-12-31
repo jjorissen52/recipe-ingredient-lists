@@ -2,8 +2,9 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "baked-sticky-sesame-mushrooms",
-	"title": "Sticky Sesame Mushrooms Baked",
-	"group": "Other",
+	"title": "Sticky Sesame Mushrooms",
+	"originalTitle": "Sticky Sesame Mushrooms Baked",
+	"group": "Rice & stir-fries",
 	"source": {
 		"url": "https://www.veganricha.com/baked-sticky-sesame-mushrooms/",
 		"name": "Vegan Richa"

@@ -2,13 +2,14 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "vegan-white-lasagna-with-tofu-bechamel",
-	"title": "White Lasagna with Tofu Bechamel and Balsamic Mushrooms",
-	"group": "Stovetop Lasagnas",
+	"title": "White Lasagna with Balsamic Mushrooms",
+	"originalTitle": "White Lasagna with Tofu Bechamel and Balsamic Mushrooms",
+	"group": "Lasagnas",
 	"source": {
 		"url": "https://www.veganricha.com/vegan-white-lasagna-with-tofu-bechamel/",
 		"name": "Vegan Richa"
 	},
-	"description": "For an easy comfortfood dinner make this One Skillet Lasagna with Vegan Tofu Bechamel & wine Mushrooms. Nutfree recipe. Soy-free & gluten-free options included.",
+	"description": "For an easy comfortfood dinner make this One Skillet Lasagna with Tofu Bechamel & wine Mushrooms. Nutfree recipe. Soy-free & gluten-free options included.",
 	"times": {
 		"prep": "PT10M",
 		"cook": "PT35M",
@@ -20,11 +21,11 @@
 		{
 			"id": "vegan-butter",
 			"section": "For the mushrooms",
-			"text": "1 tablespoon vegan butter (or extra virgin olive oil)",
+			"text": "1 tablespoon butter (or extra virgin olive oil)",
 			"choices": [
 				[
 					{
-						"item": "vegan butter",
+						"item": "butter",
 						"amount": {
 							"min": 1,
 							"max": 1
@@ -43,7 +44,8 @@
 					}
 				]
 			],
-			"note": "or extra virgin olive oil"
+			"note": "or extra virgin olive oil",
+			"original": "1 tablespoon vegan butter (or extra virgin olive oil)"
 		},
 		{
 			"id": "garlic",
@@ -345,11 +347,11 @@
 		{
 			"id": "non-dairy-milk",
 			"section": "For the sauce and noodles",
-			"text": "1/2 cup non-dairy milk (unsweetened almond, soy, oat or cashew milk)",
+			"text": "1/2 cup milk",
 			"choices": [
 				[
 					{
-						"item": "non-dairy milk",
+						"item": "milk",
 						"amount": {
 							"min": 0.5,
 							"max": 0.5
@@ -358,7 +360,8 @@
 					}
 				]
 			],
-			"note": "unsweetened almond , soy, oat or cashew milk"
+			"note": "unsweetened almond , soy, oat or cashew milk",
+			"original": "1/2 cup non-dairy milk (unsweetened almond, soy, oat or cashew milk)"
 		},
 		{
 			"id": "flour",
@@ -407,11 +410,11 @@
 		{
 			"id": "vegan-parmesan",
 			"section": "For the sauce and noodles",
-			"text": "2-3 tablespoons of vegan parmesan",
+			"text": "2-3 tablespoons of parmesan",
 			"choices": [
 				[
 					{
-						"item": "vegan parmesan",
+						"item": "parmesan",
 						"amount": {
 							"min": 2,
 							"max": 3
@@ -419,7 +422,8 @@
 						"unit": "tbsp"
 					}
 				]
-			]
+			],
+			"original": "2-3 tablespoons of vegan parmesan"
 		},
 		{
 			"id": "red-pepper-flakes-2",
@@ -446,12 +450,12 @@
 		{
 			"id": "vegan-mozzarella",
 			"section": "",
-			"text": "1/4 cup vegan mozzarella shreds, for cheesier",
+			"text": "1/4 cup mozzarella shreds, for cheesier",
 			"fromSteps": true,
 			"choices": [
 				[
 					{
-						"item": "vegan mozzarella",
+						"item": "mozzarella",
 						"amount": {
 							"min": 0.25,
 							"max": 0.25
@@ -460,7 +464,8 @@
 					}
 				]
 			],
-			"optional": true
+			"optional": true,
+			"original": "1/4 cup vegan mozzarella shreds, for cheesier"
 		}
 	],
 	"methods": [
@@ -633,7 +638,7 @@
 				},
 				{
 					"section": "",
-					"text": "Meanwhile, blend the tofu with the non-dairy milk and flour and salt until creamy.",
+					"text": "Meanwhile, blend the tofu with the milk and flour and salt until creamy.",
 					"adds": [
 						{
 							"into": "blender",
@@ -644,7 +649,7 @@
 								},
 								{
 									"ingredient": "non-dairy-milk",
-									"said": "non-dairy milk"
+									"said": "milk"
 								},
 								{
 									"ingredient": "flour",
@@ -656,11 +661,12 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Meanwhile, blend the tofu with the non-dairy milk and flour and salt until creamy."
 				},
 				{
 					"section": "",
-					"text": "Then add in to the pan, mix well and continue to cook to thicken the sauce. 3-4 minutes. (You can add in 1/4 cup vegan mozzarella shred for cheesier and mix in. )",
+					"text": "Then add in to the pan, mix well and continue to cook to thicken the sauce. 3-4 minutes. (You can add in 1/4 cup shredded mozzarella for cheesier and mix in. )",
 					"adds": [
 						{
 							"into": "skillet",
@@ -675,29 +681,31 @@
 							"add": [
 								{
 									"ingredient": "vegan-mozzarella",
-									"said": "1/4 cup vegan mozzarella shred"
+									"said": "1/4 cup shredded mozzarella"
 								}
 							]
 						}
 					],
 					"scales": [
 						"1/4 cup"
-					]
+					],
+					"original": "Then add in to the pan, mix well and continue to cook to thicken the sauce. 3-4 minutes. (You can add in 1/4 cup vegan mozzarella shred for cheesier and mix in. )"
 				},
 				{
 					"section": "",
-					"text": "Then sprinkle vegan parmesan on top. Cover with the lid and cook for another minute then switch off the heat.",
+					"text": "Then sprinkle parmesan on top. Cover with the lid and cook for another minute then switch off the heat.",
 					"adds": [
 						{
 							"into": "skillet",
 							"add": [
 								{
 									"ingredient": "vegan-parmesan",
-									"said": "vegan parmesan"
+									"said": "parmesan"
 								}
 							]
 						}
-					]
+					],
+					"original": "Then sprinkle vegan parmesan on top. Cover with the lid and cook for another minute then switch off the heat."
 				},
 				{
 					"section": "",
@@ -721,6 +729,87 @@
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "vegan-butter",
+					"text": "1 tablespoon vegan butter (or extra virgin olive oil)",
+					"choices": [
+						[
+							{
+								"item": "vegan butter",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "tbsp"
+							}
+						],
+						[
+							{
+								"item": "olive oil",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "tbsp"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "non-dairy-milk",
+					"text": "1/2 cup non-dairy milk (unsweetened almond, soy, oat or cashew milk)",
+					"choices": [
+						[
+							{
+								"item": "non-dairy milk",
+								"amount": {
+									"min": 0.5,
+									"max": 0.5
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "vegan-parmesan",
+					"text": "2-3 tablespoons of vegan parmesan",
+					"choices": [
+						[
+							{
+								"item": "vegan parmesan",
+								"amount": {
+									"min": 2,
+									"max": 3
+								},
+								"unit": "tbsp"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "vegan-mozzarella",
+					"text": "1/4 cup vegan mozzarella shreds, for cheesier",
+					"choices": [
+						[
+							{
+								"item": "vegan mozzarella",
+								"amount": {
+									"min": 0.25,
+									"max": 0.25
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",

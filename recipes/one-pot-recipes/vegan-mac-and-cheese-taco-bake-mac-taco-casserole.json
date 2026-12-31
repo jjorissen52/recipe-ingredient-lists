@@ -2,8 +2,9 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "vegan-mac-and-cheese-taco-bake-mac-taco-casserole",
-	"title": "Taco Mac and Cheese Bake",
-	"group": "Bakes",
+	"title": "Taco Mac and Cheese",
+	"originalTitle": "Taco Mac and Cheese Bake",
+	"group": "Pasta & noodles",
 	"source": {
 		"url": "https://www.veganricha.com/vegan-mac-and-cheese-taco-bake-mac-taco-casserole/",
 		"name": "Vegan Richa"
@@ -886,7 +887,7 @@
 				},
 				{
 					"section": "To assemble",
-					"text": "Sprinkle the top with some crushed tortilla chips, sliced up pickled jalapenos, and serve. You can also drizzle some thinned out vegan sour cream or reserve 1-2 tbsp queso and use that to garnish",
+					"text": "Sprinkle the top with some crushed tortilla chips, sliced up pickled jalapenos, and serve. You can also drizzle some thinned out sour cream or reserve 1-2 tbsp queso and use that to garnish",
 					"adds": [
 						{
 							"into": "dish",
@@ -906,7 +907,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Sprinkle the top with some crushed tortilla chips, sliced up pickled jalapenos, and serve. You can also drizzle some thinned out vegan sour cream or reserve 1-2 tbsp queso and use that to garnish"
 				}
 			]
 		}

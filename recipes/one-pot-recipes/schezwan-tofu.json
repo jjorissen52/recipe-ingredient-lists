@@ -2,8 +2,9 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "schezwan-tofu",
-	"title": "Schezwan Tofu “Paneer” Indo-Chinese",
-	"group": "Other",
+	"title": "Schezwan Tofu",
+	"originalTitle": "Schezwan Tofu “Paneer” Indo-Chinese",
+	"group": "Rice & stir-fries",
 	"source": {
 		"url": "https://www.veganricha.com/schezwan-tofu/",
 		"name": "Vegan Richa"

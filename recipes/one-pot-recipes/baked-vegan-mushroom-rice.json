@@ -2,8 +2,9 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "baked-vegan-mushroom-rice",
-	"title": "Baked Mushroom Rice",
-	"group": "Bakes",
+	"title": "Mushroom Rice",
+	"originalTitle": "Baked Mushroom Rice",
+	"group": "Rice & stir-fries",
 	"source": {
 		"url": "https://www.veganricha.com/baked-vegan-mushroom-rice/",
 		"name": "Vegan Richa"
@@ -486,14 +487,15 @@
 				},
 				{
 					"section": "",
-					"text": "This baked mushroom rice is a great side to serve on any festive occasion. You can serve it with vegan meatloaf, and some mushroom gravy.Store in the fridge in a closed container for upto 3 days. Reheat in the microwave or oven. Sprinkle some water or broth, cover and reheat",
+					"text": "This baked mushroom rice is a great side to serve on any festive occasion. You can serve it with veggie meatloaf, and some mushroom gravy.Store in the fridge in a closed container for upto 3 days. Reheat in the microwave or oven. Sprinkle some water or broth, cover and reheat",
 					"adds": [],
 					"warnings": [
 						{
 							"at": "Store in the fridge",
 							"text": "Get it in the fridge within two hours. Cooked rice left out can make you sick, even reheated."
 						}
-					]
+					],
+					"original": "This baked mushroom rice is a great side to serve on any festive occasion. You can serve it with vegan meatloaf, and some mushroom gravy.Store in the fridge in a closed container for upto 3 days. Reheat in the microwave or oven. Sprinkle some water or broth, cover and reheat"
 				}
 			]
 		},

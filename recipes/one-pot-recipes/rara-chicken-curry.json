@@ -2,7 +2,8 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "rara-chicken-curry",
-	"title": "Rara Chicken Curry (North Indian Onion Pepper Fennel Curry)",
+	"title": "Rara Tofu Curry",
+	"originalTitle": "Rara Chicken Curry (North Indian Onion Pepper Fennel Curry)",
 	"group": "Curries",
 	"source": {
 		"url": "https://www.veganricha.com/rara-chicken-curry/",
@@ -444,7 +445,7 @@
 		{
 			"id": "water",
 			"section": "For the Rara Curry Sauce",
-			"text": "1 cup water or stock (or more if needed, or use non dairy milk or cream for creamier)",
+			"text": "1 cup water or stock (or more if needed, or use milk or cream for creamier)",
 			"choices": [
 				[
 					{
@@ -468,7 +469,7 @@
 				],
 				[
 					{
-						"item": "non-dairy milk",
+						"item": "milk",
 						"amount": {
 							"min": 1,
 							"max": 1
@@ -478,7 +479,7 @@
 				],
 				[
 					{
-						"item": "non-dairy cream",
+						"item": "cream",
 						"amount": {
 							"min": 1,
 							"max": 1
@@ -487,7 +488,8 @@
 					}
 				]
 			],
-			"note": "or more if needed, or use non dairy milk or cream for creamier"
+			"note": "or more if needed, or use milk or cream for creamier",
+			"original": "1 cup water or stock (or more if needed, or use non dairy milk or cream for creamier)"
 		},
 		{
 			"id": "cilantro",
@@ -877,7 +879,7 @@
 				},
 				{
 					"section": "Make the sauce",
-					"text": "Open the lid, and mix in another 1/2 to 1 cup of water or stock. Fold in your crisped up tofu, then cover with the lid again and cook for another 3 to 4 minutes. Once the sauce is pretty thick and coating the tofu, switch off the heat. For a saucier rara chicken curry, you can add in more stock or water or non dairy milk and bring to a boil. Garnish with cilantro and lime juice, and serve with naan, flatbread, or rice.",
+					"text": "Open the lid, and mix in another 1/2 to 1 cup of water or stock. Fold in your crisped up tofu, then cover with the lid again and cook for another 3 to 4 minutes. Once the sauce is pretty thick and coating the tofu, switch off the heat. For a saucier rara chicken curry, you can add in more stock or water and bring to a boil, or stir in some milk or cream over low heat. Garnish with cilantro and lime juice, and serve with naan, flatbread, or rice.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -908,7 +910,8 @@
 					],
 					"scales": [
 						"1/2 to 1 cup"
-					]
+					],
+					"original": "Open the lid, and mix in another 1/2 to 1 cup of water or stock. Fold in your crisped up tofu, then cover with the lid again and cook for another 3 to 4 minutes. Once the sauce is pretty thick and coating the tofu, switch off the heat. For a saucier rara chicken curry, you can add in more stock or water or non dairy milk and bring to a boil. Garnish with cilantro and lime juice, and serve with naan, flatbread, or rice."
 				}
 			]
 		},
@@ -1245,7 +1248,7 @@
 				},
 				{
 					"section": "Make the sauce",
-					"text": "Open the lid, and mix in another 1/2 to 1 cup of water or stock. Fold in your crisped up tofu, then cover with the lid again and cook for another 3 to 4 minutes. Once the sauce is pretty thick and coating the tofu, switch off the heat. For a saucier rara chicken curry, you can add in more stock or water or non dairy milk and bring to a boil. Garnish with cilantro and lime juice, and serve with naan, flatbread, or rice.",
+					"text": "Open the lid, and mix in another 1/2 to 1 cup of water or stock. Fold in your crisped up tofu, then cover with the lid again and cook for another 3 to 4 minutes. Once the sauce is pretty thick and coating the tofu, switch off the heat. For a saucier rara chicken curry, you can add in more stock or water and bring to a boil, or stir in some milk or cream over low heat. Garnish with cilantro and lime juice, and serve with naan, flatbread, or rice.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -1276,12 +1279,67 @@
 					],
 					"scales": [
 						"1/2 to 1 cup"
+					],
+					"original": "Open the lid, and mix in another 1/2 to 1 cup of water or stock. Fold in your crisped up tofu, then cover with the lid again and cook for another 3 to 4 minutes. Once the sauce is pretty thick and coating the tofu, switch off the heat. For a saucier rara chicken curry, you can add in more stock or water or non dairy milk and bring to a boil. Garnish with cilantro and lime juice, and serve with naan, flatbread, or rice."
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "water",
+					"text": "1 cup water or stock (or more if needed, or use non dairy milk or cream for creamier)",
+					"choices": [
+						[
+							{
+								"item": "water",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "broth",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "non-dairy milk",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "cup"
+							}
+						],
+						[
+							{
+								"item": "non-dairy cream",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "cup"
+							}
+						]
 					]
 				}
 			]
 		}
 	],
-	"variants": [],
 	"notes": "Rara chicken curry is naturally gluten-free and nut-free. To make it soy-free, use chickpea tofu, pumpkin seed tofu, seitan,, chickpeas, or other beans of choice. For the chickpeas and beans, you don’t need to coat them with spices and toast them. Add them directly to the sauce. In place of the crumbled tofu, which is giving you a minced meat texture, use some veggie grounds, cooked lentils, or chopped walnuts to make up the mince. To make this with soy curls, soak them in hot broth, then drain and squeeze out the excess the liquid. Toss with the same cornstarch and spices as the tofu, then either bake them or crisp them up on the skillet. Add them to the sauce where you add the tofu. For more protein: serve this with whole grain flatbread/roti or quinoa. Garnish with hemp seeds or my crispy lentils. Storage: this curry can be made ahead and refrigerated for upto 3 days. Freeze in an airtight container for upto 3 months. Reheat in the microwave or in a skillet..",
 	"bigBatch": {
 		"pan-fried": "Fry the tofu in two batches so it crisps.",

@@ -2,13 +2,14 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "one-pan-veggie-pasta",
-	"title": "1 Pan Veggie Pasta with Sun-dried tomato and mushroom",
-	"group": "Stovetop Pastas",
+	"title": "Sun-Dried Tomato and Mushroom Pasta",
+	"originalTitle": "1 Pan Veggie Pasta with Sun-dried tomato and mushroom",
+	"group": "Pasta & noodles",
 	"source": {
 		"url": "https://www.veganricha.com/one-pan-veggie-pasta/",
 		"name": "Vegan Richa"
 	},
-	"description": "This One Pan everything but the kitchen sink pasta has umami from Sundried tomatoes, &mushrooms, texture from walnuts and loads of vegetables! All made in just 1 pan. Garnish with vegan parm and fresh basil for a comforting weeknight meal! Nutfree option",
+	"description": "This One Pan everything but the kitchen sink pasta has umami from Sundried tomatoes, &mushrooms, texture from walnuts and loads of vegetables! All made in just 1 pan. Garnish with parm and fresh basil for a comforting weeknight meal! Nutfree option",
 	"times": {
 		"prep": "PT15M",
 		"cook": "PT25M",
@@ -381,7 +382,7 @@
 		{
 			"id": "red-pepper-flakes-2",
 			"section": "",
-			"text": "red pepper flakes (and vegan parmesan for garnish)",
+			"text": "red pepper flakes (and parmesan for garnish)",
 			"choices": [
 				[
 					{
@@ -390,14 +391,15 @@
 						"unit": null
 					},
 					{
-						"item": "vegan parmesan",
+						"item": "parmesan",
 						"amount": null,
 						"unit": null
 					}
 				]
 			],
 			"optional": true,
-			"note": "and vegan parmesan for garnish"
+			"note": "and parmesan for garnish",
+			"original": "red pepper flakes (and vegan parmesan for garnish)"
 		},
 		{
 			"id": "salt-2",
@@ -595,14 +597,14 @@
 				},
 				{
 					"section": "",
-					"text": "Stir well once in between. If the mixture is starting to stick at the bottom, reduce the heat to medium-low. Then continue to cook until the penne is cooked to preference. Taste and adjust salt and flavor then serve. Top with some vegan parmesan, pepper flakes, and the remaining basil.Store: refrigerate for upto 3 days",
+					"text": "Stir well once in between. If the mixture is starting to stick at the bottom, reduce the heat to medium-low. Then continue to cook until the penne is cooked to preference. Taste and adjust salt and flavor then serve. Top with some parmesan, pepper flakes, and the remaining basil.Store: refrigerate for upto 3 days",
 					"adds": [
 						{
 							"into": "skillet",
 							"add": [
 								{
 									"ingredient": "red-pepper-flakes-2",
-									"said": "some vegan parmesan, pepper flakes"
+									"said": "some parmesan, pepper flakes"
 								}
 							]
 						},
@@ -616,12 +618,38 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Stir well once in between. If the mixture is starting to stick at the bottom, reduce the heat to medium-low. Then continue to cook until the penne is cooked to preference. Taste and adjust salt and flavor then serve. Top with some vegan parmesan, pepper flakes, and the remaining basil.Store: refrigerate for upto 3 days"
 				}
 			]
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "red-pepper-flakes-2",
+					"text": "red pepper flakes (and vegan parmesan for garnish)",
+					"choices": [
+						[
+							{
+								"item": "red pepper flakes",
+								"amount": null,
+								"unit": null
+							},
+							{
+								"item": "vegan parmesan",
+								"amount": null,
+								"unit": null
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",

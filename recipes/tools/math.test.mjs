@@ -14,7 +14,7 @@ const source = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(path.jo
 const recipes = source.map(toSite);
 const index = buildRecipeIndex(recipes);
 const versions = source.flatMap((raw, i) =>
-	raw.methods.flatMap((method) => [{ id: 'vegan', swaps: [] }, ...raw.variants].map((variant) => ({
+	raw.methods.flatMap((method) => getRecipeVariants(recipes[i]).map((variant) => ({
 		raw, recipe: recipes[i], method, variant, name: `${raw.slug} / ${method.id} / ${variant.id}`,
 		at: (extra) => resolveIngredients(recipes[i], { variantId: variant.id, prepId: method.id, ...extra })
 	}))));
@@ -33,8 +33,8 @@ test('every ingredient a version uses reaches the shopping list, and nothing els
 		const expected = new Set();
 		for (const x of v.raw.ingredients) {
 			if (x.madeFrom || v.method.overrides?.[x.id]?.omit || (x.fromSteps && !used.has(x.id))) continue;
-			const swap = v.variant.swaps.find((s) => s.ingredient === x.id);
-			for (const i of swap ? swap.items : x.choices[0]) if (i.item !== 'water') expected.add(i.item);
+			const swap = v.variant.swaps[x.id];
+			for (const i of swap ? swap.choices?.[0] ?? swap.items : x.choices[0]) if (i.item !== 'water') expected.add(i.item);
 		}
 		const got = shop({ title: 'x', terms: buildTerms(v.at()) });
 		assert.deepEqual(Object.keys(got).sort(), [...expected].sort(), v.name);
@@ -59,7 +59,7 @@ test('the amounts we add up are the amounts the recipe says', () => {
 		const items = line.items.filter((x) => x.amount);
 		if (!items.length || line.madeFrom) continue;
 		const text = v.method.overrides?.[line.id]?.text
-			?? v.variant.swaps.find((s) => s.ingredient === line.id)?.text
+			?? v.variant.swaps[line.id]?.text
 			?? v.raw.ingredients.find((x) => x.id === line.id).text;
 		const found = findAmounts(text, items).map((f) => f.item);
 		for (const x of items) if (!found.some((y) => y.unit === x.unit && y.amount.min === x.amount.min && y.amount.max === x.amount.max)) silent.push(`${v.raw.slug} ${line.id}: ${text}`);
@@ -207,7 +207,7 @@ test('wording a person would use at other sizes', () => {
 test('every ingredient has a place in the store', () => {
 	const lost = new Set(source.flatMap((r) => [
 		...r.ingredients.flatMap((x) => (x.choices ?? []).flat()),
-		...(r.variants ?? []).flatMap((v) => v.swaps.flatMap((s) => s.items))
+		...(r.variants ?? []).flatMap((v) => v.swaps.flatMap((s) => [...(s.choices ?? [s.items]).flat(), ...(s.vegan?.items ?? [])]))
 	]).map((x) => x.item).filter((item) => item !== 'water' && aisleFor(item) === OTHER_AISLE));
 	assert.deepEqual([...lost], []);
 });
@@ -366,4 +366,21 @@ test('picking another dish rewrites the steps and amounts, and nothing goes miss
 	const pie = recipes.find((r) => r.slug === '1-hour-masala-vegetable-pot-pies');
 	const milk = (options) => resolveIngredients(pie, options).find((l) => l.id === 'non-dairy-milk').items[0].amount.min;
 	assert.deepEqual([milk({}), milk({ pot: '9x11 baking dish' }), milk({ pot: '9x11 baking dish', scale: 2 })], [1.75, 2, 4]);
+});
+
+test('recipes use regular dairy, and the vegan version has none', () => {
+	const DAIRY = /^(gluten-free )?(yogurt|milk|cream|sour cream|butter|parmesan|mozzarella|shredded cheese|cream cheese|cheese tortellini)$/;
+	for (const recipe of recipes) for (const { id } of getRecipeVariants(recipe)) {
+		const lines = resolveIngredients(recipe, { variantId: id });
+		const items = lines.flatMap((l) => l.options.flat()).map((x) => x.item);
+		const vegan = /^vegan/.test(id);
+		assert.deepEqual(items.filter((item) => (vegan ? DAIRY.test(item) : /^non-dairy|^vegan (butter|parmesan|mozzarella|cheese|cream)/.test(item))), [], `${recipe.slug} ${id}`);
+	}
+	const soup = recipes.find((r) => r.slug === 'creamy-tortellini-soup');
+	assert.deepEqual(getRecipeVariants(soup).map((v) => v.id), ['vegetarian', 'vegan', 'gluten-free', 'vegan-gluten-free']);
+	const first = (options) => resolveIngredients(soup, options).find((l) => l.id === 'vegan-tortellini').text;
+	assert.match(first({ variantId: 'vegan-gluten-free' }), /gluten-free vegan tortellini/);
+	assert.match(first({ variantId: 'gluten-free' }), /gluten-free cheese tortellini/);
+	const pie = recipes.find((r) => r.slug === '1-hour-masala-vegetable-pot-pies');
+	assert.equal(resolveIngredients(pie, { variantId: 'vegan', pot: '9x11 baking dish' }).find((l) => l.id === 'non-dairy-milk').items[0].amount.min, 2);
 });

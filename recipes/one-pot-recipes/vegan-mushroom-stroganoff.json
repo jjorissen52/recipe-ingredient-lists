@@ -3,12 +3,12 @@
 	"list": "one-pot-recipes",
 	"slug": "vegan-mushroom-stroganoff",
 	"title": "Mushroom Stroganoff",
-	"group": "Stovetop Pastas",
+	"group": "Pasta & noodles",
 	"source": {
 		"url": "https://www.veganricha.com/vegan-mushroom-stroganoff/",
 		"name": "Vegan Richa"
 	},
-	"description": "This Vegan Mushroom Stroganoff recipe is packed with earthy flavor and umami from mushrooms and so creamy you won’t believe it’s dairy-free. Made in just 1 skillet! Paired with pasta or mashed potatoes, it’s the ultimate vegan comfort food.",
+	"description": "This Mushroom Stroganoff recipe is packed with earthy flavor and umami from mushrooms and so creamy thanks to cashews. Made in just 1 skillet! Paired with pasta or mashed potatoes, it’s the ultimate comfort food.",
 	"times": {
 		"prep": "PT10M",
 		"cook": "PT25M",
@@ -278,7 +278,7 @@
 		{
 			"id": "black-pepper",
 			"section": "",
-			"text": "fresh black pepper (pepper flakes, vegan parm, and dill for serving.)",
+			"text": "fresh black pepper (pepper flakes, parm, and dill for serving.)",
 			"choices": [
 				[
 					{
@@ -292,7 +292,7 @@
 						"unit": null
 					},
 					{
-						"item": "vegan parmesan",
+						"item": "parmesan",
 						"amount": null,
 						"unit": null
 					},
@@ -304,7 +304,8 @@
 				]
 			],
 			"optional": true,
-			"note": "pepper flakes, vegan parm, and dill for serving."
+			"note": "pepper flakes, parm, and dill for serving.",
+			"original": "fresh black pepper (pepper flakes, vegan parm, and dill for serving.)"
 		},
 		{
 			"id": "water",
@@ -542,7 +543,7 @@
 				},
 				{
 					"section": "",
-					"text": "Then serve the pasta in bowls, topped with the reserved mushrooms, top with pepper flakes, vegan parm, and dill or parsley, and serve. The pasta will keep in the fridge for up to 4 days.",
+					"text": "Then serve the pasta in bowls, topped with the reserved mushrooms, top with pepper flakes, parm, and dill or parsley, and serve. The pasta will keep in the fridge for up to 4 days.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -552,11 +553,12 @@
 								},
 								{
 									"ingredient": "black-pepper",
-									"said": "pepper flakes, vegan parm, and dill"
+									"said": "pepper flakes, parm, and dill"
 								}
 							]
 						}
-					]
+					],
+					"original": "Then serve the pasta in bowls, topped with the reserved mushrooms, top with pepper flakes, vegan parm, and dill or parsley, and serve. The pasta will keep in the fridge for up to 4 days."
 				}
 			]
 		},
@@ -751,7 +753,7 @@
 				},
 				{
 					"section": "",
-					"text": "Top with the reserved mushrooms, pepper flakes, vegan parm, and dill or parsley, and serve.",
+					"text": "Top with the reserved mushrooms, pepper flakes, parm, and dill or parsley, and serve.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -761,16 +763,52 @@
 								},
 								{
 									"ingredient": "black-pepper",
-									"said": "pepper flakes, vegan parm, and dill"
+									"said": "pepper flakes, parm, and dill"
 								}
 							]
 						}
-					]
+					],
+					"original": "Top with the reserved mushrooms, pepper flakes, vegan parm, and dill or parsley, and serve."
 				}
 			]
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "black-pepper",
+					"text": "fresh black pepper (pepper flakes, vegan parm, and dill for serving.)",
+					"choices": [
+						[
+							{
+								"item": "black pepper",
+								"amount": null,
+								"unit": null
+							},
+							{
+								"item": "red pepper flakes",
+								"amount": null,
+								"unit": null
+							},
+							{
+								"item": "vegan parmesan",
+								"amount": null,
+								"unit": null
+							},
+							{
+								"item": "dill",
+								"amount": null,
+								"unit": null
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",

@@ -2,13 +2,14 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "marry-me-tofu",
-	"title": "Marry Me Tofu Bake",
-	"group": "Bakes",
+	"title": "Marry Me Tofu",
+	"originalTitle": "Marry Me Tofu Bake",
+	"group": "Casseroles",
 	"source": {
 		"url": "https://www.veganricha.com/marry-me-tofu/",
 		"name": "Vegan Richa"
 	},
-	"description": "Marry me tofu bake is like a high protein plant-based lasagna style bake. Tofu, creamy smoky sauce, spinach sun-dried tomato tofu ricotta, and no pasta! It is a layered tofu bake like my tofu parmigiana. Easy to make all in one baking dish!",
+	"description": "Marry me tofu bake is like a high protein lasagna style bake. Tofu, creamy smoky sauce, spinach sun-dried tomato tofu ricotta, and no pasta! It is a layered tofu bake like my tofu parmigiana. Easy to make all in one baking dish!",
 	"times": {
 		"prep": "PT15M",
 		"cook": "PT25M",
@@ -195,11 +196,11 @@
 		{
 			"id": "vegan-mozzarella",
 			"section": "For the Spinach ricotta Filling",
-			"text": "1/2 cup vegan mozzarella",
+			"text": "1/2 cup mozzarella",
 			"choices": [
 				[
 					{
-						"item": "vegan mozzarella",
+						"item": "mozzarella",
 						"amount": {
 							"min": 0.5,
 							"max": 0.5
@@ -207,7 +208,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"original": "1/2 cup vegan mozzarella"
 		},
 		{
 			"id": "italian-herbs",
@@ -349,25 +351,26 @@
 		{
 			"id": "vegan-parmesan",
 			"section": "For the Topping",
-			"text": "vegan parmesan, or mozzarella (optional)",
+			"text": "parmesan, or mozzarella (optional)",
 			"choices": [
 				[
 					{
-						"item": "vegan parmesan",
+						"item": "parmesan",
 						"amount": null,
 						"unit": null
 					}
 				],
 				[
 					{
-						"item": "vegan mozzarella",
+						"item": "mozzarella",
 						"amount": null,
 						"unit": null
 					}
 				]
 			],
 			"optional": true,
-			"note": "optional"
+			"note": "optional",
+			"original": "vegan parmesan, or mozzarella (optional)"
 		},
 		{
 			"id": "olive-oil",
@@ -721,7 +724,7 @@
 				},
 				{
 					"section": "",
-					"text": "Sprinkle the breadcrumbs on top along with some black pepper, red pepper flakes, if you like, and the optional vegan parmesan. Drizzle with olive oil. Bake for 25 to 30 minutes. After 15 minutes, place a piece of parchment paper over the dish, so the top doesn’t get overly golden or dry out.",
+					"text": "Sprinkle the breadcrumbs on top along with some black pepper, red pepper flakes, if you like, and the optional parmesan. Drizzle with olive oil. Bake for 25 to 30 minutes. After 15 minutes, place a piece of parchment paper over the dish, so the top doesn’t get overly golden or dry out.",
 					"adds": [
 						{
 							"into": "dish",
@@ -737,7 +740,7 @@
 							"add": [
 								{
 									"ingredient": "vegan-parmesan",
-									"said": "optional vegan parmesan"
+									"said": "optional parmesan"
 								},
 								{
 									"ingredient": "black-pepper-2",
@@ -754,7 +757,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Sprinkle the breadcrumbs on top along with some black pepper, red pepper flakes, if you like, and the optional vegan parmesan. Drizzle with olive oil. Bake for 25 to 30 minutes. After 15 minutes, place a piece of parchment paper over the dish, so the top doesn’t get overly golden or dry out."
 				},
 				{
 					"section": "",
@@ -765,6 +769,49 @@
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "vegan-mozzarella",
+					"text": "1/2 cup vegan mozzarella",
+					"choices": [
+						[
+							{
+								"item": "vegan mozzarella",
+								"amount": {
+									"min": 0.5,
+									"max": 0.5
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "vegan-parmesan",
+					"text": "vegan parmesan, or mozzarella (optional)",
+					"choices": [
+						[
+							{
+								"item": "vegan parmesan",
+								"amount": null,
+								"unit": null
+							}
+						],
+						[
+							{
+								"item": "vegan mozzarella",
+								"amount": null,
+								"unit": null
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",

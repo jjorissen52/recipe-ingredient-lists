@@ -2,8 +2,9 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "tofu-brown-rice-noodles-hoisin-sauce",
-	"title": "Tofu and Brown Rice Noodles in Hoisin Sauce",
-	"group": "Stovetop Pastas",
+	"title": "Hoisin Tofu Noodles",
+	"originalTitle": "Tofu and Brown Rice Noodles in Hoisin Sauce",
+	"group": "Pasta & noodles",
 	"source": {
 		"url": "https://www.veganricha.com/tofu-brown-rice-noodles-hoisin-sauce/",
 		"name": "Vegan Richa"

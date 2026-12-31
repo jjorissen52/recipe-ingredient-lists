@@ -55,7 +55,7 @@ export function toSite(r) {
 		...pick(r, ['glutenFree', 'bigBatch', 'smallBatch']),
 		variants: (r.variants ?? []).map((v) => ({
 			id: v.id, label: v.label, note: v.note,
-			swaps: Object.fromEntries(v.swaps.map((s) => [s.ingredient, { text: s.text, items: s.items }]))
+			swaps: Object.fromEntries(v.swaps.map((s) => [s.ingredient, pick(s, ['text', 'items', 'choices', 'vegan'])]))
 		})),
 		preparations: r.methods.map((m, i) => {
 			// Things only mentioned in the steps belong to the methods whose steps mention them.

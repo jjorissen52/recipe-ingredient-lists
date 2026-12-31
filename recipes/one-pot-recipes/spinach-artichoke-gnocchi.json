@@ -2,8 +2,9 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "spinach-artichoke-gnocchi",
-	"title": "Creamy Spinach Artichoke Gnocchi (1 pan, 30 minutes)",
-	"group": "Stovetop Pastas",
+	"title": "Spinach Artichoke Gnocchi",
+	"originalTitle": "Creamy Spinach Artichoke Gnocchi (1 pan, 30 minutes)",
+	"group": "Pasta & noodles",
 	"source": {
 		"url": "https://www.veganricha.com/spinach-artichoke-gnocchi/",
 		"name": "Vegan Richa"
@@ -356,11 +357,11 @@
 		{
 			"id": "vegan-mozzarella",
 			"section": "For the Gnocchi",
-			"text": "3 to 4 tablespoons vegan mozzarella (optional)",
+			"text": "3 to 4 tablespoons mozzarella (optional)",
 			"choices": [
 				[
 					{
-						"item": "vegan mozzarella",
+						"item": "mozzarella",
 						"amount": {
 							"min": 3,
 							"max": 4
@@ -370,7 +371,8 @@
 				]
 			],
 			"optional": true,
-			"note": "optional"
+			"note": "optional",
+			"original": "3 to 4 tablespoons vegan mozzarella (optional)"
 		},
 		{
 			"id": "basil",
@@ -647,14 +649,14 @@
 				},
 				{
 					"section": "Make the spinach artichoke gnocchi",
-					"text": "Taste and adjust salt and flavor. Add more salt or tang, if needed. Adjust consistency, add more water or stock for thinner sauce if needed or to make it a creamy soup. Top the creamy gnocchi with vegan mozzarella and fresh basil. Cover the skillet again and cook for another 1 to 2 minutes until the mozzarella melts. If your skillet is oven-safe, you can also place it under the broiler for a minute or so to melt and slightly brown the cheese. Garnish with fresh basil and pepper flakes. Serve creamy and hot with a side of side salad or crisp garlic bread.",
+					"text": "Taste and adjust salt and flavor. Add more salt or tang, if needed. Adjust consistency, add more water or stock for thinner sauce if needed or to make it a creamy soup. Top the creamy gnocchi with mozzarella and fresh basil. Cover the skillet again and cook for another 1 to 2 minutes until the mozzarella melts. If your skillet is oven-safe, you can also place it under the broiler for a minute or so to melt and slightly brown the cheese. Garnish with fresh basil and pepper flakes. Serve creamy and hot with a side of side salad or crisp garlic bread.",
 					"adds": [
 						{
 							"into": "skillet",
 							"add": [
 								{
 									"ingredient": "vegan-mozzarella",
-									"said": "vegan mozzarella"
+									"said": "mozzarella"
 								},
 								{
 									"ingredient": "basil",
@@ -688,12 +690,36 @@
 							"at": "place it under the broiler",
 							"text": "Check that the handle can take a broiler too. Use a mitt after, because it stays hot."
 						}
-					]
+					],
+					"original": "Taste and adjust salt and flavor. Add more salt or tang, if needed. Adjust consistency, add more water or stock for thinner sauce if needed or to make it a creamy soup. Top the creamy gnocchi with vegan mozzarella and fresh basil. Cover the skillet again and cook for another 1 to 2 minutes until the mozzarella melts. If your skillet is oven-safe, you can also place it under the broiler for a minute or so to melt and slightly brown the cheese. Garnish with fresh basil and pepper flakes. Serve creamy and hot with a side of side salad or crisp garlic bread."
 				}
 			]
 		}
 	],
 	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "vegan-mozzarella",
+					"text": "3 to 4 tablespoons vegan mozzarella (optional)",
+					"choices": [
+						[
+							{
+								"item": "vegan mozzarella",
+								"amount": {
+									"min": 3,
+									"max": 4
+								},
+								"unit": "tbsp"
+							}
+						]
+					]
+				}
+			]
+		},
 		{
 			"id": "gluten-free",
 			"label": "Gluten-free",

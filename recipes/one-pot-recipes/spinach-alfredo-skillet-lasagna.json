@@ -2,8 +2,9 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "spinach-alfredo-skillet-lasagna",
-	"title": "Spinach Alfredo Skillet Lasagna",
-	"group": "Stovetop Lasagnas",
+	"title": "Spinach Alfredo Lasagna",
+	"originalTitle": "Spinach Alfredo Skillet Lasagna",
+	"group": "Lasagnas",
 	"source": {
 		"url": "https://www.veganricha.com/spinach-alfredo-skillet-lasagna/",
 		"name": "Vegan Richa"

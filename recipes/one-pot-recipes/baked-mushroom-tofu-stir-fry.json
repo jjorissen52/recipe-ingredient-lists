@@ -2,8 +2,9 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "baked-mushroom-tofu-stir-fry",
-	"title": "Baked Mushroom Tofu Stir Fry",
-	"group": "Bakes",
+	"title": "Mushroom Tofu Stir-Fry",
+	"originalTitle": "Baked Mushroom Tofu Stir Fry",
+	"group": "Rice & stir-fries",
 	"source": {
 		"url": "https://www.veganricha.com/baked-mushroom-tofu-stir-fry/",
 		"name": "Vegan Richa"

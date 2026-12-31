@@ -2,7 +2,8 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "malvani-chicken-curry",
-	"title": "Malvani Chicken Curry (Western Indian Coconut, Kashmiri Chili, Onion Curry)",
+	"title": "Malvani Tofu Curry",
+	"originalTitle": "Malvani Chicken Curry (Western Indian Coconut, Kashmiri Chili, Onion Curry)",
 	"group": "Curries",
 	"source": {
 		"url": "https://www.veganricha.com/malvani-chicken-curry/",
@@ -516,7 +517,7 @@
 		{
 			"id": "cilantro",
 			"section": "For the Curry",
-			"text": "cilantro, non dairy cream (for garnish)",
+			"text": "cilantro, cream (for garnish)",
 			"choices": [
 				[
 					{
@@ -525,14 +526,15 @@
 						"unit": null
 					},
 					{
-						"item": "non-dairy cream",
+						"item": "cream",
 						"amount": null,
 						"unit": null
 					}
 				]
 			],
 			"optional": true,
-			"note": "for garnish"
+			"note": "for garnish",
+			"original": "cilantro, non dairy cream (for garnish)"
 		},
 		{
 			"id": "water-2",
@@ -946,7 +948,7 @@
 				},
 				{
 					"section": "Make the curry",
-					"text": "Fold in the tofu, and toss well, then cover the pan with the lid. Reduce the heat to medium-low, and cook for 7 to 10 minutes. This will help the flavors meld really well. You'll be able to see that the sauce is done when there's a little bit of oil floating on top and a lot of the red color from the Kashmiri chili powder is coloring the sauce. There’s a lot of slow roasting and patience for this sauce! Now, taste and adjust salt and flavor. Add in non dairy cream or yogurt if too hot or for creamier sauce . Garnish with cilantro, and a squeeze of lemon and serve with rice, quinoa, naan or roti.",
+					"text": "Fold in the tofu, and toss well, then cover the pan with the lid. Reduce the heat to medium-low, and cook for 7 to 10 minutes. This will help the flavors meld really well. You'll be able to see that the sauce is done when there's a little bit of oil floating on top and a lot of the red color from the Kashmiri chili powder is coloring the sauce. There’s a lot of slow roasting and patience for this sauce! Now, taste and adjust salt and flavor. Add in cream or yogurt if too hot or for creamier sauce . Garnish with cilantro, and a squeeze of lemon and serve with rice, quinoa, naan or roti.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -962,7 +964,7 @@
 								{
 									"ingredient": "cilantro",
 									"said": [
-										"non dairy cream or yogurt",
+										"cream or yogurt",
 										"cilantro"
 									]
 								},
@@ -972,7 +974,8 @@
 								}
 							]
 						}
-					]
+					],
+					"original": "Fold in the tofu, and toss well, then cover the pan with the lid. Reduce the heat to medium-low, and cook for 7 to 10 minutes. This will help the flavors meld really well. You'll be able to see that the sauce is done when there's a little bit of oil floating on top and a lot of the red color from the Kashmiri chili powder is coloring the sauce. There’s a lot of slow roasting and patience for this sauce! Now, taste and adjust salt and flavor. Add in non dairy cream or yogurt if too hot or for creamier sauce . Garnish with cilantro, and a squeeze of lemon and serve with rice, quinoa, naan or roti."
 				}
 			]
 		},
@@ -1348,7 +1351,7 @@
 				},
 				{
 					"section": "Make the curry",
-					"text": "Fold in the tofu, and toss well, then cover the pan with the lid. Reduce the heat to medium-low, and cook for 7 to 10 minutes. This will help the flavors meld really well. You'll be able to see that the sauce is done when there's a little bit of oil floating on top and a lot of the red color from the Kashmiri chili powder is coloring the sauce. There’s a lot of slow roasting and patience for this sauce! Now, taste and adjust salt and flavor. Add in non dairy cream or yogurt if too hot or for creamier sauce . Garnish with cilantro, and a squeeze of lemon and serve with rice, quinoa, naan or roti.",
+					"text": "Fold in the tofu, and toss well, then cover the pan with the lid. Reduce the heat to medium-low, and cook for 7 to 10 minutes. This will help the flavors meld really well. You'll be able to see that the sauce is done when there's a little bit of oil floating on top and a lot of the red color from the Kashmiri chili powder is coloring the sauce. There’s a lot of slow roasting and patience for this sauce! Now, taste and adjust salt and flavor. Add in cream or yogurt if too hot or for creamier sauce . Garnish with cilantro, and a squeeze of lemon and serve with rice, quinoa, naan or roti.",
 					"adds": [
 						{
 							"into": "skillet",
@@ -1364,7 +1367,7 @@
 								{
 									"ingredient": "cilantro",
 									"said": [
-										"non dairy cream or yogurt",
+										"cream or yogurt",
 										"cilantro"
 									]
 								},
@@ -1374,12 +1377,39 @@
 								}
 							]
 						}
+					],
+					"original": "Fold in the tofu, and toss well, then cover the pan with the lid. Reduce the heat to medium-low, and cook for 7 to 10 minutes. This will help the flavors meld really well. You'll be able to see that the sauce is done when there's a little bit of oil floating on top and a lot of the red color from the Kashmiri chili powder is coloring the sauce. There’s a lot of slow roasting and patience for this sauce! Now, taste and adjust salt and flavor. Add in non dairy cream or yogurt if too hot or for creamier sauce . Garnish with cilantro, and a squeeze of lemon and serve with rice, quinoa, naan or roti."
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "cilantro",
+					"text": "cilantro, non dairy cream (for garnish)",
+					"choices": [
+						[
+							{
+								"item": "cilantro",
+								"amount": null,
+								"unit": null
+							},
+							{
+								"item": "non-dairy cream",
+								"amount": null,
+								"unit": null
+							}
+						]
 					]
 				}
 			]
 		}
 	],
-	"variants": [],
 	"notes": "This recipe is naturally gluten-free and nut-free. To make it soy-free, use chickpea tofu, pumpkin seed tofu, cooked chickpeas, cooked white beans, seitan, or roasted veggies in place of the tofu. Reduce steps : You can simplify this recipe by not cooking the tofu before adding it to the sauce. Instead, simmer it for a bit longer after adding to the sauce , so that it picks up all of the flavors. Baking or pan frying does give you the best texture, but it’s also an extra step, so you can skip it to save time, if needed. This recipe has a lot of spices in the spice blend, if you’re planning to make it from scratch, so if you are missing a spice or two it’s fine. Your meal will still turn out absolutely delicious.",
 	"bigBatch": {
 		"pan-fried": "Fry the tofu in two batches so it crisps.",

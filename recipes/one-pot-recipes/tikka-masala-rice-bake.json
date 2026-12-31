@@ -2,8 +2,9 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "tikka-masala-rice-bake",
-	"title": "Tikka Masala Rice Bake",
-	"group": "Bakes",
+	"title": "Tikka Masala Rice",
+	"originalTitle": "Tikka Masala Rice Bake",
+	"group": "Rice & stir-fries",
 	"source": {
 		"url": "https://www.veganricha.com/tikka-masala-rice-bake/",
 		"name": "Vegan Richa"
@@ -295,11 +296,11 @@
 		{
 			"id": "non-dairy-yogurt",
 			"section": "For the Rest of the Bake",
-			"text": "1/4 cup non-dairy yogurt",
+			"text": "1/4 cup yogurt",
 			"choices": [
 				[
 					{
-						"item": "non-dairy yogurt",
+						"item": "yogurt",
 						"amount": {
 							"min": 0.25,
 							"max": 0.25
@@ -307,7 +308,8 @@
 						"unit": "cup"
 					}
 				]
-			]
+			],
+			"original": "1/4 cup non-dairy yogurt"
 		},
 		{
 			"id": "salt-2",
@@ -599,7 +601,7 @@
 				},
 				{
 					"section": "",
-					"text": "Remove the baking dish from the oven, and transfer the tofu out of the baking dish into a bowl. Add the tomato puree, ginger garlic paste, non-dairy yogurt, and salt, and mix really well. Then, mix in the water, and then mix in the rice and the veggies. Even everything out with a spatula. At this point, you can add some of the tofu back on top, or you can leave the tofu out to add to the baked rice later, depending on the texture that you like. The tofu will soften a little bit if you put it back in, because of the water boiling underneath. If you want to keep it crispier, add it on top just before serving. If it's not crisped up to preference, you can just put the oven safe bowl of tofu back into the oven to crisp up more on its own while the rice is baking. Lightly cover the baking dish with a piece of parchment paper, and bake for 25 minutes or until the rice is cooked to preference. It might take an extra 5 minutes for the rice to completely cook, , depending on your pan and your oven.",
+					"text": "Remove the baking dish from the oven, and transfer the tofu out of the baking dish into a bowl. Add the tomato puree, ginger garlic paste, yogurt, and salt, and mix really well. Then, mix in the water, and then mix in the rice and the veggies. Even everything out with a spatula. At this point, you can add some of the tofu back on top, or you can leave the tofu out to add to the baked rice later, depending on the texture that you like. The tofu will soften a little bit if you put it back in, because of the water boiling underneath. If you want to keep it crispier, add it on top just before serving. If it's not crisped up to preference, you can just put the oven safe bowl of tofu back into the oven to crisp up more on its own while the rice is baking. Lightly cover the baking dish with a piece of parchment paper, and bake for 25 minutes or until the rice is cooked to preference. It might take an extra 5 minutes for the rice to completely cook, , depending on your pan and your oven.",
 					"adds": [
 						{
 							"into": "rest",
@@ -623,7 +625,7 @@
 								},
 								{
 									"ingredient": "non-dairy-yogurt",
-									"said": "non-dairy yogurt"
+									"said": "yogurt"
 								},
 								{
 									"ingredient": "salt-2",
@@ -659,11 +661,12 @@
 							"at": "Remove the baking dish from the oven",
 							"text": "Set the hot dish on a dry towel or rack, and add cool liquid slowly. Sudden cold can shatter some glass dishes."
 						}
-					]
+					],
+					"original": "Remove the baking dish from the oven, and transfer the tofu out of the baking dish into a bowl. Add the tomato puree, ginger garlic paste, non-dairy yogurt, and salt, and mix really well. Then, mix in the water, and then mix in the rice and the veggies. Even everything out with a spatula. At this point, you can add some of the tofu back on top, or you can leave the tofu out to add to the baked rice later, depending on the texture that you like. The tofu will soften a little bit if you put it back in, because of the water boiling underneath. If you want to keep it crispier, add it on top just before serving. If it's not crisped up to preference, you can just put the oven safe bowl of tofu back into the oven to crisp up more on its own while the rice is baking. Lightly cover the baking dish with a piece of parchment paper, and bake for 25 minutes or until the rice is cooked to preference. It might take an extra 5 minutes for the rice to completely cook, , depending on your pan and your oven."
 				},
 				{
 					"section": "",
-					"text": "Remove the baking dish from the oven, and let it sit for a minute or two, then use a large fork or spatula to fluff the rice really well, top it with the crisped up tofu, and garish with cilantro, lime juice, and pepper flakes. You can also drizzle on some non-dairy yogurt, if you like. Serve with raita dip, pickled onion or mango chutney. For the raita, mix 1/4 cup non-dairy yogurt, 2-3 tablespoons water, 1/4 teaspoon each of cumin, salt, sugar and cayenne, and 1/2 cup or more grated cucumber or finely chopped onion or tomato.",
+					"text": "Remove the baking dish from the oven, and let it sit for a minute or two, then use a large fork or spatula to fluff the rice really well, top it with the crisped up tofu, and garish with cilantro, lime juice, and pepper flakes. You can also drizzle on some yogurt, if you like. Serve with raita dip, pickled onion or mango chutney. For the raita, mix 1/4 cup yogurt, 2-3 tablespoons water, 1/4 teaspoon each of cumin, salt, sugar and cayenne, and 1/2 cup or more grated cucumber or finely chopped onion or tomato.",
 					"adds": [
 						{
 							"into": "dish",
@@ -688,7 +691,31 @@
 			]
 		}
 	],
-	"variants": [],
+	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "non-dairy-yogurt",
+					"text": "1/4 cup non-dairy yogurt",
+					"choices": [
+						[
+							{
+								"item": "non-dairy yogurt",
+								"amount": {
+									"min": 0.25,
+									"max": 0.25
+								},
+								"unit": "cup"
+							}
+						]
+					]
+				}
+			]
+		}
+	],
 	"notes": "Heat: Depending on the spices and on the green chili you used, tikka masala rice can get spicy, so you can adjust the heat by using less of the green chili or just omit the green chili to manage the spice level. You can also use a little less of the Kashmiri chili and cayenne, if needed. Serve with: I really like to serve this with the side of plain non-dairy yogurt or raita dip. Pickled onions also go really well with tikka masala. Brown rice: brown rice takes much longer to cook and will need an hour or so bake time. Add hot boiling broth and bake, check at 50 minutes. Or parboil the brown rice for 20 minutes, then add to the casserole dish, use 1/2 cup water or coconut milk instead of 1.5 cups, continue recipe as written Allergy info: This recipe is naturally gluten-free and nut-free, as long as you use nut-free non-dairy yogurt. For soy-free, make sure your yogurt is soy-free and replace the tofu with chickpea tofu, fava bean tofu, or pumpkin seed tofu, or just use a drained can of chickpeas instead of the tofu. To make raita dip: mix 1/4 cup non dairy yogurt with 2-3 tablespoons water, 1/4 each teaspoon cumin, salt, sugar and cayenne. Then add 1/2 cup or more grated cucumber or finely chopped onion or tomato. Mix in, garnish with cilantro and ground cumin.",
 	"bigBatch": "Use two 9x11 dishes. In one, the tofu steams and the deeper rice won’t cook in time."
 }

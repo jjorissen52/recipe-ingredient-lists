@@ -2,13 +2,14 @@
 	"schema": 1,
 	"list": "one-pot-recipes",
 	"slug": "restaurant-style-butter-chicken",
-	"title": "Restaurant-Style Butter Chicken",
+	"title": "Butter Chicken Tofu",
+	"originalTitle": "Restaurant-Style Butter Chicken",
 	"group": "Curries",
 	"source": {
 		"url": "https://www.veganricha.com/restaurant-style-butter-chicken/",
 		"name": "Vegan Richa"
 	},
-	"description": "You will love this delicious, restaurant-style butter chicken recipe! Marinated and crisped Tofu is our ”chicken” in a creamy, decadent Indian butter curry sauce. Find out how to make vegan butter chicken tofu! (gluten-free with nut-free and soy-free options)",
+	"description": "You will love this delicious, restaurant-style butter chicken recipe! Marinated and crisped Tofu is our ”chicken” in a creamy, decadent Indian butter curry sauce. Find out how to make butter chicken tofu! (gluten-free with nut-free and soy-free options)",
 	"times": {
 		"prep": "PT30M",
 		"cook": "PT45M",
@@ -39,11 +40,11 @@
 		{
 			"id": "non-dairy-yogurt",
 			"section": "For the Tofu Chicken",
-			"text": "2 tablespoons non-dairy yogurt (or non dairy cream)",
+			"text": "2 tablespoons yogurt (or cream)",
 			"choices": [
 				[
 					{
-						"item": "non-dairy yogurt",
+						"item": "yogurt",
 						"amount": {
 							"min": 2,
 							"max": 2
@@ -53,7 +54,7 @@
 				],
 				[
 					{
-						"item": "non-dairy cream",
+						"item": "cream",
 						"amount": {
 							"min": 2,
 							"max": 2
@@ -62,7 +63,8 @@
 					}
 				]
 			],
-			"note": "or non dairy cream"
+			"note": "or cream",
+			"original": "2 tablespoons non-dairy yogurt (or non dairy cream)"
 		},
 		{
 			"id": "ginger-garlic-paste",
@@ -502,11 +504,11 @@
 		{
 			"id": "vegan-butter",
 			"section": "For the Spiced Oil",
-			"text": "1 teaspoon vegan butter (or oil)",
+			"text": "1 teaspoon butter (or oil)",
 			"choices": [
 				[
 					{
-						"item": "vegan butter",
+						"item": "butter",
 						"amount": {
 							"min": 1,
 							"max": 1
@@ -525,7 +527,8 @@
 					}
 				]
 			],
-			"note": "or oil"
+			"note": "or oil",
+			"original": "1 teaspoon vegan butter (or oil)"
 		},
 		{
 			"id": "bay-leaf",
@@ -726,7 +729,7 @@
 			"steps": [
 				{
 					"section": "Make the tandoori tofu chicken",
-					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the non-dairy yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat.",
+					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat.",
 					"adds": [
 						{
 							"into": "bowl",
@@ -742,7 +745,7 @@
 							"add": [
 								{
 									"ingredient": "non-dairy-yogurt",
-									"said": "non-dairy yogurt"
+									"said": "yogurt"
 								},
 								{
 									"ingredient": "ginger-garlic-paste",
@@ -959,14 +962,14 @@
 				},
 				{
 					"section": "Make the sauce",
-					"text": "Make the spiced oil: Then, in the same skillet, heat the vegan butter or oil over medium heat. Once the oil is hot, add in the bay leaves, cardamom, cloves, and cinnamon stick, crushed fenugreek leaves, and mix in. If your sauce is not red enough for you, add in some more Kashmiri chilli powder here, and then carefully add your blended sauce back to the skillet and mix well. Bring the sauce to a boil for about 2 minutes, then taste the flavor of the sauce and adjust the salt, heat, and flavor. You can add in 1/4 to 1/2 teaspoon of sugar, if you want the sauce slightly sweeter. Also adjust the consistency at this time, adding more water or non-dairy milk, if you want a thinner sauce. Continue to simmer for another 2 to 3 minutes, then fold in your crispy tofu. Just lightly toss, because you don’t want the coating to come off of the tofu. Let it simmer another 1 to 2 minutes, then switch off the heat and garnish with cilantro, lemon juice, green chili and pepper flakes. Crush the fenugreek leaves with your fingers, and sprinkle them all over the dish, as well. Serve with Naan or rice or quinoa. Best served with a side salad of cucumber onion tomato tossed in salt pepper and lemon juice!",
+					"text": "Make the spiced oil: Then, in the same skillet, heat the butter or oil over medium heat. Once the oil is hot, add in the bay leaves, cardamom, cloves, and cinnamon stick, crushed fenugreek leaves, and mix in. If your sauce is not red enough for you, add in some more Kashmiri chilli powder here, and then carefully add your blended sauce back to the skillet and mix well. Bring the sauce to a boil for about 2 minutes, then taste the flavor of the sauce and adjust the salt, heat, and flavor. You can add in 1/4 to 1/2 teaspoon of sugar, if you want the sauce slightly sweeter. Also adjust the consistency at this time, adding more water or milk, if you want a thinner sauce. Continue to simmer for another 2 to 3 minutes, then fold in your crispy tofu. Just lightly toss, because you don’t want the coating to come off of the tofu. Let it simmer another 1 to 2 minutes, then switch off the heat and garnish with cilantro, lemon juice, green chili and pepper flakes. Crush the fenugreek leaves with your fingers, and sprinkle them all over the dish, as well. Serve with Naan or rice or quinoa. Best served with a side salad of cucumber onion tomato tossed in salt pepper and lemon juice!",
 					"adds": [
 						{
 							"into": "skillet",
 							"add": [
 								{
 									"ingredient": "vegan-butter",
-									"said": "vegan butter or oil"
+									"said": "butter or oil"
 								}
 							]
 						},
@@ -1033,7 +1036,8 @@
 					],
 					"scales": [
 						"1/4 to 1/2 teaspoon"
-					]
+					],
+					"original": "Make the spiced oil: Then, in the same skillet, heat the vegan butter or oil over medium heat. Once the oil is hot, add in the bay leaves, cardamom, cloves, and cinnamon stick, crushed fenugreek leaves, and mix in. If your sauce is not red enough for you, add in some more Kashmiri chilli powder here, and then carefully add your blended sauce back to the skillet and mix well. Bring the sauce to a boil for about 2 minutes, then taste the flavor of the sauce and adjust the salt, heat, and flavor. You can add in 1/4 to 1/2 teaspoon of sugar, if you want the sauce slightly sweeter. Also adjust the consistency at this time, adding more water or non-dairy milk, if you want a thinner sauce. Continue to simmer for another 2 to 3 minutes, then fold in your crispy tofu. Just lightly toss, because you don’t want the coating to come off of the tofu. Let it simmer another 1 to 2 minutes, then switch off the heat and garnish with cilantro, lemon juice, green chili and pepper flakes. Crush the fenugreek leaves with your fingers, and sprinkle them all over the dish, as well. Serve with Naan or rice or quinoa. Best served with a side salad of cucumber onion tomato tossed in salt pepper and lemon juice!"
 				}
 			]
 		},
@@ -1101,7 +1105,7 @@
 			"steps": [
 				{
 					"section": "Make the tandoori tofu chicken",
-					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the non-dairy yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat.",
+					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat.",
 					"adds": [
 						{
 							"into": "bowl",
@@ -1117,7 +1121,7 @@
 							"add": [
 								{
 									"ingredient": "non-dairy-yogurt",
-									"said": "non-dairy yogurt"
+									"said": "yogurt"
 								},
 								{
 									"ingredient": "ginger-garlic-paste",
@@ -1327,14 +1331,14 @@
 				},
 				{
 					"section": "Make the sauce",
-					"text": "Make the spiced oil: Then, in the same skillet, heat the vegan butter or oil over medium heat. Once the oil is hot, add in the bay leaves, cardamom, cloves, and cinnamon stick, crushed fenugreek leaves, and mix in. If your sauce is not red enough for you, add in some more Kashmiri chilli powder here, and then carefully add your blended sauce back to the skillet and mix well. Bring the sauce to a boil for about 2 minutes, then taste the flavor of the sauce and adjust the salt, heat, and flavor. You can add in 1/4 to 1/2 teaspoon of sugar, if you want the sauce slightly sweeter. Also adjust the consistency at this time, adding more water or non-dairy milk, if you want a thinner sauce. Continue to simmer for another 2 to 3 minutes, then fold in your crispy tofu. Just lightly toss, because you don’t want the coating to come off of the tofu. Let it simmer another 1 to 2 minutes, then switch off the heat and garnish with cilantro, lemon juice, green chili and pepper flakes. Crush the fenugreek leaves with your fingers, and sprinkle them all over the dish, as well. Serve with Naan or rice or quinoa. Best served with a side salad of cucumber onion tomato tossed in salt pepper and lemon juice!",
+					"text": "Make the spiced oil: Then, in the same skillet, heat the butter or oil over medium heat. Once the oil is hot, add in the bay leaves, cardamom, cloves, and cinnamon stick, crushed fenugreek leaves, and mix in. If your sauce is not red enough for you, add in some more Kashmiri chilli powder here, and then carefully add your blended sauce back to the skillet and mix well. Bring the sauce to a boil for about 2 minutes, then taste the flavor of the sauce and adjust the salt, heat, and flavor. You can add in 1/4 to 1/2 teaspoon of sugar, if you want the sauce slightly sweeter. Also adjust the consistency at this time, adding more water or milk, if you want a thinner sauce. Continue to simmer for another 2 to 3 minutes, then fold in your crispy tofu. Just lightly toss, because you don’t want the coating to come off of the tofu. Let it simmer another 1 to 2 minutes, then switch off the heat and garnish with cilantro, lemon juice, green chili and pepper flakes. Crush the fenugreek leaves with your fingers, and sprinkle them all over the dish, as well. Serve with Naan or rice or quinoa. Best served with a side salad of cucumber onion tomato tossed in salt pepper and lemon juice!",
 					"adds": [
 						{
 							"into": "skillet",
 							"add": [
 								{
 									"ingredient": "vegan-butter",
-									"said": "vegan butter or oil"
+									"said": "butter or oil"
 								}
 							]
 						},
@@ -1401,7 +1405,8 @@
 					],
 					"scales": [
 						"1/4 to 1/2 teaspoon"
-					]
+					],
+					"original": "Make the spiced oil: Then, in the same skillet, heat the vegan butter or oil over medium heat. Once the oil is hot, add in the bay leaves, cardamom, cloves, and cinnamon stick, crushed fenugreek leaves, and mix in. If your sauce is not red enough for you, add in some more Kashmiri chilli powder here, and then carefully add your blended sauce back to the skillet and mix well. Bring the sauce to a boil for about 2 minutes, then taste the flavor of the sauce and adjust the salt, heat, and flavor. You can add in 1/4 to 1/2 teaspoon of sugar, if you want the sauce slightly sweeter. Also adjust the consistency at this time, adding more water or non-dairy milk, if you want a thinner sauce. Continue to simmer for another 2 to 3 minutes, then fold in your crispy tofu. Just lightly toss, because you don’t want the coating to come off of the tofu. Let it simmer another 1 to 2 minutes, then switch off the heat and garnish with cilantro, lemon juice, green chili and pepper flakes. Crush the fenugreek leaves with your fingers, and sprinkle them all over the dish, as well. Serve with Naan or rice or quinoa. Best served with a side salad of cucumber onion tomato tossed in salt pepper and lemon juice!"
 				}
 			]
 		},
@@ -1462,7 +1467,7 @@
 			"steps": [
 				{
 					"section": "Make the tandoori tofu chicken",
-					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the non-dairy yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat.",
+					"text": "Press and tear the tofu, if you haven't already, and add to a bowl. (To press the tofu, use a tofu press or wrap in kitchen towel, and place some books or cutting board on it and let sit for 15 minutes. Then tear into bite size pieces). Add in the yogurt and ginger and garlic paste and toss well to coat the tofu. Then, in a small bowl, mix all the spices, salt, and cornstarch really well, and sprinkle it all over the tofu. Toss well to coat.",
 					"adds": [
 						{
 							"into": "bowl",
@@ -1478,7 +1483,7 @@
 							"add": [
 								{
 									"ingredient": "non-dairy-yogurt",
-									"said": "non-dairy yogurt"
+									"said": "yogurt"
 								},
 								{
 									"ingredient": "ginger-garlic-paste",
@@ -1694,14 +1699,14 @@
 				},
 				{
 					"section": "Make the sauce",
-					"text": "Make the spiced oil: Then, in the same skillet, heat the vegan butter or oil over medium heat. Once the oil is hot, add in the bay leaves, cardamom, cloves, and cinnamon stick, crushed fenugreek leaves, and mix in. If your sauce is not red enough for you, add in some more Kashmiri chilli powder here, and then carefully add your blended sauce back to the skillet and mix well. Bring the sauce to a boil for about 2 minutes, then taste the flavor of the sauce and adjust the salt, heat, and flavor. You can add in 1/4 to 1/2 teaspoon of sugar, if you want the sauce slightly sweeter. Also adjust the consistency at this time, adding more water or non-dairy milk, if you want a thinner sauce. Continue to simmer for another 2 to 3 minutes, then fold in your crispy tofu. Just lightly toss, because you don’t want the coating to come off of the tofu. Let it simmer another 1 to 2 minutes, then switch off the heat and garnish with cilantro, lemon juice, green chili and pepper flakes. Crush the fenugreek leaves with your fingers, and sprinkle them all over the dish, as well. Serve with Naan or rice or quinoa. Best served with a side salad of cucumber onion tomato tossed in salt pepper and lemon juice!",
+					"text": "Make the spiced oil: Then, in the same skillet, heat the butter or oil over medium heat. Once the oil is hot, add in the bay leaves, cardamom, cloves, and cinnamon stick, crushed fenugreek leaves, and mix in. If your sauce is not red enough for you, add in some more Kashmiri chilli powder here, and then carefully add your blended sauce back to the skillet and mix well. Bring the sauce to a boil for about 2 minutes, then taste the flavor of the sauce and adjust the salt, heat, and flavor. You can add in 1/4 to 1/2 teaspoon of sugar, if you want the sauce slightly sweeter. Also adjust the consistency at this time, adding more water or milk, if you want a thinner sauce. Continue to simmer for another 2 to 3 minutes, then fold in your crispy tofu. Just lightly toss, because you don’t want the coating to come off of the tofu. Let it simmer another 1 to 2 minutes, then switch off the heat and garnish with cilantro, lemon juice, green chili and pepper flakes. Crush the fenugreek leaves with your fingers, and sprinkle them all over the dish, as well. Serve with Naan or rice or quinoa. Best served with a side salad of cucumber onion tomato tossed in salt pepper and lemon juice!",
 					"adds": [
 						{
 							"into": "skillet",
 							"add": [
 								{
 									"ingredient": "vegan-butter",
-									"said": "vegan butter or oil"
+									"said": "butter or oil"
 								}
 							]
 						},
@@ -1768,12 +1773,73 @@
 					],
 					"scales": [
 						"1/4 to 1/2 teaspoon"
+					],
+					"original": "Make the spiced oil: Then, in the same skillet, heat the vegan butter or oil over medium heat. Once the oil is hot, add in the bay leaves, cardamom, cloves, and cinnamon stick, crushed fenugreek leaves, and mix in. If your sauce is not red enough for you, add in some more Kashmiri chilli powder here, and then carefully add your blended sauce back to the skillet and mix well. Bring the sauce to a boil for about 2 minutes, then taste the flavor of the sauce and adjust the salt, heat, and flavor. You can add in 1/4 to 1/2 teaspoon of sugar, if you want the sauce slightly sweeter. Also adjust the consistency at this time, adding more water or non-dairy milk, if you want a thinner sauce. Continue to simmer for another 2 to 3 minutes, then fold in your crispy tofu. Just lightly toss, because you don’t want the coating to come off of the tofu. Let it simmer another 1 to 2 minutes, then switch off the heat and garnish with cilantro, lemon juice, green chili and pepper flakes. Crush the fenugreek leaves with your fingers, and sprinkle them all over the dish, as well. Serve with Naan or rice or quinoa. Best served with a side salad of cucumber onion tomato tossed in salt pepper and lemon juice!"
+				}
+			]
+		}
+	],
+	"variants": [
+		{
+			"id": "vegan",
+			"label": "Vegan",
+			"note": "",
+			"swaps": [
+				{
+					"ingredient": "non-dairy-yogurt",
+					"text": "2 tablespoons non-dairy yogurt (or non dairy cream)",
+					"choices": [
+						[
+							{
+								"item": "non-dairy yogurt",
+								"amount": {
+									"min": 2,
+									"max": 2
+								},
+								"unit": "tbsp"
+							}
+						],
+						[
+							{
+								"item": "non-dairy cream",
+								"amount": {
+									"min": 2,
+									"max": 2
+								},
+								"unit": "tbsp"
+							}
+						]
+					]
+				},
+				{
+					"ingredient": "vegan-butter",
+					"text": "1 teaspoon vegan butter (or oil)",
+					"choices": [
+						[
+							{
+								"item": "vegan butter",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "tsp"
+							}
+						],
+						[
+							{
+								"item": "oil",
+								"amount": {
+									"min": 1,
+									"max": 1
+								},
+								"unit": "tsp"
+							}
+						]
 					]
 				}
 			]
 		}
 	],
-	"variants": [],
 	"notes": "For truly a restaurant flavor, smoke the butter chicken sauce before serving. To smoke the sauce, use a small, food grade charcoal and heat it on a flame until it is red hot, then place it in a small, heat-proof bowl. Add 2 teaspoons of oil over the charcoal and immediately nestle the bowl into your sauce and cover the pan with a lid. Let this smoke for 5 minutes or so, and then remove the bowl from your butter chicken. If you don’t have charcoal, you can use a cinnamon stick to smoke the butter chicken instead. See my chicken angara recipe for photos and more details on this method for smoking the sauce. For Dhaba style or food truck style butter chicken, follow all of the steps until adding the tomato puree. When you do that, also mix in 1/2 cup chopped tomato, and cook this mixture for 4 to 5 minutes, until the tomatoes are cooked through. Mash the large pieces of tomato. Meanwhile, blend the cashews with the coconut milk until smooth. Blend for 1 minute, let it sit for 5 minutes, repeating this until the cashews are completely blended in. Add this blended cashew mixture to the skillet and mix well. Rinse your blender with 1/4 cup of water, and mix that into the skillet, as well. Bring that to a boil, then reduce the heat to medium low, and continue to simmer for another 5 minutes. Taste and adjust the flavor, then fold in the tofu. Continue with step 4 to make the spiced oil, and pour that over before serving. This recipe is naturally gluten-free. To make it nut-free, use nut-free non-dairy yogurt and vegan butter, omit the cashews, and use more coconut milk or use a mix of hemp seeds and pumpkin seeds instead. To make this soy-free use a soy-free non-dairy yogurt and vegan butter as well as a soy-free vegan chicken substitute, like chickpea tofu, pumpkin seed tofu, or seitan.",
 	"bigBatch": {
 		"pan-fried": "Fry the tofu in two batches so it crisps, and blend the sauce in two batches.",
