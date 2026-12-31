@@ -7,6 +7,7 @@ fetch from here. The job checks their sha256, builds and deploys.
 
 import base64
 import hashlib
+import logging
 import time
 from typing import Any
 
@@ -22,6 +23,7 @@ from core.services.errors import RecipeError
 API = f"https://api.github.com/repos/{settings.GITHUB_REPO}"
 WORKFLOW = f"{API}/actions/workflows/deploy.yml"
 KEY = "github_token"
+logger = logging.getLogger(__name__)
 _live: tuple[float, str | None] = (0, None)
 
 
@@ -31,6 +33,13 @@ def _box() -> Fernet:
 
 def _headers(token: str) -> dict[str, str]:
     return {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "recipe-server"}
+
+
+def _message(r: httpx.Response) -> str:
+    try:
+        return str(r.json().get("message", ""))[:200]
+    except (ValueError, AttributeError):
+        return ""
 
 
 def token() -> str:
@@ -60,19 +69,26 @@ def save_token(user: User, value: str) -> None:
             "That isn't a fine-grained token. Those start with github_pat_ and can be limited to one repository."
         )
     with httpx.Client(headers=_headers(value), timeout=20) as github:
-        # Both requests are deliberately incomplete, so GitHub checks the
-        # permission and then refuses them: neither can change or start anything.
-        write = github.post(f"{API}/git/refs", json={})
-        start = github.post(f"{WORKFLOW}/dispatches", json={})
+        # GitHub checks that a request is complete before it checks permission,
+        # so these are complete but name a commit and a branch that don't exist.
+        # Neither can change or start anything, whatever the token allows.
+        write = github.post(f"{API}/git/refs", json={"ref": "refs/heads/permission-check", "sha": "0" * 40})
+        start = github.post(f"{WORKFLOW}/dispatches", json={"ref": "permission-check-no-such-branch"})
+    said = [(r.status_code, _message(r)) for r in (write, start)]
+    logger.info("checked a GitHub token: files %s, jobs %s", *said)
     if write.status_code == 401:
         raise RecipeError("GitHub doesn't accept that token. Copy it again, or make a new one.")
-    if write.status_code not in (403, 404):
+    if "does not exist" in said[0][1]:
         raise RecipeError(
             "That token can change files in the repository. Make one with only Actions set to Read and write."
         )
-    if start.status_code != 422:
+    if write.status_code not in (403, 404):
         raise RecipeError(
-            "That token can't start the publish job. Give it this repository, with Actions set to Read and write."
+            f"Couldn't tell whether that token can change files, so it wasn't kept. GitHub said: {said[0]}"
+        )
+    if start.status_code != 422 or "No ref found" not in said[1][1]:
+        raise RecipeError(
+            f"That token can't start the publish job. Give it this repository, with Actions set to Read and write. GitHub said: {said[1]}"
         )
     Setting.objects.update_or_create(key=KEY, defaults={"value": _box().encrypt(value.encode()).decode()})
     catalog.log(user, "connected GitHub")

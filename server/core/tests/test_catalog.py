@@ -166,13 +166,28 @@ def test_invitations_work_once(owner, guest, settings):
     assert not User.objects.get(username="Kid").is_active
 
 
+NO = (403, "Resource not accessible by personal access token")
+CAN_WRITE, CAN_START = (422, "Object does not exist"), (422, "No ref found for: permission-check-no-such-branch")
+
+
 @pytest.mark.parametrize(
     ("write", "start", "message"),
-    [(403, 422, None), (422, 422, "can change files"), (403, 403, "can't start"), (401, 401, "doesn't accept")],
+    [
+        (NO, CAN_START, None),
+        (CAN_WRITE, CAN_START, "can change files"),
+        (NO, NO, "can't start"),
+        ((401, "Bad credentials"), (401, "Bad credentials"), "doesn't accept"),
+        ((500, ""), CAN_START, "Couldn't tell"),
+    ],
 )
 def test_only_a_token_that_cannot_commit_is_kept(owner, monkeypatch, write, start, message):
     def answer(request):
-        return httpx.Response(write if request.url.path.endswith("/git/refs") else start, json={})
+        # As GitHub does: an incomplete request is refused before the token's permissions are looked at.
+        refs, sent = request.url.path.endswith("/git/refs"), json.loads(request.content)
+        if not ({"ref", "sha"} if refs else {"ref"}) <= set(sent):
+            return httpx.Response(422, json={"message": "Invalid request."})
+        code, said = write if refs else start
+        return httpx.Response(code, json={"message": said})
 
     real = httpx.Client
     monkeypatch.setattr(publish.httpx, "Client", lambda **kw: real(transport=httpx.MockTransport(answer), **kw))
