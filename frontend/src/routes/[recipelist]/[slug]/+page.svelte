@@ -14,6 +14,7 @@
 	import { getRecipeImage } from '$lib/recipe-images.js';
 	import {
 		getLooseTips,
+		getMethodGroups,
 		getRecipePreparations,
 		getCookware,
 		getRecipeVariants,
@@ -31,6 +32,7 @@
 	const image = getRecipeImage(recipe.listName, recipe.slug);
 	const recipeVariants = getRecipeVariants(recipe);
 	const preparations = getRecipePreparations(recipe);
+	const methodGroups = getMethodGroups(preparations);
 	const baseServings = parseServingCount(recipe.servings);
 
 	let selectedVariantId = $state(recipeVariants[0].id);
@@ -88,6 +90,12 @@
 	});
 	// Long titles keep their explanation as a second, smaller line, like the book.
 	const [, title, subtitle] = (recipe.title || recipe.slug).match(/^(.*?)(?:\s*\(\s*(.*)\))?$/s);
+	let methodGroup = $derived(methodGroups.find((group) => group.ways.some((way) => way.id === currentPreparation.id)));
+	// Another version keeps the pot you picked, if it can be made in it.
+	function setMethodGroup(group) {
+		const now = methodGroup.ways.find((way) => way.id === currentPreparation.id).label;
+		setPreparationChoice((group.ways.find((way) => way.label === now) || group.ways[0]).id);
+	}
 	let hasTimes = $derived(currentPreparation.id === preparations[0].id && Boolean(recipe.prepTime || recipe.cookTime || recipe.totalTime));
 	let gear = $derived(cooking?.equipment || equipmentList);
 	let lineGroups = $derived.by(() => {
@@ -441,19 +449,38 @@
 				</div>
 			{/if}
 
-			{#if preparations.length > 1}
+			{#if methodGroups.length > 1}
+				<div class="setting">
+					<span class="setting__label" id="recipe-group-label">Version</span>
+					<div class="segmented" role="group" aria-labelledby="recipe-group-label">
+						{#each methodGroups as group (group.name)}
+							<button
+								class="segmented__option"
+								class:is-selected={group === methodGroup}
+								type="button"
+								aria-pressed={group === methodGroup}
+								onclick={() => setMethodGroup(group)}
+							>
+								{group.name}
+							</button>
+						{/each}
+					</div>
+				</div>
+			{/if}
+
+			{#if methodGroup.ways.length > 1}
 				<div class="setting">
 					<span class="setting__label" id="recipe-prep-label">Method</span>
 					<div class="segmented" role="group" aria-labelledby="recipe-prep-label">
-						{#each preparations as preparation}
+						{#each methodGroup.ways as way (way.id)}
 							<button
 								class="segmented__option"
-								class:is-selected={selectedPreparationId === preparation.id}
+								class:is-selected={currentPreparation.id === way.id}
 								type="button"
-								aria-pressed={selectedPreparationId === preparation.id}
-								onclick={() => setPreparationChoice(preparation.id)}
+								aria-pressed={currentPreparation.id === way.id}
+								onclick={() => setPreparationChoice(way.id)}
 							>
-								{preparation.label}
+								{way.label}
 							</button>
 						{/each}
 					</div>
@@ -511,9 +538,7 @@
 
 	{#if equipmentList.length > 0}
 		<div class="detail__equipment" aria-label="Equipment">
-			<span class="setting__label">
-				Equipment{#if preparations.length > 1} · {currentPreparation.label}{/if}
-			</span>
+			<span class="setting__label">Equipment</span>
 			<ul class="equipment-list">
 				{#each gear.filter((item) => item.required) as item}
 					<li class="equipment-chip" class:is-specialty={item.specialty}>{item.label}</li>

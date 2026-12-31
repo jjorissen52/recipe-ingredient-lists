@@ -53,6 +53,9 @@ export function validateRecipe(r) {
 	for (const key of ['bigBatch', 'smallBatch'])
 		if (r[key] && typeof r[key] === 'object')
 			for (const id of Object.keys(r[key])) if (!r.methods?.some((m) => m.id === id)) add(`${key}: no method "${id}"`);
+	const labels = (r.methods ?? []).map((m) => m.label);
+	if (new Set(labels).size !== labels.length) add('two methods have the same label');
+	if (labels.some((l) => l?.includes(' · ')) && !labels.every((l) => l?.split(' · ').length === 2)) add('when methods are both a version and a way to cook it, name every one "Version · Way", like "Classic · Instant Pot"');
 	for (const m of r.methods ?? []) {
 		const at = `method ${m.id}`;
 		const vessels = new Map(m.equipment.map((e) => [e.id, e]));

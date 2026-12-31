@@ -34,6 +34,8 @@ A swap that only changes what you buy is a choice on the ingredient. A swap that
 
 Each way of cooking the recipe has its own equipment and steps. The first is the default. `overrides` changes or omits an ingredient for that method.
 
+When a recipe has both versions and ways to cook them, name every method `Version · Way`, like `Classic · Instant Pot`. The page then shows two short pickers instead of one long list. Keep both halves to a few words, and spell each the same way every time.
+
 A step's `scales` lists the amounts in its text, word for word, that grow with the servings. Leave out ones that don't, like "add a splash" or a pan size. `original` keeps the source's wording when a step was reworded.
 
 A recipe's `bigBatch` and `smallBatch` are advice shown when making a lot more or less: one text, or one per method id.

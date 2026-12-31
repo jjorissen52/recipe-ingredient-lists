@@ -6,7 +6,7 @@ import path from 'node:path';
 import { toSite } from './build-site-data.mjs';
 import {
 	buildRecipeIndex, cookIn, buildShoppingSummary, buildTerms, findAmounts, describeIncrease, getLooseTips, getMatches, getRecipeImpact, getSharedBowls, getRecipePreparations, getUses, markSteps, isGlutenFree,
-	labelWeight, readAmount, resolveIngredients, scaleSteps, scaleText, searchRecipesByHave, shoppingText, getCookware, getRecipeVariants } from '../../frontend/src/lib/recipe-math.js';
+	labelWeight, readAmount, resolveIngredients, scaleSteps, scaleText, searchRecipesByHave, shoppingText, getCookware, getRecipeVariants, getMethodGroups } from '../../frontend/src/lib/recipe-math.js';
 import { aisleFor, OTHER_AISLE } from '../../frontend/src/lib/aisles.js';
 
 const dir = path.join(import.meta.dirname, '../one-pot-recipes');
@@ -432,4 +432,24 @@ test('a recipe is only called vegan when it is', () => {
 	assert.equal(badge(made(['tofu'], { variants: [{ id: 'vegan', swaps: {} }] })), 'Vegetarian');
 	// Every recipe from before keeps the badge it had.
 	for (const r of recipes) assert.equal(badge(r), (r.variants ?? []).some((v) => v.id === 'vegan') ? 'Vegetarian' : 'Vegan', r.slug);
+});
+
+test('versions and ways to cook them are separate choices', () => {
+	const methods = ['Classic · Instant Pot', 'Classic · Dutch oven', 'Tomato · Dutch oven'].map((label, i) => ({ id: `m${i}`, label }));
+	assert.deepEqual(getMethodGroups(methods), [
+		{ name: 'Classic', ways: [{ id: 'm0', label: 'Instant Pot' }, { id: 'm1', label: 'Dutch oven' }] },
+		{ name: 'Tomato', ways: [{ id: 'm2', label: 'Dutch oven' }] }
+	]);
+	const oven = [{ label: 'Oven' }];
+	const frittata = [{ id: 'a', label: 'Parmesan', equipment: oven }, { id: 'b', label: 'Asparagus', equipment: oven }];
+	assert.deepEqual(getMethodGroups(frittata).map((g) => g.name), ['Parmesan', 'Asparagus']);
+	assert.equal(getMethodGroups([frittata[0], { ...frittata[1], equipment: [{ label: 'Skillet' }] }]).length, 1);
+	assert.equal(getMethodGroups([frittata[0]]).length, 1);
+});
+
+test('dividing something added to taste shows no amounts', () => {
+	const moments = [{ step: 4, add: [{ id: 's', portion: '1/2' }] }, { step: 6, add: [{ id: 's', portion: '1/2' }] }];
+	const uses = (amount) => getUses({ id: 's', items: [{ item: 'salt', amount, unit: amount ? 'tsp' : null }] }, { moments }, []).map((u) => u.text);
+	assert.deepEqual(uses(null), ['', '']);
+	assert.match(uses({ min: 1, max: 1 })[0], /1\/2 tsp/);
 });

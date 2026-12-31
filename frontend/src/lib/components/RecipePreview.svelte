@@ -3,6 +3,7 @@
 	import { formatDuration } from '$lib/format.js';
 	import { getRecipeImage } from '$lib/recipe-images.js';
 	import {
+		getMethodGroups,
 		getRecipePreparations,
 		getRecipeVariants,
 		resolveIngredients
@@ -28,6 +29,7 @@
 	const previewIngredients = resolveIngredients(recipe, { variantId: recipe.variantId });
 	const variants = getRecipeVariants(recipe);
 	const preparations = getRecipePreparations(recipe);
+	const methodGroups = getMethodGroups(preparations);
 	const primaryPreparation = preparations[0];
 	const equipment = primaryPreparation?.equipment || [];
 	const requiredEquipment = equipment.filter((item) => item.required);
@@ -90,7 +92,7 @@
 					{#if preparations.length > 1}
 						<span>
 							<strong>Preparations:</strong>
-							{preparations.map((item) => item.label).join(' or ')}
+							{methodGroups.length > 1 ? methodGroups.map((group) => group.name).join(' or ') : preparations.map((item) => item.label).join(' or ')}
 						</span>
 					{/if}
 				</p>

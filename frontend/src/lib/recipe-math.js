@@ -389,6 +389,20 @@ export function getRecipePreparations(recipe) {
 	return recipe.preparations.map((prep) => ({ note: '', overrides: {}, ...prep, steps: prep.steps || recipe.instructions }));
 }
 
+/** Methods named "Classic · Instant Pot" are two choices, so they are offered as two: the versions, each
+    with its ways to cook it. Methods that all use the same equipment are only versions. */
+export function getMethodGroups(methods) {
+	const split = methods.map(({ id, label }) => ({ id, parts: label.split(' · ') }));
+	if (!split.every(({ parts }) => parts.length === 2)) {
+		const ways = methods.map(({ id, label }) => ({ id, label }));
+		const gear = new Set(methods.map((m) => (m.equipment ?? []).map((e) => e.label).sort().join('|')));
+		return ways.length > 1 && gear.size === 1 ? ways.map((way) => ({ name: way.label, ways: [way] })) : [{ name: '', ways }];
+	}
+	const groups = new Map();
+	for (const { id, parts: [name, label] } of split) groups.set(name, [...(groups.get(name) ?? []), { id, label }]);
+	return [...groups].map(([name, ways]) => ({ name, ways }));
+}
+
 /* True when the buttons already say everything the line does. */
 function saysNoMore(text, choices) {
 	const words = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').match(/[a-z]+/g) || [];
@@ -836,11 +850,12 @@ export function getLooseTips(preparation, bowls) {
 /* Where each bit of an ingredient goes: one entry, or several if it's divided. */
 export function getUses(line, preparation, bowls) {
 	const item = line.items.length === 1 && line.items[0].amount ? line.items[0] : null;
+	const measured = line.items.some((x) => x.amount); // half of "to taste" is still to taste
 	const uses = (preparation?.moments || []).flatMap(({ step, add }, moment) =>
 		add.filter(({ id }) => id === line.id).map(({ portion }) => {
 			const bowl = bowls.find((b) => b.moment === moment && b.items.some((x) => x.id === line.id));
 			const part = portion?.match(/^(\d+)\/(\d+)$/);
-			const text = part && item ? describe(scaleItem(item, part[1] / part[2])) : portion === 'rest' ? 'the rest' : portion || '';
+			const text = part && item ? describe(scaleItem(item, part[1] / part[2])) : part && !measured ? '' : portion === 'rest' ? 'the rest' : portion || '';
 			return { key: `${moment}/${line.id}`, step, text, letter: bowl?.letter || '', tone: bowl?.tone };
 		})
 	);
